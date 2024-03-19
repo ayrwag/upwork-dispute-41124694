@@ -34,3 +34,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.VSCodeCounter/2024-02-22_08-05-24/details.md
+.VSCodeCounter/2024-02-22_08-05-24/diff-details.md
+.VSCodeCounter/2024-02-22_08-05-24/diff.csv
+.VSCodeCounter/2024-02-22_08-05-24/diff.md
+.VSCodeCounter/2024-02-22_08-05-24/diff.txt
+.VSCodeCounter/2024-02-22_08-05-24/results.csv
+.VSCodeCounter/2024-02-22_08-05-24/results.json
+.VSCodeCounter/2024-02-22_08-05-24/results.md
+.VSCodeCounter/2024-02-22_08-05-24/results.txt
