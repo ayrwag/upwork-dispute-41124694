@@ -1,0 +1,46 @@
+ Volume in drive E is SixT
+ Volume Serial Number is 9C0B-A17A
+
+ Directory of E:\Dropbox\dev\atmos\atmosdev\atmosui\public\decks\artdecko
+
+02/20/2024  07:39 AM           276,643 card01.png
+02/20/2024  07:40 AM           341,520 card02.png
+02/20/2024  07:40 AM           319,246 card03.png
+02/20/2024  07:41 AM           159,396 card04.png
+02/20/2024  07:41 AM           231,013 card05.png
+02/20/2024  07:42 AM           179,672 card06.png
+02/20/2024  07:42 AM           362,714 card07.png
+02/20/2024  07:43 AM           142,086 card08.png
+02/20/2024  07:43 AM           279,692 card09.png
+02/20/2024  07:44 AM           276,406 card10.png
+02/20/2024  07:45 AM           332,075 card11.png
+02/20/2024  07:45 AM           346,162 card12.png
+02/20/2024  07:45 AM           256,337 card13.png
+02/20/2024  07:46 AM           279,120 card14.png
+02/20/2024  07:46 AM           320,470 card15.png
+02/20/2024  07:47 AM           320,948 card16.png
+02/20/2024  07:47 AM           279,183 card17.png
+02/20/2024  07:48 AM           234,184 card18.png
+02/20/2024  07:48 AM           245,704 card19.png
+02/20/2024  07:49 AM           235,917 card20.png
+02/20/2024  07:49 AM           321,040 card21.png
+02/20/2024  07:50 AM           256,855 card22.png
+02/20/2024  07:51 AM           334,303 card23.png
+02/20/2024  07:51 AM           270,486 card24.png
+02/20/2024  07:52 AM           310,040 card25.png
+02/20/2024  07:52 AM           212,714 card26.png
+02/20/2024  07:53 AM           291,973 card27.png
+02/20/2024  07:54 AM           295,412 card28.png
+02/20/2024  07:54 AM           199,828 card29.png
+02/20/2024  07:55 AM           280,273 card30.png
+02/20/2024  07:55 AM           269,819 card31.png
+02/20/2024  07:56 AM           334,453 card32.png
+02/20/2024  07:56 AM           341,814 card33.png
+02/20/2024  07:57 AM           260,664 card34.png
+02/20/2024  07:57 AM           243,043 card35.png
+02/20/2024  07:58 AM           251,153 card36.png
+02/20/2024  07:58 AM           294,741 card37.png
+02/20/2024  07:58 AM           260,044 card38.png
+02/20/2024  07:59 AM           229,955 card39.png
+              39 File(s)     10,677,098 bytes
+               0 Dir(s)  1,296,876,171,264 bytes free

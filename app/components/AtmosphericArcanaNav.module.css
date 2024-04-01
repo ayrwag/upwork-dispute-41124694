@@ -1,0 +1,129 @@
+/* app/components/AtmosphericArcanaNav.module.css */
+.container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: url('../../public/homebackground.png') no-repeat center center;
+  background-attachment: fixed;
+  background-size: cover;
+  font-family: 'Molengo', sans-serif;
+  box-sizing: border-box;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.navigation a {
+  font-family: 'Molengo', sans-serif;
+  background-color: transparent;
+  color: rgb(0, 0, 59);
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: bolder;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  box-shadow: none;
+  transition: background-color 0.3s, color 0.3s;
+  text-align: center;
+}
+
+.navigation a:hover {
+  background: lightgray;
+}
+
+.snippet-regular {
+  font-family: "Snippet", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.dailyoutlook a {
+  font-family: 'Molengo', 'ITC Benguiat', sans-serif;
+  background-color: transparent;
+  color: rgb(0, 0, 59);
+  text-decoration: none;
+  font-size: 36px;
+  font-weight: bolder;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  box-shadow: none;
+  transition: background-color 0.3s, color 0.3s;
+  text-align: center;
+}
+
+.dailyoutlook a:hover {
+  background: lightgray;
+}
+
+.logoContainer {
+  position: absolute;
+  top: 33%;
+  left: 49%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 5;
+}
+
+.exploretarotlink {
+  position: absolute;
+  top: 49%;
+  left: 13%;
+}
+
+.dailyoutlooklink {
+  position: absolute;
+  top: 60%;
+  left: 46%;
+}
+
+.funlink {
+  position: absolute;
+  top: 42%;
+  left: 75%;
+}
+
+.myjourneylink {
+  position: absolute;
+  top: 68%;
+  left: 17%;
+}
+
+.newreadinglink {
+  position: absolute;
+  top: 27%;
+  left: 8%;
+}
+
+.communitylink {
+  position: absolute;
+  top: 70%;
+  left: 71%;
+}
+
+.tourlink {
+  position: absolute;
+  top: 87%;
+  left: 75%;
+}
+
+.loginlink {
+  position: absolute;
+  top: 3%;
+  left: 92%;
+}
+
+.logoutlink {
+  position: absolute;
+  top: 3%;
+  left: 92%;
+}

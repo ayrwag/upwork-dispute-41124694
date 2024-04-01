@@ -1,0 +1,15 @@
+ Volume in drive E is SixT
+ Volume Serial Number is 9C0B-A17A
+
+ Directory of E:\Dropbox\dev\atmos\atmosdev\atmosui\public\fonts\Molengo
+
+02/02/2024  07:24 AM    <DIR>          .
+02/02/2024  07:24 AM    <DIR>          ..
+02/02/2024  06:39 AM               608 generator_config.txt
+02/02/2024  06:39 AM            48,410 molengo-regular-demo.html
+02/02/2024  06:39 AM            25,472 molengo-regular-webfont.woff
+02/02/2024  06:39 AM            19,368 molengo-regular-webfont.woff2
+02/02/2024  06:41 AM    <DIR>          specimen_files
+02/02/2024  06:39 AM               311 stylesheet.css
+               5 File(s)         94,311 bytes
+               3 Dir(s)  1,297,753,698,304 bytes free

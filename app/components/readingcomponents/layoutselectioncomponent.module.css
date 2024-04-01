@@ -1,0 +1,100 @@
+.layout-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  
+  .layout {
+    cursor: pointer;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1);
+    display: inline-block;
+    align-items: center;
+    gap: 10px;
+    background-color: #f9f9f9;
+    transition: all 0.3s;
+    margin: 10px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    max-width: 415px;
+  }
+  
+  .layout:hover,
+  .layout.selected {
+    transform: translateY(-5px); /* Slight raise effect on hover or when selected */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* More prominent shadow on hover/select */
+    background-color: #e8e8e8; /* Slightly darker background on hover/select */
+  }
+  
+  .layout img {
+    width: 242px;
+    height: auto;
+  }
+  
+  .layout.selected {
+    border-color: blue;
+  }
+  
+  .layout-info {
+    text-align: left;
+  }
+  
+  .layout-info h3 {
+    margin: 0;
+    margin-top: 4px;
+  }
+  
+  .layout-info p {
+    margin: 0;
+    color: #666;
+    font-size: 0.9em;
+  }
+  
+  .layout:focus {
+    outline: none;
+    border-color: blue;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2); /* More pronounced shadow when the layout is focused */
+  }
+  
+  .responsiveImage {
+    border-radius: 5px;
+    width: 100%;
+    height: auto;
+  }
+  
+  /* This will be added to the image container to make the image responsive */
+  .imageContainer {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  .infoIcon {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(255, 255, 255, 0.5); /* Semi-transparent background */
+    border-radius: 50%;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  
+  .infoIcon:hover::after {
+    content: attr(title);
+    position: absolute;
+    white-space: nowrap;
+    bottom: calc(100% + 5px);
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    z-index: 10;
+  }
