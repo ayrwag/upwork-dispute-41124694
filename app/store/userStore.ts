@@ -11,7 +11,7 @@ interface User {
     referredAccountsCount: number;
     isTestAccount: boolean;
     lastLogin: string;
-    credits: number;
+    coins: number;
 }
 
 interface Preferences {
@@ -38,7 +38,7 @@ interface StoreState {
     preferences: Preferences | null;
     readings: Reading[] | null;
     membership: Membership | null;
-    login: (userData: {role: {id: number, name: string}, token: string, user: {id: number, name: string, credits: number}}) => void;
+    login: (userData: {role: {id: number, name: string}, token: string, user: {id: number, name: string, coins: number}}) => void;
     updateMembership: (membership: Membership) => void;
     updatePreferences: (preferences: Preferences) => void;
     logout: () => void;
@@ -68,7 +68,7 @@ export const useUserStore = create(persist<StoreState>((set) => ({
       referredAccountsCount: 0,
       isTestAccount: false,
       lastLogin: '',
-      credits: userData.user.credits,
+      coins: userData.user.coins,
     },
   }),
   updateMembership: (membership) => set({ membership }),

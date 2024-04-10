@@ -15,7 +15,7 @@ interface FormComponentProps {
 
 const FormComponent: React.FC<FormComponentProps> = (props) => {
     const [formState, setFormState] = useState({
-        credits: 0
+        coins: 0
     });
     const [newReading, setNewReading] = useState<Reading | null>(null);
     const router = useRouter();
@@ -35,7 +35,7 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
                 {
                     userId: user?.userId,
                     deckId: 2,
-                    credits: formState.credits,
+                    coins: formState.coins,
                     layoutId: 4
                 },
                 authConfig
@@ -56,7 +56,7 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
     };
 
     const stageCosts = props.layout?.Stages[0].StageCosts;
-    const userCredits = user?.credits || 0;
+    const userCoins = user?.coins || 0;
     const isMember = user?.roleName === 'Member';
     const creditCost = stageCosts?.find((cost) => cost.ismember === isMember && cost.costtype === 'Advance')?.cost || 0;
 
@@ -77,12 +77,12 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
                     <p className="text-gray-600">
                     As a valued member, you receive <strong className="font-semibold">1 free card and its interpretation daily</strong>. 
                     Feeling curious for more insight? Expand your daily reading to <strong className="font-semibold">3 cards at no extra cost</strong>. 
-                    For those seeking comprehensive guidance, you have the option to use credits to explore a full spread of up to <strong className="font-semibold">7 cards</strong>.
+                    For those seeking comprehensive guidance, you have the option to use coins to explore a full spread of up to <strong className="font-semibold">7 cards</strong>.
                     </p>
                 ) : (
                     <p className="text-gray-600">
                     Welcome to your daily dose of insight. Each day, you are invited to receive <strong className="font-semibold">1 free card and its interpretation</strong>. 
-                    Intrigued by what you find? Use credits to expand your reading up to <strong className="font-semibold">7 cards</strong>, choosing to stop and 
+                    Intrigued by what you find? Use coins to expand your reading up to <strong className="font-semibold">7 cards</strong>, choosing to stop and 
                     receive your interpretation after 3, 5, or the full 7 cards.
                     </p>
                 )}
@@ -91,21 +91,21 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
             <div>
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
-                        <label>You have {userCredits} credits</label>&nbsp;
-                        <button type="submit" className="btn btn-primary" disabled={(userCredits < creditCost)}>
+                        <label>You have {userCoins} coins</label>&nbsp;
+                        <button type="submit" className="btn btn-primary" disabled={(userCoins < creditCost)}>
                             Let&apos;s go!
                         </button>
-                        <CostBadgeComponent cost={0} credits={0} />
+                        <CostBadgeComponent cost={0} coins={0} />
                     </div>
                 </form>
                 <div className="flex justify-end">
                     <button type='submit' className='btn btn-secondary' onClick={ handleCancel } >
                         Cancel
                     </button>
-                    { userCredits < creditCost && 
+                    { userCoins < creditCost && 
                         <>
-                            <span className="text-danger">You don&apos;t have enough credits to proceed</span>
-                            <span className="badge badge-info ml-2">Get more credits</span>
+                            <span className="text-danger">You don&apos;t have enough coins to proceed</span>
+                            <span className="badge badge-info ml-2">Get more coins</span>
                         </>
                     }
                 </div>

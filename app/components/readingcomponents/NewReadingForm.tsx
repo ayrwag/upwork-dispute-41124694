@@ -16,7 +16,7 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
     const [formState, setFormState] = useState({
         readingtype: 'Daily', 
         question: 'Work', 
-        credits: 0,
+        coins: 0,
         layoutId: 0
     });
     const [newReading, setNewReading] = useState<any>(null);
@@ -42,7 +42,7 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
                         deckId: 2,
                         layoutId: formState.layoutId,
                         readingtype: formState.readingtype,
-                        credits: formState.credits,
+                        coins: formState.coins,
                     },
                     authConfig
                 );

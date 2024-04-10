@@ -22,7 +22,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
   onRequestInterpretation,
   onCloseReading,
 }) => {
-  const userCredits = useUserStore((state) => state.user?.credits) || 0;
+  const userCoins = useUserStore((state) => state.user?.coins) || 0;
   const currentStageIndex = reading?.readingstages?.length? reading.readingstages.length - 1 : 0;
   const currentStage = layout?.Stages[currentStageIndex];
   const isMember = useUserStore?.getState().user?.roleName === 'Member';
@@ -46,7 +46,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
           </button>
           <div className='col-span-1'>
             {getCostForAction('Advance') && (
-              <CostBadgeComponent cost={getCostForAction('Advance')?.cost ?? 0} credits={userCredits} />
+              <CostBadgeComponent cost={getCostForAction('Advance')?.cost ?? 0} coins={userCoins} />
             )}
           </div>
         </div>
@@ -65,7 +65,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
           </button>
           <div className='col-span-1'>
             {getCostForAction('Skip') && (
-              <CostBadgeComponent cost={getCostForAction('Skip')?.cost ?? 0} credits={ userCredits } />
+              <CostBadgeComponent cost={getCostForAction('Skip')?.cost ?? 0} coins={ userCoins } />
             )}
           </div>
         </div>
@@ -86,7 +86,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
           </button>
           <div className='col-span-1'>
             {getCostForAction('Interpret') && (
-              <CostBadgeComponent cost={getCostForAction('Interpret')?.cost ?? 0} credits={ userCredits } />
+              <CostBadgeComponent cost={getCostForAction('Interpret')?.cost ?? 0} coins={ userCoins } />
             )}
           </div>
         </div>
