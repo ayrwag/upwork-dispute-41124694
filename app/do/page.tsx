@@ -1,9 +1,9 @@
 // app/do/page.tsx (Daily Outlook)
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import DailyOutlookForm from '../components/readingcomponents/DailyOutlookForm';
 import ReadingCanvas from '../components/readingcomponents/ReadingCanvas';
-import { Reading, Layout } from '../types';
+import { Reading, Layout, Interpretation } from '../types';
 import axios from 'axios';
 import { useAuthConfig, AuthConfig } from '../hooks/useAuthConfig';
 import { useRouter } from 'next/navigation';
@@ -12,12 +12,13 @@ import { useRouter } from 'next/navigation';
 const State = {
   COLLECT_DATA: 'collectData',
   DISPLAY_ANIMATION: 'displayAnimation',
+  FETCH_INTERPRETATION: 'fetchInterpretation',
   FINAL_DISPLAY: 'finalDisplay',
 };
 
-const getDailyOutlookLayout = async (authConfig:AuthConfig): Promise<Layout> => {
-    const readingLayout = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/${process.env.NEXT_PUBLIC_DAILY_OUTLOOK_LAYOUT_ID}`, authConfig);
-    return readingLayout.data;
+const getDailyOutlookLayout = async (authConfig: AuthConfig): Promise<Layout> => {
+  const readingLayout = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/${process.env.NEXT_PUBLIC_DAILY_OUTLOOK_LAYOUT_ID}`, authConfig);
+  return readingLayout.data;
 }
 
 const DailyOutlook: React.FC = () => {
@@ -26,6 +27,65 @@ const DailyOutlook: React.FC = () => {
   const [layout, setLayout] = useState<Layout | null>(null);
   const authConfig = useAuthConfig();
   const router = useRouter();
+
+  const pollInterpretation = async (authConfig: AuthConfig, reading: Reading) => {
+    const lastStageIndex = reading.readingstages.length - 1;
+    const interpretationId = reading.readingstages[lastStageIndex].interpretation?.interpretationid;
+
+    const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations/${interpretationId}`;
+    let retryCount = 0;
+    const maxRetries = 5;
+
+    const fetchInterpretation = async () => {
+      try {
+        const response = await axios.get(url, authConfig);
+        console.log('Poll interpretation response:', response.data);
+        if (response.data.interpretation) {
+          setReading((currentReading: Reading | null) => {
+            const updatedReading: Reading = { ...currentReading! };
+            updatedReading.readingstages[lastStageIndex].interpretation = response.data;
+            return updatedReading;
+          });
+          clearInterval(intervalId);
+        } else {
+          retryCount++;
+          if (retryCount >= maxRetries) {
+            clearInterval(intervalId);
+            console.error('Max retries exceeded for interpretation:', interpretationId);
+          }
+        }
+      } catch (error) {
+        console.error('API call failed:', error);
+        retryCount++;
+        if (retryCount >= maxRetries) {
+          clearInterval(intervalId);
+        }
+      }
+    };
+
+    let response: any = await fetchInterpretation();
+    if (!response?.data?.interpretation) {
+      var intervalId = setInterval(fetchInterpretation, 5000);
+      return () => clearInterval(intervalId);
+    }
+  };
+
+  useEffect(() => {
+    console.log('useEffect', reading, layout);
+    // authConfig confirmed correct. Layout confirmed correct. Reading is missing the interpretation object in the readingstage.
+    console.log('reading:', reading);
+    if (authConfig && layout && layout.Stages && reading) {
+      const lastStageIndex = reading.readingstages.length - 1;
+      const lastStage = reading.readingstages[lastStageIndex];
+      const lastLayoutStage = layout.Stages[lastStageIndex];
+
+      if (lastLayoutStage.interpretationtype !== 'None' 
+          && lastStage.interpretation?.interpretationid 
+          && lastStage.interpretation.status !== "Complete") {
+        pollInterpretation(authConfig, reading);
+      }
+    }
+  }, [authConfig, reading, layout]);
 
   const handleDailyOutlookFormSubmit = (newReading: Reading) => {
     const fetchData = async () => {
