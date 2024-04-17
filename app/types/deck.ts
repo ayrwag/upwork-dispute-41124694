@@ -1,3 +1,4 @@
+// types/deck.ts
 export interface Deck {
     deckid: number;
     name: string;
