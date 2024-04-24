@@ -2,7 +2,9 @@ import React from 'react';
 import { Layout } from '../../types';
 import Image from 'next/image';
 import styles from './layoutselectioncomponent.module.css';
-import { FiInfo } from 'react-icons/fi'; // Assuming you are using react-icons
+import { FiInfo } from 'react-icons/fi';
+import CostBadgeComponent from './CostBadgeComponent';
+import { useUserStore } from '../../store/userStore';
 
 interface LayoutSelectionProps {
   layout: Layout;
@@ -11,6 +13,8 @@ interface LayoutSelectionProps {
 }
 
 const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, isSelected, onSelect }) => {
+  const user = useUserStore((state) => state.user);
+
   return (
     <div
       className={`layout ${styles.layout} ${isSelected ? styles.selected : ''}`}
@@ -36,6 +40,12 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, isSe
       </div>
       <div className={styles.layoutInfo}>
         <h3>{layout.name}</h3>
+        {user!.roleName === '2' && layout.membercost > 0 && (
+          <CostBadgeComponent key={layout.layoutid + 'cbc' } coins={user!.coins} cost={layout.membercost}/>
+        )}
+        {user!.roleName !== '2' && layout.usercost > 0 && (
+          <CostBadgeComponent key={layout.layoutid + 'cbc' } coins={user!.coins} cost={layout.usercost}/>
+        )}
         <p>{layout.description}</p>
       </div>
     </div>

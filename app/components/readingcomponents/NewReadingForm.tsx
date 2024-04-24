@@ -54,6 +54,7 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
                 props.onFormSubmit(newReading); // Pass the data back to the parent component
             } catch (error) {
                 console.error('Error creating reading:', error);
+                alert('Error creating reading' + error);
             }
         } else {
             console.log('Auth config missing');

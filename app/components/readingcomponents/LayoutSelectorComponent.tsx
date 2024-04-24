@@ -17,7 +17,7 @@ const LayoutSelectorComponent: React.FC<LayoutSelectorProps> = ({ onLayoutSelect
   useEffect(() => {
     const fetchLayouts = async () => {
       try {
-        const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts`, authConfig);
+        const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts`, authConfig!);
         const data: Layout[] = response.data;
         setLayouts(data.filter(layout => !layout.isdeleted));
       } catch (error) {
@@ -25,7 +25,7 @@ const LayoutSelectorComponent: React.FC<LayoutSelectorProps> = ({ onLayoutSelect
       }
     };
     fetchLayouts();
-  }, []);
+  });
 
   useEffect(() => {
     const initialLayoutElement = document.querySelector('.layout') as HTMLElement;
