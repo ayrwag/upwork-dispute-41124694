@@ -5,6 +5,8 @@ export type Layout = {
     description: string;
     thumbnail: string;
     isselectable: boolean; // TODO: NEW FIELD
+    usercost: number;
+    membercost: number;
     isdeleted: boolean;
     Placeholders: Placeholder[];
     Stages: Stage[];
