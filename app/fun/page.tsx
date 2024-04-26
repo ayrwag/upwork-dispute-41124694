@@ -1,3 +1,11 @@
 import PlaceholderPage from '../components/PlaceholderPage';
 
-export default PlaceholderPage;
+const FunPage = () => {
+    return ( 
+        <div>
+            <PlaceholderPage />; 
+        </div>
+    );
+}
+
+export default FunPage;

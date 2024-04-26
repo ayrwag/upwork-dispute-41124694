@@ -1,3 +1,11 @@
 import PlaceholderPage from '../components/PlaceholderPage';
 
-export default PlaceholderPage;
+const MyJourneyPage = () => {
+    return ( 
+        <div>
+            <PlaceholderPage />; 
+        </div>
+    );
+}
+
+export default MyJourneyPage;
