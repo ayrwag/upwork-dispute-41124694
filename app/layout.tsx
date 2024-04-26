@@ -1,24 +1,37 @@
 import React from 'react';
+import type { Metadata, Viewport } from "next";
 import { Inter } from 'next/font/google';
-// import { Miniver } from 'next/font/google';
 import "./globals.css";
-
+import "@radix-ui/themes/styles.css";
+import { Theme } from "@radix-ui/themes";
+import { NextThemeProvider } from "./components/ThemeProvider";
+import { Header } from "./components/Header";
 const inter = Inter({ subsets: ["latin"] });
-// const miniver = Miniver({ subsets: ['latin'], weight: ["400"] });
 
-const RootLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1.0
+}
+
+export const metadata: Metadata = {
+  title: "Atmospheric Arcana",
+  description: "Brave explorers find their way through any weather with Atmospheric Arcana!",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="en" className={inter.className}>
-      <head>
-        <title>Atmospheric Arcana</title>
-        <meta name="description" content="Brave explorers find their way through any weather with Atmospheric Arcana!" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      </head>
+    <html suppressHydrationWarning lang="en">
       <body className={inter.className}>
-        {children}
+        <NextThemeProvider>
+          <Theme panelBackground='translucent'>
+            {children}
+          </Theme>
+        </NextThemeProvider>
       </body>
     </html>
   );
-};
-
-export default RootLayout;
+}

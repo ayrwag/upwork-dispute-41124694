@@ -35,7 +35,7 @@ const LoginPage = () => {
     <div className="flex items-center justify-center h-screen bg-gray-100">
       <div className="w-full max-w-xs">
         <div className="mb-5 text-center">
-          <Image src={Logo} alt="Atmospheric Arcana Logo" width={450} height={450} className="mx-auto" />
+          <Image src={Logo} alt="Atmospheric Arcana Logo" width={450} height={450} className="mx-auto" priority />
           <h2 className="mt-2 text-3xl font-extrabold text-gray-900">Please sign in...</h2>
         </div>
 

@@ -1,6 +1,5 @@
-'use client';
-
 // components/AtmosphericArcanaNav.js
+'use client';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
@@ -16,9 +15,7 @@ const AtmosphericArcanaNav = () => {
     <div className={styles.container}>
       <div className={styles.overlay}>
         <div className={styles.logoContainer}>
-          <Link href="/myjourney">
-            <Image src={logo.src} alt="Atmospheric Arcana Logo" width={440} height={422} />
-          </Link>
+          <Image src={logo.src} alt="Atmospheric Arcana Logo" width={440} height={422} />
         </div>
         <nav className={styles.navigation}>
           <Link href="/newreading" className={styles.newreadinglink}>New Reading</Link>
