@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import axios from 'axios';
 import { useRouter } from 'next/navigation';
-import Logo from '/public/logo.png';
+import Logo from '../../public/logo.png';
 import { useUserStore } from '../store/userStore';
 
 const LoginPage = () => {

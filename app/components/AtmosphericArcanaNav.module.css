@@ -3,7 +3,7 @@
   position: relative;
   width: 100vw;
   height: 100vh;
-  background: url('../../public/homebackground.png') no-repeat center center;
+  background: url('/homebackground.png') no-repeat center center;
   background-attachment: fixed;
   background-size: cover;
   font-family: 'Molengo', sans-serif;

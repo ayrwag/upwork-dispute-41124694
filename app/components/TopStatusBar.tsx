@@ -2,9 +2,9 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import Marketplace from '/public/marketplace.png';
-import Profile from '/public/profile.png';
-import Logo from '/public/logo.png';
+import Marketplace from '../../public/marketplace.png';
+import Profile from '../../public/profile.png';
+import Logo from '../../public/logo.png';
 
 /* 
 Top Status Bar:

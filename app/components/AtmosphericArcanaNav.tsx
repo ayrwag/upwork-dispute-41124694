@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 import styles from './AtmosphericArcanaNav.module.css';
-import logo from '/public/logo.png';
+import logo from '../../public/logo.png';
 import { useUserStore } from '../store/userStore';
 import LogoutLink from './LogoutLink';
 

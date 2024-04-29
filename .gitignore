@@ -46,3 +46,5 @@ next-env.d.ts
 public/decks/riderwaite/_archive/*
 build.bat
 clean.bat
+.env
+dev.env
