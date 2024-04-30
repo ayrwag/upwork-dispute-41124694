@@ -3,17 +3,16 @@
 import React, { useState, useEffect } from 'react';
 import DailyOutlookForm from '../components/readingcomponents/DailyOutlookForm';
 import ReadingCanvas from '../components/readingcomponents/ReadingCanvas';
-import { Reading, Layout, Interpretation } from '../types';
+import { Reading, Layout } from '../types';
 import axios from 'axios';
 import { useAuthConfig, AuthConfig } from '../hooks/useAuthConfig';
 import { useRouter } from 'next/navigation';
 
 // Define the states as an enum or object for clarity
-const State = {
+const Phase = {
+  PRECHECK: 'precheck',
   COLLECT_DATA: 'collectData',
-  DISPLAY_ANIMATION: 'displayAnimation',
-  FETCH_INTERPRETATION: 'fetchInterpretation',
-  FINAL_DISPLAY: 'finalDisplay',
+  DISPLAY: 'display',
 };
 
 const getDailyOutlookLayout = async (authConfig: AuthConfig): Promise<Layout> => {
@@ -22,7 +21,7 @@ const getDailyOutlookLayout = async (authConfig: AuthConfig): Promise<Layout> =>
 }
 
 const DailyOutlook: React.FC = () => {
-  const [currentState, setCurrentState] = useState(State.COLLECT_DATA);
+  const [currentPhase, setCurrentPhase] = useState(Phase.COLLECT_DATA);
   const [reading, setReading] = useState<Reading | null>(null);
   const [layout, setLayout] = useState<Layout | null>(null);
   const authConfig = useAuthConfig();
@@ -93,12 +92,12 @@ const DailyOutlook: React.FC = () => {
         setReading(newReading);
         const readingLayout = await getDailyOutlookLayout(authConfig);
         setLayout(readingLayout);
-        setCurrentState(State.DISPLAY_ANIMATION);
+        setCurrentPhase(Phase.DISPLAY);
       }
     };
 
     fetchData();
-    console.log('Current state:', currentState, 'layout:', layout);
+    console.log('Current Phase:', currentPhase, 'layout:', layout);
   };
 
   const handleRequestInterpretation = async () => {
@@ -128,7 +127,7 @@ const DailyOutlook: React.FC = () => {
         const response = await axios.post(
           `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${reading.readingid}/${endpoint}`, {}, authConfig
         );
-        setCurrentState(response.data.readingstages.length >= layout!.Stages.length ? State.FINAL_DISPLAY : State.DISPLAY_ANIMATION);
+        setCurrentPhase(Phase.DISPLAY);
         console.log('Reading response:', response.data);
         setReading(response.data); // Update the state with the new reading
       } catch (error) {
@@ -148,10 +147,10 @@ const DailyOutlook: React.FC = () => {
           <h1 className="text-3xl font-bold">Daily Outlook</h1>
         </div>
         <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          {currentState === State.COLLECT_DATA && 
+          {currentPhase === Phase.COLLECT_DATA && 
             <DailyOutlookForm onFormSubmit={handleDailyOutlookFormSubmit} layout={layout} />
           }
-          {(currentState === State.DISPLAY_ANIMATION || currentState === State.FINAL_DISPLAY) && reading && (
+          {(currentPhase === Phase.DISPLAY) && reading && (
             <ReadingCanvas
               reading={reading}
               layout={layout}
