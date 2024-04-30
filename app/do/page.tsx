@@ -8,7 +8,6 @@ import axios from 'axios';
 import { useAuthConfig, AuthConfig } from '../hooks/useAuthConfig';
 import { useRouter } from 'next/navigation';
 
-// Define the states as an enum or object for clarity
 enum Phase {
   PRECHECK = 'precheck',
   COLLECT_DATA = 'collectData',
@@ -19,6 +18,8 @@ const DailyOutlook: React.FC = () => {
   const [currentPhase, setCurrentPhase] = useState(Phase.PRECHECK);
   const [reading, setReading] = useState<Reading | null>(null);
   const [layout, setLayout] = useState<Layout | null>(null);
+  const [isPolling, setIsPolling] = useState(false);
+  const [isAnimating, setIsAnimating] = useState(false);
   const authConfig = useAuthConfig();
   const router = useRouter();
 
@@ -38,12 +39,14 @@ const DailyOutlook: React.FC = () => {
 
     if (currentPhase === Phase.PRECHECK) {
       if (authConfig) {
-        fetchDailyOutlookLayout().then(() => {
-          setCurrentPhase(Phase.COLLECT_DATA);
-        });
+        fetchDailyOutlookLayout();
       }
     }
   }, [currentPhase, authConfig]);
+
+  useEffect(() => {
+    setCurrentPhase(Phase.COLLECT_DATA);
+  }, [layout]);
 
   const pollInterpretation = async (authConfig: AuthConfig, reading: Reading) => {
     const lastStageIndex = reading.readingstages.length - 1;
@@ -151,10 +154,6 @@ const DailyOutlook: React.FC = () => {
     }
   };
 
-  const handleCloseReading = () => {
-    router.push('/');
-  };
-
   return (
     <>
       <div className="min-h-screen bg-gray-50 flex flex-col bg-fixed" style={{ backgroundImage: `url('/weatherbackground.png')`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
@@ -171,7 +170,7 @@ const DailyOutlook: React.FC = () => {
               layout={layout}
               onRequestInterpretation={handleRequestInterpretation}
               onNavigate={handleNavigation}
-              onCloseReading={handleCloseReading}
+              onCloseReading={() => router.push('/')}
             />
           )}
         </main>
