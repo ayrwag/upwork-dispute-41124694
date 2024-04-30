@@ -9,23 +9,41 @@ import { useAuthConfig, AuthConfig } from '../hooks/useAuthConfig';
 import { useRouter } from 'next/navigation';
 
 // Define the states as an enum or object for clarity
-const Phase = {
-  PRECHECK: 'precheck',
-  COLLECT_DATA: 'collectData',
-  DISPLAY: 'display',
+enum Phase {
+  PRECHECK = 'precheck',
+  COLLECT_DATA = 'collectData',
+  DISPLAY = 'display',
 };
 
-const getDailyOutlookLayout = async (authConfig: AuthConfig): Promise<Layout> => {
-  const readingLayout = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/${process.env.NEXT_PUBLIC_DAILY_OUTLOOK_LAYOUT_ID}`, authConfig);
-  return readingLayout.data;
-}
-
 const DailyOutlook: React.FC = () => {
-  const [currentPhase, setCurrentPhase] = useState(Phase.COLLECT_DATA);
+  const [currentPhase, setCurrentPhase] = useState(Phase.PRECHECK);
   const [reading, setReading] = useState<Reading | null>(null);
   const [layout, setLayout] = useState<Layout | null>(null);
   const authConfig = useAuthConfig();
   const router = useRouter();
+
+  useEffect(() => {
+    const fetchDailyOutlookLayout = async () => {
+      if (!authConfig) {
+        console.log('No auth config found during layout fetch.');
+        return;
+      }
+      try {
+        const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/${process.env.NEXT_PUBLIC_DAILY_OUTLOOK_LAYOUT_ID}`, authConfig);
+        setLayout(response.data);
+      } catch (error) {
+        console.error('Error fetching layout data:', error);
+      }
+    };
+
+    if (currentPhase === Phase.PRECHECK) {
+      if (authConfig) {
+        fetchDailyOutlookLayout().then(() => {
+          setCurrentPhase(Phase.COLLECT_DATA);
+        });
+      }
+    }
+  }, [currentPhase, authConfig]);
 
   const pollInterpretation = async (authConfig: AuthConfig, reading: Reading) => {
     const lastStageIndex = reading.readingstages.length - 1;
@@ -71,7 +89,6 @@ const DailyOutlook: React.FC = () => {
 
   useEffect(() => {
     console.log('useEffect', reading, layout);
-    // authConfig confirmed correct. Layout confirmed correct. Reading is missing the interpretation object in the readingstage.
     console.log('reading:', reading);
     if (authConfig && layout && layout.Stages && reading) {
       const lastStageIndex = reading.readingstages.length - 1;
@@ -90,8 +107,6 @@ const DailyOutlook: React.FC = () => {
     const fetchData = async () => {
       if (authConfig) {
         setReading(newReading);
-        const readingLayout = await getDailyOutlookLayout(authConfig);
-        setLayout(readingLayout);
         setCurrentPhase(Phase.DISPLAY);
       }
     };
