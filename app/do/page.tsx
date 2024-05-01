@@ -147,6 +147,7 @@ const DailyOutlook: React.FC = () => {
         );
         setCurrentPhase(Phase.DISPLAY);
         console.log('Reading response:', response.data);
+        setIsAnimating(true);
         setReading(response.data); // Update the state with the new reading
       } catch (error) {
         console.error('Error navigating stages:', error);
@@ -168,6 +169,8 @@ const DailyOutlook: React.FC = () => {
             <ReadingCanvas
               reading={reading}
               layout={layout}
+              isAnimating={isAnimating}
+              isPolling={isPolling}
               onRequestInterpretation={handleRequestInterpretation}
               onNavigate={handleNavigation}
               onCloseReading={() => router.push('/')}
