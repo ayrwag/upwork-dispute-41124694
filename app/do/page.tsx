@@ -51,6 +51,7 @@ const DailyOutlook: React.FC = () => {
   const pollInterpretation = async (authConfig: AuthConfig, reading: Reading) => {
     const lastStageIndex = reading.readingstages.length - 1;
     const interpretationId = reading.readingstages[lastStageIndex].interpretation?.interpretationid;
+    if (!interpretationId) return;
 
     const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations/${interpretationId}`;
     let retryCount = 0;
@@ -91,67 +92,64 @@ const DailyOutlook: React.FC = () => {
   };
 
   useEffect(() => {
-    console.log('useEffect', reading, layout);
-    console.log('reading:', reading);
-    if (authConfig && layout && layout.Stages && reading) {
-      const lastStageIndex = reading.readingstages.length - 1;
-      const lastStage = reading.readingstages[lastStageIndex];
-      const lastLayoutStage = layout.Stages[lastStageIndex];
+    if (!authConfig || !layout || !layout.Stages || !reading) return;
+    const lastStageIndex = reading.readingstages.length - 1;
+    const lastStage = reading.readingstages[lastStageIndex];
+    const lastLayoutStage = layout.Stages[lastStageIndex];
 
-      if (lastLayoutStage.interpretationtype !== 'None' 
-          && lastStage.interpretation?.interpretationid 
-          && lastStage.interpretation.status !== "Complete") {
-        pollInterpretation(authConfig, reading);
-      }
+    if (lastLayoutStage.interpretationtype !== 'None' 
+        && lastStage.interpretation?.interpretationid 
+        && lastStage.interpretation.status !== "Complete") {
+          pollInterpretation(authConfig, reading);
+      // setIsPolling(true);
+    } else {
+      console.log('Would have set isPolling to false');
+      // setIsPolling(false);
     }
+    /*
+    if (currentPhase === Phase.PRECHECK) {
+      setCurrentPhase(Phase.DISPLAY);
+    }
+    */
   }, [authConfig, reading, layout]);
+  // }, [authConfig, reading, layout, currentPhase]);
 
-  const handleDailyOutlookFormSubmit = (newReading: Reading) => {
-    const fetchData = async () => {
-      if (authConfig) {
-        setReading(newReading);
-        setCurrentPhase(Phase.DISPLAY);
-      }
-    };
-
-    fetchData();
-    console.log('Current Phase:', currentPhase, 'layout:', layout);
+  const handleDailyOutlookFormSubmit = async (newReading: Reading) => {
+    setReading(newReading);
+    setCurrentPhase(Phase.DISPLAY);
   };
 
   const handleRequestInterpretation = async () => {
-    if (authConfig && reading) {
-      try {
-        const response = await axios.post(
-          `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations`,
-          { readingId: reading.readingid, stageId: reading.readingstages[reading.readingstages.length - 1].readingstageid },
-          authConfig
-        );
-        const updatedReading = { ...reading };
-        const lastStageIndex = updatedReading.readingstages.length - 1;
-        updatedReading.readingstages[lastStageIndex].interpretation = response.data;
-        updatedReading.iscomplete = true;
-        setReading(updatedReading); // Update the state with the new reading
-      } catch (error) {
-        console.error('Error requesting interpretation:', error);
-      }
+    if (!authConfig || !reading) return;
+    const lastStageIndex = reading.readingstages.length - 1;
+    try {
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations`,
+        { readingId: reading.readingid, stageId: reading.readingstages[lastStageIndex].readingstageid },
+        authConfig
+      );
+      const updatedReading = { ...reading };
+      updatedReading.readingstages[lastStageIndex].interpretation = response.data;
+      updatedReading.iscomplete = true;
+      setReading(updatedReading); // Update the state with the new reading
+    } catch (error) {
+      console.error('Error requesting interpretation:', error);
     }
   };
 
   // Handler for navigating stages (including skip logic)
   const handleNavigation = async (stageId: number) => {
-    if (authConfig && reading) {
-      try {
-        const endpoint = stageId > reading.readingstages.length ? 'skip' : 'stages';
-        const response = await axios.post(
-          `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${reading.readingid}/${endpoint}`, {}, authConfig
-        );
-        setCurrentPhase(Phase.DISPLAY);
-        console.log('Reading response:', response.data);
-        setIsAnimating(true);
-        setReading(response.data); // Update the state with the new reading
-      } catch (error) {
-        console.error('Error navigating stages:', error);
-      }
+    if (!authConfig || !reading || !layout) return;
+    try {
+      const endpoint = stageId > reading.readingstages.length ? 'skip' : 'stages';
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${reading.readingid}/${endpoint}`, {}, authConfig
+      );
+      setCurrentPhase(Phase.DISPLAY);
+      setIsAnimating(true);
+      setReading(response.data); // Update the state with the new reading
+    } catch (error) {
+      console.error('Error navigating stages:', error);
     }
   };
 
