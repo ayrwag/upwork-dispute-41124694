@@ -104,6 +104,8 @@ const NewReading: React.FC = () => {
             <ReadingCanvas 
               reading={reading} 
               layout={layout}
+              isAnimating={false}
+              isPolling={false}
               onRequestInterpretation={handleRequestInterpretation}
               onNavigate={handleNavigation}
               onCloseReading={handleCloseReading}
