@@ -55,7 +55,7 @@ const DailyOutlook: React.FC = () => {
 
     const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations/${interpretationId}`;
     let retryCount = 0;
-    const maxRetries = 5;
+    const maxRetries = 60;
 
     const fetchInterpretation = async () => {
       try {

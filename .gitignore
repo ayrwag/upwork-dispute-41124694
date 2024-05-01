@@ -48,3 +48,5 @@ build.bat
 clean.bat
 .env
 dev.env
+.env.prod
+.env.production
