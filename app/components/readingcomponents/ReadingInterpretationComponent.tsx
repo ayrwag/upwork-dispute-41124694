@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 const ReadingInterpretationComponent = ({ output }: { output: string }) => {
   return (
     <>
-      {output && (
+      {output && output !== 'skeleton' && (
         <div style={{
           position: 'absolute',
           width: '245px', // Width is set to 245px
@@ -20,23 +20,20 @@ const ReadingInterpretationComponent = ({ output }: { output: string }) => {
           </div>
         </div>
       )}
-    </>
+      {output === 'skeleton' && (
+        <div style={{
+          position: 'absolute',
+          width: '245px',
+          maxHeight: '43%',
+          bottom: '3px',
+          left: '3px',
+          overflowY: 'auto'
+        }}>
+          <Skeleton className="h-[245px] w-[245px] rounded-x1" />
+        </div>
+      )}
+  </>
   );
 }
 
 export default ReadingInterpretationComponent;
-
-/*
-            {output === 'skeleton' && (
-              <div className="flex items-center space-x-4">
-                <Skeleton className="h-12 w-12 rounded-full" />
-                <div className="space-y-2">
-                  <Skeleton className="h-4 w-[150px]" />
-                  <Skeleton className="h-4 w-[100px]" />
-                </div>
-              </div>
-            )}
-            {output !== 'skeleton' && (
-              <p className="text-gray-600 text-sm">{output}</p>
-            )}
-*/

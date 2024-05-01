@@ -11,7 +11,7 @@ import { useRouter } from 'next/navigation';
 enum Phase {
   PRECHECK = 'precheck',
   COLLECT_DATA = 'collectData',
-  DISPLAY = 'display',
+  DISPLAY = 'display'
 };
 
 const DailyOutlook: React.FC = () => {
