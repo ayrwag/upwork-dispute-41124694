@@ -1,6 +1,6 @@
 // app/newreading/page.tsx
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import NewReadingForm from '../components/readingcomponents/NewReadingForm';
 import ReadingCanvas from '../components/readingcomponents/ReadingCanvas';
 import { Reading, Layout } from '../types';
@@ -9,85 +9,131 @@ import { AuthConfig, useAuthConfig } from '../hooks/useAuthConfig';
 import { useRouter } from 'next/navigation';
 
 // Define the states as an enum or object for clarity
-const State = {
-  COLLECT_DATA: 'collectData',
-  DISPLAY_ANIMATION: 'displayAnimation',
-  FINAL_DISPLAY: 'finalDisplay',
+enum Phase {
+  COLLECT_DATA = 'collectData',
+  DISPLAY = 'display'
 };
 
 const NewReading: React.FC = () => {
-  const [currentState, setCurrentState] = useState(State.COLLECT_DATA);
+  const [currentPhase, setCurrentPhase] = useState(Phase.COLLECT_DATA);
   const [reading, setReading] = useState<Reading | null>(null);
   const [layout, setLayout] = useState<Layout | null>(null);
+  const [isPolling, setIsPolling] = useState(false);
+  const [isAnimating, setIsAnimating] = useState(false);
   const authConfig = useAuthConfig();
   const router = useRouter();
 
-  const handleNewReadingFormSubmit = async (newReading: Reading) => {
-    if (authConfig && newReading) {
+  const pollInterpretation = async (authConfig: AuthConfig, reading: Reading) => {
+    const lastStageIndex = reading.readingstages.length - 1;
+    const interpretationId = reading.readingstages[lastStageIndex].interpretation?.interpretationid;
+    if (!interpretationId) return;
+
+    const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations/${interpretationId}`;
+    let retryCount = 0;
+    const maxRetries = 5;
+
+    const fetchInterpretation = async () => {
       try {
-        setReading(newReading);
-        const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/${newReading.layoutid}`, authConfig);
-        setLayout(response.data);
-        setCurrentState(State.DISPLAY_ANIMATION);
+        const response = await axios.get(url, authConfig);
+        console.log('Poll interpretation response:', response.data);
+        if (response.data.interpretation) {
+          setReading((currentReading: Reading | null) => {
+            const updatedReading: Reading = { ...currentReading! };
+            updatedReading.readingstages[lastStageIndex].interpretation = response.data;
+            return updatedReading;
+          });
+          clearInterval(intervalId);
+        } else {
+          retryCount++;
+          if (retryCount >= maxRetries) {
+            clearInterval(intervalId);
+            console.error('Max retries exceeded for interpretation:', interpretationId);
+          }
+        }
       } catch (error) {
-        console.error('Error fetching layout:', error);
-        // Handle error (e.g., show error message)
+        console.error('API call failed:', error);
+        retryCount++;
+        if (retryCount >= maxRetries) {
+          clearInterval(intervalId);
+        }
       }
+    };
+
+    let response: any = await fetchInterpretation();
+    if (!response?.data?.interpretation) {
+      var intervalId = setInterval(fetchInterpretation, 5000);
+      return () => clearInterval(intervalId);
+    }
+  };
+
+  useEffect(() => {
+    if (!authConfig || !layout || !layout.Stages || !reading) return;
+    const lastStageIndex = reading.readingstages.length - 1;
+    const lastStage = reading.readingstages[lastStageIndex];
+    const lastLayoutStage = layout.Stages[lastStageIndex];
+
+    if (lastLayoutStage.interpretationtype !== 'None' 
+        && lastStage.interpretation?.interpretationid 
+        && lastStage.interpretation.status !== "Complete") {
+          pollInterpretation(authConfig, reading);
+      // setIsPolling(true);
     } else {
-      console.log('Missing either authConfig or reading.');
+      console.log('Would have set isPolling to false');
+      // setIsPolling(false);
+    }
+    /*
+    if (currentPhase === Phase.PRECHECK) {
+      setCurrentPhase(Phase.DISPLAY);
+    }
+    */
+  }, [authConfig, reading, layout]);
+  // }, [authConfig, reading, layout, currentPhase]);
+
+  const handleNewReadingFormSubmit = async (newReading: Reading) => {
+    if (!authConfig || !newReading) return;
+    try {
+      setReading(newReading);
+      const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/${newReading.layoutid}`, authConfig);
+      setLayout(response.data);
+      setCurrentPhase(Phase.DISPLAY);
+    } catch (error) {
+      console.error('Error fetching layout:', error);
+      // Handle error (e.g., show error message)
     }
   };
 
   const handleRequestInterpretation = async () => {
-    if (authConfig && reading) {
-      try {
-        const response = await axios.post(
-          `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations`,
-          { readingId: reading.readingid, stageId: reading.readingstages[reading.readingstages.length - 1].readingstageid },
-          authConfig
-        );
-        const updatedReading = { ...reading };
-        const lastStageIndex = updatedReading.readingstages.length - 1;
-        updatedReading.readingstages[lastStageIndex].interpretation = response.data;
-        updatedReading.iscomplete = true;
-        setReading(updatedReading); // Update the state with the new reading
-      } catch (error) {
-        console.error('Error requesting interpretation:', error);
-      }
+    if (!authConfig || !reading) return;
+    const lastStageIndex = reading.readingstages.length - 1;
+    try {
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations`,
+        { readingId: reading.readingid, stageId: reading.readingstages[reading.readingstages.length - 1].readingstageid },
+        authConfig
+      );
+      const updatedReading = { ...reading };
+      updatedReading.readingstages[lastStageIndex].interpretation = response.data;
+      updatedReading.iscomplete = true;
+      setReading(updatedReading); // Update the state with the new reading
+    } catch (error) {
+      console.error('Error requesting interpretation:', error);
     }
   };
 
   // Handler for navigating stages (including skip logic)
   const handleNavigation = async (stageId: number) => {
-    if (authConfig && reading) {
-      try {
-        const endpoint = stageId > reading.readingstages.length ? 'skip' : 'stages';
-        const response = await axios.post(
-          `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${reading.readingid}/${endpoint}`, {}, authConfig
-        );
-        // Assuming response.data contains the updated reading
-        setReading(response.data); // Update the state with the new reading
-      } catch (error) {
-        console.error('Error navigating stages:', error);
-      }
+    if (!authConfig || !reading || !layout) return;
+    try {
+      const endpoint = stageId > reading.readingstages.length ? 'skip' : 'stages';
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${reading.readingid}/${endpoint}`, {}, authConfig
+      );
+      setCurrentPhase(Phase.DISPLAY);
+      setIsAnimating(true);
+      setReading(response.data); // Update the state with the new reading
+    } catch (error) {
+      console.error('Error navigating stages:', error);
     }
-  };
-
-  const handleCloseReading = () => {
-    router.push('/');
-  };
-
-  const handleExpandReadingFormSubmit = (updatedData: Reading) => {
-    console.log('Updated data:', updatedData);
-    let newState = State.DISPLAY_ANIMATION;
-    if (updatedData && layout && layout.Stages) {
-      if (updatedData.readingstages.length >= layout.Stages.length) {
-        newState = State.FINAL_DISPLAY;
-      }
-    }
-    setCurrentState(newState);
-    console.log('Current state:', newState);
-    setReading(updatedData);
   };
 
   return (
@@ -97,10 +143,10 @@ const NewReading: React.FC = () => {
           <h1 className="text-3xl font-bold">New Reading</h1>
         </div>
         <main className="flex-grow px-4 sm:px-6 lg:px-8 py-12">
-          {currentState === State.COLLECT_DATA && (
+          {currentPhase === Phase.COLLECT_DATA && (
               <NewReadingForm onFormSubmit={handleNewReadingFormSubmit} />
           )}
-          {(currentState === State.DISPLAY_ANIMATION || currentState === State.FINAL_DISPLAY) && reading && (
+          {currentPhase === Phase.DISPLAY && reading && (
             <ReadingCanvas 
               reading={reading} 
               layout={layout}
@@ -108,7 +154,7 @@ const NewReading: React.FC = () => {
               isPolling={false}
               onRequestInterpretation={handleRequestInterpretation}
               onNavigate={handleNavigation}
-              onCloseReading={handleCloseReading}
+              onCloseReading={() => router.push('/')}
             />
           )}
         </main>
