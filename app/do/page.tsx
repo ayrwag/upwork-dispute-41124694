@@ -1,6 +1,6 @@
 // app/do/page.tsx (Daily Outlook)
 'use client';
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import DailyOutlookForm from '../components/readingcomponents/DailyOutlookForm';
 import ReadingCanvas from '../components/readingcomponents/ReadingCanvas';
 import { Reading, Layout } from '../types';
@@ -15,37 +15,38 @@ enum Phase {
 };
 
 const DailyOutlook: React.FC = () => {
-  const [currentPhase, setCurrentPhase] = useState<Phase>(Phase.PRECHECK);
+  const [currentPhase, setCurrentPhase] = useState(Phase.PRECHECK);
   const [reading, setReading] = useState<Reading | null>(null);
+  const [layout, setLayout] = useState<Layout | null>(null);
   const [isPolling, setIsPolling] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const authConfig = useAuthConfig();
   const router = useRouter();
 
-  const layout = useMemo<Layout | null>(() => {
-    if (!authConfig) {
-      console.log('No auth config found during layout fetch.');
-      return null;
-    }
-    const fetchDailyOutlookLayout = async (): Promise<Layout | null>  => {
+  useEffect(() => {
+    const fetchDailyOutlookLayout = async () => {
+      if (!authConfig) {
+        console.log('No auth config found during layout fetch.');
+        return;
+      }
       try {
         const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/${process.env.NEXT_PUBLIC_DAILY_OUTLOOK_LAYOUT_ID}`, authConfig);
-        return response.data as Layout;
+        setLayout(response.data);
       } catch (error) {
         console.error('Error fetching layout data:', error);
-        return null;
       }
     };
 
-    const fetchedLayout = fetchDailyOutlookLayout();
-    return fetchedLayout as unknown as Layout;
-  }, [authConfig]);
-
-  useEffect(() => {
-    if (currentPhase === Phase.PRECHECK && authConfig) {
-      setCurrentPhase(Phase.COLLECT_DATA);
+    if (currentPhase === Phase.PRECHECK) {
+      if (authConfig) {
+        fetchDailyOutlookLayout();
+      }
     }
   }, [currentPhase, authConfig]);
+
+  useEffect(() => {
+    setCurrentPhase(Phase.COLLECT_DATA);
+  }, [layout]);
 
   const pollInterpretation = async (authConfig: AuthConfig, reading: Reading) => {
     const lastStageIndex = reading.readingstages.length - 1;
