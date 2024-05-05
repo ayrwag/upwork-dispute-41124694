@@ -78,6 +78,7 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
   function getInterpretationOutput(): string {
     const currentInterpretation = reading.readingstages[reading.readingstages.length - 1].interpretation;
     console.log('Current interpretation:', currentInterpretation);
+    if (!currentInterpretation) return '';
     if (currentInterpretation.interpretationid)
     {
       if (currentInterpretation.status === 'Complete') {
