@@ -55,21 +55,24 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
 
     // Skip action button
     if (currentStage?.skiptext) {
-      actionButtons.push(
-        <div key="skipAhead" className="grid grid-cols-2 gap-1 items-center">
-          <button className="btn btn-primary col-span-1 min-w-[200px]" onClick={(e) => {
-            e.preventDefault();
-            onNavigate(currentStageIndex + currentStage.skipcount + 1);
-            }} disabled={isAnimating}>
-            {currentStage.skiptext}
-          </button>
-          <div className='col-span-1'>
-            {getCostForAction('Skip') && (
-              <CostBadgeComponent cost={getCostForAction('Skip')?.cost ?? 0} coins={ userCoins } />
-            )}
+      const actionCost = getCostForAction('Skip');
+      if (actionCost) {
+        actionButtons.push(
+          <div key="skipAhead" className="grid grid-cols-2 gap-1 items-center">
+            <button className="btn btn-primary col-span-1 min-w-[200px]" onClick={(e) => {
+              e.preventDefault();
+              onNavigate(currentStageIndex + currentStage.skipcount + 1);
+              }} disabled={isAnimating}>
+              {currentStage.skiptext}
+            </button>
+            <div className='col-span-1'>
+              {getCostForAction('Skip') && (
+                <CostBadgeComponent cost={actionCost.cost} coins={ userCoins } />
+              )}
+            </div>
           </div>
-        </div>
-      );
+        );
+      }
     }
 
     // Interpret action button

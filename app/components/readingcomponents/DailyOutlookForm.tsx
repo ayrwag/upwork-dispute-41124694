@@ -17,7 +17,6 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
     const [formState, setFormState] = useState({
         coins: 0
     });
-    const [newReading, setNewReading] = useState<Reading | null>(null);
     const router = useRouter();
     const user = useUserStore((state) => state.user);
     const authConfig = useAuthConfig();
@@ -43,9 +42,7 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
             const newReading: Reading = {
                 ...response.data.reading,
             };
-            console.log(newReading);
-            setNewReading(newReading);
-            props.onFormSubmit(newReading); // Pass the data back to the parent component
+            props.onFormSubmit(newReading);
         } catch (error) {
             console.error('Error creating reading:', error);
         }
@@ -55,10 +52,9 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
         router.push('/');
     };
 
-    const stageCosts = props.layout?.Stages[0].StageCosts;
     const userCoins = user?.coins || 0;
     const isMember = user?.roleName === 'Member';
-    const creditCost = stageCosts?.find((cost) => cost.ismember === isMember && cost.costtype === 'Advance')?.cost || 0;
+    const creditCost = (isMember ? props.layout?.membercost : props.layout?.usercost) || 0;
 
     return (
         <>
@@ -100,7 +96,7 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
                 </form>
                 <div className="flex justify-end">
                     <button type='submit' className='btn btn-secondary' onClick={ handleCancel } >
-                        Cancel
+                        Return to Home
                     </button>
                     { userCoins < creditCost && 
                         <>

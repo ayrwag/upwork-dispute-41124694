@@ -82,7 +82,7 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
             </div>
             <div className="flex justify-end">
                 <button type='submit' className='btn btn-secondary' onClick={ handleCancel } >
-                    Cancel
+                    Return to Home
                 </button>
             </div>
         </>
