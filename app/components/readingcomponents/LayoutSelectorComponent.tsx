@@ -27,18 +27,12 @@ const LayoutSelectorComponent: React.FC<LayoutSelectorProps> = ({ onLayoutSelect
     fetchLayouts();
   });
 
-  useEffect(() => {
-    const initialLayoutElement = document.querySelector('.layout') as HTMLElement;
-    if (initialLayoutElement) {
-      initialLayoutElement.focus();
-    }
-  }, [layouts]);
-
   const handleLayoutSelect = (layoutId: number) => {
     setSelectedLayoutId(layoutId);
     onLayoutSelect(layoutId);
   };
 
+  // TODO Reconnect this method
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>, layoutId: number, index: number) => {
     if (event.key === 'ArrowRight' && index < layouts.length - 1) {
       currentIndexRef.current = index + 1;
