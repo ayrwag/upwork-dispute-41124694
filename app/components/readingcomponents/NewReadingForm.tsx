@@ -5,6 +5,7 @@ import { Reading } from '../../types';
 import LayoutSelectorComponent from './LayoutSelectorComponent';
 import { useUserStore } from '../../store/userStore';
 import { useAuthConfig } from '../../hooks/useAuthConfig';
+import { createAuthHeaders } from '../../../lib/utils';
 import { useRouter } from 'next/navigation';
 
 interface FormComponentProps {
@@ -20,7 +21,7 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
         layoutId: 0
     });
     const [newReading, setNewReading] = useState<any>(null);
-    const authConfig = useAuthConfig();
+    const token = useAuthConfig();
     const router = useRouter();
 
     const handleLayoutSelect = (layoutId: number) => {
@@ -33,31 +34,28 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (authConfig) {
-            try {
-                const response = await axios.post(
-                    `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings`,
-                    {
-                        userId: user?.userId,
-                        deckId: 2,
-                        layoutId: formState.layoutId,
-                        readingtype: formState.readingtype,
-                        coins: formState.coins,
-                    },
-                    authConfig
-                );
-                const newReading: Reading = {
-                    ...response.data.reading,
-                };
-                console.log(newReading);
-                setNewReading(newReading);
-                props.onFormSubmit(newReading); // Pass the data back to the parent component
-            } catch (error) {
-                console.error('Error creating reading:', error);
-                alert('Error creating reading' + error);
-            }
-        } else {
-            console.log('Auth config missing');
+        try {
+            const headers = createAuthHeaders(token);
+            const response = await axios.post(
+                `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings`,
+                {
+                    userId: user?.userId,
+                    deckId: 2,
+                    layoutId: formState.layoutId,
+                    readingtype: formState.readingtype,
+                    coins: formState.coins,
+                },
+                headers
+            );
+            const newReading: Reading = {
+                ...response.data.reading,
+            };
+            console.log(newReading);
+            setNewReading(newReading);
+            props.onFormSubmit(newReading); // Pass the data back to the parent component
+        } catch (error) {
+            console.error('Error creating reading:', error);
+            alert('Error creating reading' + error);
         }
     };
 

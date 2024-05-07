@@ -5,7 +5,8 @@ import NewReadingForm from '../components/readingcomponents/NewReadingForm';
 import ReadingCanvas from '../components/readingcomponents/ReadingCanvas';
 import { Reading, Layout } from '../types';
 import axios from 'axios';
-import { AuthConfig, useAuthConfig } from '../hooks/useAuthConfig';
+import { useAuthConfig } from '../hooks/useAuthConfig';
+import { createAuthHeaders } from '../../lib/utils';
 import { useRouter } from 'next/navigation';
 
 // Define the states as an enum or object for clarity
@@ -20,54 +21,54 @@ const NewReading: React.FC = () => {
   const [layout, setLayout] = useState<Layout | null>(null);
   const [isPolling, setIsPolling] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
-  const authConfig = useAuthConfig();
+  const token = useAuthConfig();
   const router = useRouter();
 
-  const pollInterpretation = async (authConfig: AuthConfig, reading: Reading) => {
-    const lastStageIndex = reading.readingstages.length - 1;
-    const interpretationId = reading.readingstages[lastStageIndex].interpretation?.interpretationid;
-    if (!interpretationId) return;
+  useEffect(() => {
+    const pollInterpretation = async (reading: Reading) => {
+      const lastStageIndex = reading.readingstages.length - 1;
+      const interpretationId = reading.readingstages[lastStageIndex].interpretation?.interpretationid;
+      if (!interpretationId) return;
 
-    const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations/${interpretationId}`;
-    let retryCount = 0;
-    const maxRetries = 60;
+      const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations/${interpretationId}`;
+      let retryCount = 0;
+      const maxRetries = 60;
 
-    const fetchInterpretation = async () => {
-      try {
-        const response = await axios.get(url, authConfig);
-        console.log('Poll interpretation response:', response.data);
-        if (response.data.interpretation) {
-          setReading((currentReading: Reading | null) => {
-            const updatedReading: Reading = { ...currentReading! };
-            updatedReading.readingstages[lastStageIndex].interpretation = response.data;
-            return updatedReading;
-          });
-          clearInterval(intervalId);
-        } else {
+      const fetchInterpretation = async () => {
+        try {
+          const headers = createAuthHeaders(token);
+          const response = await axios.get(url, headers);
+          console.log('Poll interpretation response:', response.data);
+          if (response.data.interpretation) {
+            setReading((currentReading: Reading | null) => {
+              const updatedReading: Reading = { ...currentReading! };
+              updatedReading.readingstages[lastStageIndex].interpretation = response.data;
+              return updatedReading;
+            });
+            clearInterval(intervalId);
+          } else {
+            retryCount++;
+            if (retryCount >= maxRetries) {
+              clearInterval(intervalId);
+              console.error('Max retries exceeded for interpretation:', interpretationId);
+            }
+          }
+        } catch (error) {
+          console.error('API call failed:', error);
           retryCount++;
           if (retryCount >= maxRetries) {
             clearInterval(intervalId);
-            console.error('Max retries exceeded for interpretation:', interpretationId);
           }
         }
-      } catch (error) {
-        console.error('API call failed:', error);
-        retryCount++;
-        if (retryCount >= maxRetries) {
-          clearInterval(intervalId);
-        }
+      };
+
+      let response: any = await fetchInterpretation();
+      if (!response?.data?.interpretation) {
+        var intervalId = setInterval(fetchInterpretation, 5000);
+        return () => clearInterval(intervalId);
       }
     };
-
-    let response: any = await fetchInterpretation();
-    if (!response?.data?.interpretation) {
-      var intervalId = setInterval(fetchInterpretation, 5000);
-      return () => clearInterval(intervalId);
-    }
-  };
-
-  useEffect(() => {
-    if (!authConfig || !layout || !layout.Stages || !reading) return;
+    if (!layout || !layout.Stages || !reading) return;
     const lastStageIndex = reading.readingstages.length - 1;
     const lastStage = reading.readingstages[lastStageIndex];
     const lastLayoutStage = layout.Stages[lastStageIndex];
@@ -75,7 +76,7 @@ const NewReading: React.FC = () => {
     if (lastLayoutStage.interpretationtype !== 'None' 
         && lastStage.interpretation?.interpretationid 
         && lastStage.interpretation.status !== "Complete") {
-          pollInterpretation(authConfig, reading);
+          pollInterpretation(reading);
       // setIsPolling(true);
     } else {
       console.log('Would have set isPolling to false');
@@ -86,14 +87,15 @@ const NewReading: React.FC = () => {
       setCurrentPhase(Phase.DISPLAY);
     }
     */
-  }, [authConfig, reading, layout]);
+  }, [reading, layout, token]);
   // }, [authConfig, reading, layout, currentPhase]);
 
   const handleNewReadingFormSubmit = async (newReading: Reading) => {
-    if (!authConfig || !newReading) return;
+    if (!newReading) return;
     try {
       setReading(newReading);
-      const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/${newReading.layoutid}`, authConfig);
+      const headers = createAuthHeaders(token);
+      const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/${newReading.layoutid}`, headers);
       setLayout(response.data);
       setCurrentPhase(Phase.DISPLAY);
     } catch (error) {
@@ -103,13 +105,13 @@ const NewReading: React.FC = () => {
   };
 
   const handleRequestInterpretation = async () => {
-    if (!authConfig || !reading) return;
+    if (!reading) return;
     const lastStageIndex = reading.readingstages.length - 1;
     try {
+      const headers = createAuthHeaders(token);
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations`,
-        { readingId: reading.readingid, stageId: reading.readingstages[reading.readingstages.length - 1].readingstageid },
-        authConfig
+        { readingId: reading.readingid, stageId: reading.readingstages[reading.readingstages.length - 1].readingstageid }, headers
       );
       const updatedReading = { ...reading };
       updatedReading.readingstages[lastStageIndex].interpretation = response.data;
@@ -122,11 +124,12 @@ const NewReading: React.FC = () => {
 
   // Handler for navigating stages (including skip logic)
   const handleNavigation = async (stageId: number) => {
-    if (!authConfig || !reading || !layout) return;
+    if (!reading || !layout) return;
     try {
       const endpoint = stageId > reading.readingstages.length ? 'skip' : 'stages';
+      const headers = createAuthHeaders(token);
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${reading.readingid}/${endpoint}`, {}, authConfig
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${reading.readingid}/${endpoint}`, {}, headers
       );
       setCurrentPhase(Phase.DISPLAY);
       setIsAnimating(true);
@@ -150,8 +153,6 @@ const NewReading: React.FC = () => {
             <ReadingCanvas 
               reading={reading} 
               layout={layout}
-              isAnimating={false}
-              isPolling={false}
               onRequestInterpretation={handleRequestInterpretation}
               onNavigate={handleNavigation}
               onCloseReading={() => router.push('/')}

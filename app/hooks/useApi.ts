@@ -1,7 +1,8 @@
 // hooks/useApi.ts
 import axios from 'axios';
 import { useState } from 'react';
-import { AuthConfig } from '../hooks/useAuthConfig';
+import { useAuthConfig } from '../hooks/useAuthConfig';
+import { createAuthHeaders } from '../../lib/utils';
 
 interface ApiResponse<T> {
   data: T | null;
@@ -16,14 +17,18 @@ function useApi<T = any>() {
     flag: false, // Initially false
   });
 
+  const headers = createAuthHeaders(useAuthConfig());
   const callApi = async (
     url: string, 
-    authConfig:AuthConfig, 
+    token: string, 
     method: 'get' | 'post' | 'put' | 'delete', 
     data?: any, 
     config?: any
   ) => {
+    // HEY FUTURE BRETT - this method wasn't fully updated to use the new headers when I refactored AuthConfig.
+    //                          -- Past Brett
     try {
+      const headers = createAuthHeaders(token);
       const axiosResponse = await axios[method](url, data, config);
       const flag = axiosResponse.status === 402;
       setResponse({ data: axiosResponse.data, error: null, flag });

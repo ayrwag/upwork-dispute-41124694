@@ -16,8 +16,6 @@ import StaticCardsComponent from './StaticCardsComponent';
 const ReadingCanvas: React.FC<ReadingCanvasProps> = ({ 
   reading, 
   layout,
-  isAnimating,
-  isPolling,
   onRequestInterpretation,
   onNavigate,
   onCloseReading

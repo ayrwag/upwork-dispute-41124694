@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import CostBadgeComponent from './CostBadgeComponent';
 import { useUserStore } from '../../store/userStore';
 import { useAuthConfig } from '../../hooks/useAuthConfig';
+import { createAuthHeaders } from '../../../lib/utils';
 
 interface FormComponentProps {
     onFormSubmit: (data: Reading) => void;
@@ -19,16 +20,12 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
     });
     const router = useRouter();
     const user = useUserStore((state) => state.user);
-    const authConfig = useAuthConfig();
+    const token = useAuthConfig();
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!authConfig) {
-            console.error('Auth config is not available');
-            return;
-        }
-        
         try {
+            const headers = createAuthHeaders(token);
             const response = await axios.post(
                 `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings`,
                 {
@@ -37,7 +34,7 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
                     coins: formState.coins,
                     layoutId: 4
                 },
-                authConfig
+                headers
             );
             const newReading: Reading = {
                 ...response.data.reading,

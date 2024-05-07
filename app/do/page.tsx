@@ -1,182 +1,187 @@
 // app/do/page.tsx (Daily Outlook)
 'use client';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import DailyOutlookForm from '../components/readingcomponents/DailyOutlookForm';
 import ReadingCanvas from '../components/readingcomponents/ReadingCanvas';
 import { Reading, Layout } from '../types';
-import axios from 'axios';
-import { useAuthConfig, AuthConfig } from '../hooks/useAuthConfig';
+import axios, { AxiosRequestConfig } from 'axios';
+import { useAuthConfig } from '../hooks/useAuthConfig';
 import { useRouter } from 'next/navigation';
+import { createAuthHeaders } from '../../lib/utils';
 
-enum Phase {
-  PRECHECK = 'precheck',
-  COLLECT_DATA = 'collectData',
-  DISPLAY = 'display'
-};
+const getKeyForToday = () => {
+  const encodedTimeZone = encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone);
+  return `tdo-${encodedTimeZone}`;
+}
 
 const DailyOutlook: React.FC = () => {
-  const [currentPhase, setCurrentPhase] = useState(Phase.PRECHECK);
-  const [reading, setReading] = useState<Reading | null>(null);
-  const [layout, setLayout] = useState<Layout | null>(null);
-  const [isPolling, setIsPolling] = useState(false);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const authConfig = useAuthConfig();
-  const router = useRouter();
+    const token = useAuthConfig();
+    const [reading, setReading] = useState<Reading | null>(null);
+    const layoutRef = useRef<Layout | null>(null); 
+    const [domLoaded, setDomLoaded] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
+    const [interpretationId, setInterpretationId] = useState<number>(0);
+    const [ding, setDing] = useState<boolean>(false);
+    const router = useRouter();
+  
+    useEffect(() => { // Get DO layout
+      if (!token || token === 'invalid token') return;
+      const fetchDailyOutlookLayout = async (headers: AxiosRequestConfig) => {
+        const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/${process.env.NEXT_PUBLIC_DAILY_OUTLOOK_LAYOUT_ID}`;
+        try {
+          const response = await axios.get(url, headers);
+          layoutRef.current = response.data;
+        } catch (error) {
+          console.error('Error fetching layout data:', error);
+        }
+      };
+      setDomLoaded(true);
+      const headers = createAuthHeaders(token);
+      fetchDailyOutlookLayout(headers);
+      setDing(true);
+    }, [token]);
 
-  useEffect(() => {
-    const fetchDailyOutlookLayout = async () => {
-      if (!authConfig) {
-        console.log('No auth config found during layout fetch.');
+    useEffect(() => { // ding! Fetch that reaDing!
+      if (!ding || !token) return;
+      const fetchReadingForToday = async (headers: AxiosRequestConfig) => {
+        try {
+          const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${getKeyForToday()}`, headers)
+          if (response.data && !response.data.message) {
+            setReading(response.data);
+          }
+        } catch (error) {
+          console.error('Error fetching reading data:', error);
+        } finally {
+          setIsLoading(false);
+        }
+      };
+      const headers = createAuthHeaders(token);
+      fetchReadingForToday(headers);
+      setDing(false);
+    }, [token, ding]);
+
+    useEffect(() => { // Reading updated. Set flags.
+      if (!reading || !reading.readingstages) {
+        setInterpretationId(0);
         return;
       }
-      try {
-        const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/${process.env.NEXT_PUBLIC_DAILY_OUTLOOK_LAYOUT_ID}`, authConfig);
-        setLayout(response.data);
-      } catch (error) {
-        console.error('Error fetching layout data:', error);
-      }
-    };
-
-    if (currentPhase === Phase.PRECHECK) {
-      if (authConfig) {
-        fetchDailyOutlookLayout();
-      }
-    }
-  }, [currentPhase, authConfig]);
-
-  useEffect(() => {
-    setCurrentPhase(Phase.COLLECT_DATA);
-  }, [layout]);
-
-  const pollInterpretation = async (authConfig: AuthConfig, reading: Reading) => {
-    const lastStageIndex = reading.readingstages.length - 1;
-    const interpretationId = reading.readingstages[lastStageIndex].interpretation?.interpretationid;
-    if (!interpretationId) return;
-
-    const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations/${interpretationId}`;
-    let retryCount = 0;
-    const maxRetries = 60;
-
-    const fetchInterpretation = async () => {
-      try {
-        const response = await axios.get(url, authConfig);
-        console.log('Poll interpretation response:', response.data);
-        if (response.data.interpretation) {
-          setReading((currentReading: Reading | null) => {
-            const updatedReading: Reading = { ...currentReading! };
-            updatedReading.readingstages[lastStageIndex].interpretation = response.data;
-            return updatedReading;
-          });
-          clearInterval(intervalId);
+      const lastStageIndex = reading.readingstages.length - 1;
+      const interpretationId = reading.readingstages[lastStageIndex].interpretation?.interpretationid;
+      if (interpretationId) {
+        if (reading.readingstages[lastStageIndex].interpretation?.status !== 'Complete') {
+          setInterpretationId(parseInt(interpretationId));
         } else {
-          retryCount++;
-          if (retryCount >= maxRetries) {
-            clearInterval(intervalId);
-            console.error('Max retries exceeded for interpretation:', interpretationId);
-          }
+          setInterpretationId(0);
         }
-      } catch (error) {
-        console.error('API call failed:', error);
-        retryCount++;
-        if (retryCount >= maxRetries) {
-          clearInterval(intervalId);
-        }
+      } else {
+        setInterpretationId(0);
       }
+    }, [reading]);
+
+    useEffect(() => { // Interpretation ID changed. Poll for completion.
+      if (interpretationId <= 0) return;
+      let retryCount = 0;
+      const maxRetries = 60;
+
+      const pollData = async () => {
+        if (retryCount >= maxRetries) {
+          console.warn('Max retries reached. Stopping polling.');
+          clearInterval(intervalId);
+          return;
+        }
+        retryCount += 1;
+        console.log(`Polling attempt ${retryCount}...`);
+
+        try {
+          const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations/${interpretationId}`;
+          const headers = createAuthHeaders(token);
+          const response = await axios.get(url, headers)
+          console.log('Polling response:', response.data);
+          if (response.data.interpretation && response.data.status === 'Complete') {
+            clearInterval(intervalId);
+            setInterpretationId(0);
+            console.log('About to setDing to reload reading after interpretation...');
+            setDing(true);
+            console.log('Interpretation complete. Stopping polling.');
+          } else {
+            console.log('Interpretation not yet complete');
+          }
+        } catch (error) {
+          console.error('Error fetching record:', error);
+        }
+      };
+
+      const intervalId = setInterval(pollData, 2300);
+
+      return () => clearInterval(intervalId);
+    }, [token, interpretationId]);
+
+    const handleDailyOutlookFormSubmit = async (newReading: Reading) => {
+      setReading(newReading);
     };
 
-    let response: any = await fetchInterpretation();
-    if (!response?.data?.interpretation) {
-      var intervalId = setInterval(fetchInterpretation, 5000);
-      return () => clearInterval(intervalId);
-    }
-  };
-
-  useEffect(() => {
-    if (!authConfig || !layout || !layout.Stages || !reading) return;
-    const lastStageIndex = reading.readingstages.length - 1;
-    const lastStage = reading.readingstages[lastStageIndex];
-    const lastLayoutStage = layout.Stages[lastStageIndex];
-
-    if (lastLayoutStage.interpretationtype !== 'None' 
-        && lastStage.interpretation?.interpretationid 
-        && lastStage.interpretation.status !== "Complete") {
-          pollInterpretation(authConfig, reading);
-      // setIsPolling(true);
-    } else {
-      console.log('Would have set isPolling to false');
-      // setIsPolling(false);
-    }
-    /*
-    if (currentPhase === Phase.PRECHECK) {
-      setCurrentPhase(Phase.DISPLAY);
-    }
-    */
-  }, [authConfig, reading, layout]);
-  // }, [authConfig, reading, layout, currentPhase]);
-
-  const handleDailyOutlookFormSubmit = async (newReading: Reading) => {
-    setReading(newReading);
-    setCurrentPhase(Phase.DISPLAY);
-  };
-
-  const handleRequestInterpretation = async () => {
-    if (!authConfig || !reading) return;
-    const lastStageIndex = reading.readingstages.length - 1;
-    try {
-      const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations`,
-        { readingId: reading.readingid, stageId: reading.readingstages[lastStageIndex].readingstageid },
-        authConfig
-      );
-      const updatedReading = { ...reading };
-      updatedReading.readingstages[lastStageIndex].interpretation = response.data;
-      updatedReading.iscomplete = true;
-      setReading(updatedReading); // Update the state with the new reading
-    } catch (error) {
-      console.error('Error requesting interpretation:', error);
-    }
-  };
-
-  // Handler for navigating stages (including skip logic)
-  const handleNavigation = async (stageId: number) => {
-    if (!authConfig || !reading || !layout) return;
-    try {
-      const endpoint = stageId > reading.readingstages.length ? 'skip' : 'stages';
-      const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${reading.readingid}/${endpoint}`, {}, authConfig
-      );
-      setCurrentPhase(Phase.DISPLAY);
-      setIsAnimating(true);
-      setReading(response.data); // Update the state with the new reading
-    } catch (error) {
-      console.error('Error navigating stages:', error);
-    }
-  };
+    const handleRequestInterpretation = async () => {
+      if (!token || !reading || !reading.readingstages) return;
+      const lastStageIndex = reading.readingstages.length - 1;
+      setInterpretationId(-1);
+      try {
+        const headers = createAuthHeaders(token);
+        const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations`;
+        console.log('Requesting new interpretation...');
+        const response = await axios.post(url, { 
+          readingId: reading.readingid, 
+          stageId: reading.readingstages[lastStageIndex].readingstageid 
+        }, headers);
+        console.log('Interpretation response:', response.data);
+        setDing(true);
+      } catch (error) {
+        console.error('Error requesting interpretation:', error);
+      }
+    };
+  
+    // Handler for navigating stages (including skip logic)
+    const handleNavigation = async (stageId: number) => {
+      if (!token || !reading) return;
+      try {
+        const endpoint = stageId > reading.readingstages.length ? 'skip' : 'stages';
+        const headers = createAuthHeaders(token);
+        console.log(`Navigating to stage ${stageId}...`);
+        const response = await axios.post(
+          `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${reading.readingid}/${endpoint}`, {}, headers
+        );
+        setReading(response.data);
+        console.log('Navigation successful:', response.data);
+      } catch (error) {
+        console.error('Error navigating stages:', error);
+      }
+    };
 
   return (
-    <>
-      <div className="min-h-screen bg-gray-50 flex flex-col bg-fixed" style={{ backgroundImage: `url('/weatherbackground.png')`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
-        <div className="header bg-neutral text-white text-center p-6">
-          <h1 className="text-3xl font-bold">Daily Outlook</h1>
-        </div>
-        <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          {currentPhase === Phase.COLLECT_DATA && 
-            <DailyOutlookForm onFormSubmit={handleDailyOutlookFormSubmit} layout={layout} />
-          }
-          {(currentPhase === Phase.DISPLAY) && reading && (
-            <ReadingCanvas
-              reading={reading}
-              layout={layout}
-              isAnimating={isAnimating}
-              isPolling={isPolling}
-              onRequestInterpretation={handleRequestInterpretation}
-              onNavigate={handleNavigation}
-              onCloseReading={() => router.push('/')}
-            />
-          )}
-        </main>
+    <div className="min-h-screen bg-gray-50 flex flex-col bg-fixed" style={{ backgroundImage: `url('/weatherbackground.png')`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <div className="header bg-neutral text-white text-center p-6">
+        <h1 className="text-3xl font-bold">Daily Outlook</h1>
       </div>
-    </>
+      <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {isLoading || !domLoaded &&
+          <div>Loading...</div>
+        }
+        {!reading && !isLoading && domLoaded &&
+          <DailyOutlookForm 
+            onFormSubmit={handleDailyOutlookFormSubmit} 
+            layout={layoutRef.current} 
+          />
+        }
+        {reading && !isLoading && domLoaded &&
+          <ReadingCanvas
+            reading={reading}
+            layout={layoutRef.current}
+            onRequestInterpretation={handleRequestInterpretation}
+            onNavigate={handleNavigation}
+            onCloseReading={() => router.push('/')}
+          />
+        }
+      </main>
+    </div>
   );
 };
 

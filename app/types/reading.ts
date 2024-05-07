@@ -15,6 +15,8 @@ export type Reading = {
   iscomplete: boolean;
   isdeleted: boolean;
   readingstages: ReadingStage[];
+  createdAt: string;
+  updatedAt: string;
 };
 
 export type CardDetail = {
@@ -26,11 +28,15 @@ export type CardDetail = {
 export type ReadingStage = {
   readingstageid: string;
   readingid: number;
+  stageid: number;
   position: number;
   cardids: number[];
   isdeleted: boolean;
+  isskipped: boolean;
   interpretation: Interpretation;
   cardDetails: CardDetail[];
+  createdAt: string;
+  updatedAt: string;
 };
 
 export type Interpretation = {
