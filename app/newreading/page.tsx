@@ -155,7 +155,7 @@ const NewReading: React.FC = () => {
               layout={layout}
               onRequestInterpretation={handleRequestInterpretation}
               onNavigate={handleNavigation}
-              onCloseReading={() => router.push('/')}
+              onCloseReading={() => location.reload()}
             />
           )}
         </main>
