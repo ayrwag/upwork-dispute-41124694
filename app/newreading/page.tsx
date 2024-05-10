@@ -19,8 +19,6 @@ const NewReading: React.FC = () => {
   const [currentPhase, setCurrentPhase] = useState(Phase.COLLECT_DATA);
   const [reading, setReading] = useState<Reading | null>(null);
   const [layout, setLayout] = useState<Layout | null>(null);
-  const [isPolling, setIsPolling] = useState(false);
-  const [isAnimating, setIsAnimating] = useState(false);
   const token = useAuthConfig();
   const router = useRouter();
 
@@ -77,18 +75,8 @@ const NewReading: React.FC = () => {
         && lastStage.interpretation?.interpretationid 
         && lastStage.interpretation.status !== "Complete") {
           pollInterpretation(reading);
-      // setIsPolling(true);
-    } else {
-      console.log('Would have set isPolling to false');
-      // setIsPolling(false);
     }
-    /*
-    if (currentPhase === Phase.PRECHECK) {
-      setCurrentPhase(Phase.DISPLAY);
-    }
-    */
   }, [reading, layout, token]);
-  // }, [authConfig, reading, layout, currentPhase]);
 
   const handleNewReadingFormSubmit = async (newReading: Reading) => {
     if (!newReading) return;
@@ -132,7 +120,6 @@ const NewReading: React.FC = () => {
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${reading.readingid}/${endpoint}`, {}, headers
       );
       setCurrentPhase(Phase.DISPLAY);
-      setIsAnimating(true);
       setReading(response.data); // Update the state with the new reading
     } catch (error) {
       console.error('Error navigating stages:', error);
