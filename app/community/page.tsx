@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
 import Image from 'next/image';
 import Link from 'next/link';
+import styles from './community.module.css';
 
 const getBackSrc = ( card: CollectiveCard ) => {
     return `/decks/${card.folder}/${card.deckbackimageurl}`;
@@ -21,7 +22,7 @@ function CardDisplay({ card }: { card: CollectiveCard }) {
     const cardBack = getBackSrc(card);
     return (
         <>
-        <div className="relative flex items-center justify-center h-[370px]">
+        <div className={styles.cardDisplay}>
             <div className="absolute" style={{ width: '100px', height: '150px', transform: 'translateY(-120px)' }}>
                 <Image src={cardBack} alt="Card Back" width={100} height={150} layout="fixed"  className='opacity-60'/>
             </div>
@@ -51,9 +52,8 @@ function CardDisplay({ card }: { card: CollectiveCard }) {
                 />
             </div>
         </div>
-        <div><p>&nbsp;</p><p>&nbsp;</p></div>
-        <div className="w-1/3 mx-auto">
-            <div className="mt-2 text-center bg-opacity-60 p-4 rounded-lg bg-gray-400 bg-opacity-40" >
+        <div className={styles.cardContainer}>
+            <div className={styles.card}>
                 <h2 className="text-lg font-bold">{card.title} ({card.arcana} arcana)</h2>
                 <p className="text-sm text-gray-700">{card.interpretation}</p>
                 <p className="text-xs text-gray-500 mt-1 italic">{card.keywords}</p>
