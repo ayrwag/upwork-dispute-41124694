@@ -7,3 +7,5 @@ export * from './reading';
 export * from './referralcode';
 export * from './layout';
 export * from './coinpackage';
+export * from './collectiveCard';
+ 
