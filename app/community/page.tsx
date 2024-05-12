@@ -55,8 +55,8 @@ function CardDisplay({ card }: { card: CollectiveCard }) {
         <div className={styles.cardContainer}>
             <div className={styles.card}>
                 <h2 className="text-lg font-bold">{card.title} ({card.arcana} arcana)</h2>
-                <p className="text-sm text-gray-700">{card.interpretation}</p>
-                <p className="text-xs text-gray-500 mt-1 italic">{card.keywords}</p>
+                <p className="text-lg text-gray-700">{card.interpretation}</p>
+                <p className="text-sm text-gray-500 mt-1 italic">{card.keywords}</p>
             </div>
         </div>
         </>
