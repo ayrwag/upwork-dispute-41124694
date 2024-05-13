@@ -1,0 +1,96 @@
+// app/reading/[id]/page.tsx
+'use client';
+import React, {useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import axios, { AxiosRequestConfig } from 'axios';
+import { useAuthConfig } from '../../hooks/useAuthConfig';
+import { createAuthHeaders } from '../../../lib/utils';
+import { Reading, Layout, Stage } from '../../types';
+import Image from 'next/image';
+
+interface PageProps {
+    id: string;
+}
+
+const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) => {
+    const [reading, setReading] = useState<Reading | null>(null);
+    const [layout, setLayout] = useState<Layout | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
+    const router = useRouter();
+    const token = useAuthConfig();
+    const [domLoaded, setDomLoaded] = useState(false);
+
+    useEffect(() => {
+        if (!token || token === 'invalid token') return;
+        const fetchReadingAndLayout = async (headers: AxiosRequestConfig) => {
+            try {
+              let url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${params.id}`;
+                const readingResponse = await axios.get(url, headers);
+                setReading(readingResponse.data);
+                url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/${readingResponse.data.layoutid}`;
+                const layoutResponse = await axios.get(url, headers);
+                setLayout(layoutResponse.data);
+            } catch (error) {
+              console.error('Error fetching history:', error);
+            } finally {
+              setIsLoading(false);
+            }
+        };
+        setDomLoaded(true);
+        const headers = createAuthHeaders(token);
+        fetchReadingAndLayout(headers);
+    }, [token, params.id]);
+    
+    return (
+      <>
+      <div className="min-h-screen flex flex-col bg-fixed" style={{
+        backgroundImage: `url('/historybackground.png')`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center'
+      }}>
+        <div className="header bg-neutral text-white text-center p-6">
+          <h1 className="text-3xl font-bold">Reading From Your History</h1>
+        </div>
+        {isLoading && (
+          <div>Loading...</div>
+        )}
+        {reading && layout && (
+          <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <section className="text-lg leading-loose">
+              <h2 className="text-2xl font-bold">{layout.name}</h2>
+              <p>{layout.description}</p>
+              <p className="font-semibold">Reading date/time: {new Date(reading.timestamputc).toLocaleString()}</p>
+              <p><strong>Status:</strong> {reading.status}</p>
+            </section>
+            <section className="flex flex-wrap justify-center items-center">
+                {reading.readingstages.flatMap(stage => stage.cardDetails.map(card => (
+                  <div key={card.cardId} className="p-2">
+                    <Image 
+                      src={`/decks/${reading.folder}/${card.cardImageLink}`} 
+                      alt={card.cardName} 
+                      className="rounded shadow-lg" 
+                      width={reading.cardwidth / 3}
+                      height={reading.cardheight / 3}
+                      layout="intrinsic"
+                    />
+                    <p className="text-center mt-1">{card.cardName}</p>
+                  </div>
+                )))}
+              </section>
+              {reading.readingstages.map(stage => stage.interpretation.interpretation && (
+                <div key={stage.readingstageid} className="mt-4 p-4 bg-blue-100 rounded">
+                  <h2 className="text-xl font-semibold">Interpretation for Stage {stage.position}</h2>
+                  <p>{stage.interpretation.interpretation}</p>
+                </div>
+              ))}
+          </main>
+        )}
+      </div>
+      <button type='submit' className='fixed bottom-4 right-4 btn btn-secondary' onClick={() => router.push('/reading')}>
+        Close
+      </button>
+      </>
+    );
+};
+
+export default ReadingDisplayPage;

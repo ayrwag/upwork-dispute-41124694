@@ -92,6 +92,9 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
                     </div>
                 </form>
                 <div className="flex justify-end">
+                    <button type='submit' className='btn btn-secondary' onClick={() => router.push('/reading')}>
+                        View Reading History
+                    </button>&nbsp;
                     <button type='submit' className='btn btn-secondary' onClick={ handleCancel } >
                         Return to Home
                     </button>

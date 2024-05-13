@@ -73,12 +73,15 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
                         </p>
                         <form onSubmit={handleSubmit} className="flex flex-col items-center">
                             <LayoutSelectorComponent onLayoutSelect={handleLayoutSelect} />
-                            <button type="submit" className="mt-4 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-colors duration-150 ease-in-out">Start Reading</button>
+                            <button type="submit" className="mt-4 btn btn-primary transition-colors duration-150 ease-in-out">Start Reading</button>
                         </form>
                     </div>
                 )}
             </div>
             <div className="flex justify-end">
+                <button type='submit' className='btn btn-secondary' onClick={() => router.push('/reading')}>
+                    View Reading History
+                </button>&nbsp;
                 <button type='submit' className='btn btn-secondary' onClick={ handleCancel } >
                     Return to Home
                 </button>
