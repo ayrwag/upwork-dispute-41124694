@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import axios, { AxiosRequestConfig } from 'axios';
 import { useAuthConfig } from '../../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../../lib/utils';
-import { Reading, Layout, Stage } from '../../types';
+import { Reading, Layout, ReadingStage } from '../../types';
 import Image from 'next/image';
 
 interface PageProps {
@@ -19,6 +19,7 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
     const router = useRouter();
     const token = useAuthConfig();
     const [domLoaded, setDomLoaded] = useState(false);
+    const [cardCount, setCardCount] = useState(0);
 
     useEffect(() => {
         if (!token || token === 'invalid token') return;
@@ -26,7 +27,14 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
             try {
               let url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${params.id}`;
                 const readingResponse = await axios.get(url, headers);
-                setReading(readingResponse.data);
+                if (readingResponse) {
+                    setReading(readingResponse.data);
+                    let cardCount = 0;
+                    readingResponse.data.readingstages.forEach((readingStage: ReadingStage) => {
+                        cardCount += readingStage.cardDetails.length;
+                    });
+                    setCardCount(cardCount);
+                }
                 url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/${readingResponse.data.layoutid}`;
                 const layoutResponse = await axios.get(url, headers);
                 setLayout(layoutResponse.data);
@@ -69,9 +77,8 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
                       src={`/decks/${reading.folder}/${card.cardImageLink}`} 
                       alt={card.cardName} 
                       className="rounded shadow-lg" 
-                      width={reading.cardwidth / 3}
-                      height={reading.cardheight / 3}
-                      layout="intrinsic"
+                      width={cardCount < 4 ? (reading.cardwidth / 2)  : (reading.cardwidth / 3)}
+                      height={cardCount < 4 ? (reading.cardheight / 2) : (reading.cardheight / 3)}
                     />
                     <p className="text-center mt-1">{card.cardName}</p>
                   </div>
