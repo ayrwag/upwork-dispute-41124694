@@ -7,8 +7,9 @@ import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../lib/utils';
 import { ReadingHistory } from '../types';
 import { format, isWithinInterval, subDays } from 'date-fns'; // For date manipulation
-import Link from 'next/link';
+import { useTheme } from "next-themes";
 import { PlayIcon } from '@heroicons/react/24/solid';
+import DarkModeImage from "../components/DarkModeImage";
 
 const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -25,6 +26,7 @@ const HistoryPage: React.FC = () => {
   const router = useRouter();
   const token = useAuthConfig();
   const [domLoaded, setDomLoaded] = useState(false);
+  const { theme } = useTheme();
 
   useEffect(() => {
     if (!token || token === 'invalid token') return;
@@ -49,12 +51,18 @@ const handleRowClick = (readingId: string) => {
 };
 
 return (
-    <div className="min-h-screen flex flex-col bg-fixed" style={{
-        backgroundImage: `url('/historybackground.png')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center'
-      }}>
-      <div className="header bg-neutral text-white text-center p-6">
+    <div className="min-h-screen flex flex-col relative">
+      <DarkModeImage
+          src="/historybackground.png"
+          alt="Background"
+          theme={theme}
+          layout="fill"
+          style={{
+              zIndex: -11,
+              objectFit: 'cover'
+          }}
+      />
+    <div className="header bg-neutral text-white text-center p-6">
         <h1 className="text-3xl font-bold">Reading History</h1>
       </div>
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">

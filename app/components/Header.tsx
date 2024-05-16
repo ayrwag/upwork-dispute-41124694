@@ -2,30 +2,28 @@
 
 import { Container, Flex, IconButton, Link } from "@radix-ui/themes";
 import { useTheme } from "next-themes";
-import { SunIcon,MoonIcon } from '@radix-ui/react-icons'
+import { SunIcon, MoonIcon } from "@radix-ui/react-icons";
 
 export function Header() {
-  const {  setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
+
   return (
     <>
       <Container py={"5"} size="2">
-        
         <Flex gap="5" align={"center"} justify={"center"} direction="row">
-          
-          {/* Link component come from radix ui */}
-          <Link href="/radix-theme/" weight="medium">Home</Link>
-          <Link href="/radix-theme/blogs" weight="medium">Blog</Link>
-          <Link href="/radix-theme/about" weight="medium">About us</Link>
-          <Link href="/radix-theme/contact" weight="medium">Contact us</Link>
+          {/* Link components from radix ui */}
+          <Link href="/" weight="medium">Home</Link>
+          <Link href="/getcoins" weight="medium">Get Coins</Link>
+          <Link href="/reading" weight="medium">Reading History</Link>
+          <Link href="/do" weight="medium">Daily Outlook</Link>
 
-        {/* Use it onClick event and pass the theme name as an argument. */}
-        <IconButton variant="outline" onClick={() => setTheme("light")}>
-          <SunIcon />
-        </IconButton>
-        <IconButton variant="outline" onClick={() => setTheme("dark")}>
-          <MoonIcon />
-        </IconButton>
-
+          {/* Theme toggle buttons */}
+          <IconButton variant="outline" onClick={() => setTheme("light")}>
+            <SunIcon />
+          </IconButton>
+          <IconButton variant="outline" onClick={() => setTheme("dark")}>
+            <MoonIcon />
+          </IconButton>
         </Flex>
       </Container>
     </>

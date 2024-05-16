@@ -5,7 +5,6 @@ import "./globals.css";
 import "@radix-ui/themes/styles.css";
 import { Theme } from "@radix-ui/themes";
 import { NextThemeProvider } from "./components/ThemeProvider";
-import { Header } from "./components/Header";
 const inter = Inter({ subsets: ["latin"] });
 
 export const viewport: Viewport = {
