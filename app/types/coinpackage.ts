@@ -1,6 +1,7 @@
 // types/coinpackage.ts
 export interface CoinPackage {
     coinpackageid: number;
+    name: string;
     coincount: number;
     price: number;
     discountedprice: number;
