@@ -1,0 +1,180 @@
+// app/do/reading/page.tsx
+'use client';
+
+import React, { useState, useEffect, useRef } from 'react';
+import ReadingCanvas from '../../components/readingcomponents/ReadingCanvas';
+import { Reading, Layout } from '../../types';
+import axios, { AxiosRequestConfig } from 'axios';
+import { useAuthConfig } from '../../hooks/useAuthConfig';
+import { useRouter } from 'next/navigation';
+import { createAuthHeaders } from '../../../lib/utils';
+
+const getKeyForToday = () => {
+    const encodedTimeZone = encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    return `tdo-${encodedTimeZone}`;
+}
+
+const DailyOutlookReading: React.FC = () => {
+    const token = useAuthConfig();
+    const [reading, setReading] = useState<Reading | null>(null);
+    const layoutRef = useRef<Layout | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
+    const [interpretationId, setInterpretationId] = useState<number>(0);
+    const [ding, setDing] = useState<boolean>(false);
+    const router = useRouter();
+
+    useEffect(() => {
+        if (!token || token === 'invalid token') return;
+
+        const fetchDailyOutlookLayout = async (headers: AxiosRequestConfig) => {
+            const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/${process.env.NEXT_PUBLIC_DAILY_OUTLOOK_LAYOUT_ID}`;
+            try {
+                const response = await axios.get(url, headers);
+                layoutRef.current = response.data;
+            } catch (error) {
+                console.error('Error fetching layout data:', error);
+            }
+        };
+
+        const headers = createAuthHeaders(token);
+        fetchDailyOutlookLayout(headers);
+        setDing(true);
+    }, [token]);
+
+    useEffect(() => {
+        if (!ding || !token) return;
+
+        const fetchReadingForToday = async (headers: AxiosRequestConfig) => {
+            try {
+                const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${getKeyForToday()}`, headers);
+                if (response.data && !response.data.message) {
+                    setReading(response.data);
+                }
+            } catch (error) {
+                console.error('Error fetching reading data:', error);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        const headers = createAuthHeaders(token);
+        fetchReadingForToday(headers);
+        setDing(false);
+    }, [token, ding]);
+
+    useEffect(() => {
+        if (!reading || !reading.readingstages) {
+            setInterpretationId(0);
+            return;
+        }
+
+        const lastStageIndex = reading.readingstages.length - 1;
+        const interpretationId = reading.readingstages[lastStageIndex].interpretation?.interpretationid;
+
+        if (interpretationId) {
+            if (reading.readingstages[lastStageIndex].interpretation?.status !== 'Complete') {
+                setInterpretationId(parseInt(interpretationId));
+            } else {
+                setInterpretationId(0);
+            }
+        } else {
+            setInterpretationId(0);
+        }
+    }, [reading]);
+
+    useEffect(() => {
+        if (interpretationId <= 0) return;
+        let retryCount = 0;
+        const maxRetries = 60;
+
+        const pollData = async () => {
+            if (retryCount >= maxRetries) {
+                console.warn('Max retries reached. Stopping polling.');
+                clearInterval(intervalId);
+                return;
+            }
+            retryCount += 1;
+            console.log(`Polling attempt ${retryCount}...`);
+
+            try {
+                const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations/${interpretationId}`;
+                const headers = createAuthHeaders(token);
+                const response = await axios.get(url, headers);
+                console.log('Polling response:', response.data);
+                if (response.data.interpretation && response.data.status === 'Complete') {
+                    clearInterval(intervalId);
+                    setInterpretationId(0);
+                    console.log('About to setDing to reload reading after interpretation...');
+                    setDing(true);
+                    console.log('Interpretation complete. Stopping polling.');
+                } else {
+                    console.log('Interpretation not yet complete');
+                }
+            } catch (error) {
+                console.error('Error fetching record:', error);
+            }
+        };
+
+        const intervalId = setInterval(pollData, 2300);
+        return () => clearInterval(intervalId);
+    }, [token, interpretationId]);
+
+    const handleRequestInterpretation = async () => {
+        if (!token || !reading || !reading.readingstages) return;
+        const lastStageIndex = reading.readingstages.length - 1;
+        setInterpretationId(-1);
+        try {
+            const headers = createAuthHeaders(token);
+            const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations`;
+            console.log('Requesting new interpretation...');
+            const response = await axios.post(url, { 
+                readingId: reading.readingid, 
+                stageId: reading.readingstages[lastStageIndex].readingstageid 
+            }, headers);
+            console.log('Interpretation response:', response.data);
+            setDing(true);
+        } catch (error) {
+            console.error('Error requesting interpretation:', error);
+        }
+    };
+
+    const handleNavigation = async (stageId: number) => {
+        if (!token || !reading) return;
+        try {
+            const endpoint = stageId > reading.readingstages.length ? 'skip' : 'stages';
+            const headers = createAuthHeaders(token);
+            console.log(`Navigating to stage ${stageId}...`);
+            const response = await axios.post(
+                `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${reading.readingid}/${endpoint}`, {}, headers
+            );
+            setReading(response.data);
+            console.log('Navigation successful:', response.data);
+        } catch (error) {
+            console.error('Error navigating stages:', error);
+        }
+    };
+
+    return (
+        <div className="min-h-screen bg-gray-50 flex flex-col bg-fixed" style={{ backgroundImage: `url('/weatherbackground.png')`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+            <div className="header bg-neutral text-white text-center p-6">
+                <h1 className="text-3xl font-bold">Daily Outlook</h1>
+            </div>
+            <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                {isLoading &&
+                    <div>Loading...</div>
+                }
+                {reading && !isLoading &&
+                    <ReadingCanvas
+                        reading={reading}
+                        layout={layoutRef.current}
+                        onRequestInterpretation={handleRequestInterpretation}
+                        onNavigate={handleNavigation}
+                        onCloseReading={() => router.push('/')}
+                    />
+                }
+            </main>
+        </div>
+    );
+};
+
+export default DailyOutlookReading;
