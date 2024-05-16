@@ -15,7 +15,7 @@ export function Header() {
           <Link href="/" weight="medium">Home</Link>
           <Link href="/getcoins" weight="medium">Get Coins</Link>
           <Link href="/reading" weight="medium">Reading History</Link>
-          <Link href="/do" weight="medium">Daily Outlook</Link>
+          <Link href="/do/form" weight="medium">Daily Outlook</Link>
 
           {/* Theme toggle buttons */}
           <IconButton variant="outline" onClick={() => setTheme("light")}>
