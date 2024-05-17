@@ -8,21 +8,30 @@ import { Layout, Reading } from '../../types';
 import axios, { AxiosRequestConfig } from 'axios';
 import { useAuthConfig } from '../../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../../lib/utils';
+import VisitorDailyOutlook, { VisitorReading } from '../../components/readingcomponents/VisitorDailyOutlook';
 
-const getKeyForToday = () => {
-    const encodedTimeZone = encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone);
-    return `tdo-${encodedTimeZone}`;
+const getKeyForToday = (isLoggedIn: boolean) => {
+    if (isLoggedIn) {
+        const encodedTimeZone = encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone);
+        return `tdo-${encodedTimeZone}`;
+    } else {
+        return 'vis';
+    }
 }
 
 const DailyOutlookFormPage: React.FC = () => {
     const token = useAuthConfig();
     const layoutRef = useRef<Layout | null>(null);
     const [domLoaded, setDomLoaded] = useState(false);
-    const [reading, setReading] = useState<Reading | null>(null);
+    const [reading, setReading] = useState<Reading | VisitorReading | null>(null);
     const router = useRouter();
+    const isLoggedIn = !!(token && token !== 'invalid token');
 
     useEffect(() => {
-        if (!token || token === 'invalid token') return;
+        if (!isLoggedIn) {
+            setDomLoaded(true); // Directly set domLoaded to true for logged-out users
+            return;
+        }
 
         const fetchDailyOutlookLayout = async (headers: AxiosRequestConfig) => {
             const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/${process.env.NEXT_PUBLIC_DAILY_OUTLOOK_LAYOUT_ID}`;
@@ -32,19 +41,18 @@ const DailyOutlookFormPage: React.FC = () => {
                 setDomLoaded(true);
             } catch (error) {
                 console.error('Error fetching layout data:', error);
+                setDomLoaded(true); // Ensure that we update the state to stop showing the loading indicator
             }
         };
 
         const headers = createAuthHeaders(token);
         fetchDailyOutlookLayout(headers);
-    }, [token]);
+    }, [isLoggedIn, token]);
 
     useEffect(() => {
-        if (!token || token === 'invalid token') return;
-
-        const fetchReadingForToday = async (headers: AxiosRequestConfig) => {
+        const fetchReadingForToday = async (headers?: AxiosRequestConfig) => {
             try {
-                const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${getKeyForToday()}`, headers);
+                const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${getKeyForToday(isLoggedIn)}`, headers);
                 if (response.data && !response.data.message) {
                     setReading(response.data);
                 }
@@ -53,9 +61,9 @@ const DailyOutlookFormPage: React.FC = () => {
             }
         };
 
-        const headers = createAuthHeaders(token);
+        const headers = isLoggedIn ? createAuthHeaders(token) : undefined;
         fetchReadingForToday(headers);
-    }, [token]);
+    }, [isLoggedIn, token]);
 
     const handleDailyOutlookFormSubmit = (newReading: Reading) => {
         setReading(newReading);
@@ -69,13 +77,23 @@ const DailyOutlookFormPage: React.FC = () => {
             </div>
             <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 {!domLoaded && <div>Loading...</div>}
-                {domLoaded && 
+                {domLoaded && isLoggedIn && (
                     <DailyOutlookForm 
                         onFormSubmit={handleDailyOutlookFormSubmit} 
                         layout={layoutRef.current} 
-                        reading={reading}
+                        reading={reading as Reading}
                     />
-                }
+                )}
+                {domLoaded && !isLoggedIn && (
+                    <VisitorDailyOutlook 
+                        cardId={(reading as VisitorReading)?.cardId}
+                        imageUrl={(reading as VisitorReading)?.imageUrl}
+                        title={(reading as VisitorReading)?.title}
+                        width={(reading as VisitorReading)?.width}
+                        height={(reading as VisitorReading)?.height}
+                        interpretation={(reading as VisitorReading)?.interpretation}
+                    />
+                )}
             </main>
         </div>
     );
