@@ -30,7 +30,7 @@
   width: 200%;
   -webkit-animation: mymove 5s linear infinite;
   /* Safari and Chrome */
-  animation: mymove 30s linear infinite;
+  animation: mymove 180s linear infinite;
   background-image: url('../../../public/layouts/cloud.png');
   background-size: 50% 100%;
 }
