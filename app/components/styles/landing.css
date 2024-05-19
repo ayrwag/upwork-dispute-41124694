@@ -146,8 +146,9 @@
   position: absolute;
   left: 54%;
   transform: translate(-50%, 0%);
+  width: 1220px;
+  height: 826px;
 }
-
 .enter-btn-img {
   border-radius: 60px;
 }
