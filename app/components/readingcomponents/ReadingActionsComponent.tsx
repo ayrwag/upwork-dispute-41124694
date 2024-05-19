@@ -9,6 +9,7 @@ interface ReadingActionsComponentProps {
   layout: Layout | null | undefined;
   reading: Reading | null | undefined;
   isAnimating: boolean;
+  isPolling: boolean;
   onNavigate: (stageId: number) => void;
   onRequestInterpretation: () => void;
   onCloseReading: () => void;
@@ -18,6 +19,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
   layout,
   reading,
   isAnimating,
+  isPolling,
   onNavigate,
   onRequestInterpretation,
   onCloseReading,
@@ -41,7 +43,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
         <div key="navigateNext" className="grid grid-cols-2 gap-1 items-center">
           <button className="btn btn-primary col-span-1 min-w-[200px]" onClick={(e) => {
             e.preventDefault();
-            onNavigate(currentStageIndex + 1)}} disabled={isAnimating}>
+            onNavigate(currentStageIndex + 1)}} disabled={isAnimating || isPolling}>
             {currentStage?.advancetext}
           </button>
           <div className='col-span-1'>
@@ -62,7 +64,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
             <button className="btn btn-primary col-span-1 min-w-[200px]" onClick={(e) => {
               e.preventDefault();
               onNavigate(currentStageIndex + currentStage.skipcount + 1);
-              }} disabled={isAnimating}>
+              }} disabled={isAnimating || isPolling}>
               {currentStage.skiptext}
             </button>
             <div className='col-span-1'>
@@ -84,7 +86,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
               e.preventDefault();
               onRequestInterpretation();
             }} 
-            disabled={isAnimating}>
+            disabled={isAnimating || isPolling}>
             {currentStage?.interprettext}
           </button>
           <div className='col-span-1'>
@@ -101,7 +103,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
     <div className="absolute top-0 left-0 flex flex-col space-y-2 p-4">
       {actionButtons}
       <div className='grid grid-cols-2 gap-1 items-center'>
-        <button onClick={onCloseReading} className="btn btn-secondary action-button min-w-[200px]" disabled={isAnimating}>
+        <button onClick={onCloseReading} className="btn btn-secondary action-button min-w-[200px]">
           Close Reading
         </button>
       </div>

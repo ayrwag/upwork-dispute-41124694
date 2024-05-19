@@ -1,6 +1,5 @@
 // ReadingCanvas.tsx
-import React, { useMemo } from 'react';
-import { useRouter } from 'next/navigation';
+import React, { useState, useMemo } from 'react';
 import { ReadingCanvasProps } from '../../types/ReadingCanvasProps';
 import { AnimateGroup } from "react-simple-animate";
 import ReadingInterpretationComponent from './ReadingInterpretationComponent';
@@ -20,7 +19,8 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
   onNavigate,
   onCloseReading
 }) => {
-  const router = useRouter();
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [isPolling, setIsPolling] = useState(false);
   
   const uiCardDetails = useMemo(() => {
     console.log('useMemo Reading:', reading); // , layout);
@@ -63,6 +63,20 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
       });
       return cardDetail;
     });
+
+    if (updatedUiCardDetails.some(card => card.isAnimated)) {
+      setIsAnimating(true);
+    } else {
+      setIsAnimating(false);
+    }
+
+    const currentInterpretation = reading.readingstages[reading.readingstages.length - 1].interpretation;
+    if (currentInterpretation.interpretationid && currentInterpretation.status !== 'Complete') {
+      setIsPolling(true);
+    } else {
+      setIsPolling(false);
+    }
+
     return updatedUiCardDetails;
   }, [reading, layout]);
 
@@ -72,12 +86,14 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
     </div>
   ));
 
+  const handleAnimationComplete = React.useCallback(() => {
+    setIsAnimating(false);
+  }, []);
 
-  function getInterpretationOutput(): string {
+  const getInterpretationOutput = (): string => {
     const currentInterpretation = reading.readingstages[reading.readingstages.length - 1].interpretation;
     console.log('Current interpretation:', currentInterpretation);
-    if (currentInterpretation.interpretationid)
-    {
+    if (currentInterpretation.interpretationid) {
       if (currentInterpretation.status === 'Complete') {
         return currentInterpretation.interpretation || '';
       } else {
@@ -86,7 +102,7 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
     } else {
       return '';
     }
-  }
+  };
 
   return (
     <ReadingTableComponent>
@@ -105,13 +121,15 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
             cards={uiCardDetails.filter(item => item.isAnimated)}
             cardHeight={reading.cardheight}
             cardWidth={reading.cardwidth}
+            onComplete={handleAnimationComplete}
           />
         </AnimateGroup>
       )}
       <ReadingActionsComponent
         layout={layout}
         reading={reading}
-        isAnimating={false} // TODO
+        isAnimating={isAnimating}
+        isPolling={isPolling}
         onNavigate={onNavigate}
         onRequestInterpretation={onRequestInterpretation}
         onCloseReading={onCloseReading}
