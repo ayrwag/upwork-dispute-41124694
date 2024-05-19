@@ -62,11 +62,11 @@ return (
               objectFit: 'cover'
           }}
       />
-    <div className="header bg-neutral text-white text-center p-6">
+      <div className="header bg-neutral text-white text-center p-6">
         <h1 className="text-3xl font-bold">Reading History</h1>
       </div>
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {isLoading ? (
+        {isLoading || !domLoaded ? (
           <div>Loading...</div>
         ) : (
           <table className="min-w-full leading-normal bg-opacity-20">
