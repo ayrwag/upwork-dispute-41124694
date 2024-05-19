@@ -19,6 +19,7 @@ const NewReading: React.FC = () => {
   const [currentPhase, setCurrentPhase] = useState(Phase.COLLECT_DATA);
   const [reading, setReading] = useState<Reading | null>(null);
   const [layout, setLayout] = useState<Layout | null>(null);
+  const [error, setError] = useState<string | undefined>(undefined);
   const token = useAuthConfig();
   const router = useRouter();
 
@@ -48,7 +49,8 @@ const NewReading: React.FC = () => {
             retryCount++;
             if (retryCount >= maxRetries) {
               clearInterval(intervalId);
-              console.error('Max retries exceeded for interpretation:', interpretationId);
+              setError('I was unable to retrieve the interpretation. Please give me a minute and try again.');
+              console.warn('Max retries exceeded for interpretation:', interpretationId);
             }
           }
         } catch (error) {
@@ -143,6 +145,7 @@ const NewReading: React.FC = () => {
               onRequestInterpretation={handleRequestInterpretation}
               onNavigate={handleNavigation}
               onCloseReading={() => location.reload()}
+              error={error}
             />
           )}
         </main>

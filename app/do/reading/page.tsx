@@ -21,6 +21,7 @@ const DailyOutlookReading: React.FC = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [interpretationId, setInterpretationId] = useState<number>(0);
     const [ding, setDing] = useState<boolean>(false);
+    const [error, setError] = useState<string | undefined>(undefined);
     const router = useRouter();
 
     useEffect(() => {
@@ -90,6 +91,8 @@ const DailyOutlookReading: React.FC = () => {
         const pollData = async () => {
             if (retryCount >= maxRetries) {
                 console.warn('Max retries reached. Stopping polling.');
+                setError('I was unable to retrieve the interpretation. Please give me a minute and try again.');
+                console.warn('Max retries exceeded for interpretation:', interpretationId);
                 clearInterval(intervalId);
                 return;
             }
@@ -170,6 +173,7 @@ const DailyOutlookReading: React.FC = () => {
                         onRequestInterpretation={handleRequestInterpretation}
                         onNavigate={handleNavigation}
                         onCloseReading={() => router.push('/do/form')}
+                        error={error}
                     />
                 }
             </main>

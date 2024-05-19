@@ -11,13 +11,15 @@ import PlaceholdersRendererComponent from './PlaceholdersRendererComponent';
 import CardDetailExtension from '../../types/cardDetailExtension';
 import AnimatedCardsComponent from './AnimatedCardsComponent';
 import StaticCardsComponent from './StaticCardsComponent';
+import ErrorComponent from '../ErrorComponent';
 
 const ReadingCanvas: React.FC<ReadingCanvasProps> = ({ 
   reading, 
   layout,
   onRequestInterpretation,
   onNavigate,
-  onCloseReading
+  onCloseReading,
+  error=undefined
 }) => {
   const [isAnimating, setIsAnimating] = useState(false);
   const [isPolling, setIsPolling] = useState(false);
@@ -125,6 +127,12 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
           />
         </AnimateGroup>
       )}
+      {error && 
+        <ErrorComponent
+          error={error}
+          onButtonClick={onCloseReading}
+        />
+      }
       <ReadingActionsComponent
         layout={layout}
         reading={reading}
