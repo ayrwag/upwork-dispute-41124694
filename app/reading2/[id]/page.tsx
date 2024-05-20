@@ -93,7 +93,7 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
           </main>
         )}
       </div>
-      <button type='submit' className='fixed bottom-4 right-4 btn btn-secondary' onClick={() => router.push('/reading2')}>
+      <button type='submit' className='fixed bottom-4 right-4 btn btn-secondary' onClick={() => router.back()}>
         Close
       </button>
       </>
