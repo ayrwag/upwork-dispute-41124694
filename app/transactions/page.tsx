@@ -2,9 +2,7 @@
 'use client';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import axios, { AxiosRequestConfig } from 'axios';
-import { useAuthConfig } from '../hooks/useAuthConfig';
-import { createAuthHeaders } from '../../lib/utils';
+import useApi from '../hooks/useApi';
 import { format, isWithinInterval, subDays } from 'date-fns';
 import { useTheme } from 'next-themes';
 import { CoinTransactionSummary } from '../types';
@@ -23,33 +21,20 @@ const formatDate = (dateString: string) => {
 };
 
 const TransactionHistoryPage: React.FC = () => {
-  const [transactions, setTransactions] = useState<CoinTransactionSummary[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedTransaction, setSelectedTransaction] = useState<CoinTransactionSummary | null>(null);
   const router = useRouter();
-  const token = useAuthConfig();
   const [domLoaded, setDomLoaded] = useState(false);
   const { theme } = useTheme();
   const user = useUserStore((state) => state.user);
 
+  const { response, callApi } = useApi<CoinTransactionSummary[]>();
+
   useEffect(() => {
-    if (!token || token === 'invalid token') return;
-    const fetchTransactions = async (headers: AxiosRequestConfig) => {
-      try {
-        const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/cointransactions/user/${user!.userId}`;
-        const response = await axios.get(url, headers);
-        setTransactions(response.data);
-        setIsLoading(false);
-      } catch (error) {
-        console.error('Error fetching history:', error);
-        setIsLoading(false);
-      }
-    };
+    const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/cointransactions/user/${user!.userId}`;
+    callApi(url, 'get');
     setDomLoaded(true);
-    const headers = createAuthHeaders(token);
-    fetchTransactions(headers);
-  }, [token, user]);
+  }, [user, callApi]);
 
   const handleRowClick = useCallback((transaction: CoinTransactionSummary) => {
     setSelectedTransaction(transaction);
@@ -78,7 +63,7 @@ const TransactionHistoryPage: React.FC = () => {
         <h1 className="text-3xl font-bold">Cloud Coin Transaction History</h1>
       </div>
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {isLoading || !domLoaded ? (
+        {response.data === null ? (
           <div>Loading...</div>
         ) : (
           <table className="min-w-full leading-normal bg-opacity-20">
@@ -91,22 +76,20 @@ const TransactionHistoryPage: React.FC = () => {
               </tr>
             </thead>
             <tbody>
-              {transactions.map((item, index) => {
-                return (
-                  <tr key={`${item.id}-${index}`} 
-                      className={`cursor-pointer bg-opacity-60 hover:bg-purple-200 ${index % 6 < 3 ? 'bg-white' : 'bg-gray-100'}`}
-                      onClick={() => handleRowClick(item)}>
-                    <td>
-                      <PlayIcon className="inline-block h-5 w-5 text-blue-500" /> {item.description}
-                    </td>
-                    <td title={format(new Date(item.timestamp), 'MM-dd-yyyy hh:mm a')}>
-                      {formatDate(item.timestamp)}
-                    </td>
-                    <td>{item.amount}</td>
-                    <td>{transactions.slice(0, index + 1).reduce((acc, t) => acc + Number(t.amount), 0)}</td>
-                  </tr>
-                );
-              })}
+              {response.data.map((item, index) => (
+                <tr key={`${item.id}-${index}`}
+                  className={`cursor-pointer bg-opacity-60 hover:bg-purple-200 ${index % 6 < 3 ? 'bg-white' : 'bg-gray-100'}`}
+                  onClick={() => handleRowClick(item)}>
+                  <td>
+                    <PlayIcon className="inline-block h-5 w-5 text-blue-500" /> {item.description}
+                  </td>
+                  <td title={format(new Date(item.timestamp), 'MM-dd-yyyy hh:mm a')}>
+                    {formatDate(item.timestamp)}
+                  </td>
+                  <td>{item.amount}</td>
+                  <td>{response.data ? response.data.slice(0, index + 1).reduce((acc, t) => acc + Number(t.amount), 0) : 0}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         )}
