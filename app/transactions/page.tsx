@@ -1,6 +1,6 @@
 // app/newreading/history/page.tsx
 'use client';
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import axios, { AxiosRequestConfig } from 'axios';
 import { useAuthConfig } from '../hooks/useAuthConfig';
@@ -40,9 +40,9 @@ const TransactionHistoryPage: React.FC = () => {
         const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/cointransactions/user/${user!.userId}`;
         const response = await axios.get(url, headers);
         setTransactions(response.data);
+        setIsLoading(false);
       } catch (error) {
         console.error('Error fetching history:', error);
-      } finally {
         setIsLoading(false);
       }
     };
@@ -61,44 +61,21 @@ const TransactionHistoryPage: React.FC = () => {
     setSelectedTransaction(null);
   }, []);
 
-  const formattedTransactions = useMemo(() => {
-    let runningTotal = 0;
-    return transactions.map((item, index) => {
-      runningTotal += Number(item.amount);
-      return (
-        <tr key={`${item.id}-${index}`} 
-            className={`cursor-pointer bg-opacity-60 hover:bg-purple-200 ${index % 6 < 3 ? 'bg-white' : 'bg-gray-100'}`}
-            onClick={() => handleRowClick(item)}
-            style={{ willChange: 'transform' }}>
-          <td>
-            <PlayIcon className="inline-block h-5 w-5 text-blue-500" /> {item.description}
-          </td>
-          <td title={format(new Date(item.timestamp), 'MM-dd-yyyy hh:mm a')}>
-            {formatDate(item.timestamp)}
-          </td>
-          <td>{item.amount}</td>
-          <td>{runningTotal}</td>
-        </tr>
-      );
-    });
-  }, [transactions, handleRowClick]);
-
   return (
-    <div className="min-h-screen flex flex-col relative">
+    <div className="relative min-h-screen flex flex-col">
       {domLoaded && (
-        <Image
-          src="/historybackground.png"
-          alt="Background"
-          fill
-          style={{
-            zIndex: -11,
-            objectFit: 'cover',
-            willChange: 'transform'
-          }}
-        />
+        <div className="absolute inset-0 z-[-1]">
+          <Image
+            src="/historybackground.png"
+            alt="Background"
+            fill
+            style={{ objectFit: 'cover' }}
+            priority
+          />
+        </div>
       )}
       <div className="header bg-neutral text-white text-center p-6">
-        <h1 className="text-3xl font-bold">Coin Transaction History</h1>
+        <h1 className="text-3xl font-bold">Cloud Coin Transaction History</h1>
       </div>
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {isLoading || !domLoaded ? (
@@ -114,7 +91,22 @@ const TransactionHistoryPage: React.FC = () => {
               </tr>
             </thead>
             <tbody>
-              {formattedTransactions}
+              {transactions.map((item, index) => {
+                return (
+                  <tr key={`${item.id}-${index}`} 
+                      className={`cursor-pointer bg-opacity-60 hover:bg-purple-200 ${index % 6 < 3 ? 'bg-white' : 'bg-gray-100'}`}
+                      onClick={() => handleRowClick(item)}>
+                    <td>
+                      <PlayIcon className="inline-block h-5 w-5 text-blue-500" /> {item.description}
+                    </td>
+                    <td title={format(new Date(item.timestamp), 'MM-dd-yyyy hh:mm a')}>
+                      {formatDate(item.timestamp)}
+                    </td>
+                    <td>{item.amount}</td>
+                    <td>{transactions.slice(0, index + 1).reduce((acc, t) => acc + Number(t.amount), 0)}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         )}

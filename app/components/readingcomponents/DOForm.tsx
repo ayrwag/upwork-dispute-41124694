@@ -106,7 +106,7 @@ const DailyOutlookForm: React.FC<FormComponentProps> = ({ onFormSubmit, layout, 
                     </div>
                 </form>
                 <div className="flex justify-end">
-                    <button type='submit' className='btn btn-secondary' onClick={() => router.push('/reading2')}>
+                    <button type='submit' className='btn btn-secondary' onClick={() => router.push('/reading')}>
                         View Reading History
                     </button>&nbsp;
                     <button type='submit' className='btn btn-secondary' onClick={ handleCancel } >

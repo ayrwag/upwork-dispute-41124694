@@ -59,7 +59,7 @@ const TransactionModal = ({ transaction, closeModal }: { transaction: CoinTransa
                             <ul className="list-disc list-inside">
                               {readingDetails.map((detail) => (
                                 <li key={`${detail.id}-${detail.timestamp}`}>
-                                  {detail.description} - {Math.abs(detail.amount)} Cloud Coins
+                                  {detail.description} - {Math.abs(detail.amount)} Cloud Coin{Math.abs(detail.amount) > 1 ? 's' : ''}
                                 </li>
                               ))}
                             </ul>
@@ -78,7 +78,7 @@ const TransactionModal = ({ transaction, closeModal }: { transaction: CoinTransa
                     ) : (
                       <p className="text-sm text-gray-500">{transaction.description}</p>
                     )}
-                    <p className="text-sm text-gray-500">Amount: {Math.abs(transaction.amount)} Cloud Coins</p>
+                    <p className="text-sm text-gray-500">Amount: {Math.abs(transaction.amount)} Cloud Coin{Math.abs(transaction.amount) > 1 ? 's' : ''}</p>
                     <p className="text-sm text-gray-500">Date: {format(new Date(transaction.timestamp), 'MM-dd-yyyy hh:mm a')}</p>
                   </div>
                 </div>

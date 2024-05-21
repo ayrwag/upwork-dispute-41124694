@@ -99,7 +99,7 @@ return (
           </table>
         )}
       </main>
-      <button type='submit' className='fixed bottom-4 right-4 btn btn-secondary' onClick={() => router.push('/newreading')}>
+      <button type='submit' className='fixed bottom-4 right-4 btn btn-secondary' onClick={() => router.back()}>
         Close
       </button>
     </div>
