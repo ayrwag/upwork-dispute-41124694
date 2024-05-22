@@ -56,6 +56,15 @@ const MyJourneyPage: React.FC = () => {
                             Purchase additional Cloud Coins to use for readings and other features.
                         </p>
                     </a>
+                    <a href="/analytics" className="block my-6 text-lg font-bold text-gray-800 hover:text-blue-600">
+                        <div className="flex items-center justify-center">
+                            <Image src="/icons/analytics.png" alt="Analytics Icon" width={63} height={68} className="mr-2" />
+                            <span className="ml-2">My Analytics</span>
+                        </div>
+                        <p className="text-sm text-gray-600 mt-2">
+                            See charts and graphs about your journey with Atmospheric Arcana.
+                        </p>
+                    </a>
                 </div>
             </main>
             <button type='submit' className='fixed bottom-4 right-4 btn btn-secondary' onClick={() => router.back()}>
