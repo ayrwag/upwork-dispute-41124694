@@ -1,5 +1,6 @@
 'use client';
 import React, { useState, useEffect } from 'react';
+import withAuth from '../hooks/withAuth';
 import PaymentForm from '../components/purchasecomponents/PaymentForm';
 import ProductList from '../components/purchasecomponents/ProductList';
 import SuccessMessage from '../components/purchasecomponents/SuccessMessage';
@@ -88,4 +89,4 @@ const GetCoinsPage: React.FC = () => {
     );
 };
 
-export default GetCoinsPage;
+export default withAuth(GetCoinsPage);

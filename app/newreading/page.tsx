@@ -1,6 +1,7 @@
 // app/newreading/page.tsx
 'use client';
 import React, { useState, useEffect } from 'react';
+import withAuth from '../hooks/withAuth';
 import NewReadingForm from '../components/readingcomponents/NewReadingForm';
 import ReadingCanvas from '../components/readingcomponents/ReadingCanvas';
 import { Reading, Layout } from '../types';
@@ -154,4 +155,4 @@ const NewReading: React.FC = () => {
   );
 };
 
-export default NewReading;
+export default withAuth(NewReading);

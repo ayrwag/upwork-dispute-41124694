@@ -1,6 +1,7 @@
 // app/newreading/history/page.tsx
 'use client';
 import React from 'react';
+import withAuth from '../hooks/withAuth';
 import { useRouter } from 'next/navigation';
 import { useTheme } from "next-themes";
 import DarkModeImage from "../components/DarkModeImage";
@@ -64,4 +65,4 @@ const MyJourneyPage: React.FC = () => {
     );
 };
 
-export default MyJourneyPage;
+export default withAuth(MyJourneyPage);

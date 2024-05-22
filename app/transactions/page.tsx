@@ -1,6 +1,7 @@
-// app/newreading/history/page.tsx
+// app/transactions/page.tsx
 'use client';
 import React, { useState, useEffect, useCallback } from 'react';
+import withAuth from '../hooks/withAuth';
 import { useRouter } from 'next/navigation';
 import useApi from '../hooks/useApi';
 import { format, isWithinInterval, subDays } from 'date-fns';
@@ -107,4 +108,4 @@ const TransactionHistoryPage: React.FC = () => {
   );
 };
 
-export default TransactionHistoryPage;
+export default withAuth(TransactionHistoryPage);

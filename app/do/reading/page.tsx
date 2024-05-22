@@ -1,7 +1,7 @@
 // app/do/reading/page.tsx
 'use client';
-
 import React, { useState, useEffect, useRef } from 'react';
+import withAuth from '../../hooks/withAuth';
 import ReadingCanvas from '../../components/readingcomponents/ReadingCanvas';
 import { Reading, Layout } from '../../types';
 import axios, { AxiosRequestConfig } from 'axios';
@@ -181,4 +181,4 @@ const DailyOutlookReading: React.FC = () => {
     );
 };
 
-export default DailyOutlookReading;
+export default withAuth(DailyOutlookReading);

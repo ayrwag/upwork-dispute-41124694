@@ -1,6 +1,7 @@
 // app/newreading/history/page.tsx
 'use client';
 import React, { useState, useEffect } from 'react';
+import withAuth from '../hooks/withAuth';
 import { useRouter } from 'next/navigation';
 import axios, { AxiosRequestConfig } from 'axios';
 import { useAuthConfig } from '../hooks/useAuthConfig';
@@ -51,17 +52,11 @@ const handleRowClick = (readingId: string) => {
 };
 
 return (
-    <div className="min-h-screen flex flex-col relative">
-      <DarkModeImage
-          src="/historybackground.png"
-          alt="Background"
-          theme={theme}
-          layout="fill"
-          style={{
-              zIndex: -11,
-              objectFit: 'cover'
-          }}
-      />
+    <div className="min-h-screen flex flex-col bg-fixed" style={{
+      backgroundImage: `url('/historybackground.png')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center'
+    }}>
       <div className="header bg-neutral text-white text-center p-6">
         <h1 className="text-3xl font-bold">Reading History</h1>
       </div>
@@ -106,4 +101,4 @@ return (
   );
 };
 
-export default HistoryPage;
+export default withAuth(HistoryPage);
