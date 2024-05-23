@@ -81,7 +81,7 @@ const GetCoinsPage: React.FC = () => {
                     )
                 )}
             </main>
-            <button type='submit' className='fixed bottom-4 right-4 btn btn-secondary' onClick={() => router.push('/')}>
+            <button type='submit' className='fixed bottom-4 right-4 btn btn-secondary' onClick={() => router.back()}>
                 Close
             </button>
         </div>

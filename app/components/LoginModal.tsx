@@ -28,7 +28,7 @@ const LoginModal = () => {
     >
       <Image
         src={LoginLogo}
-        alt="Atomos login"
+        alt="Atmos login"
         className="mx-auto"
         style={{ marginBottom: -36 }}
       />

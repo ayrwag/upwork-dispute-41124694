@@ -67,7 +67,7 @@ const MyJourneyPage: React.FC = () => {
                     </a>
                 </div>
             </main>
-            <button type='submit' className='fixed bottom-4 right-4 btn btn-secondary' onClick={() => router.back()}>
+            <button type='submit' className='fixed bottom-4 right-4 btn btn-secondary' onClick={() => router.push('/')}>
                 Close
             </button>
         </div>

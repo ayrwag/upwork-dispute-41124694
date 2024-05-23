@@ -71,7 +71,7 @@ return (
                 <th>Date</th>
                 <th># Cards</th>
                 <th>Deck</th>
-                <th>Interpreted?</th>
+                <th>Keywords</th>
               </tr>
             </thead>
             <tbody>
@@ -87,7 +87,7 @@ return (
                   </td>
                   <td>{item.cardcount}</td>
                   <td>{item.deckname}</td>
-                  <td>{item.iscomplete ? 'Yes' : 'No'}</td>
+                  <td>{item.keywords}</td>
                 </tr>
               ))}
             </tbody>
