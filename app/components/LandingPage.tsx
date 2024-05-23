@@ -18,14 +18,11 @@ const LandingPage = () => {
   const user = useUserStore((state) => state.user);
   const [isLoginModal, setIsLoginModal] = useState<boolean>(false);
   const links = [
-    { title: 'New Tarot Reading', styles: { left: '22%', top: '15%' } },
-    { title: 'Fun!Quizzes!Slots!', styles: { left: '70%', top: '15%' } },
-    { title: 'Explore Tarot', styles: { left: '15%', top: '45%' } },
-    {
-      title: 'The Collective Forecast Center',
-      styles: { left: '75%', top: '45%' },
-    },
-    { title: 'My Tarot Journey', styles: { left: '22%', top: '70%' } },
+    { title: 'New Tarot Reading', styles: { left: '22%', top: '15%' }, href: '/newreading' },
+    { title: 'Fun! Quizzes! Slots!', styles: { left: '70%', top: '15%' }, href: '/fun' },
+    { title: 'Explore Tarot', styles: { left: '15%', top: '45%' }, href: '/exploretarot' },
+    { title: 'The Collective Forecast Center', styles: { left: '75%', top: '45%' }, href: '/community' },
+    { title: 'My Tarot Journey', styles: { left: '22%', top: '70%' }, href: '/myjourney' },
   ];
   return (
     <LandingLayout>
@@ -59,7 +56,7 @@ const LandingPage = () => {
           return (
             <Link
               key={link.title}
-              href="#"
+              href={link.href}
               style={link.styles}
               className="absolute"
             >
@@ -83,14 +80,18 @@ const LandingPage = () => {
           A new path to tarot insight
         </p>
         <div>
-          <Image src={ArrowRight} alt="Arrow Right" className="arrow-icon" />
-          <Image
-            src={EnterBtn}
-            alt="button background image"
-            className="shadow-md enter-btn-img "
-          />
-          <div className="enter-btn-sub-text">get your</div>
-          <div className="enter-btn-text">Daily Outlook</div>
+          <Link href="/do/form">
+            <div>
+              <Image src={ArrowRight} alt="Arrow Right" className="arrow-icon" />
+              <Image
+                src={EnterBtn}
+                alt="button background image"
+                className="shadow-md enter-btn-img"
+              />
+              <div className="enter-btn-sub-text">get your</div>
+              <div className="enter-btn-text">Daily Outlook</div>
+            </div>
+          </Link>
         </div>
       </div>
     </LandingLayout>
