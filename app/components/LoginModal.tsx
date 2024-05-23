@@ -20,7 +20,7 @@ const LoginModal = () => {
     <Dialog.Content maxWidth="450px" className={styles.glassmorphism}>
       <Image
         src={LoginLogo}
-        alt="Atomos login"
+        alt="Atmos login"
         className="mx-auto"
         style={{ marginBottom: -36 }}
       />

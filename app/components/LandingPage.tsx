@@ -68,7 +68,7 @@ const LandingPage = () => {
           <LoginModal />
         </Dialog.Root>
 
-        <Image src={LoginImg} alt="Login to Atomos" className="ml-4" />
+        <Image src={LoginImg} alt="Login to Atmos" className="ml-4" />
       </div>
 
       <div>
@@ -91,7 +91,7 @@ const LandingPage = () => {
           );
         })}
       </div>
-      <Image src={logo} alt="Atomos logo" className="logo-img" />
+      <Image src={logo} alt="Atmos logo" className="logo-img" />
       <div className="landing-box">
         <h1 className="landing-title text-primary">
           Atmospheric {<br />} Arcana
@@ -100,7 +100,7 @@ const LandingPage = () => {
           A new path to tarot insight
         </p>
         <div>
-          <Link href="/do">
+          <Link href="/do/form">
             <div>
               <Image
                 src={ArrowRight}
