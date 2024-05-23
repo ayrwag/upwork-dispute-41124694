@@ -50,6 +50,7 @@ const LoginForm = (props: IProps) => {
         />
 
         <TextField.Root
+          type="password"
           placeholder="Password"
           className={styles.inputBox}
           value={password}
