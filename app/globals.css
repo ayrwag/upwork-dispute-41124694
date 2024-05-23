@@ -114,3 +114,10 @@
   font-style: normal;
   font-display: swap;
 }
+
+button {
+  cursor: pointer;
+}
+button:hover {
+  cursor: pointer;
+}

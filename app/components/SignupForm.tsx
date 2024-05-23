@@ -1,6 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog';
 
-const Signup = () => {
+const SignupForm = () => {
   return (
     <Dialog.Portal>
       <Dialog.Content></Dialog.Content>
@@ -8,4 +8,4 @@ const Signup = () => {
   );
 };
 
-export default Signup;
+export default SignupForm;

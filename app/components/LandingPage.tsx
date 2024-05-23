@@ -16,7 +16,7 @@ import LoginModal from './LoginModal';
 
 const LandingPage = () => {
   const user = useUserStore((state) => state.user);
-  const [isLoginModal, setIsLoginModal] = useState<boolean>(false);
+  console.log('user?', user);
   const links = [
     {
       title: 'New Tarot Reading',
@@ -44,29 +44,51 @@ const LandingPage = () => {
       href: '/myjourney',
     },
   ];
+  const logOutUser = () => {
+    // write function to log out user here
+  };
   return (
     <LandingLayout>
       <div
         className="flex fixed text-white items-center"
         style={{ right: 35, top: 24, zIndex: 200 }}
       >
-        <Button variant="ghost" size="3" style={{ color: 'white' }}>
-          Sign up
-        </Button>
-        <div className="mx-3 font-lg"> | </div>
-        <Dialog.Root>
-          <Dialog.Trigger>
+        {user ? (
+          <Button
+            variant="ghost"
+            size="3"
+            style={{ color: 'white', cursor: 'pointer' }}
+            className="cursor-pointer"
+            onClick={logOutUser}
+          >
+            Log out
+          </Button>
+        ) : (
+          <>
             <Button
-              style={{ color: 'white' }}
               variant="ghost"
               size="3"
-              className="text-white"
+              style={{ color: 'white', cursor: 'pointer' }}
+              className="cursor-pointer"
             >
-              Login
+              Sign up
             </Button>
-          </Dialog.Trigger>
-          <LoginModal />
-        </Dialog.Root>
+            <div className="mx-3 font-lg"> | </div>
+            <Dialog.Root>
+              <Dialog.Trigger>
+                <Button
+                  style={{ color: 'white', cursor: 'pointer' }}
+                  variant="ghost"
+                  size="3"
+                  className="text-white"
+                >
+                  Login
+                </Button>
+              </Dialog.Trigger>
+              <LoginModal />
+            </Dialog.Root>
+          </>
+        )}
 
         <Image src={LoginImg} alt="Login to Atomos" className="ml-4" />
       </div>

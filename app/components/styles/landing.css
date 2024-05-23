@@ -1,6 +1,7 @@
 .bg-img {
   background-image: url('../../../public/layouts/pink-cloudy-sky.png');
   background-repeat: no-repeat;
+  background-size: cover;
 }
 .outer {
   height: 100%;

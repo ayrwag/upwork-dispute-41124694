@@ -3,7 +3,7 @@ import { Dialog, Button, Flex, Text, TextField } from '@radix-ui/themes';
 import styles from './styles/login.module.css';
 import LoginLogo from '../../public/layouts/logo-login.svg';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, Dispatch, SetStateAction } from 'react';
 import Image from 'next/image';
 import axios from 'axios';
 import { useRouter } from 'next/navigation';
@@ -11,7 +11,12 @@ import { useUserStore } from '../store/userStore';
 import Link from 'next/link';
 import ArrowLogin from '../../public/icons/arrow-login.svg';
 
-const ForgotPw = () => {
+interface IProps {
+  setShowLoginForm: Dispatch<SetStateAction<boolean>>;
+}
+
+const ForgotPw = (props: IProps) => {
+  const { setShowLoginForm } = props;
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [confirmEmail, setConfirmEmail] = useState('');
@@ -61,23 +66,29 @@ const ForgotPw = () => {
       <form onClick={handleForgotPw}>
         <Flex direction="column" gap="3">
           <TextField.Root
-            defaultValue="Freja Johnsen"
-            placeholder="Login"
+            placeholder="Email"
             className={styles.inputBox}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
 
           <TextField.Root
-            defaultValue="freja@example.com"
-            placeholder="Password"
+            placeholder="Confirm email"
             className={styles.inputBox}
             value={confirmEmail}
             onChange={(e) => setConfirmEmail(e.target.value)}
+            type="email"
           />
         </Flex>
         {errorMessage && <div className="text-sm">{errorMessage}</div>}
-
+        <Link href="#">
+          <p
+            onClick={() => setShowLoginForm(true)}
+            className="landing-text-sm my-4"
+          >
+            Or Login here
+          </p>
+        </Link>
         <Flex gap="3" mt="4" justify="end">
           <Button className={`${styles.loginBtn} text-primary w-full`}>
             Email me with login

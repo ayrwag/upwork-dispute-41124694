@@ -1,5 +1,5 @@
 'use client';
-import { Button, Flex, TextField } from '@radix-ui/themes';
+import { Button, Flex, TextField, Text } from '@radix-ui/themes';
 import styles from './styles/login.module.css';
 
 import React, { useState, Dispatch, SetStateAction } from 'react';
@@ -58,15 +58,14 @@ const LoginForm = (props: IProps) => {
         />
       </Flex>
       {errorMessage && <div className="text-sm">{errorMessage}</div>}
-      {/* <Link href="/forgot-password"> */}
-      <p
-        onClick={() => setShowLoginForm(false)}
-        className="landing-text-sm my-4"
-      >
-        Forgot Username or Password?{' '}
-      </p>
-      {/* </Link> */}
-
+      <Link href="#">
+        <p
+          onClick={() => setShowLoginForm(false)}
+          className="landing-text-sm my-4"
+        >
+          Forgot Username or Password?{' '}
+        </p>
+      </Link>
       <Flex gap="3" mt="4" justify="end">
         <Button className={`${styles.loginBtn} text-primary w-full`}>
           Login

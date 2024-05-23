@@ -15,9 +15,17 @@ import ForgotPw from './ForgotPw';
 
 const LoginModal = () => {
   const [showLoginForm, setShowLoginForm] = useState<boolean>(true);
-
+  // const [showSignUp, setShowSignUp] = useState<boolean>(false);
+  const onCloseAutoFocus = () => {
+    console.log('onCloseAutoFocus called');
+    setShowLoginForm(true);
+  };
   return (
-    <Dialog.Content maxWidth="450px" className={styles.glassmorphism}>
+    <Dialog.Content
+      maxWidth="450px"
+      className={styles.glassmorphism}
+      onCloseAutoFocus={onCloseAutoFocus}
+    >
       <Image
         src={LoginLogo}
         alt="Atomos login"
@@ -25,21 +33,24 @@ const LoginModal = () => {
         style={{ marginBottom: -36 }}
       />
       <Dialog.Title>
-        <h1 className="login-title text-primary">
+        <div className="login-title text-primary">
           Atmospheric {<br />} Arcana
-        </h1>
+        </div>
       </Dialog.Title>
       {showLoginForm ? (
         <LoginForm setShowLoginForm={setShowLoginForm} />
       ) : (
-        <ForgotPw />
+        <ForgotPw setShowLoginForm={setShowLoginForm} />
       )}
-
       <div className="flex items-center justify-center mt-5">
         <p className="mr-5 text-primary text-sm">Don’t have an account?</p>
 
-        <Button variant="ghost" size="3" className="text-primary font-semibold">
-          {' '}
+        <Button
+          variant="ghost"
+          size="3"
+          className="text-primary font-semibold"
+          // onClick={() => setShowSignUp(true)}
+        >
           Sign Up
         </Button>
       </div>
