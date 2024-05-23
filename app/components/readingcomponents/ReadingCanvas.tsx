@@ -92,12 +92,21 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
     setIsAnimating(false);
   }, []);
 
+  const getDisplayKeywords = (keywords: string | undefined) => {
+    const keywordList = keywords ? keywords.split(", ") : [];
+    const halfKeywords = keywordList.slice(0, Math.floor(keywordList.length / 2)).join(", ");
+    const result = halfKeywords ? halfKeywords : '';
+    return (result);
+  };
+
   const getInterpretationOutput = (): string => {
     const currentInterpretation = reading.readingstages[reading.readingstages.length - 1].interpretation;
     console.log('Current interpretation:', currentInterpretation);
     if (currentInterpretation.interpretationid) {
       if (currentInterpretation.status === 'Complete') {
-        return currentInterpretation.interpretation || '';
+        const displayKeywords = getDisplayKeywords(currentInterpretation.keywords);
+        const keywordOutput = displayKeywords ? '\nKeywords: ' + displayKeywords : '';
+        return (currentInterpretation.interpretation + keywordOutput) || '';
       } else {
         return 'skeleton';
       }

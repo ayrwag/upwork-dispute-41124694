@@ -13,6 +13,13 @@ interface PageProps {
     id: string;
 }
 
+const getDisplayKeywords = (keywords: string | undefined) => {
+  const keywordList = keywords ? keywords.split(", ") : [];
+  const halfKeywords = keywordList.slice(0, Math.floor(keywordList.length / 2)).join(", ");
+  const result = halfKeywords ? halfKeywords : '';
+  return (result);
+};
+
 const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) => {
     const [reading, setReading] = useState<Reading | null>(null);
     const [layout, setLayout] = useState<Layout | null>(null);
@@ -89,6 +96,9 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
                 <div key={stage.readingstageid} className="mt-4 p-4 bg-blue-100 rounded">
                   <h2 className="text-xl font-semibold">Interpretation for Stage {stage.position}</h2>
                   <p>{stage.interpretation.interpretation}</p>
+                  {stage.interpretation.keywords && (
+                    <p className="mt-2"><strong>Keywords:</strong> {getDisplayKeywords(stage.interpretation.keywords)}</p>
+                  )}
                 </div>
               ))}
           </main>
