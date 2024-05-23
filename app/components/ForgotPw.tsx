@@ -51,11 +51,11 @@ const ForgotPw = (props: IProps) => {
         style={{ marginBottom: -36 }}
       />
       <Dialog.Title>
-        <h1 className="login-title text-primary">
+        <div className="login-title text-primary">
           Atmospheric {<br />} Arcana
-        </h1>
-        <h2 className="login-title-md">Forgot Login or Password? </h2>
-        <h2 className="login-title-sm ">Let us help you! </h2>
+        </div>
+        <div className="login-title-md">Forgot Login or Password? </div>
+        <div className="login-title-sm ">Let us help you! </div>
       </Dialog.Title>
       <Dialog.Description>
         <p className="landing-text-sm my-4">
