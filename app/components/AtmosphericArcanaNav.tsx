@@ -30,7 +30,7 @@ const AtmosphericArcanaNav = () => {
           )}
         </nav>
         <nav className={styles.dailyoutlook}>
-          <Link href="/do" className={styles.dailyoutlooklink}>Daily<br />Outlook</Link>
+          <Link href="/do/form" className={styles.dailyoutlooklink}>Daily<br />Outlook</Link>
         </nav>
       </div>
     </div>

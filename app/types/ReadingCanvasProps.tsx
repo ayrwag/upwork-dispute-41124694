@@ -7,4 +7,5 @@ export type ReadingCanvasProps = {
     onRequestInterpretation: () => void;
     onNavigate: (stageId: number) => void;
     onCloseReading: () => void;
+    error?: string | undefined;
 };

@@ -1,6 +1,7 @@
 // app/reading/[id]/page.tsx
 'use client';
 import React, {useState, useEffect } from 'react';
+import withAuth from '../../hooks/withAuth';
 import { useRouter } from 'next/navigation';
 import axios, { AxiosRequestConfig } from 'axios';
 import { useAuthConfig } from '../../hooks/useAuthConfig';
@@ -93,11 +94,11 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
           </main>
         )}
       </div>
-      <button type='submit' className='fixed bottom-4 right-4 btn btn-secondary' onClick={() => router.push('/reading')}>
+      <button type='submit' className='fixed bottom-4 right-4 btn btn-secondary' onClick={() => router.back()}>
         Close
       </button>
       </>
     );
 };
 
-export default ReadingDisplayPage;
+export default withAuth(ReadingDisplayPage);

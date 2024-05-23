@@ -1,6 +1,7 @@
 // app/newreading/page.tsx
 'use client';
 import React, { useState, useEffect } from 'react';
+import withAuth from '../hooks/withAuth';
 import NewReadingForm from '../components/readingcomponents/NewReadingForm';
 import ReadingCanvas from '../components/readingcomponents/ReadingCanvas';
 import { Reading, Layout } from '../types';
@@ -19,6 +20,7 @@ const NewReading: React.FC = () => {
   const [currentPhase, setCurrentPhase] = useState(Phase.COLLECT_DATA);
   const [reading, setReading] = useState<Reading | null>(null);
   const [layout, setLayout] = useState<Layout | null>(null);
+  const [error, setError] = useState<string | undefined>(undefined);
   const token = useAuthConfig();
   const router = useRouter();
 
@@ -48,7 +50,8 @@ const NewReading: React.FC = () => {
             retryCount++;
             if (retryCount >= maxRetries) {
               clearInterval(intervalId);
-              console.error('Max retries exceeded for interpretation:', interpretationId);
+              setError('I was unable to retrieve the interpretation. Please give me a minute and try again.');
+              console.warn('Max retries exceeded for interpretation:', interpretationId);
             }
           }
         } catch (error) {
@@ -143,6 +146,7 @@ const NewReading: React.FC = () => {
               onRequestInterpretation={handleRequestInterpretation}
               onNavigate={handleNavigation}
               onCloseReading={() => location.reload()}
+              error={error}
             />
           )}
         </main>
@@ -151,4 +155,4 @@ const NewReading: React.FC = () => {
   );
 };
 
-export default NewReading;
+export default withAuth(NewReading);

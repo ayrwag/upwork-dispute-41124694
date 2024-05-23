@@ -9,4 +9,4 @@ export * from './layout';
 export * from './coinpackage';
 export * from './collectiveCard';
 export * from './readinghistory';
- 
+export * from './coinTransactionSummary';

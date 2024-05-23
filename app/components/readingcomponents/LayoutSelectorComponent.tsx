@@ -16,6 +16,7 @@ const LayoutSelectorComponent: React.FC<LayoutSelectorProps> = ({ onLayoutSelect
   const token = useAuthConfig();
 
   useEffect(() => {
+    if (!token || token === 'invalid token') return;
     const fetchLayouts = async () => {
       try {
         const headers = createAuthHeaders(token);

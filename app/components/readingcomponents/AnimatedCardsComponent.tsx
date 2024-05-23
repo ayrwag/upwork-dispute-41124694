@@ -1,3 +1,4 @@
+// AnimatedCardsComponent.jsx
 import React from 'react';
 import { Animate } from "react-simple-animate";
 import CardComponent from './CardComponent';
@@ -7,14 +8,16 @@ interface AnimatedCardsProps {
   cards: CardDetailExtension[];
   cardWidth: number;
   cardHeight: number;
+  onComplete?: () => void;
 }
 
-const AnimatedCardsComponent: React.FC<AnimatedCardsProps> = ({ cards, cardWidth, cardHeight }) => {
+const AnimatedCardsComponent: React.FC<AnimatedCardsProps> = ({ cards, cardWidth, cardHeight, onComplete }) => {
   return (
     <>
       {cards.map((cardDetail, index) => (
         <Animate
           play={true}
+          onComplete={onComplete}
           start={cardDetail.stylestart}
           end={cardDetail.styleend}
           duration={cardDetail.animationDuration / 1000}

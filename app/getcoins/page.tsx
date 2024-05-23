@@ -1,5 +1,6 @@
 'use client';
 import React, { useState, useEffect } from 'react';
+import withAuth from '../hooks/withAuth';
 import PaymentForm from '../components/purchasecomponents/PaymentForm';
 import ProductList from '../components/purchasecomponents/ProductList';
 import SuccessMessage from '../components/purchasecomponents/SuccessMessage';
@@ -8,6 +9,9 @@ import axios, { AxiosRequestConfig } from 'axios';
 import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../lib/utils';
 import { useRouter } from 'next/navigation';
+import { Header } from "../components/Header";
+import { useTheme } from "next-themes";
+import DarkModeImage from "../components/DarkModeImage";
 
 const GetCoinsPage: React.FC = () => {
     const [selectedProduct, setSelectedProduct] = useState<CoinPackage | null>(null);
@@ -16,6 +20,7 @@ const GetCoinsPage: React.FC = () => {
     const [paymentSuccess, setPaymentSuccess] = useState<{ transactionId: string; amount: string } | null>(null);
     const token = useAuthConfig();
     const router = useRouter();
+    const { theme } = useTheme();
 
     useEffect(() => {
         const fetchCoinPackages = async (headers: AxiosRequestConfig) => {
@@ -47,11 +52,19 @@ const GetCoinsPage: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen flex flex-col bg-fixed" style={{
-            backgroundImage: `url('/historybackground.png')`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center'
-        }}>
+        <>
+        <Header />
+        <div className="min-h-screen flex flex-col relative">
+            <DarkModeImage
+                src="/historybackground.png"
+                alt="Background"
+                theme={theme}
+                layout="fill"
+                style={{
+                    zIndex: -11,
+                    objectFit: 'cover'
+                }}
+            />
             <div className="header bg-neutral text-white text-center p-6">
                 <h1 className="text-3xl font-bold">Purchase Cloud Coins</h1>
             </div>
@@ -72,7 +85,8 @@ const GetCoinsPage: React.FC = () => {
                 Close
             </button>
         </div>
+        </>
     );
 };
 
-export default GetCoinsPage;
+export default withAuth(GetCoinsPage);

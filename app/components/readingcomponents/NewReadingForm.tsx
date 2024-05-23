@@ -7,6 +7,7 @@ import { useUserStore } from '../../store/userStore';
 import { useAuthConfig } from '../../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../../lib/utils';
 import { useRouter } from 'next/navigation';
+import InsufficientCoinsAlert from '../purchasecomponents/InsufficientCoinsAlert';
 
 interface FormComponentProps {
     onFormSubmit: (data: Reading) => void;
@@ -20,12 +21,15 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
         coins: 0,
         layoutId: 0
     });
-    const [newReading, setNewReading] = useState<any>(null);
+    const [newReading, setNewReading] = useState<Reading | null>(null);
+    const [showInsufficientCoinsAlert, setShowInsufficientCoinsAlert] = useState(false); // State for the alert visibility
+    const [error, setError] = useState('');
     const token = useAuthConfig();
     const router = useRouter();
 
     const handleLayoutSelect = (layoutId: number) => {
         setFormState({ ...formState, layoutId });
+        setError('');
     };
 
     const handleCancel = () => {
@@ -34,6 +38,10 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (formState.layoutId === 0) {
+            setError('Please select a spread type.');
+            return;
+        }
         try {
             const headers = createAuthHeaders(token);
             const response = await axios.post(
@@ -48,14 +56,22 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
                 headers
             );
             const newReading: Reading = {
-                ...response.data.reading,
+                ...response.data.reading
             };
             console.log(newReading);
             setNewReading(newReading);
-            props.onFormSubmit(newReading); // Pass the data back to the parent component
-        } catch (error) {
+            props.onFormSubmit(newReading);
+        } catch (error: unknown) {
             console.error('Error creating reading:', error);
-            alert('Error creating reading' + error);
+            if (axios.isAxiosError(error)) {
+                if (error.response?.status === 409) {
+                    setShowInsufficientCoinsAlert(true);
+                } else {
+                    setError('There was an error creating the reading:' + error.message);
+                }
+            } else {
+                setError('An unexpected error occurred while creating the reading:');
+            }
         }
     };
 
@@ -64,7 +80,7 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
             <div className="mx-auto my-8 p-4 shadow-lg rounded-lg bg-white max-w-7x1">
                 {!newReading && (
                     <div>
-                        <h2 className="text-center text-3xl font-semibold mb-4">Choose Your Reading Layout</h2>
+                        <h2 className="text-center text-3xl font-semibold mb-4">Choose the Spread for your New Reading</h2>
                         <p className="text-center text-lg mb-6">
                             Select a layout and let the natural flow of insights shape your reading like the landscape is shaped by the elements.<br /> 
                             Each layout brings a different perspective, like viewing the world through the lens of the changing seasons. Consider<br />
@@ -73,16 +89,22 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
                         </p>
                         <form onSubmit={handleSubmit} className="flex flex-col items-center">
                             <LayoutSelectorComponent onLayoutSelect={handleLayoutSelect} />
+                            {error && <div className="text-red-500 mt-2">{error}</div>}
                             <button type="submit" className="mt-4 btn btn-primary transition-colors duration-150 ease-in-out">Start Reading</button>
                         </form>
+                        <InsufficientCoinsAlert
+                            isOpen={showInsufficientCoinsAlert}
+                            closeAlert={() => setShowInsufficientCoinsAlert(false)}
+                            onPurchaseCoins={() => router.push('/getcoins')}
+                        />
                     </div>
                 )}
             </div>
             <div className="flex justify-end">
                 <button type='submit' className='btn btn-secondary' onClick={() => router.push('/reading')}>
                     View Reading History
-                </button>&nbsp;
-                <button type='submit' className='btn btn-secondary' onClick={ handleCancel } >
+                </button>
+                <button type='submit' className='btn btn-secondary ml-2' onClick={ handleCancel }>
                     Return to Home
                 </button>
             </div>
