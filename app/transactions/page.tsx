@@ -95,7 +95,7 @@ const TransactionHistoryPage: React.FC = () => {
           </table>
         )}
       </main>
-      <button type='button' className='fixed bottom-4 right-4 btn btn-primary' onClick={() => router.push('/newreading')}>
+      <button type='button' className='fixed bottom-4 right-4 btn btn-primary' onClick={() => router.back()}>
         Close
       </button>
       {isModalOpen && selectedTransaction && (
