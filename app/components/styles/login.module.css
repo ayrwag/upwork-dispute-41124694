@@ -1,0 +1,22 @@
+.glassmorphism {
+  background: rgba(171, 204, 252, 0.35);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.inputBox {
+  border-radius: 30px;
+  height: 52px;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+.loginBtn {
+  background-color: white;
+  border-radius: 30px;
+  height: 52px;
+  width: 100%;
+  color: #043c71;
+  font-family: MakBold;
+  letter-spacing: 1px;
+}
