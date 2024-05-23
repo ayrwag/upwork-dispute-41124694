@@ -16,7 +16,6 @@ import LoginModal from './LoginModal';
 
 const LandingPage = () => {
   const user = useUserStore((state) => state.user);
-  console.log('user?', user);
   const links = [
     {
       title: 'New Tarot Reading',

@@ -1,23 +1,20 @@
 'use client';
-import { Dialog, Button, Flex, Text, TextField } from '@radix-ui/themes';
+import { Dialog, Button } from '@radix-ui/themes';
 import styles from './styles/login.module.css';
 import LoginLogo from '../../public/layouts/logo-login.svg';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import axios from 'axios';
 import { useRouter } from 'next/navigation';
 import { useUserStore } from '../store/userStore';
-import Link from 'next/link';
-import ArrowLogin from '../../public/icons/arrow-login.svg';
 import LoginForm from './LoginForm';
 import ForgotPw from './ForgotPw';
 
 const LoginModal = () => {
   const [showLoginForm, setShowLoginForm] = useState<boolean>(true);
-  // const [showSignUp, setShowSignUp] = useState<boolean>(false);
+
   const onCloseAutoFocus = () => {
-    console.log('onCloseAutoFocus called');
     setShowLoginForm(true);
   };
   return (
