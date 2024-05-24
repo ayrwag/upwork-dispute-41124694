@@ -131,15 +131,6 @@ const Charts: React.FC = () => {
   return (
     <>
       <div className='space-y-6'>
-        <LineChart data={{ dates: runningTotal.map(t => t.date), values: runningTotal.map(t => t.total) }} title="Cloud Coin Balance Over Time" />
-      </div>
-      <div className='space-y-6'>
-        <BarChart data={dailiesValues} title="Cloud Coins Spent Over Time" categories={dailiesCategories} />
-      </div>
-      <div className='space-y-6'>
-        <BarChart data={coinsSpentByDay} title="Cloud Coins Spent by Day of Week" categories={['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']} />
-      </div>
-      <div className='space-y-6'>
         <BarChart data={readingsByDay} title="Number of Readings by Day of Week" categories={['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']} />
       </div>
       <div className='space-y-6'>
@@ -147,6 +138,15 @@ const Charts: React.FC = () => {
       </div>
       <div className='space-y-6'>
         <CalendarChart data={calendarDailies} title="Reading Count by Day" />
+      </div>
+      <div className='space-y-6'>
+        <LineChart data={{ dates: runningTotal.map(t => t.date), values: runningTotal.map(t => t.total) }} title="Cloud Coin Balance Over Time" />
+      </div>
+      <div className='space-y-6'>
+        <BarChart data={dailiesValues} title="Cloud Coins Spent Over Time" categories={dailiesCategories} />
+      </div>
+      <div className='space-y-6'>
+        <BarChart data={coinsSpentByDay} title="Cloud Coins Spent by Day of Week" categories={['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']} />
       </div>
     </>
   );

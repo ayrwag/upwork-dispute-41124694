@@ -31,7 +31,7 @@ const LoginModal = () => {
       />
       <Dialog.Title>
         <div className="login-title text-primary">
-          Atmospheric {<br />} Arcana
+          Atmospheric {<br />} Arcana™
         </div>
       </Dialog.Title>
       {showLoginForm ? (

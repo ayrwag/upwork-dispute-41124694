@@ -52,7 +52,7 @@ const ForgotPw = (props: IProps) => {
       />
       <Dialog.Title>
         <div className="login-title text-primary">
-          Atmospheric {<br />} Arcana
+          Atmospheric {<br />} Arcana™
         </div>
         <div className="login-title-md">Forgot Login or Password? </div>
         <div className="login-title-sm ">Let us help you! </div>
