@@ -121,7 +121,7 @@ const LandingPage = () => {
         <Image src={AtmosLogo} alt="Atmos logo" className="logo-center" />
         <div className="flex">
           <div className="landing-title text-primary">
-            Atmospheric {<br />} Arcana™
+            Atmospheric {<br />} Arcana
             <span className="tm">TM</span>
           </div>
         </div>

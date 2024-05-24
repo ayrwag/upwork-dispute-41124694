@@ -24,7 +24,6 @@ const TopStatusBar = () => {
                 <ChevronDownIcon className="h-9 w-9 translate-y-9" />
                 <UserCircleIcon className="h-9 w-9 text-green-500 translate-y-9" />
                 <span className={styles.membershipinfo + 'ml-auto translate-y-11'}>Hello, John!</span>
-                <span className={styles.membershipinfo + 'ml-auto translate-y-11'}>Member since Jan 2022</span>
             </div>
         </div>
     );
