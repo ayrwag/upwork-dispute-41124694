@@ -184,27 +184,27 @@
 .cloud1 {
   -webkit-animation: animateCloud 70s linear infinite;
   animation: animateCloud 70s linear infinite;
-  left: 0%;
+  /* left: 0%; */
 }
 .cloud2 {
   -webkit-animation: animateCloud 80s linear infinite;
   animation: animateCloud 80s linear infinite;
-  left: 50%;
+  /* left: 50%; */
 }
 .cloud3 {
   -webkit-animation: animateCloud 100s linear infinite;
   animation: animateCloud 100s linear infinite;
-  left: 100%;
+  /* left: 100%; */
 }
 .cloud4 {
   -webkit-animation: animateCloud 40s linear infinite;
   animation: animateCloud 40s linear infinite;
-  left: 20%;
+  /* left: 20%; */
 }
 .cloud5 {
   -webkit-animation: animateCloud 120s linear infinite;
   animation: animateCloud 120s linear infinite;
-  left: 30%;
+  /* left: 30%; */
 }
 .clouds img {
   z-index: 0;
