@@ -15,8 +15,8 @@ const AnalyticsPage: React.FC = () => {
         <h1 className="text-3xl font-bold">Your Analytics</h1>
       </div>
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <ReadingChartsComponent />
         <CardChartsComponent />
+        <ReadingChartsComponent />
       </main>
       <button type='button' className='fixed bottom-4 right-4 btn btn-primary' onClick={() => router.push('/myjourney')}>
         Close

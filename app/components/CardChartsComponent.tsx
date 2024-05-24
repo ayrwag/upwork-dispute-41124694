@@ -4,6 +4,7 @@ import axios from 'axios';
 import { useUserStore } from '../store/userStore';
 import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../lib/utils';
+import { title } from 'process';
 
 interface CardStat {
   deckId: string;
@@ -82,6 +83,10 @@ const Charts: React.FC = () => {
   };
 
   const options = {
+    title: {
+      text: 'Cards You Have Drawn',
+      left: 'left'
+    },
     tooltip: {
       position: 'top'
     },
