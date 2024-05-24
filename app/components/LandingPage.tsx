@@ -1,9 +1,9 @@
 'use client';
 import './styles/landing.css';
-import logo from '../../public/layouts/logo-shines.svg';
+import Shines from '../../public/layouts/logo-shines.svg';
 import Image from 'next/image';
 import React, { CSSProperties, useState } from 'react';
-import cardImg from '../../public/layouts/card-icon.png';
+import cardImg from '../../public/icons/card-icon.svg';
 import Link from 'next/link';
 import { Button, Dialog } from '@radix-ui/themes';
 import EnterBtn from '../../public/layouts/enter-btn.svg';
@@ -13,6 +13,7 @@ import LogoutLink from './LogoutLink';
 import LandingLayout from './LandingLayout';
 import LoginImg from '../../public/icons/login-btn.svg';
 import LoginModal from './LoginModal';
+import AtmosLogo from '@/public/icons/logo-landing.png';
 
 const LandingPage = () => {
   const user = useUserStore((state) => state.user);
@@ -99,10 +100,14 @@ const LandingPage = () => {
               key={link.title}
               href={link.href}
               style={link.styles}
-              className="absolute z-100"
+              className="absolute z-100 w-12-percent text-primary"
             >
               <div className="">
-                <Image src={cardImg} alt={link.title} />
+                <Image
+                  src={cardImg}
+                  alt={link.title}
+                  style={{ width: '100%' }}
+                />
 
                 <span className="absolute card-text text-center">
                   {link.title}
@@ -112,32 +117,34 @@ const LandingPage = () => {
           );
         })}
       </div>
-      <Image src={logo} alt="Atmos logo" className="logo-img" />
+      <Image src={Shines} alt="shines" className="logo-img" />
       <div className="landing-box">
-        <h1 className="landing-title text-primary">
-          Atmospheric {<br />} Arcana
-        </h1>
+        <Image src={AtmosLogo} alt="Atmos logo" className="logo-center" />
+        <div className="flex">
+          <div className="landing-title text-primary">
+            Atmospheric {<br />} Arcana
+            <span className="tm">TM</span>
+          </div>
+        </div>
+
         <p className="landing-subtitle text-primary">
           A new path to tarot insight
         </p>
-        <div>
-          <Link href="/do/form">
-            <div>
+        <Link href="/do/form" style={{ zIndex: 200 }}>
+          <div className="shadow-md enter-btn-img">
+            <div className="flex items-center enter-btn-content">
+              <div className="flex flex-col items-center gap-2">
+                <div className="enter-btn-sub-text">get your</div>
+                <div className="enter-btn-text">Daily Outlook</div>
+              </div>
               <Image
                 src={ArrowRight}
                 alt="Arrow Right"
                 className="arrow-icon"
               />
-              <Image
-                src={EnterBtn}
-                alt="button background image"
-                className="shadow-md enter-btn-img"
-              />
-              <div className="enter-btn-sub-text">get your</div>
-              <div className="enter-btn-text">Daily Outlook</div>
             </div>
-          </Link>
-        </div>
+          </div>
+        </Link>
       </div>
     </LandingLayout>
   );

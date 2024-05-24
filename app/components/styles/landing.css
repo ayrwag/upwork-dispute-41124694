@@ -55,7 +55,7 @@
 .landing-title {
   font-family: MakBold;
 
-  font-size: 60px;
+  font-size: 4vw;
   color: #043c71;
   text-align: center;
 }
@@ -82,9 +82,10 @@
 }
 .landing-subtitle {
   font-family: Noto_Serif_Balinese;
-  font-size: 23px;
+  font-size: 1.5vw;
   text-align: center;
   margin-top: 24px;
+  color: #043c71;
 }
 .landing-text-sm {
   font-family: Noto_Serif_Balinese;
@@ -97,7 +98,7 @@
   width: 100vw;
   height: 100vh;
   flex-direction: column;
-  padding-top: 300px;
+  justify-content: center;
 }
 .nav-card-img {
   position: absolute;
@@ -107,7 +108,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 22px;
+  font-size: 1.5vw;
 }
 
 .big-enter-btn {
@@ -118,9 +119,9 @@
 }
 
 .arrow-icon {
-  position: relative;
+  /* position: relative;
   top: 75px;
-  left: 264px;
+  left: 264px; */
 }
 .enter-btn-text {
   font-family: Noto_Serif_Balinese;
@@ -128,30 +129,48 @@
   color: white;
   letter-spacing: 4%;
   letter-spacing: 1px;
-  top: -83px;
+  /* top: -83px;
   position: relative;
-  left: 46px;
+  left: 46px; */
 }
 .enter-btn-sub-text {
   font-family: Noto_Serif_Balinese;
-  font-size: 18px;
+  font-size: 1.1vw;
   color: white;
   letter-spacing: 4%;
   letter-spacing: 1px;
-  top: -90px;
+  /* top: -90px;
   position: relative;
-  left: 100px;
+  left: 100px; */
 }
 .logo-img {
   object-fit: contain;
   position: absolute;
   left: 54%;
   transform: translate(-50%, 0%);
-  width: 1220px;
-  height: 826px;
+  width: 95%;
+  height: auto;
 }
 .enter-btn-img {
-  border-radius: 60px;
+  /* border-radius: 60px;
+  width: 19vw;
+  background-image: url('../../../public/layouts/enter-btn.svg'); */
+  border-radius: 9.5vw;
+  width: 19vw;
+  background-image: url('../../../public/layouts/enter-btn.svg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 6.3vw;
+  margin-top: 1vw;
+}
+.enter-btn-img:hover {
+  cursor: pointer;
+}
+.enter-btn-content {
+  justify-content: space-around;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  height: 100%;
 }
 .radix-themes {
   --color-overlay: rgba(255, 255, 255, 0.2);
@@ -159,4 +178,17 @@
 
 .z-100 {
   z-index: 100;
+}
+.w-12-percent {
+  width: 12%;
+}
+.tm {
+  font-size: small;
+  position: absolute;
+  top: auto;
+  padding-top: 24px;
+}
+.logo-center {
+  width: 19vw;
+  margin-bottom: -46px;
 }

@@ -13,7 +13,7 @@ export default function Home() {
   };
 
   return (
-    <div style={{ position: 'relative', height: '100vh' }}>
+    <div style={{ position: 'relative', height: '100vh', overflow: 'hidden' }}>
       {!showLandingPage && <AtmosphericArcanaNav />}
       {showLandingPage && <LandingPage />}
       <button
