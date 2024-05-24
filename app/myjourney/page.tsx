@@ -29,17 +29,8 @@ const MyJourneyPage: React.FC = () => {
             </div>
             <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col items-center justify-center">
                 <div className="bg-white bg-opacity-65 p-8 rounded-lg shadow-md text-center max-w-md w-full">
-                    <a href="/transactions" className="block my-6 text-lg font-bold text-gray-800 hover:text-blue-600">
-                        <div className="flex items-center justify-center">
-                            <CoinImages coinCount={1} minCoinCount={1} maxCoinCount={2} />
-                            <span className="ml-2">My Cloud Coin Transactions</span>
-                        </div>
-                        <p className="text-sm text-gray-600 mt-2">
-                            View your Cloud Coin transaction history and keep track of your purchases and spending.
-                        </p>
-                    </a>
                     <a href="/reading" className="block my-8 text-lg font-bold text-gray-800 hover:text-blue-600">
-                        <div className="flex items-center justify-center">
+                        <div className="flex items-center justify-left">
                             <Image src="/icons/reading.png" alt="Reading Icon" width={63} height={68} className="mr-2" />
                             <span>My Readings</span>
                         </div>
@@ -47,8 +38,17 @@ const MyJourneyPage: React.FC = () => {
                             Access your Tarot Reading history to review past readings and insights.
                         </p>
                     </a>
+                    <a href="/analytics" className="block my-6 text-lg font-bold text-gray-800 hover:text-blue-600">
+                        <div className="flex items-center justify-left">
+                            <Image src="/icons/analytics.png" alt="Analytics Icon" width={63} height={68} className="mr-2" />
+                            <span className="ml-2">My Analytics</span>
+                        </div>
+                        <p className="text-sm text-gray-600 mt-2">
+                            See charts and graphs about your journey with Atmospheric Arcana.
+                        </p>
+                    </a>
                     <a href="/getcoins" className="block my-6 text-lg font-bold text-gray-800 hover:text-blue-600">
-                        <div className="flex items-center justify-center">
+                        <div className="flex items-center justify-left">
                             <CoinImages coinCount={1} minCoinCount={1} maxCoinCount={2} />
                             <span className="ml-2">Get Coins</span>
                         </div>
@@ -56,13 +56,13 @@ const MyJourneyPage: React.FC = () => {
                             Purchase additional Cloud Coins to use for readings and other features.
                         </p>
                     </a>
-                    <a href="/analytics" className="block my-6 text-lg font-bold text-gray-800 hover:text-blue-600">
-                        <div className="flex items-center justify-center">
-                            <Image src="/icons/analytics.png" alt="Analytics Icon" width={63} height={68} className="mr-2" />
-                            <span className="ml-2">My Analytics</span>
+                    <a href="/transactions" className="block my-6 text-lg font-bold text-gray-800 hover:text-blue-600">
+                        <div className="flex items-center justify-left">
+                            <CoinImages coinCount={1} minCoinCount={1} maxCoinCount={2} />
+                            <span className="ml-2">My Cloud Coin Transactions</span>
                         </div>
                         <p className="text-sm text-gray-600 mt-2">
-                            See charts and graphs about your journey with Atmospheric Arcana.
+                            View your Cloud Coin transaction history and keep track of your purchases and spending.
                         </p>
                     </a>
                 </div>
