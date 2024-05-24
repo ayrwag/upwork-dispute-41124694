@@ -19,9 +19,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Atmospheric Arcana',
+  title: 'Atmospheric Arcana™',
   description:
-    'Brave explorers find their way through any weather with Atmospheric Arcana!',
+    'Brave explorers find their way through any weather with Atmospheric Arcana™!',
 };
 
 export default function RootLayout({

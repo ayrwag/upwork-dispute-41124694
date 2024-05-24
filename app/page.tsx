@@ -5,7 +5,7 @@ import LandingPage from './components/LandingPage';
 
 export default function Home() {
   // State to toggle between components
-  const [showLandingPage, setShowLandingPage] = useState(false);
+  const [showLandingPage, setShowLandingPage] = useState(true);
 
   // Function to toggle the state
   const toggleView = () => {

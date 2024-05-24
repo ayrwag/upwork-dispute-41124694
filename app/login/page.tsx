@@ -47,7 +47,7 @@ const LoginPage = () => {
             <div className="mb-5 text-center">
               <Image
                 src={Logo}
-                alt="Atmospheric Arcana Logo"
+                alt="Atmospheric Arcana™ Logo"
                 width={450}
                 height={450}
                 className="mx-auto"

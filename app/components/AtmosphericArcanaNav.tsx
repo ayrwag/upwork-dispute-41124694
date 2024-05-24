@@ -15,7 +15,7 @@ const AtmosphericArcanaNav = () => {
     <div className={styles.container}>
       <div className={styles.overlay}>
         <div className={styles.logoContainer}>
-          <Image src={logo.src} alt="Atmospheric Arcana Logo" width={440} height={422} priority/>
+          <Image src={logo.src} alt="Atmospheric Arcana™ Logo" width={440} height={422} priority/>
         </div>
         <nav className={styles.navigation}>
           <Link href="/newreading" className={styles.newreadinglink}>New Reading</Link>
