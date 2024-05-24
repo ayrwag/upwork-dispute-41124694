@@ -14,8 +14,8 @@ export default function Home() {
 
   return (
     <div style={{ position: 'relative', height: '100vh' }}>
-      {!showLandingPage && <AtmosphericArcanaNav />}
-      {showLandingPage && <LandingPage />}
+      {showLandingPage && <AtmosphericArcanaNav />}
+      {!showLandingPage && <LandingPage />}
       <button
         style={{
           position: 'absolute',

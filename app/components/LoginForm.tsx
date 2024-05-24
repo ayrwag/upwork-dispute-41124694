@@ -33,7 +33,7 @@ const LoginForm = (props: IProps) => {
       );
 
       login(response.data);
-      router.push('/dashboard');
+      router.push('/');
     } catch (error) {
       console.error('Login failed:', error);
       setErrorMessage('Login failed. Please try again.');

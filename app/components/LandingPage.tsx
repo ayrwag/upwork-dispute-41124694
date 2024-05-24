@@ -16,6 +16,7 @@ import LoginModal from './LoginModal';
 
 const LandingPage = () => {
   const user = useUserStore((state) => state.user);
+  const logout = useUserStore((state) => state.logout);
   const links = [
     {
       title: 'New Tarot Reading',
@@ -43,9 +44,7 @@ const LandingPage = () => {
       href: '/myjourney',
     },
   ];
-  const logOutUser = () => {
-    // write function to log out user here
-  };
+
   return (
     <LandingLayout>
       <div
@@ -58,7 +57,7 @@ const LandingPage = () => {
             size="3"
             style={{ color: 'white', cursor: 'pointer' }}
             className="cursor-pointer"
-            onClick={logOutUser}
+            onClick={() => logout()}
           >
             Log out
           </Button>
