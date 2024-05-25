@@ -9,6 +9,7 @@ import axios from 'axios';
 import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../lib/utils';
 import { useRouter } from 'next/navigation';
+import AALayout from '../components/AALayout';
 
 // Define the states as an enum or object for clarity
 enum Phase {
@@ -130,9 +131,9 @@ const NewReading: React.FC = () => {
   };
 
   return (
-    <>
-      <div className="min-h-screen bg-gray-50 flex flex-col bg-fixed" style={{ backgroundImage: `url('/readingbackground.png')`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
-        <div className="header bg-neutral text-white text-center p-6">
+    <AALayout>
+      <div className="min-h-screen flex flex-col">
+        <div className="header text-center p-6 z-20">
           <h1 className="text-3xl font-bold">New Reading</h1>
         </div>
         <main className="flex-grow px-4 sm:px-6 lg:px-8 py-12">
@@ -151,7 +152,7 @@ const NewReading: React.FC = () => {
           )}
         </main>
       </div>
-    </>
+    </AALayout>
   );
 };
 

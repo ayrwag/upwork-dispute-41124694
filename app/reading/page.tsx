@@ -11,6 +11,7 @@ import { format, isWithinInterval, subDays } from 'date-fns'; // For date manipu
 import { useTheme } from "next-themes";
 import { PlayIcon } from '@heroicons/react/24/solid';
 import DarkModeImage from "../components/DarkModeImage";
+import AALayout from '../components/AALayout';
 
 const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -52,12 +53,9 @@ const handleRowClick = (readingId: string) => {
 };
 
 return (
-    <div className="min-h-screen flex flex-col bg-fixed" style={{
-      backgroundImage: `url('/historybackground.png')`,
-      backgroundSize: 'cover',
-      backgroundPosition: 'center'
-    }}>
-      <div className="header bg-neutral text-white text-center p-6">
+  <AALayout>
+  <div className="min-h-screen flex flex-col bg-fixed">
+      <div className="header text-center p-1 z-20">
         <h1 className="text-3xl font-bold">Reading History</h1>
       </div>
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -98,6 +96,7 @@ return (
         Close
       </button>
     </div>
+    </AALayout>
   );
 };
 

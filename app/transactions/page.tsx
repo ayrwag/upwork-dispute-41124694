@@ -11,6 +11,7 @@ import { PlayIcon } from '@heroicons/react/24/solid';
 import Image from 'next/image';
 import { useUserStore } from '../store/userStore';
 import TransactionModal from '../components/TransactionModal';
+import AALayout from '../components/AALayout';
 
 const formatDate = (dateString: string) => {
   const date = new Date(dateString);
@@ -48,19 +49,9 @@ const TransactionHistoryPage: React.FC = () => {
   }, []);
 
   return (
+    <AALayout>
     <div className="relative min-h-screen flex flex-col">
-      {domLoaded && (
-        <div className="absolute inset-0 z-[-1]">
-          <Image
-            src="/historybackground.png"
-            alt="Background"
-            fill
-            style={{ objectFit: 'cover' }}
-            priority
-          />
-        </div>
-      )}
-      <div className="header bg-neutral text-white text-center p-6">
+      <div className="header text-center p-6 z-20">
         <h1 className="text-3xl font-bold">Cloud Coin Transaction History</h1>
       </div>
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -105,6 +96,7 @@ const TransactionHistoryPage: React.FC = () => {
         />
       )}
     </div>
+    </AALayout>
   );
 };
 

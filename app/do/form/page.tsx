@@ -9,6 +9,7 @@ import axios, { AxiosRequestConfig } from 'axios';
 import { useAuthConfig } from '../../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../../lib/utils';
 import VisitorDailyOutlook, { VisitorReading } from '../../components/readingcomponents/VisitorDailyOutlook';
+import AALayout from '../../components/AALayout';
 
 const getKeyForToday = (isLoggedIn: boolean) => {
     if (isLoggedIn) {
@@ -71,31 +72,33 @@ const DailyOutlookFormPage: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 flex flex-col bg-fixed" style={{ backgroundImage: `url('/weatherbackground.png')`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
-            <div className="header bg-neutral text-white text-center p-6">
-                <h1 className="text-3xl font-bold">Daily Outlook</h1>
+        <AALayout>
+            <div className="min-h-screen flex flex-col">
+                <div className="header text-center p-6 z-20">
+                    <h1 className="text-3xl font-bold">Daily Outlook</h1>
+                </div>
+                <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                    {!domLoaded && <div>Loading...</div>}
+                    {domLoaded && isLoggedIn && (
+                        <DailyOutlookForm 
+                            onFormSubmit={handleDailyOutlookFormSubmit} 
+                            layout={layoutRef.current} 
+                            reading={reading as Reading}
+                        />
+                    )}
+                    {domLoaded && !isLoggedIn && (
+                        <VisitorDailyOutlook 
+                            cardId={(reading as VisitorReading)?.cardId}
+                            imageUrl={(reading as VisitorReading)?.imageUrl}
+                            title={(reading as VisitorReading)?.title}
+                            width={(reading as VisitorReading)?.width}
+                            height={(reading as VisitorReading)?.height}
+                            interpretation={(reading as VisitorReading)?.interpretation}
+                        />
+                    )}
+                </main>
             </div>
-            <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                {!domLoaded && <div>Loading...</div>}
-                {domLoaded && isLoggedIn && (
-                    <DailyOutlookForm 
-                        onFormSubmit={handleDailyOutlookFormSubmit} 
-                        layout={layoutRef.current} 
-                        reading={reading as Reading}
-                    />
-                )}
-                {domLoaded && !isLoggedIn && (
-                    <VisitorDailyOutlook 
-                        cardId={(reading as VisitorReading)?.cardId}
-                        imageUrl={(reading as VisitorReading)?.imageUrl}
-                        title={(reading as VisitorReading)?.title}
-                        width={(reading as VisitorReading)?.width}
-                        height={(reading as VisitorReading)?.height}
-                        interpretation={(reading as VisitorReading)?.interpretation}
-                    />
-                )}
-            </main>
-        </div>
+        </AALayout>
     );
 };
 

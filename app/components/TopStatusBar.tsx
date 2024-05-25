@@ -4,8 +4,13 @@ import Image from 'next/image';
 import Logo from '../../public/layouts/logo-login.svg';
 import { UserCircleIcon, ChevronDownIcon, Bars3Icon } from '@heroicons/react/24/solid';
 import styles from './AALayout.module.css';
+import { IconButton } from "@radix-ui/themes";
+import { useTheme } from "next-themes";
+import { SunIcon, MoonIcon } from "@radix-ui/react-icons";
 
 const TopStatusBar = () => {
+    const { theme, setTheme } = useTheme();
+
     return (
         <div className={styles.statusbar}>
             <div className={styles.logo}>
@@ -19,11 +24,21 @@ const TopStatusBar = () => {
                     />
                 </Link>
             </div>
-            <div className={'sm:px-6 sm:flex sm:flex-row-reverse'}>
+            <div className={'absolute right-0 top-0'}>
                 <button><Bars3Icon className='h-9 w-9' /></button>
-                <ChevronDownIcon className="h-9 w-9 translate-y-9" />
-                <UserCircleIcon className="h-9 w-9 text-green-500 translate-y-9" />
-                <span className={styles.membershipinfo + 'ml-auto translate-y-11'}>Hello, John!</span>
+            </div>
+            <div className={'sm:px-6 sm:flex sm:flex-row-reverse'}>
+                <ChevronDownIcon className="h-9 w-9" />
+                <UserCircleIcon className="h-9 w-9 text-green-500" />
+                <div className='text-white-500'>
+                    <IconButton variant="outline" onClick={() => setTheme("light")}>
+                        <SunIcon />
+                    </IconButton>&nbsp;
+                    <IconButton variant="outline" onClick={() => setTheme("dark")}>
+                        <MoonIcon />
+                    </IconButton>
+                </div>
+                <span className={styles.membershipinfo + 'ml-auto mx-2'}>Hello, John!</span>
             </div>
         </div>
     );

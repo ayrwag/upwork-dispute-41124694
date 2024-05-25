@@ -9,6 +9,7 @@ import { format } from 'date-fns';
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './community.module.css';
+import AALayout from '../components/AALayout';
 
 const getBackSrc = ( card: CollectiveCard ) => {
     return `/decks/${card.folder}/${card.deckbackimageurl}`;
@@ -91,14 +92,14 @@ const CommunityPage: React.FC = () => {
     console.log(formattedDate);
 
     return ( 
-        <>
-        <div className="min-h-screen bg-gray-50 flex flex-col bg-fixed" style={{ backgroundImage: `url('/collectivebackground.png')`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+        <AALayout>
+        <div className="min-h-screen flex flex-col">
             {collectiveCard && (
                 <>
-                    <div className="header bg-neutral text-white text-center p-6">
+                    <div className="header text-center p-6 z-20">
                         <h2 className="text-2xl font-bold mb-4">Today&apos;s Collective Card</h2>
                     </div>
-                    <main className="flex-grow px-4 sm:px-6 lg:px-8 py-12">
+                    <main className="flex-grow px-4 sm:px-6 lg:px-8">
                         <CardDisplay card={collectiveCard} />
                     </main>
                 </>
@@ -107,12 +108,12 @@ const CommunityPage: React.FC = () => {
                 <LoadingPage />
             )};
             <div className="flex justify-center mt-8 mb-4">
-                <Link href="/" className="btn btn-primary">
+                <Link href="/" className="btn btn-primary fixed right-3 bottom-3">
                     Return to Home
                 </Link>
             </div>
         </div>
-      </>
+      </AALayout>
     );
   };
   

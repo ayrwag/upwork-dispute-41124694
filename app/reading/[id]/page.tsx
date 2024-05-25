@@ -8,6 +8,7 @@ import { useAuthConfig } from '../../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../../lib/utils';
 import { Reading, Layout, ReadingStage } from '../../types';
 import Image from 'next/image';
+import AALayout from '../../components/AALayout';
 
 interface PageProps {
     id: string;
@@ -58,13 +59,9 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
     }, [token, params.id]);
     
     return (
-      <>
-      <div className="min-h-screen flex flex-col bg-fixed" style={{
-        backgroundImage: `url('/historybackground.png')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center'
-      }}>
-        <div className="header bg-neutral text-white text-center p-6">
+      <AALayout>
+      <div className="min-h-screen flex flex-col bg-fixed">
+        <div className="header text-center p-6 z-20">
           <h1 className="text-3xl font-bold">Reading From Your History</h1>
         </div>
         {isLoading && (
@@ -76,7 +73,6 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
               <h2 className="text-2xl font-bold">{layout.name}</h2>
               <p>{layout.description}</p>
               <p className="font-semibold">Reading date/time: {new Date(reading.timestamputc).toLocaleString()}</p>
-              <p><strong>Status:</strong> {reading.status}</p>
             </section>
             <section className="flex flex-wrap justify-center items-center">
                 {reading.readingstages.flatMap(stage => stage.cardDetails.map(card => (
@@ -107,7 +103,7 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
       <button type='submit' className='fixed bottom-4 right-4 btn btn-secondary' onClick={() => router.back()}>
         Close
       </button>
-      </>
+      </AALayout>
     );
 };
 

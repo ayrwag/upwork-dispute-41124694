@@ -8,6 +8,7 @@ import axios, { AxiosRequestConfig } from 'axios';
 import { useAuthConfig } from '../../hooks/useAuthConfig';
 import { useRouter } from 'next/navigation';
 import { createAuthHeaders } from '../../../lib/utils';
+import AALayout from '../../components/AALayout';
 
 const getKeyForToday = () => {
     const encodedTimeZone = encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone);
@@ -158,11 +159,12 @@ const DailyOutlookReading: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 flex flex-col bg-fixed" style={{ backgroundImage: `url('/weatherbackground.png')`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
-            <div className="header bg-neutral text-white text-center p-6">
+        <AALayout>
+        <div className="min-h-screen flex flex-col">
+            <div className="header text-center p-6 z-20">
                 <h1 className="text-3xl font-bold">Daily Outlook</h1>
             </div>
-            <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8">
                 {isLoading &&
                     <div>Loading...</div>
                 }
@@ -178,6 +180,7 @@ const DailyOutlookReading: React.FC = () => {
                 }
             </main>
         </div>
+        </AALayout>
     );
 };
 

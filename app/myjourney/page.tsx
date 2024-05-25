@@ -7,12 +7,14 @@ import { useTheme } from "next-themes";
 import DarkModeImage from "../components/DarkModeImage";
 import CoinImages from '../components/purchasecomponents/CoinImages';
 import Image from 'next/image';
+import AALayout from '../components/AALayout';
 
 const MyJourneyPage: React.FC = () => {
     const router = useRouter();
     const { theme } = useTheme();
 
     return (
+        <AALayout>
         <div className="min-h-screen flex flex-col relative">
             <DarkModeImage
                 src="/journeybackground.png"
@@ -24,7 +26,7 @@ const MyJourneyPage: React.FC = () => {
                     objectFit: 'cover'
                 }}
             />
-            <div className="bg-neutral text-white text-center py-6 shadow-md">
+            <div className="text-center py-6 shadow-md z-20">
                 <h1 className="text-4xl font-bold">My Atmospheric Journey</h1>
             </div>
             <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col items-center justify-center">
@@ -71,6 +73,7 @@ const MyJourneyPage: React.FC = () => {
                 Close
             </button>
         </div>
+        </AALayout>
     );
 };
 

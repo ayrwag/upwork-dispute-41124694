@@ -77,7 +77,7 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
 
     return (
         <>
-            <div className="mx-auto my-8 p-4 shadow-lg rounded-lg bg-white max-w-7x1">
+            <div className="mx-auto my-8 p-4 shadow-lg rounded-lg bg-white bg-opacity-35 max-w-7x1">
                 {!newReading && (
                     <div>
                         <h2 className="text-center text-3xl font-semibold mb-4">Choose the Spread for your New Reading</h2>
