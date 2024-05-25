@@ -13,15 +13,20 @@ const TopStatusBar = () => {
 
     return (
         <div className={styles.statusbar}>
-            <div className={styles.logo}>
-                <Link href="/">
-                    <Image
-                        src={Logo}
-                        alt="Atmospheric Arcana™ Logo"
-                        width={135}
-                        height={135}
-                        priority
-                    />
+            <div className={styles.logoContainer}>
+                <Link href="/" passHref>
+                    <div className={styles.logoLink}>
+                        <Image
+                            src={Logo}
+                            alt="Atmospheric Arcana™ Logo"
+                            width={135}
+                            height={135}
+                            priority
+                        />
+                        <div className={styles.logoText}>
+                            Atmospheric Arcana™
+                        </div>
+                    </div>
                 </Link>
             </div>
             <div className={'absolute right-0 top-0'}>

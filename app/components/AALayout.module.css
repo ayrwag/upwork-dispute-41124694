@@ -20,7 +20,6 @@
   justify-content: center;
   width: 100%;
   margin: 20px;
-  color: #333;
   text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.7);
   box-sizing: border-box;
   margin-top: 10vh;
@@ -33,7 +32,6 @@
   padding: 20px;
   border-radius: 10px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-
 }
 
 .cloud {
@@ -157,4 +155,37 @@
     font-size: 1.5rem;
     font-size: 1rem;
   }
+}
+
+.status-bar-title {
+  font-family: MakBold;
+  line-height: 1.2;
+  font-size: 15px;
+  color: #043c71;
+  text-align: left;
+}
+
+.tm {
+  font-size: x-small;
+  position: absolute;
+  top: 0;
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+}
+
+.logoLink {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logoText {
+  margin-left: 10px;
+  font-size: 1.6rem;
+  transform: translateY(-14px);
+  font-family: 'MakBold', sans-serif;
+  font-weight: bold;
 }
