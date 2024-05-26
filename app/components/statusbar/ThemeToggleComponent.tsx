@@ -2,7 +2,7 @@ import React from 'react';
 import { IconButton } from "@radix-ui/themes";
 import { SunIcon, MoonIcon } from "@radix-ui/react-icons";
 import { useTheme } from "next-themes";
-import styles from '../TopStatusBar.module.css';
+import styles from '../styles/TopStatusBar.module.css';
 
 const ThemeToggle = () => {
     const { theme, setTheme } = useTheme();

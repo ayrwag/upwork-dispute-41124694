@@ -1,6 +1,6 @@
 import React from 'react';
 import { Bars3Icon } from '@heroicons/react/24/solid';
-import styles from '../TopStatusBar.module.css';
+import styles from '../styles/TopStatusBar.module.css';
 
 const MenuButton = () => (
     <div className={styles.menuButton}>

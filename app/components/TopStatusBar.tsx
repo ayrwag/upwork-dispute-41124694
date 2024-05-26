@@ -3,7 +3,7 @@ import LogoComponent from './statusbar/LogoComponent';
 import ThemeToggle from './statusbar/ThemeToggleComponent';
 import UserMenu from './statusbar/UserMenuComponent';
 import MenuButton from './statusbar/MenuButtonComponent';
-import styles from './TopStatusBar.module.css';
+import styles from './styles/TopStatusBar.module.css';
 
 const TopStatusBar = () => (
     <div className={styles.statusbar}>

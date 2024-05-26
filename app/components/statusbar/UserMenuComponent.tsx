@@ -1,6 +1,6 @@
 import React from 'react';
 import { UserCircleIcon, ChevronDownIcon } from '@heroicons/react/24/solid';
-import styles from '../TopStatusBar.module.css';
+import styles from '../styles/TopStatusBar.module.css';
 
 const UserMenu = () => (
     <div className={styles.userMenu}>
