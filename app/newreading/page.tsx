@@ -133,10 +133,14 @@ const NewReading: React.FC = () => {
   return (
     <AALayout>
       <div className="min-h-screen flex flex-col">
-        <div className="header text-center p-6 z-20">
-          <h1 className="text-3xl font-bold">New Reading</h1>
+        <div className="flex w-full">
+          <span className="w-1/3"></span>
+        <div className="w-1/3 text-center p-6 z-20 pointer-events-none">
+          <h1 className="text-3xl font-bold pointer-events-auto">New Reading</h1>
         </div>
-        <main className="flex-grow px-4 sm:px-6 lg:px-8 py-12">
+        <span className="w-1/3"></span>
+      </div>
+            <main className="flex-grow px-4 sm:px-6 lg:px-8 py-12">
           {currentPhase === Phase.COLLECT_DATA && (
               <NewReadingForm onFormSubmit={handleNewReadingFormSubmit} />
           )}

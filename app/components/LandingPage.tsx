@@ -14,7 +14,7 @@ import LandingLayout from './LandingLayout';
 import LoginImg from '../../public/icons/login-btn.svg';
 import LoginModal from './LoginModal';
 import AtmosLogo from '@/public/icons/logo-landing.png';
-import MiniStatusBar from './MiniStatusBar';
+import TopStatusBar from './TopStatusBar';
 
 const LandingPage = () => {
   const user = useUserStore((state) => state.user);
@@ -54,7 +54,7 @@ const LandingPage = () => {
         style={{ right: 35, top: 24, zIndex: 200 }}
       >
         {user ? (
-            <MiniStatusBar />
+            <TopStatusBar />
         ) : (
           <>
             <Button
@@ -81,8 +81,6 @@ const LandingPage = () => {
             </Dialog.Root>
           </>
         )}
-
-        <Image src={LoginImg} alt="Login to Atmos" className="ml-4" />
       </div>
 
       <div>

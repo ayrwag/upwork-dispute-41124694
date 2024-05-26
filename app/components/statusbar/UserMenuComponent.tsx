@@ -1,13 +1,54 @@
 import React from 'react';
-import { UserCircleIcon, ChevronDownIcon } from '@heroicons/react/24/solid';
 import styles from '../styles/TopStatusBar.module.css';
+import { useRouter } from 'next/navigation';
+import { useUserStore } from '../../store/userStore';
+import { useTheme } from "next-themes";
+import { SunIcon, MoonIcon } from "@radix-ui/react-icons";
+import Image from 'next/image';
+import MenuCloudImg from '/public/menucloud.png';
+import {
+    Menubar,
+    MenubarContent,
+    MenubarItem,
+    MenubarMenu,
+    MenubarSeparator,
+    MenubarTrigger,
+  } from "@/components/ui/menubar"
+  
+const UserMenu = () => {
+    const { theme, setTheme } = useTheme();
+    const router = useRouter();
+    const logout = useUserStore((state) => state.logout);
 
-const UserMenu = () => (
-    <div className={styles.userMenu}>
-        <span className={styles.membershipinfo}>Hello, John!</span>
-        <UserCircleIcon className="h-9 w-9 text-green-500 mx-2" />
-        <ChevronDownIcon className="h-9 w-9 mx-2" />
-    </div>
-);
+    const handleLogout = () => {
+        logout();
+        router.push('/');
+    };
+
+    return (
+        <div className={styles.userMenu}>
+            <span className={styles.membershipinfo}>Hello, John!</span>
+            <Menubar className={styles.menubar}>
+                <MenubarMenu>
+                    <MenubarTrigger className={styles.menubarTrigger}>
+                        <Image src={MenuCloudImg} alt="Login to Atmos" className={styles.menuCloudImg} />
+                    </MenubarTrigger>
+                    <MenubarContent>
+                        <MenubarItem onClick={() => router.push('/account')}>My Account</MenubarItem>
+                        <MenubarItem onClick={() => router.push('/membership')}>Membership</MenubarItem>
+                        <MenubarSeparator />
+                        <MenubarItem onClick={() => router.push('/settings')}>Settings</MenubarItem>
+                        <MenubarItem onClick={() => setTheme('light')}><SunIcon className='mx-1' />Light Mode</MenubarItem>
+                        <MenubarItem onClick={() => setTheme('dark')}><MoonIcon className='mx-1' /> Dark Mode</MenubarItem>
+                        <MenubarSeparator />
+                        <MenubarItem onClick={() => router.push('/help')}>Help</MenubarItem>
+                        <MenubarSeparator />
+                        <MenubarItem onClick={() => handleLogout()}>Logout</MenubarItem>
+                    </MenubarContent>
+                </MenubarMenu>
+            </Menubar>
+        </div>
+    );
+};
 
 export default UserMenu;
