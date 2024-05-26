@@ -9,6 +9,8 @@ import { useAuthConfig } from '../../hooks/useAuthConfig';
 import { useRouter } from 'next/navigation';
 import { createAuthHeaders } from '../../../lib/utils';
 import AALayout from '../../components/AALayout';
+import { useUserStore } from '../../store/userStore';
+import { useSessionManagement } from '../../hooks/useSessionManagement';
 
 const getKeyForToday = () => {
     const encodedTimeZone = encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone);
@@ -24,6 +26,9 @@ const DailyOutlookReading: React.FC = () => {
     const [ding, setDing] = useState<boolean>(false);
     const [error, setError] = useState<string | undefined>(undefined);
     const router = useRouter();
+    const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+
+    useSessionManagement(checkTokenAndLogout);
 
     useEffect(() => {
         if (!token || token === 'invalid token') return;
@@ -124,6 +129,7 @@ const DailyOutlookReading: React.FC = () => {
     }, [token, interpretationId]);
 
     const handleRequestInterpretation = async () => {
+        checkTokenAndLogout();
         if (!token || !reading || !reading.readingstages) return;
         const lastStageIndex = reading.readingstages.length - 1;
         setInterpretationId(-1);
@@ -143,6 +149,7 @@ const DailyOutlookReading: React.FC = () => {
     };
 
     const handleNavigation = async (stageId: number) => {
+        checkTokenAndLogout();
         if (!token || !reading) return;
         try {
             const endpoint = stageId > reading.readingstages.length ? 'skip' : 'stages';

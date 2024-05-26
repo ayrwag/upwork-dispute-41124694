@@ -44,6 +44,7 @@ interface StoreState {
     updatePreferences: (preferences: Preferences) => void;
     logout: () => void;
     isTokenExpired: () => boolean;
+    checkTokenAndLogout: () => void;
 }
 
 const initialPreferences: Preferences = {
@@ -74,7 +75,11 @@ export const useUserStore = create<StoreState>()(
       }),
       updateMembership: (membership) => set({ membership }),
       updatePreferences: (preferences) => set({ preferences }),
-      logout: () => set({ user: null, preferences: null, membership: null, readings: null }),
+      logout: () => {
+        set({ user: null, preferences: null, membership: null, readings: null });
+        // Notify all tabs about logout using localStorage
+        localStorage.setItem('logout-event', Date.now().toString());
+      },
 
       isTokenExpired: () => {
         const { user } = get();
@@ -85,6 +90,12 @@ export const useUserStore = create<StoreState>()(
           return decoded.exp * 1000 < Date.now();
         } catch (error) {
           return true;
+        }
+      },
+
+      checkTokenAndLogout: () => {
+        if (get().isTokenExpired()) {
+          get().logout();
         }
       }
     }), 

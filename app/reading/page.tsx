@@ -12,6 +12,8 @@ import { useTheme } from "next-themes";
 import { PlayIcon } from '@heroicons/react/24/solid';
 import DarkModeImage from "../components/DarkModeImage";
 import AALayout from '../components/AALayout';
+import { useUserStore } from '../store/userStore';
+import { useSessionManagement } from '../hooks/useSessionManagement';
 
 const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -29,6 +31,9 @@ const HistoryPage: React.FC = () => {
   const token = useAuthConfig();
   const [domLoaded, setDomLoaded] = useState(false);
   const { theme } = useTheme();
+  const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+
+  useSessionManagement(checkTokenAndLogout);
 
   useEffect(() => {
     if (!token || token === 'invalid token') return;
@@ -49,6 +54,7 @@ const HistoryPage: React.FC = () => {
   }, [token]);
 
 const handleRowClick = (readingId: string) => {
+  checkTokenAndLogout();
   router.push(`/reading/${readingId}`);
 };
 

@@ -9,6 +9,8 @@ import { createAuthHeaders } from '../../../lib/utils';
 import { Reading, Layout, ReadingStage } from '../../types';
 import Image from 'next/image';
 import AALayout from '../../components/AALayout';
+import { useUserStore } from '../../store/userStore';
+import { useSessionManagement } from '../../hooks/useSessionManagement';
 
 interface PageProps {
     id: string;
@@ -29,6 +31,9 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
     const token = useAuthConfig();
     const [domLoaded, setDomLoaded] = useState(false);
     const [cardCount, setCardCount] = useState(0);
+    const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+
+    useSessionManagement(checkTokenAndLogout);
 
     useEffect(() => {
         if (!token || token === 'invalid token') return;

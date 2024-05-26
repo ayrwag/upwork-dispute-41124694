@@ -8,10 +8,15 @@ import DarkModeImage from "../components/DarkModeImage";
 import CoinImages from '../components/purchasecomponents/CoinImages';
 import Image from 'next/image';
 import AALayout from '../components/AALayout';
+import { useUserStore } from '../store/userStore';
+import { useSessionManagement } from '../hooks/useSessionManagement';
 
 const MyJourneyPage: React.FC = () => {
     const router = useRouter();
     const { theme } = useTheme();
+    const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+
+    useSessionManagement(checkTokenAndLogout);
 
     return (
         <AALayout>

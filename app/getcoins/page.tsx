@@ -13,6 +13,8 @@ import { Header } from "../components/Header";
 import { useTheme } from "next-themes";
 import DarkModeImage from "../components/DarkModeImage";
 import AALayout from '../components/AALayout';
+import { useUserStore } from '../store/userStore';
+import { useSessionManagement } from '../hooks/useSessionManagement';
 
 const GetCoinsPage: React.FC = () => {
     const [selectedProduct, setSelectedProduct] = useState<CoinPackage | null>(null);
@@ -22,6 +24,9 @@ const GetCoinsPage: React.FC = () => {
     const token = useAuthConfig();
     const router = useRouter();
     const { theme } = useTheme();
+    const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+
+    useSessionManagement(checkTokenAndLogout);
 
     useEffect(() => {
         const fetchCoinPackages = async (headers: AxiosRequestConfig) => {
@@ -49,6 +54,7 @@ const GetCoinsPage: React.FC = () => {
     };
 
     const handleProductSelect = (product: CoinPackage) => {
+        checkTokenAndLogout();
         setSelectedProduct(product);
     };
 

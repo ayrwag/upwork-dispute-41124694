@@ -10,6 +10,8 @@ import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../lib/utils';
 import { useRouter } from 'next/navigation';
 import AALayout from '../components/AALayout';
+import { useUserStore } from '../store/userStore';
+import { useSessionManagement } from '../hooks/useSessionManagement';
 
 // Define the states as an enum or object for clarity
 enum Phase {
@@ -24,6 +26,9 @@ const NewReading: React.FC = () => {
   const [error, setError] = useState<string | undefined>(undefined);
   const token = useAuthConfig();
   const router = useRouter();
+  const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+
+  useSessionManagement(checkTokenAndLogout);
 
   useEffect(() => {
     const pollInterpretation = async (reading: Reading) => {
@@ -83,6 +88,7 @@ const NewReading: React.FC = () => {
   }, [reading, layout, token]);
 
   const handleNewReadingFormSubmit = async (newReading: Reading) => {
+    checkTokenAndLogout();
     if (!newReading) return;
     try {
       setReading(newReading);
@@ -97,6 +103,7 @@ const NewReading: React.FC = () => {
   };
 
   const handleRequestInterpretation = async () => {
+    checkTokenAndLogout();
     if (!reading) return;
     const lastStageIndex = reading.readingstages.length - 1;
     try {
@@ -116,6 +123,7 @@ const NewReading: React.FC = () => {
 
   // Handler for navigating stages (including skip logic)
   const handleNavigation = async (stageId: number) => {
+    checkTokenAndLogout();
     if (!reading || !layout) return;
     try {
       const endpoint = stageId > reading.readingstages.length ? 'skip' : 'stages';

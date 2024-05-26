@@ -6,9 +6,14 @@ import { useRouter } from 'next/navigation';
 import ReadingChartsComponent from '../components/ReadingChartsComponent';
 import CardChartsComponent from '../components/CardChartsComponent';
 import AALayout from '../components/AALayout';
+import { useUserStore } from '../store/userStore';
+import { useSessionManagement } from '../hooks/useSessionManagement';
 
 const AnalyticsPage: React.FC = () => {
   const router = useRouter();
+  const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+
+  useSessionManagement(checkTokenAndLogout);
 
   return (
     <AALayout>

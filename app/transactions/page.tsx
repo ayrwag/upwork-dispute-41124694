@@ -12,6 +12,7 @@ import Image from 'next/image';
 import { useUserStore } from '../store/userStore';
 import TransactionModal from '../components/TransactionModal';
 import AALayout from '../components/AALayout';
+import { useSessionManagement } from '../hooks/useSessionManagement';
 
 const formatDate = (dateString: string) => {
   const date = new Date(dateString);
@@ -29,8 +30,10 @@ const TransactionHistoryPage: React.FC = () => {
   const [domLoaded, setDomLoaded] = useState(false);
   const { theme } = useTheme();
   const user = useUserStore((state) => state.user);
-
+  const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
   const { response, callApi } = useApi<CoinTransactionSummary[]>();
+
+  useSessionManagement(checkTokenAndLogout);
 
   useEffect(() => {
     const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/cointransactions/user/${user!.userId}`;
@@ -39,6 +42,7 @@ const TransactionHistoryPage: React.FC = () => {
   }, [user, callApi]);
 
   const handleRowClick = useCallback((transaction: CoinTransactionSummary) => {
+    checkTokenAndLogout();
     setSelectedTransaction(transaction);
     setIsModalOpen(true);
   }, []);
@@ -47,6 +51,8 @@ const TransactionHistoryPage: React.FC = () => {
     setIsModalOpen(false);
     setSelectedTransaction(null);
   }, []);
+
+  if (!user) return;
 
   return (
     <AALayout>
