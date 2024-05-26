@@ -1,0 +1,44 @@
+.statusbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+    z-index: 10;
+    background: linear-gradient(
+      61deg,
+      rgba(125, 176, 247, 0.8) 0%,
+      rgba(62, 120, 228, 0.8) 100%
+    );
+  }
+  
+  .logoContainer {
+    display: flex;
+    align-items: center;
+  }
+  
+  .logoLink {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  
+  .logoText {
+    margin-left: 10px;
+    color: #fff;
+    font-family: 'Noto Sans', sans-serif;
+  }
+  
+  .membershipinfo {
+    font-family: 'Noto Sans', sans-serif;
+    margin-right: 50px;
+  }
+  
+  .menuButton {
+    display: flex;
+    align-items: center;
+  }
+  
