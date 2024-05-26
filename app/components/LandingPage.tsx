@@ -14,6 +14,7 @@ import LandingLayout from './LandingLayout';
 import LoginImg from '../../public/icons/login-btn.svg';
 import LoginModal from './LoginModal';
 import AtmosLogo from '@/public/icons/logo-landing.png';
+import MiniStatusBar from './MiniStatusBar';
 
 const LandingPage = () => {
   const user = useUserStore((state) => state.user);
@@ -53,15 +54,7 @@ const LandingPage = () => {
         style={{ right: 35, top: 24, zIndex: 200 }}
       >
         {user ? (
-          <Button
-            variant="ghost"
-            size="3"
-            style={{ color: 'white', cursor: 'pointer' }}
-            className="cursor-pointer"
-            onClick={() => logout()}
-          >
-            Log out
-          </Button>
+            <MiniStatusBar />
         ) : (
           <>
             <Button
