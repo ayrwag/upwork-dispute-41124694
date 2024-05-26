@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import Logo from '../../../public/layouts/logo-login.svg';
-import styles from '../AALayout.module.css';
+import styles from '../TopStatusBar.module.css';
 
 const LogoComponent = () => (
     <div className={styles.logoContainer}>

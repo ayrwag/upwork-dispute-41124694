@@ -3,8 +3,10 @@
     top: 0;
     left: 0;
     width: 100%;
+    height: 70px;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     padding: 0 20px;
     box-sizing: border-box;
     z-index: 10;
@@ -16,6 +18,10 @@
   }
   
   .logoContainer {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-25%);
     display: flex;
     align-items: center;
   }
@@ -29,12 +35,27 @@
   .logoText {
     margin-left: 10px;
     color: #fff;
-    font-family: 'Noto Sans', sans-serif;
+    font-family: 'MakBold', sans-serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    line-height: 1;
+    transform: translateY(-75%);
+  }
+  
+  .userMenu {
+    display: flex;
+    align-items: center;
   }
   
   .membershipinfo {
     font-family: 'Noto Sans', sans-serif;
-    margin-right: 50px;
+    margin-right: 20px;
+  }
+  
+  .themeToggle {
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
   }
   
   .menuButton {
