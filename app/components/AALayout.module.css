@@ -122,9 +122,11 @@
   top: 0;
   left: 0;
   width: 100%;
+  height: 70px;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  padding: 10px 20px;
+  padding: 0 20px;
   box-sizing: border-box;
   z-index: 10;
   background: linear-gradient(
@@ -196,6 +198,10 @@
 }
 
 .logoContainer {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-25%);
   display: flex;
   align-items: center;
 }
@@ -208,11 +214,14 @@
 
 .logoText {
   margin-left: 10px;
-  font-size: 1.6rem;
-  transform: translateY(-14px);
   font-family: 'MakBold', sans-serif;
+  color: white;
+  font-size: 1.5rem;
   font-weight: bold;
+  line-height: 1;
+  transform: translateY(-75%);
 }
+
 
 @font-face {
   font-family: 'Playfair Display';
