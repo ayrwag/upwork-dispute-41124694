@@ -12,7 +12,9 @@ import Image from 'next/image';
 import { useUserStore } from '../store/userStore';
 import TransactionModal from '../components/TransactionModal';
 import AALayout from '../components/AALayout';
+import styles from '../components/AALayout.module.css'
 import { useSessionManagement } from '../hooks/useSessionManagement';
+import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 
 const formatDate = (dateString: string) => {
   const date = new Date(dateString);
@@ -55,6 +57,7 @@ const TransactionHistoryPage: React.FC = () => {
 
   return (
     <AALayout>
+    <BreadcrumbComponent location="Transaction History" />
     <div className="relative min-h-screen flex flex-col">
       <div className="header text-center p-6 z-20">
         <h1 className="text-3xl font-bold">Cloud Coin Transaction History</h1>

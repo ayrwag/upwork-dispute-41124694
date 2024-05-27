@@ -13,8 +13,10 @@ import { Header } from "../components/Header";
 import { useTheme } from "next-themes";
 import DarkModeImage from "../components/DarkModeImage";
 import AALayout from '../components/AALayout';
+import styles from '../components/AALayout.module.css'
 import { useUserStore } from '../store/userStore';
 import { useSessionManagement } from '../hooks/useSessionManagement';
+import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 
 const GetCoinsPage: React.FC = () => {
     const [selectedProduct, setSelectedProduct] = useState<CoinPackage | null>(null);
@@ -60,6 +62,7 @@ const GetCoinsPage: React.FC = () => {
 
     return (
         <AALayout>
+        <BreadcrumbComponent location="Get Coins" />
         <div className="min-h-screen flex flex-col relative">
             <div className="header text-center p-6 z-20">
                 <h1 className="text-3xl font-bold">Purchase Cloud Coins</h1>

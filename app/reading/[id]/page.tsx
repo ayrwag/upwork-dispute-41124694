@@ -9,8 +9,10 @@ import { createAuthHeaders } from '../../../lib/utils';
 import { Reading, Layout, ReadingStage } from '../../types';
 import Image from 'next/image';
 import AALayout from '../../components/AALayout';
+import styles from '../components/AALayout.module.css'
 import { useUserStore } from '../../store/userStore';
 import { useSessionManagement } from '../../hooks/useSessionManagement';
+import { BreadcrumbComponent } from '../../components/BreadcrumbComponent';
 
 interface PageProps {
     id: string;
@@ -65,6 +67,7 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
     
     return (
       <AALayout>
+      <BreadcrumbComponent location="Reading Detail" />
       <div className="min-h-screen flex flex-col bg-fixed">
         <div className="header text-center p-6 z-20">
           <h1 className="text-3xl font-bold">Reading From Your History</h1>

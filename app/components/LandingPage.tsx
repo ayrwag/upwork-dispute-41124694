@@ -5,20 +5,17 @@ import Image from 'next/image';
 import React, { CSSProperties, useState } from 'react';
 import cardImg from '../../public/icons/card-icon.svg';
 import Link from 'next/link';
-import { Button, Dialog } from '@radix-ui/themes';
 import EnterBtn from '../../public/layouts/enter-btn.svg';
 import ArrowRight from '../../public/icons/arrow_right.svg';
 import { useUserStore } from '../store/userStore';
-import LogoutLink from './LogoutLink';
 import LandingLayout from './LandingLayout';
 import LoginImg from '../../public/icons/login-btn.svg';
-import LoginModal from './LoginModal';
 import AtmosLogo from '@/public/icons/logo-landing.png';
 import TopStatusBar from './TopStatusBar';
+import LoginOrSignup from './LoginOrSignup';
 
 const LandingPage = () => {
   const user = useUserStore((state) => state.user);
-  const logout = useUserStore((state) => state.logout);
   const links = [
     {
       title: 'New Tarot Reading',
@@ -56,30 +53,7 @@ const LandingPage = () => {
         {user ? (
             <TopStatusBar />
         ) : (
-          <>
-            <Button
-              variant="ghost"
-              size="3"
-              style={{ color: 'white', cursor: 'pointer' }}
-              className="cursor-pointer"
-            >
-              Sign up
-            </Button>
-            <div className="mx-3 font-lg"> | </div>
-            <Dialog.Root>
-              <Dialog.Trigger>
-                <Button
-                  style={{ color: 'white', cursor: 'pointer' }}
-                  variant="ghost"
-                  size="3"
-                  className="text-white"
-                >
-                  Login
-                </Button>
-              </Dialog.Trigger>
-              <LoginModal />
-            </Dialog.Root>
-          </>
+            <LoginOrSignup />
         )}
       </div>
 

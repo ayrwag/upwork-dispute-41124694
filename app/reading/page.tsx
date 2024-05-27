@@ -12,8 +12,10 @@ import { useTheme } from "next-themes";
 import { PlayIcon } from '@heroicons/react/24/solid';
 import DarkModeImage from "../components/DarkModeImage";
 import AALayout from '../components/AALayout';
+import styles from '../components/AALayout.module.css';
 import { useUserStore } from '../store/userStore';
 import { useSessionManagement } from '../hooks/useSessionManagement';
+import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 
 const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -60,9 +62,10 @@ const handleRowClick = (readingId: string) => {
 
 return (
   <AALayout>
-  <div className="min-h-screen flex flex-col bg-fixed">
-      <div className="header text-center p-1 z-20">
-        <h1 className="text-3xl font-bold">Reading History</h1>
+  <BreadcrumbComponent location="Reading History" />
+  <div className={styles.contentContainer}>
+      <div className={styles.content}>
+        <h1>Reading History</h1>
       </div>
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {isLoading || !domLoaded ? (

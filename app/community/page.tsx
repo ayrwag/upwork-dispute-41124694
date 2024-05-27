@@ -10,6 +10,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import styles from './community.module.css';
 import AALayout from '../components/AALayout';
+import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 
 const getBackSrc = ( card: CollectiveCard ) => {
     return `/decks/${card.folder}/${card.deckbackimageurl}`;
@@ -23,6 +24,7 @@ function CardDisplay({ card }: { card: CollectiveCard }) {
     const cardBack = getBackSrc(card);
     return (
         <>
+        <BreadcrumbComponent location="Community" />
         <div className={styles.cardDisplay}>
             <div className="absolute" style={{ width: '100px', height: '150px', transform: 'translateY(-120px)' }}>
                 <Image src={cardBack} alt="Card Back" width={100} height={150} layout="fixed"  className='opacity-60'/>

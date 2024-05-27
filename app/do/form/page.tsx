@@ -10,6 +10,8 @@ import { useAuthConfig } from '../../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../../lib/utils';
 import VisitorDailyOutlook, { VisitorReading } from '../../components/readingcomponents/VisitorDailyOutlook';
 import AALayout from '../../components/AALayout';
+import styles from '../components/AALayout.module.css'
+import { BreadcrumbComponent } from '../../components/BreadcrumbComponent';
 
 const getKeyForToday = (isLoggedIn: boolean) => {
     if (isLoggedIn) {
@@ -73,6 +75,7 @@ const DailyOutlookFormPage: React.FC = () => {
 
     return (
         <AALayout>
+            <BreadcrumbComponent location="Daily Outlook" />
             <div className="min-h-screen flex flex-col">
                 <div className="header text-center p-6 z-20">
                     <h1 className="text-3xl font-bold">Daily Outlook</h1>

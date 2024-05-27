@@ -10,8 +10,10 @@ import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../lib/utils';
 import { useRouter } from 'next/navigation';
 import AALayout from '../components/AALayout';
+import styles from '../components/AALayout.module.css';
 import { useUserStore } from '../store/userStore';
 import { useSessionManagement } from '../hooks/useSessionManagement';
+import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 
 // Define the states as an enum or object for clarity
 enum Phase {
@@ -140,29 +142,26 @@ const NewReading: React.FC = () => {
 
   return (
     <AALayout>
-      <div className="min-h-screen flex flex-col">
-        <div className="flex w-full">
-          <span className="w-1/3"></span>
-        <div className="w-1/3 text-center p-6 z-20 pointer-events-none">
-          <h1 className="text-3xl font-bold pointer-events-auto">New Reading</h1>
+      <BreadcrumbComponent location="New Reading" />
+      <div className={styles.contentContainer}>
+        <div className={styles.content}>
+          <h1>New Reading</h1>
+          <main className="flex-grow px-4 sm:px-6 lg:px-8 py-12">
+            {currentPhase === Phase.COLLECT_DATA && (
+                <NewReadingForm onFormSubmit={handleNewReadingFormSubmit} />
+            )}
+            {currentPhase === Phase.DISPLAY && reading && (
+              <ReadingCanvas 
+                reading={reading} 
+                layout={layout}
+                onRequestInterpretation={handleRequestInterpretation}
+                onNavigate={handleNavigation}
+                onCloseReading={() => location.reload()}
+                error={error}
+              />
+            )}
+          </main>
         </div>
-        <span className="w-1/3"></span>
-      </div>
-            <main className="flex-grow px-4 sm:px-6 lg:px-8 py-12">
-          {currentPhase === Phase.COLLECT_DATA && (
-              <NewReadingForm onFormSubmit={handleNewReadingFormSubmit} />
-          )}
-          {currentPhase === Phase.DISPLAY && reading && (
-            <ReadingCanvas 
-              reading={reading} 
-              layout={layout}
-              onRequestInterpretation={handleRequestInterpretation}
-              onNavigate={handleNavigation}
-              onCloseReading={() => location.reload()}
-              error={error}
-            />
-          )}
-        </main>
       </div>
     </AALayout>
   );
