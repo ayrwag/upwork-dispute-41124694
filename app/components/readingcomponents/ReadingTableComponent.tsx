@@ -17,9 +17,6 @@ const ReadingTableComponent: React.FC<ReadingTableProps> = ({ children }) => {
           border: '2px solid black', 
           overflow: 'hidden', 
           transform: 'scale(1)',
-          backgroundImage: 'url(/readingcanvas.png)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
         }}
       >
         {children}

@@ -8,6 +8,11 @@ import { useAuthConfig } from '../../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../../lib/utils';
 import { Reading, Layout, ReadingStage } from '../../types';
 import Image from 'next/image';
+import AALayout from '../../components/AALayout';
+import styles from '../../components/AALayout.module.css'
+import { useUserStore } from '../../store/userStore';
+import { useSessionManagement } from '../../hooks/useSessionManagement';
+import { BreadcrumbComponent } from '../../components/BreadcrumbComponent';
 
 interface PageProps {
     id: string;
@@ -28,6 +33,9 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
     const token = useAuthConfig();
     const [domLoaded, setDomLoaded] = useState(false);
     const [cardCount, setCardCount] = useState(0);
+    const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+
+    useSessionManagement(checkTokenAndLogout);
 
     useEffect(() => {
         if (!token || token === 'invalid token') return;
@@ -58,14 +66,11 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
     }, [token, params.id]);
     
     return (
-      <>
-      <div className="min-h-screen flex flex-col bg-fixed" style={{
-        backgroundImage: `url('/historybackground.png')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center'
-      }}>
-        <div className="header bg-neutral text-white text-center p-6">
-          <h1 className="text-3xl font-bold">Reading From Your History</h1>
+      <AALayout>
+      <BreadcrumbComponent location="Reading Detail" />
+      <div className={styles.contentContainer}>
+        <div className={styles.content}>
+          <h1>Reading From Your History</h1>
         </div>
         {isLoading && (
           <div>Loading...</div>
@@ -76,7 +81,6 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
               <h2 className="text-2xl font-bold">{layout.name}</h2>
               <p>{layout.description}</p>
               <p className="font-semibold">Reading date/time: {new Date(reading.timestamputc).toLocaleString()}</p>
-              <p><strong>Status:</strong> {reading.status}</p>
             </section>
             <section className="flex flex-wrap justify-center items-center">
                 {reading.readingstages.flatMap(stage => stage.cardDetails.map(card => (
@@ -107,7 +111,7 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
       <button type='submit' className='fixed bottom-4 right-4 btn btn-secondary' onClick={() => router.back()}>
         Close
       </button>
-      </>
+      </AALayout>
     );
 };
 

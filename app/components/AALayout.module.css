@@ -2,31 +2,13 @@
   min-height: 100vh;
   overflow: hidden;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  padding-top: 0;
+  padding-bottom: 20px;
   background: linear-gradient(
     61deg,
     rgba(123, 184, 255, 0.8) 0%,
     rgba(10, 82, 220, 0.8) 100%
   );
-  color: #f8f8ff;
-  font-family: 'Merriweather', Verdana, sans-serif;
-  padding: 20px;
-  text-align: center;
-}
-
-.content {
-  position: relative; /* This is necessary for z-index to take effect */
-  z-index: 1; /* Higher than the z-index of the clouds */
-  max-width: 800px;
-  width: 100%;
-  margin: 20px;
-  color: #333;
-  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.7);
-  box-sizing: border-box;
-  margin-top: 10vh;
 }
 
 .cloud {
@@ -35,7 +17,7 @@
   height: auto;
   pointer-events: none;
   opacity: 0.1;
-  z-index: 0;
+  z-index: 1;
 }
 
 #cloud1 {
@@ -63,14 +45,96 @@
   right: 15%;
 }
 
-.statusbar {
-  position: absolute;
-  top: 0;
-  width: 100%;
+.contentContainer {
+  min-height: 100vh;
   display: flex;
-  justify-content: space-between;
-  padding: 10px 20px;
+  flex-direction: column;
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+  max-width: 100%;
+  padding-left: 20px;
+  padding-right: 20px;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.7);
   box-sizing: border-box;
+  margin-top: 3vh;
+  text-align: justify;
+}
+
+.content h1 {
+  color: inherit;
+  text-shadow: inherit;
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.content p {
+  color: inherit;
+  text-shadow: inherit;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.article {
+  margin: 0 auto;
+  max-width: 800px;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.breadcrumbList {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.breadcrumb {
+  position: relative;
+  top: 105px;
+  left: 1.25rem;
+  z-index: 25;
+}
+
+.breadcrumb a {
+  color: #043c71;
+  text-decoration: none;
+  font-family: 'Aksara Bali Galang', sans-serif;
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+.breadcrumbLastItem  {
+  font-family: 'Aksara Bali Galang', sans-serif;
+  font-weight: normal;
+  font-size: 1.1rem;
+}
+
+.statusbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-sizing: border-box;
+  z-index: 10;
+  background: linear-gradient(
+    61deg,
+    rgba(125, 176, 247, 0.8) 0%,
+    rgba(62, 120, 228, 0.8) 100%
+  );
 }
 
 .logo {
@@ -96,7 +160,7 @@
 }
 
 .membershipinfo {
-  font-family: 'Noto Sans', sans-serif;
+  font-family: 'Aksara Bali Galang', sans-serif;
 }
 
 .statusbar span, .statusbar svg {
@@ -105,24 +169,6 @@
 
 .rightitems > :last-child {
   margin-right: 0;
-}
-
-.content h1 {
-  color: inherit;
-  text-shadow: inherit;
-  font-size: 2.5rem; /* Larger font size for the heading */
-  text-align: center; /* Center alignment for the title */
-  margin-bottom: 1rem; /* Space below the heading */
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-}
-
-.content p {
-  color: inherit;
-  text-shadow: inherit;
-  font-size: 1.2rem; /* Comfortable reading size */
-  line-height: 1.8; /* Line height for better readability */
-  margin-bottom: 1rem; /* Space between paragraphs */
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* Subtle text shadow to lift the text from the background */
 }
 
 @media (max-width: 768px) {
@@ -136,4 +182,43 @@
     font-size: 1.5rem;
     font-size: 1rem;
   }
+}
+
+.status-bar-title {
+  font-family: MakBold;
+  line-height: 1.2;
+  font-size: 15px;
+  color: #043c71;
+  text-align: left;
+}
+
+.tm {
+  font-size: x-small;
+  position: absolute;
+  top: 0;
+}
+
+.logoContainer {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-25%);
+  display: flex;
+  align-items: center;
+}
+
+.logoLink {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logoText {
+  margin-left: 10px;
+  font-family: 'MakBold', sans-serif;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  line-height: 1;
+  transform: translateY(-75%);
 }

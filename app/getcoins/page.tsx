@@ -12,6 +12,11 @@ import { useRouter } from 'next/navigation';
 import { Header } from "../components/Header";
 import { useTheme } from "next-themes";
 import DarkModeImage from "../components/DarkModeImage";
+import AALayout from '../components/AALayout';
+import styles from '../components/AALayout.module.css'
+import { useUserStore } from '../store/userStore';
+import { useSessionManagement } from '../hooks/useSessionManagement';
+import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 
 const GetCoinsPage: React.FC = () => {
     const [selectedProduct, setSelectedProduct] = useState<CoinPackage | null>(null);
@@ -21,6 +26,9 @@ const GetCoinsPage: React.FC = () => {
     const token = useAuthConfig();
     const router = useRouter();
     const { theme } = useTheme();
+    const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+
+    useSessionManagement(checkTokenAndLogout);
 
     useEffect(() => {
         const fetchCoinPackages = async (headers: AxiosRequestConfig) => {
@@ -48,25 +56,16 @@ const GetCoinsPage: React.FC = () => {
     };
 
     const handleProductSelect = (product: CoinPackage) => {
+        checkTokenAndLogout();
         setSelectedProduct(product);
     };
 
     return (
-        <>
-        <Header />
-        <div className="min-h-screen flex flex-col relative">
-            <DarkModeImage
-                src="/historybackground.png"
-                alt="Background"
-                theme={theme}
-                layout="fill"
-                style={{
-                    zIndex: -11,
-                    objectFit: 'cover'
-                }}
-            />
-            <div className="header bg-neutral text-white text-center p-6">
-                <h1 className="text-3xl font-bold">Purchase Cloud Coins</h1>
+        <AALayout>
+        <BreadcrumbComponent location="Get Coins" />
+        <div className={styles.contentContainer}>
+          <div className={styles.content}>
+                <h1>Purchase Cloud Coins</h1>
             </div>
             <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 {paymentSuccess ? (
@@ -85,7 +84,7 @@ const GetCoinsPage: React.FC = () => {
                 Close
             </button>
         </div>
-        </>
+        </AALayout>
     );
 };
 

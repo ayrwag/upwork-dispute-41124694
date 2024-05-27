@@ -9,6 +9,11 @@ import axios from 'axios';
 import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../lib/utils';
 import { useRouter } from 'next/navigation';
+import AALayout from '../components/AALayout';
+import styles from '../components/AALayout.module.css';
+import { useUserStore } from '../store/userStore';
+import { useSessionManagement } from '../hooks/useSessionManagement';
+import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 
 // Define the states as an enum or object for clarity
 enum Phase {
@@ -23,6 +28,9 @@ const NewReading: React.FC = () => {
   const [error, setError] = useState<string | undefined>(undefined);
   const token = useAuthConfig();
   const router = useRouter();
+  const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+
+  useSessionManagement(checkTokenAndLogout);
 
   useEffect(() => {
     const pollInterpretation = async (reading: Reading) => {
@@ -82,6 +90,7 @@ const NewReading: React.FC = () => {
   }, [reading, layout, token]);
 
   const handleNewReadingFormSubmit = async (newReading: Reading) => {
+    checkTokenAndLogout();
     if (!newReading) return;
     try {
       setReading(newReading);
@@ -96,6 +105,7 @@ const NewReading: React.FC = () => {
   };
 
   const handleRequestInterpretation = async () => {
+    checkTokenAndLogout();
     if (!reading) return;
     const lastStageIndex = reading.readingstages.length - 1;
     try {
@@ -115,6 +125,7 @@ const NewReading: React.FC = () => {
 
   // Handler for navigating stages (including skip logic)
   const handleNavigation = async (stageId: number) => {
+    checkTokenAndLogout();
     if (!reading || !layout) return;
     try {
       const endpoint = stageId > reading.readingstages.length ? 'skip' : 'stages';
@@ -130,28 +141,29 @@ const NewReading: React.FC = () => {
   };
 
   return (
-    <>
-      <div className="min-h-screen bg-gray-50 flex flex-col bg-fixed" style={{ backgroundImage: `url('/readingbackground.png')`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
-        <div className="header bg-neutral text-white text-center p-6">
-          <h1 className="text-3xl font-bold">New Reading</h1>
+    <AALayout>
+      <BreadcrumbComponent location="New Reading" />
+      <div className={styles.contentContainer}>
+        <div className={styles.content}>
+          <h1>New Reading</h1>
+          <main className="flex-grow px-4 sm:px-6 lg:px-8 py-12">
+            {currentPhase === Phase.COLLECT_DATA && (
+                <NewReadingForm onFormSubmit={handleNewReadingFormSubmit} />
+            )}
+            {currentPhase === Phase.DISPLAY && reading && (
+              <ReadingCanvas 
+                reading={reading} 
+                layout={layout}
+                onRequestInterpretation={handleRequestInterpretation}
+                onNavigate={handleNavigation}
+                onCloseReading={() => location.reload()}
+                error={error}
+              />
+            )}
+          </main>
         </div>
-        <main className="flex-grow px-4 sm:px-6 lg:px-8 py-12">
-          {currentPhase === Phase.COLLECT_DATA && (
-              <NewReadingForm onFormSubmit={handleNewReadingFormSubmit} />
-          )}
-          {currentPhase === Phase.DISPLAY && reading && (
-            <ReadingCanvas 
-              reading={reading} 
-              layout={layout}
-              onRequestInterpretation={handleRequestInterpretation}
-              onNavigate={handleNavigation}
-              onCloseReading={() => location.reload()}
-              error={error}
-            />
-          )}
-        </main>
       </div>
-    </>
+    </AALayout>
   );
 };
 

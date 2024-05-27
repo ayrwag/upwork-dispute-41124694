@@ -70,15 +70,20 @@
   font-weight: 600;
 }
 .landing-subtitle {
-  font-family: Noto_Serif_Balinese;
+  font-family: 'Aksara Bali Galang', sans-serif;
   font-size: 1.5vw;
   text-align: center;
   margin-top: 24px;
   color: #043c71;
 }
 .landing-text-sm {
+<<<<<<< HEAD
   font-family: Noto_Serif_Balinese;
   font-size: 1vw;
+=======
+  font-family: 'Aksara Bali Galang', sans-serif;
+  font-size: 14px;
+>>>>>>> refs/remotes/origin/main
   text-align: center;
 }
 .landing-text-xs {
@@ -107,7 +112,7 @@
   position: absolute;
 }
 .card-text {
-  font-family: Noto_Serif_Balinese;
+  font-family: 'Aksara Bali Galang', sans-serif;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -139,7 +144,7 @@
   margin-top: 1.5vw;
 }
 .enter-btn-sub-text {
-  font-family: Noto_Serif_Balinese;
+  font-family: 'Aksara Bali Galang', sans-serif;
   font-size: 1.1vw;
   color: white;
   letter-spacing: 4%;

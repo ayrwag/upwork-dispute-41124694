@@ -73,18 +73,15 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ product, handlePaymentSuccess
     };
 
     return (
-        <div className="min-h-screen flex flex-col bg-fixed" style={{
-            backgroundImage: `url('/historybackground.png')`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center'
-        }}>
+        <div className="min-h-screen flex flex-col">
             {isLoading && <div>Loading...</div>}
             <div className="w-1/3 mx-auto p-4 bg-white rounded-lg shadow-md mt-4">
-                <h2 className="text-2xl font-bold mb-4">Payment for {product.description}</h2>
+                <h2 className="text-2xl font-bold mb-4">Payment for:<br/>{product.name}</h2>
+                <p>{product.description}</p>
                 <Image src="/skycoin-icon.png" alt="Product Image" width={50} height={50} className="mb-2" />
                 <p className="text-gray-700">Price: ${Number(product.price).toFixed(2)}</p>
                 {Number(product.price) !== Number(product.discountedprice) && (
-                    <p className="text-gray-700">Discounted Price: ${Number(product.discountedprice).toFixed(2)}</p>
+                    <p className="text-gray-700"><strong>Discounted Price: ${Number(product.discountedprice).toFixed(2)}</strong></p>
                 )}
                 {clientToken && (
                     <DropIn

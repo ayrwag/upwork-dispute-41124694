@@ -7,8 +7,15 @@ import DailyOutlookForm from '../../components/readingcomponents/DOForm';
 import { Layout, Reading } from '../../types';
 import axios, { AxiosRequestConfig } from 'axios';
 import { useAuthConfig } from '../../hooks/useAuthConfig';
+import { useUserStore } from '../../store/userStore';
 import { createAuthHeaders } from '../../../lib/utils';
 import VisitorDailyOutlook, { VisitorReading } from '../../components/readingcomponents/VisitorDailyOutlook';
+import PubLayout from '../../components/PubLayout';
+import styles from '../../components/AALayout.module.css'
+import { BreadcrumbComponent } from '../../components/BreadcrumbComponent';
+import TopStatusBar from '../../components/TopStatusBar';
+import LogoComponent from '../../components/statusbar/LogoComponent';
+import LoginOrSignup from '../../components/LoginOrSignup';
 
 const getKeyForToday = (isLoggedIn: boolean) => {
     if (isLoggedIn) {
@@ -26,6 +33,7 @@ const DailyOutlookFormPage: React.FC = () => {
     const [reading, setReading] = useState<Reading | VisitorReading | null>(null);
     const router = useRouter();
     const isLoggedIn = !!(token && token !== 'invalid token');
+    const user = useUserStore((state) => state.user);
 
     useEffect(() => {
         if (!isLoggedIn) {
@@ -71,31 +79,49 @@ const DailyOutlookFormPage: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 flex flex-col bg-fixed" style={{ backgroundImage: `url('/weatherbackground.png')`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
-            <div className="header bg-neutral text-white text-center p-6">
-                <h1 className="text-3xl font-bold">Daily Outlook</h1>
+        <PubLayout>
+            <BreadcrumbComponent location="Daily Outlook" />
+            {user ? (
+                    <TopStatusBar />
+            ) : (
+                <>
+                    <div className={styles.statusbar}>
+                        <LogoComponent />
+                    </div>
+                    <div
+                        className="flex fixed text-white items-center"
+                        style={{ right: 35, top: 24, zIndex: 20 }}
+                    >
+                        <LoginOrSignup />
+                    </div>
+                </>
+            )}
+             <div className={styles.contentContainer}>
+                <div className={styles.content}>
+                   <h1>Daily Outlook</h1>
+                </div>
+                <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                    {!domLoaded && <div>Loading...</div>}
+                    {domLoaded && isLoggedIn && (
+                        <DailyOutlookForm 
+                            onFormSubmit={handleDailyOutlookFormSubmit} 
+                            layout={layoutRef.current} 
+                            reading={reading as Reading}
+                        />
+                    )}
+                    {domLoaded && !isLoggedIn && (
+                        <VisitorDailyOutlook 
+                            cardId={(reading as VisitorReading)?.cardId}
+                            imageUrl={(reading as VisitorReading)?.imageUrl}
+                            title={(reading as VisitorReading)?.title}
+                            width={(reading as VisitorReading)?.width}
+                            height={(reading as VisitorReading)?.height}
+                            interpretation={(reading as VisitorReading)?.interpretation}
+                        />
+                    )}
+                </main>
             </div>
-            <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                {!domLoaded && <div>Loading...</div>}
-                {domLoaded && isLoggedIn && (
-                    <DailyOutlookForm 
-                        onFormSubmit={handleDailyOutlookFormSubmit} 
-                        layout={layoutRef.current} 
-                        reading={reading as Reading}
-                    />
-                )}
-                {domLoaded && !isLoggedIn && (
-                    <VisitorDailyOutlook 
-                        cardId={(reading as VisitorReading)?.cardId}
-                        imageUrl={(reading as VisitorReading)?.imageUrl}
-                        title={(reading as VisitorReading)?.title}
-                        width={(reading as VisitorReading)?.width}
-                        height={(reading as VisitorReading)?.height}
-                        interpretation={(reading as VisitorReading)?.interpretation}
-                    />
-                )}
-            </main>
-        </div>
+        </PubLayout>
     );
 };
 

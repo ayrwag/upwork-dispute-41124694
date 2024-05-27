@@ -7,25 +7,25 @@ import { useTheme } from "next-themes";
 import DarkModeImage from "../components/DarkModeImage";
 import CoinImages from '../components/purchasecomponents/CoinImages';
 import Image from 'next/image';
+import AALayout from '../components/AALayout';
+import styles from '../components/AALayout.module.css';
+import { useUserStore } from '../store/userStore';
+import { useSessionManagement } from '../hooks/useSessionManagement';
+import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 
 const MyJourneyPage: React.FC = () => {
     const router = useRouter();
     const { theme } = useTheme();
+    const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+
+    useSessionManagement(checkTokenAndLogout);
 
     return (
-        <div className="min-h-screen flex flex-col relative">
-            <DarkModeImage
-                src="/journeybackground.png"
-                alt="Background"
-                theme={theme}
-                layout="fill"
-                style={{
-                    zIndex: -11,
-                    objectFit: 'cover'
-                }}
-            />
-            <div className="bg-neutral text-white text-center py-6 shadow-md">
-                <h1 className="text-4xl font-bold">My Atmospheric Journey</h1>
+        <AALayout>
+        <BreadcrumbComponent location="My Journey" />
+        <div className={styles.contentContainer}>
+            <div className={styles.content}>
+                <h1>My Atmospheric Journey</h1>
             </div>
             <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col items-center justify-center">
                 <div className="bg-white bg-opacity-65 p-8 rounded-lg shadow-md text-center max-w-md w-full">
@@ -71,6 +71,7 @@ const MyJourneyPage: React.FC = () => {
                 Close
             </button>
         </div>
+        </AALayout>
     );
 };
 

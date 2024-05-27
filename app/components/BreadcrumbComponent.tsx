@@ -1,0 +1,65 @@
+'use client';
+import React from "react";
+import styles from './AALayout.module.css'
+import Link from 'next/link';
+import {
+    Breadcrumb,
+    BreadcrumbItem,
+    BreadcrumbLink,
+    BreadcrumbList,
+    BreadcrumbPage,
+    BreadcrumbSeparator,
+    BreadcrumbEllipsis
+} from "@/components/ui/breadcrumb";
+
+interface BreadcrumbComponentProps {
+    location: string;
+}
+
+export const BreadcrumbComponent: React.FC<BreadcrumbComponentProps> = ({ location }) => {
+    return (
+        <div className={styles.breadcrumb}>
+        <Breadcrumb>
+            <BreadcrumbList className={styles.breadcrumbList}>
+                <BreadcrumbItem>
+                    <BreadcrumbLink asChild>
+                        <Link href="/">Home</Link>
+                    </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                {(location === 'Reading History' || location === 'Reading Detail') && (
+                    <>
+                        <BreadcrumbItem>
+                            <BreadcrumbEllipsis />
+                        </BreadcrumbItem>
+                        <BreadcrumbSeparator />
+                        {location === 'Reading Detail' && (
+                            <>
+                                <BreadcrumbItem>
+                                    <BreadcrumbLink asChild>
+                                        <Link href="/reading">Reading History</Link>
+                                    </BreadcrumbLink>
+                                </BreadcrumbItem>
+                                <BreadcrumbSeparator />
+                            </>
+                        )}
+                    </>
+                )}
+                {(location === 'Analytics' || location === 'Get Coins' || location === 'Transaction History') && (
+                    <>
+                        <BreadcrumbItem>
+                            <BreadcrumbLink asChild>
+                                <Link href="/myjourney">My Tarot Journey</Link>
+                            </BreadcrumbLink>
+                        </BreadcrumbItem>
+                        <BreadcrumbSeparator />
+                    </>
+                )}
+                <BreadcrumbItem>
+                    <BreadcrumbPage><span className={styles.breadcrumbLastItem}>{location}</span></BreadcrumbPage>
+                </BreadcrumbItem>
+            </BreadcrumbList>
+        </Breadcrumb>
+        </div>
+    );
+}

@@ -11,6 +11,11 @@ import { format, isWithinInterval, subDays } from 'date-fns'; // For date manipu
 import { useTheme } from "next-themes";
 import { PlayIcon } from '@heroicons/react/24/solid';
 import DarkModeImage from "../components/DarkModeImage";
+import AALayout from '../components/AALayout';
+import styles from '../components/AALayout.module.css';
+import { useUserStore } from '../store/userStore';
+import { useSessionManagement } from '../hooks/useSessionManagement';
+import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 
 const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -28,6 +33,9 @@ const HistoryPage: React.FC = () => {
   const token = useAuthConfig();
   const [domLoaded, setDomLoaded] = useState(false);
   const { theme } = useTheme();
+  const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+
+  useSessionManagement(checkTokenAndLogout);
 
   useEffect(() => {
     if (!token || token === 'invalid token') return;
@@ -48,17 +56,16 @@ const HistoryPage: React.FC = () => {
   }, [token]);
 
 const handleRowClick = (readingId: string) => {
+  checkTokenAndLogout();
   router.push(`/reading/${readingId}`);
 };
 
 return (
-    <div className="min-h-screen flex flex-col bg-fixed" style={{
-      backgroundImage: `url('/historybackground.png')`,
-      backgroundSize: 'cover',
-      backgroundPosition: 'center'
-    }}>
-      <div className="header bg-neutral text-white text-center p-6">
-        <h1 className="text-3xl font-bold">Reading History</h1>
+  <AALayout>
+  <BreadcrumbComponent location="Reading History" />
+  <div className={styles.contentContainer}>
+      <div className={styles.content}>
+        <h1>Reading History</h1>
       </div>
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {isLoading || !domLoaded ? (
@@ -98,6 +105,7 @@ return (
         Close
       </button>
     </div>
+    </AALayout>
   );
 };
 

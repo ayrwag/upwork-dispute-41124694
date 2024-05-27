@@ -8,7 +8,14 @@ import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
 import Image from 'next/image';
 import Link from 'next/link';
-import styles from './community.module.css';
+import cardstyles from './community.module.css';
+import PubLayout from '../components/PubLayout';
+import styles from '../components/AALayout.module.css';
+import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
+import { useUserStore } from '../store/userStore';
+import TopStatusBar from '../components/TopStatusBar';
+import LogoComponent from '../components/statusbar/LogoComponent';
+import LoginOrSignup from '../components/LoginOrSignup';
 
 const getBackSrc = ( card: CollectiveCard ) => {
     return `/decks/${card.folder}/${card.deckbackimageurl}`;
@@ -22,7 +29,7 @@ function CardDisplay({ card }: { card: CollectiveCard }) {
     const cardBack = getBackSrc(card);
     return (
         <>
-        <div className={styles.cardDisplay}>
+        <div className={cardstyles.cardDisplay}>
             <div className="absolute" style={{ width: '100px', height: '150px', transform: 'translateY(-120px)' }}>
                 <Image src={cardBack} alt="Card Back" width={100} height={150} layout="fixed"  className='opacity-60'/>
             </div>
@@ -52,8 +59,8 @@ function CardDisplay({ card }: { card: CollectiveCard }) {
                 />
             </div>
         </div>
-        <div className={styles.cardContainer}>
-            <div className={styles.card}>
+        <div className={cardstyles.cardContainer}>
+            <div className={cardstyles.card}>
                 <h2 className="text-lg font-bold">{card.title} ({card.arcana} arcana)</h2>
                 <p className="text-lg text-gray-700">{card.interpretation}</p>
                 <p className="text-sm text-gray-500 mt-1 italic">{card.keywords}</p>
@@ -66,6 +73,7 @@ function CardDisplay({ card }: { card: CollectiveCard }) {
 const CommunityPage: React.FC = () => {
     const [collectiveCard, setCollectiveCard] = useState<CollectiveCard | null>(null);
     const router = useRouter();
+    const user = useUserStore((state) => state.user);
 
     useEffect(() => {
         const fetchCollectiveCard = async () => {
@@ -91,28 +99,46 @@ const CommunityPage: React.FC = () => {
     console.log(formattedDate);
 
     return ( 
-        <>
-        <div className="min-h-screen bg-gray-50 flex flex-col bg-fixed" style={{ backgroundImage: `url('/collectivebackground.png')`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+        <PubLayout>
+        <BreadcrumbComponent location="Community" />
+        {user ? (
+            <TopStatusBar />
+        ) : (
+            <>
+                <div className={styles.statusbar}>
+                    <LogoComponent />
+                </div>
+                <div
+                    className="flex fixed text-white items-center"
+                    style={{ right: 35, top: 24, zIndex: 20 }}
+                >
+                    <LoginOrSignup />
+                </div>
+            </>
+        )}
+        <div className="min-h-screen flex flex-col">
             {collectiveCard && (
                 <>
-                    <div className="header bg-neutral text-white text-center p-6">
-                        <h2 className="text-2xl font-bold mb-4">Today&apos;s Collective Card</h2>
+                    <div className={styles.contentContainer}>
+                        <div className={styles.content}>
+                            <h1>Today&apos;s Collective Card</h1>
+                        </div>
+                        <main className="flex-grow px-4 sm:px-6 lg:px-8">
+                            <CardDisplay card={collectiveCard} />
+                        </main>
                     </div>
-                    <main className="flex-grow px-4 sm:px-6 lg:px-8 py-12">
-                        <CardDisplay card={collectiveCard} />
-                    </main>
                 </>
             )};
             {!collectiveCard && (
                 <LoadingPage />
             )};
             <div className="flex justify-center mt-8 mb-4">
-                <Link href="/" className="btn btn-primary">
+                <Link href="/" className="btn btn-primary fixed right-3 bottom-3">
                     Return to Home
                 </Link>
             </div>
         </div>
-      </>
+      </PubLayout>
     );
   };
   

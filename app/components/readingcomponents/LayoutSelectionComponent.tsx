@@ -15,6 +15,8 @@ interface LayoutSelectionProps {
 const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, isSelected, onSelect }) => {
   const user = useUserStore((state) => state.user);
 
+  if (!user) return;
+
   return (
     <div
       className={`layout ${styles.layout} ${isSelected ? styles.selected : ''}`}
