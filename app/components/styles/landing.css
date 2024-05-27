@@ -77,13 +77,8 @@
   color: #043c71;
 }
 .landing-text-sm {
-<<<<<<< HEAD
   font-family: Noto_Serif_Balinese;
   font-size: 1vw;
-=======
-  font-family: 'Aksara Bali Galang', sans-serif;
-  font-size: 14px;
->>>>>>> refs/remotes/origin/main
   text-align: center;
 }
 .landing-text-xs {
