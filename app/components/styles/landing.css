@@ -82,14 +82,14 @@
   text-align: center;
 }
 .landing-subtitle {
-  font-family: Noto_Serif_Balinese;
+  font-family: 'Aksara Bali Galang', sans-serif;
   font-size: 1.5vw;
   text-align: center;
   margin-top: 24px;
   color: #043c71;
 }
 .landing-text-sm {
-  font-family: Noto_Serif_Balinese;
+  font-family: 'Aksara Bali Galang', sans-serif;
   font-size: 14px;
   text-align: center;
 }
@@ -107,7 +107,7 @@
   position: absolute;
 }
 .card-text {
-  font-family: Noto_Serif_Balinese;
+  font-family: 'Aksara Bali Galang', sans-serif;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -122,14 +122,14 @@
 }
 
 .enter-btn-text {
-  font-family: Noto_Serif_Balinese;
+  font-family: 'Aksara Bali Galang', sans-serif;
   font-size: 29px;
   color: white;
   letter-spacing: 4%;
   letter-spacing: 1px;
 }
 .enter-btn-sub-text {
-  font-family: Noto_Serif_Balinese;
+  font-family: 'Aksara Bali Galang', sans-serif;
   font-size: 1.1vw;
   color: white;
   letter-spacing: 4%;
