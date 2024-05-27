@@ -20,9 +20,9 @@ const AnalyticsPage: React.FC = () => {
   return (
     <AALayout>
     <BreadcrumbComponent location="Analytics" />
-    <div className="relative min-h-screen flex flex-col">
-      <div className="header text-center p-6 z-20">
-        <h1 className="text-3xl font-bold">Your Analytics</h1>
+    <div className={styles.contentContainer}>
+      <div className={styles.content}>
+        <h1>Your Analytics</h1>
       </div>
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <CardChartsComponent />

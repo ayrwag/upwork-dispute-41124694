@@ -58,9 +58,9 @@ const TransactionHistoryPage: React.FC = () => {
   return (
     <AALayout>
     <BreadcrumbComponent location="Transaction History" />
-    <div className="relative min-h-screen flex flex-col">
-      <div className="header text-center p-6 z-20">
-        <h1 className="text-3xl font-bold">Cloud Coin Transaction History</h1>
+    <div className={styles.contentContainer}>
+      <div className={styles.content}>
+        <h1>Cloud Coin Transactions</h1>
       </div>
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {response.data === null ? (
