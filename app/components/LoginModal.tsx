@@ -10,6 +10,7 @@ import { useRouter } from 'next/navigation';
 import { useUserStore } from '../store/userStore';
 import LoginForm from './LoginForm';
 import ForgotPw from './ForgotPw';
+import GoToSignupTextBox from './GoToSignupTextBox';
 
 const LoginModal = () => {
   const [showLoginForm, setShowLoginForm] = useState<boolean>(true);
@@ -27,7 +28,7 @@ const LoginModal = () => {
         src={LoginLogo}
         alt="Atmos login"
         className="mx-auto"
-        style={{ marginBottom: -36 }}
+        style={{ marginBottom: -36, width: '12vw' }}
       />
       <Dialog.Title>
         <div className="login-title text-primary">
@@ -39,18 +40,7 @@ const LoginModal = () => {
       ) : (
         <ForgotPw setShowLoginForm={setShowLoginForm} />
       )}
-      <div className="flex items-center justify-center mt-5">
-        <p className="mr-5 text-primary text-sm">Don’t have an account?</p>
-
-        <Button
-          variant="ghost"
-          size="3"
-          className="text-primary font-semibold"
-          // onClick={() => setShowSignUp(true)}
-        >
-          Sign Up
-        </Button>
-      </div>
+      <GoToSignupTextBox />
     </Dialog.Content>
   );
 };

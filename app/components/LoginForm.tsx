@@ -57,7 +57,9 @@ const LoginForm = (props: IProps) => {
           onChange={(e) => setPassword(e.target.value)}
         />
       </Flex>
-      {errorMessage && <div className="text-sm">{errorMessage}</div>}
+      {errorMessage && (
+        <div className="landing-text-xs pl-1vw">{errorMessage}</div>
+      )}
       <Link href="#">
         <p
           onClick={() => setShowLoginForm(false)}

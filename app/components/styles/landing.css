@@ -12,20 +12,7 @@
     rgba(10, 82, 220, 0.8) 100%
   );
 }
-/* .outer:before {
-  content: ' ';
-  display: block;
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.6;
-  background-image: url('../../../public/layouts/pink-cloudy-sky.png');
-  background-repeat: no-repeat;
-  background-position: 50% 0;
-  background-size: cover;
-} */
+
 .inner {
   height: 100vh;
   width: 200%;
@@ -63,23 +50,24 @@
 .login-title {
   font-family: MakBold;
   line-height: 1.5;
-  font-size: 42px;
+  font-size: 2.6vw;
   color: #043c71;
   text-align: center;
 }
 .login-title-md {
   font-family: MakBold;
   line-height: 1.2;
-  font-size: 26px;
+  font-size: 1.4vw;
   color: #043c71;
   text-align: center;
 }
 .login-title-sm {
   font-family: MakBold;
   line-height: 1.2;
-  font-size: 20px;
+  font-size: 1.2vw;
   color: #043c71;
   text-align: center;
+  font-weight: 600;
 }
 .landing-subtitle {
   font-family: Noto_Serif_Balinese;
@@ -90,8 +78,20 @@
 }
 .landing-text-sm {
   font-family: Noto_Serif_Balinese;
-  font-size: 14px;
+  font-size: 1vw;
   text-align: center;
+}
+.landing-text-xs {
+  font-size: 0.9vw;
+}
+.landing-text-md {
+  font-size: 1.6vw;
+}
+.pl-1vw {
+  padding-left: 1vw;
+}
+.mb-1vw {
+  margin-bottom: 0.4vw;
 }
 .landing-box {
   position: relative;
@@ -120,13 +120,23 @@
   width: 313px;
   height: 104px;
 }
-
+.login-out-btn {
+  font-size: 1.3vw;
+  cursor: pointer;
+}
+.login-out-btn:hover {
+  cursor: pointer;
+}
+.avatar {
+  width: 2.2vw;
+  height: auto;
+}
 .enter-btn-text {
-  font-family: Noto_Serif_Balinese;
-  font-size: 29px;
+  font-family: AksaraBaliGalang;
+  font-size: 2vw;
   color: white;
-  letter-spacing: 4%;
   letter-spacing: 1px;
+  margin-top: 1.5vw;
 }
 .enter-btn-sub-text {
   font-family: Noto_Serif_Balinese;
@@ -134,6 +144,9 @@
   color: white;
   letter-spacing: 4%;
   letter-spacing: 1px;
+  position: absolute;
+  margin-top: 12px;
+  margin-right: 4.5vw;
 }
 .logo-img {
   object-fit: contain;
@@ -161,9 +174,9 @@
   padding-right: 1rem;
   height: 100%;
 }
-.radix-themes {
+/* .radix-themes {
   --color-overlay: rgba(255, 255, 255, 0.2);
-}
+} */
 
 .z-100 {
   z-index: 100;
@@ -182,9 +195,8 @@
   margin-bottom: -46px;
 }
 .cloud1 {
-  -webkit-animation: animateCloud 70s linear infinite;
-  animation: animateCloud 70s linear infinite;
-  /* left: 0%; */
+  -webkit-animation: animateCloud 170s linear infinite;
+  animation: animateCloud 170s linear infinite;
 }
 .cloud2 {
   -webkit-animation: animateCloud 80s linear infinite;

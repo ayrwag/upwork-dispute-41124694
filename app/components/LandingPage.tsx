@@ -68,7 +68,7 @@ const LandingPage = () => {
               variant="ghost"
               size="3"
               style={{ color: 'white', cursor: 'pointer' }}
-              className="cursor-pointer"
+              className="login-out-btn"
             >
               Sign up
             </Button>
@@ -79,7 +79,7 @@ const LandingPage = () => {
                   style={{ color: 'white', cursor: 'pointer' }}
                   variant="ghost"
                   size="3"
-                  className="text-white"
+                  className="text-white login-out-btn"
                 >
                   Login
                 </Button>
@@ -89,7 +89,7 @@ const LandingPage = () => {
           </>
         )}
 
-        <Image src={LoginImg} alt="Login to Atmos" className="ml-4" />
+        <Image src={LoginImg} alt="Login to Atmos" className="ml-4 avatar" />
       </div>
 
       <div>
@@ -121,7 +121,7 @@ const LandingPage = () => {
         <Image src={AtmosLogo} alt="Atmos logo" className="logo-center" />
         <div className="flex">
           <div className="landing-title text-primary">
-            Atmospheric {<br />} Arcana™
+            Atmospheric {<br />} Arcana
             <span className="tm">TM</span>
           </div>
         </div>
@@ -130,12 +130,18 @@ const LandingPage = () => {
           A new path to tarot insight
         </p>
         <Link href="/do/form" style={{ zIndex: 200 }}>
-          <div className="shadow-md enter-btn-img">
-            <div className="flex items-center enter-btn-content">
-              <div className="flex flex-col items-center gap-2">
-                <div className="enter-btn-sub-text">get your</div>
-                <div className="enter-btn-text">Daily Outlook</div>
+          <div
+            className="enter-btn-img"
+            style={{ boxShadow: '0 4px 4px 0px rgba(0,0,0,0.25)' }}
+          >
+            <div className="flex enter-btn-content">
+              <div className="enter-btn-sub-text">get your</div>
+              <div className="flex items-center">
+                <div className="enter-btn-text" style={{}}>
+                  Daily Outlook
+                </div>
               </div>
+
               <Image
                 src={ArrowRight}
                 alt="Arrow Right"

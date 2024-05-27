@@ -90,22 +90,22 @@
   font-display: swap;
 }
 @font-face {
-  font-family: Aksara-Bali-Galang;
-  src: url('/fonts/Aksara-Bali-Galang/Aksara-Bali-Galang.ttf.woff')
-    format('woff');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Aksara Bali Galang';
+  font-family: AksaraBaliGalang;
+  src: url('/fonts/Aksara-Bali-Galang/Aksara-Bali-Galang.woff') format('woff');
   src: url('/fonts/Aksara-Bali-Galang/aksarabaligalang-regular.ttf')
     format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
-
+/* @font-face {
+  font-family: 'Aksara Bali Galang';
+  src: url('/fonts/Aksara-Bali-Galang/aksarabaligalang-regular.ttf')
+    format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+} */
 @font-face {
   font-family: Noto_Serif_Balinese;
   src: url('/fonts/Noto_Serif_Balinese/NotoSerifBalinese-Regular.ttf')

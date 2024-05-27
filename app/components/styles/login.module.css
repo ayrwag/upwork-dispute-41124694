@@ -1,22 +1,28 @@
 .glassmorphism {
   background: rgba(171, 204, 252, 0.7);
   box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(4px);
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.18);
+  max-width: 36vw;
 }
 .inputBox {
-  border-radius: 30px;
-  height: 52px;
+  border-radius: 1.5vw;
+  height: 3vw;
   background-color: rgba(255, 255, 255, 0.5);
+}
+.inputBox > input {
+  padding-left: 12px;
+  font-size: 1vw;
 }
 .loginBtn {
   background-color: white;
-  border-radius: 30px;
-  height: 52px;
+  border-radius: 1.5vw;
+  height: 3vw;
   width: 100%;
   color: #043c71;
   font-family: MakBold;
   letter-spacing: 1px;
+  font-size: 1.2vw;
 }
