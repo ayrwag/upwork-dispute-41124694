@@ -17,7 +17,7 @@ const CloudCoinBalance = () => {
                 style={{ width: '2vw', height: '2vw', marginRight: '0.5vw' }}
                 title='Your Cloud Coin Balance'
             />
-            <span style={{ position: 'absolute', top: '0.4vw', left: '0.3vw', textShadow: '0 0 5px black', fontWeight: '700' }}>{coins}</span>
+            <span style={{ position: 'absolute', top: '0.4vw', left: '0.3vw', color: '#00008B', textShadow: '0 0 5px darkgray', fontWeight: '700' }}>{coins}</span>
         </div>
     );
 };
