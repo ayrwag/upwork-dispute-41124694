@@ -42,7 +42,6 @@ const TransactionHistoryPage: React.FC = () => {
   }, [user, callApi]);
 
   const handleRowClick = useCallback((transaction: CoinTransactionSummary) => {
-    checkTokenAndLogout();
     setSelectedTransaction(transaction);
     setIsModalOpen(true);
   }, []);
