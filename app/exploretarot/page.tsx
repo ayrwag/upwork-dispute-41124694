@@ -1,5 +1,4 @@
 'use client';
-import AALayout from '../components/AALayout';
 import PlaceholderPage from '../components/PlaceholderPage';
 import styles from '../components/AALayout.module.css';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';

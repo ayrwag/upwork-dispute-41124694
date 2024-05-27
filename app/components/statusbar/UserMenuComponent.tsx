@@ -13,6 +13,9 @@ import {
     MenubarMenu,
     MenubarSeparator,
     MenubarTrigger,
+    MenubarSub,
+    MenubarSubTrigger,
+    MenubarSubContent
   } from "@/components/ui/menubar"
   
 const UserMenu = () => {
@@ -38,6 +41,16 @@ const UserMenu = () => {
                     <MenubarContent>
                         <MenubarItem onClick={() => router.push('/account')}>My Account</MenubarItem>
                         <MenubarItem onClick={() => router.push('/membership')}>Membership</MenubarItem>
+                        <MenubarSeparator />
+                        <MenubarSub>
+                            <MenubarSubTrigger data-side='left'>Readings</MenubarSubTrigger>
+                            <MenubarSubContent>
+                                <MenubarItem onClick={() => router.push('/do/form')}>Daily Outlook</MenubarItem>
+                                <MenubarItem onClick={() => router.push('/newreading')}>New Reading</MenubarItem>
+                                <MenubarItem onClick={() => router.push('/community')}>Collective Card</MenubarItem>
+                                <MenubarItem onClick={() => router.push('/reading')}>My History</MenubarItem>
+                            </MenubarSubContent>
+                        </MenubarSub>
                         <MenubarSeparator />
                         <MenubarItem onClick={() => router.push('/settings')}>Settings</MenubarItem>
                         <MenubarItem onClick={() => setTheme('light')}><SunIcon className='mx-1' />Light Mode</MenubarItem>

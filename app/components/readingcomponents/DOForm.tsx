@@ -69,7 +69,7 @@ const DailyOutlookForm: React.FC<FormComponentProps> = ({ onFormSubmit, layout, 
 
     return (
         <>
-            <section id="home" className="bg-white shadow overflow-hidden sm:rounded-lg p-4 md:p-6 lg:p-8 my-2">
+            <section id="home" className="bg-white bg-opacity-35 shadow overflow-hidden sm:rounded-lg p-4 md:p-6 lg:p-8 my-2">
                 <h2 className="text-xl md:text-2xl font-bold text-gray-900">Welcome to the Daily Outlook</h2>
                 <p className="mt-2 text-base md:text-lg text-gray-600">
                     Embark on a journey of insight with your daily guide to wisdom and encouragement. 

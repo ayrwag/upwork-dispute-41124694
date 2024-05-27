@@ -101,6 +101,7 @@
   position: relative;
   top: 105px;
   left: 1.25rem;
+  z-index: 25;
 }
 
 .breadcrumb a {

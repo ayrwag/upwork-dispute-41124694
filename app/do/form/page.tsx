@@ -7,11 +7,15 @@ import DailyOutlookForm from '../../components/readingcomponents/DOForm';
 import { Layout, Reading } from '../../types';
 import axios, { AxiosRequestConfig } from 'axios';
 import { useAuthConfig } from '../../hooks/useAuthConfig';
+import { useUserStore } from '../../store/userStore';
 import { createAuthHeaders } from '../../../lib/utils';
 import VisitorDailyOutlook, { VisitorReading } from '../../components/readingcomponents/VisitorDailyOutlook';
-import AALayout from '../../components/AALayout';
-import styles from '../components/AALayout.module.css'
+import PubLayout from '../../components/PubLayout';
+import styles from '../../components/AALayout.module.css'
 import { BreadcrumbComponent } from '../../components/BreadcrumbComponent';
+import TopStatusBar from '../../components/TopStatusBar';
+import LogoComponent from '../../components/statusbar/LogoComponent';
+import LoginOrSignup from '../../components/LoginOrSignup';
 
 const getKeyForToday = (isLoggedIn: boolean) => {
     if (isLoggedIn) {
@@ -29,6 +33,7 @@ const DailyOutlookFormPage: React.FC = () => {
     const [reading, setReading] = useState<Reading | VisitorReading | null>(null);
     const router = useRouter();
     const isLoggedIn = !!(token && token !== 'invalid token');
+    const user = useUserStore((state) => state.user);
 
     useEffect(() => {
         if (!isLoggedIn) {
@@ -74,11 +79,26 @@ const DailyOutlookFormPage: React.FC = () => {
     };
 
     return (
-        <AALayout>
+        <PubLayout>
             <BreadcrumbComponent location="Daily Outlook" />
-            <div className="min-h-screen flex flex-col">
-                <div className="header text-center p-6 z-20">
-                    <h1 className="text-3xl font-bold">Daily Outlook</h1>
+            {user ? (
+                    <TopStatusBar />
+            ) : (
+                <>
+                    <div className={styles.statusbar}>
+                        <LogoComponent />
+                    </div>
+                    <div
+                        className="flex fixed text-white items-center"
+                        style={{ right: 35, top: 24, zIndex: 20 }}
+                    >
+                        <LoginOrSignup />
+                    </div>
+                </>
+            )}
+             <div className={styles.contentContainer}>
+                <div className={styles.content}>
+                   <h1>Daily Outlook</h1>
                 </div>
                 <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
                     {!domLoaded && <div>Loading...</div>}
@@ -101,7 +121,7 @@ const DailyOutlookFormPage: React.FC = () => {
                     )}
                 </main>
             </div>
-        </AALayout>
+        </PubLayout>
     );
 };
 
