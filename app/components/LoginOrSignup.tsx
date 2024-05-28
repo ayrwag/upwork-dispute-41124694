@@ -2,6 +2,8 @@
 import React from 'react';
 import { Button, Dialog } from '@radix-ui/themes';
 import LoginModal from './LoginModal';
+import Image from 'next/image';
+import AccountImg from 'public/icons/avatar_cloud.svg';
 
 const LoginOrSignup = () => (
   <>
@@ -27,6 +29,11 @@ const LoginOrSignup = () => (
       </Dialog.Trigger>
       <LoginModal />
     </Dialog.Root>
+    <Image
+      src={AccountImg}
+      alt="account placeholder image"
+      style={{ width: '2.5vw', marginLeft: '1vw' }}
+    />
   </>
 );
 
