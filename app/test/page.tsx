@@ -34,7 +34,7 @@ function initiateHorizontalMovement(meshRef: React.RefObject<Mesh>, materialRef:
     const endPositionX = position[0] + 4 * scaleFactor;
     let startY = getRandomYPosition();
 
-    meshRef.current.scale.set(scaleFactor, scaleFactor / (meshRef.current.geometry.parameters.height / meshRef.current.geometry.parameters.width), 1);
+    meshRef.current.scale.set(scaleFactor, scaleFactor, 1); // Assuming initial plane geometry has aspect ratio 1:1
     meshRef.current.position.set(startPositionX, startY, position[2]);
     materialRef.current.opacity = 0;
 
@@ -46,11 +46,13 @@ function initiateHorizontalMovement(meshRef: React.RefObject<Mesh>, materialRef:
       ease: 'none',
       repeat: -1,
       onRepeat: () => {
-        startY = getRandomYPosition();
-        meshRef.current.scale.set(scaleFactor, scaleFactor / (meshRef.current.geometry.parameters.height / meshRef.current.geometry.parameters.width), 1);
-        meshRef.current.position.set(startPositionX, startY, position[2]);
-        materialRef.current.opacity = 0;
-        gsap.to(materialRef.current, { opacity: 1, duration: 20 }); // Fade in over 20 seconds
+        if (meshRef.current && materialRef.current) {
+          startY = getRandomYPosition();
+          meshRef.current.scale.set(scaleFactor, scaleFactor, 1); // Assuming initial plane geometry has aspect ratio 1:1
+          meshRef.current.position.set(startPositionX, startY, position[2]);
+          materialRef.current.opacity = 0;
+          gsap.to(materialRef.current, { opacity: 1, duration: 20 }); // Fade in over 20 seconds
+        }
       }
     });
   }
