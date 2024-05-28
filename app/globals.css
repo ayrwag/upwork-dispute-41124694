@@ -89,35 +89,41 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: AksaraBaliGalang;
-  src: url('/fonts/Aksara-Bali-Galang/Aksara-Bali-Galang.woff') format('woff');
-  src: url('/fonts/Aksara-Bali-Galang/aksarabaligalang-regular.ttf')
-    format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-/* @font-face {
-  font-family: 'Aksara Bali Galang';
-  src: url('/fonts/Aksara-Bali-Galang/aksarabaligalang-regular.ttf')
-    format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-} */
-@font-face {
-  font-family: Noto_Serif_Balinese;
-  src: url('/fonts/Noto_Serif_Balinese/NotoSerifBalinese-Regular.ttf')
-    format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
 
+@font-face {
+  font-family: NotoSans-Regular;
+  src: url('/fonts/Noto_Sans/NotoSans-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Playfair_Display;
+  src: url('/fonts/Playfair_Display/static/PlayfairDisplay-Regular.ttf')
+    format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Playfair_Display_Medium;
+  src: url('/fonts/Playfair_Display/static/PlayfairDisplay-Medium.ttf')
+    format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 button {
   cursor: pointer;
 }
 button:hover {
   cursor: pointer;
+}
+
+* {
+  font-family: NotoSans-Regular;
+}
+
+.noto-reg {
+  font-family: NotoSans-Regular;
 }

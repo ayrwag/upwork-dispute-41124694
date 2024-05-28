@@ -41,7 +41,7 @@ const LoginForm = (props: IProps) => {
   };
   return (
     <form onClick={handleLogin}>
-      <Flex direction="column" gap="3">
+      <Flex direction="column" gap="5">
         <TextField.Root
           placeholder="Login"
           className={styles.inputBox}
@@ -63,9 +63,9 @@ const LoginForm = (props: IProps) => {
       <Link href="#">
         <p
           onClick={() => setShowLoginForm(false)}
-          className="landing-text-sm my-4"
+          className="landing-text-sm my-1vw text-primary"
         >
-          Forgot Username or Password?{' '}
+          Forgot Username or Password?
         </p>
       </Link>
       <Flex gap="3" mt="4" justify="end">

@@ -19,12 +19,12 @@ const LandingPage = () => {
   const links = [
     {
       title: 'New Tarot Reading',
-      styles: { left: '22%', top: '15%' },
+      styles: { left: '22%', top: '16%' },
       href: '/newreading',
     },
     {
       title: 'Fun! Quizzes! Slots!',
-      styles: { left: '70%', top: '15%' },
+      styles: { left: '70%', top: '16%' },
       href: '/fun',
     },
     {
@@ -87,7 +87,7 @@ const LandingPage = () => {
           </div>
         </div>
 
-        <p className="landing-subtitle text-primary">
+        <p className="landing-subtitle text-primary noto-reg">
           A new path to tarot insight
         </p>
         <Link href="/do/form" style={{ zIndex: 200 }}>
@@ -96,9 +96,12 @@ const LandingPage = () => {
             style={{ boxShadow: '0 4px 4px 0px rgba(0,0,0,0.25)' }}
           >
             <div className="flex enter-btn-content">
-              <div className="enter-btn-sub-text">get your</div>
+              <div className="enter-btn-sub-text noto-reg">get your</div>
               <div className="flex items-center">
-                <div className="enter-btn-text" style={{}}>
+                <div
+                  className="enter-btn-text noto-reg"
+                  style={{ fontFamily: 'NotoSans-Regular' }}
+                >
                   Daily Outlook
                 </div>
               </div>

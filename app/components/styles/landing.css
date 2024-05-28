@@ -42,42 +42,48 @@
 
 .landing-title {
   font-family: MakBold;
-
+  line-height: 1.1;
   font-size: 4vw;
   color: #043c71;
   text-align: center;
+  letter-spacing: 3px;
 }
 .login-title {
   font-family: MakBold;
-  line-height: 1.5;
+  line-height: 1.3;
   font-size: 2.6vw;
   color: #043c71;
   text-align: center;
+  margin-bottom: 3vw;
+  letter-spacing: 4px;
 }
 .login-title-md {
-  font-family: MakBold;
+  font-family: Playfair_Display_Medium;
+  line-height: 1.2;
+  font-size: 1.8vw;
+  color: #043c71;
+  text-align: center;
+  font-weight: 400;
+}
+.login-title-sm {
+  font-family: Playfair_Display_Medium;
   line-height: 1.2;
   font-size: 1.4vw;
   color: #043c71;
   text-align: center;
-}
-.login-title-sm {
-  font-family: MakBold;
-  line-height: 1.2;
-  font-size: 1.2vw;
-  color: #043c71;
-  text-align: center;
-  font-weight: 600;
+  font-weight: 400;
 }
 .landing-subtitle {
-  font-family: 'Aksara Bali Galang', sans-serif;
+  font-family: 'NotoSans-Regular', sans-serif;
   font-size: 1.5vw;
   text-align: center;
-  margin-top: 24px;
   color: #043c71;
+  margin-top: 2.6vw;
+  margin-bottom: 2.6vw;
+  letter-spacing: 2px;
 }
 .landing-text-sm {
-  font-family: Noto_Serif_Balinese;
+  font-family: NotoSans-Regular;
   font-size: 1vw;
   text-align: center;
 }
@@ -107,11 +113,12 @@
   position: absolute;
 }
 .card-text {
-  font-family: 'Aksara Bali Galang', sans-serif;
-  top: 50%;
+  font-family: 'NotoSans-Regular', sans-serif;
+  top: 47%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 1.5vw;
+  font-size: 1.3vw;
+  letter-spacing: 1px;
 }
 
 .big-enter-btn {
@@ -132,21 +139,21 @@
   height: auto;
 }
 .enter-btn-text {
-  font-family: AksaraBaliGalang;
-  font-size: 2vw;
+  font-family: NotoSans-Regular;
+  font-size: 1.6vw;
   color: white;
   letter-spacing: 1px;
-  margin-top: 1.5vw;
+  margin-top: 0.4vw;
+  margin-left: 1.6vw;
 }
 .enter-btn-sub-text {
-  font-family: 'Aksara Bali Galang', sans-serif;
+  font-family: 'NotoSans-Regular', sans-serif;
   font-size: 1.1vw;
   color: white;
-  letter-spacing: 4%;
   letter-spacing: 1px;
   position: absolute;
-  margin-top: 12px;
-  margin-right: 4.5vw;
+  margin-right: 2vw;
+  margin-top: 0.6vw;
 }
 .logo-img {
   object-fit: contain;
@@ -158,11 +165,11 @@
 }
 .enter-btn-img {
   border-radius: 9.5vw;
-  width: 19vw;
+  width: 19.1vw;
   background-image: url('../../../public/layouts/enter-btn.svg');
   background-repeat: no-repeat;
   background-size: cover;
-  height: 6.3vw;
+  height: 6.35vw;
   margin-top: 1vw;
 }
 .enter-btn-img:hover {
@@ -191,8 +198,8 @@
   padding-top: 24px;
 }
 .logo-center {
-  width: 19vw;
-  margin-bottom: -46px;
+  width: 23vw;
+  margin-bottom: -3vw;
 }
 .cloud1 {
   -webkit-animation: animateCloud 170s linear infinite;
@@ -223,7 +230,9 @@
   position: absolute;
   top: 0;
 }
-
+.mt5vw {
+  margin-top: 4vw;
+}
 @keyframes animateCloud {
   0% {
     transform: translate(-100%);
@@ -231,4 +240,13 @@
   100% {
     transform: translate(100%);
   }
+}
+.modalLogo {
+  width: 16vw;
+  margin-bottom: -3vw;
+}
+
+.my-1vw {
+  margin-bottom: 1.1vw;
+  margin-top: 1.1vw;
 }

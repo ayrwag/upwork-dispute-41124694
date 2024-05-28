@@ -24,12 +24,7 @@ const LoginModal = () => {
       className={styles.glassmorphism}
       onCloseAutoFocus={onCloseAutoFocus}
     >
-      <Image
-        src={LoginLogo}
-        alt="Atmos login"
-        className="mx-auto"
-        style={{ marginBottom: -36, width: '12vw' }}
-      />
+      <Image src={LoginLogo} alt="Atmos login" className="mx-auto modalLogo" />
       <Dialog.Title>
         <div className="login-title text-primary">
           Atmospheric {<br />} Arcana™

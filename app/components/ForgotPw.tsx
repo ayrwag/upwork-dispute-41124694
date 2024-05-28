@@ -44,12 +44,7 @@ const ForgotPw = (props: IProps) => {
   };
   return (
     <Dialog.Content className={styles.glassmorphism}>
-      <Image
-        src={LoginLogo}
-        alt="Atmos login"
-        className="mx-auto"
-        style={{ marginBottom: -36, width: '12vw' }}
-      />
+      <Image src={LoginLogo} alt="Atmos login" className="mx-auto modalLogo" />
       <Dialog.Title className="flex flex-col gap-3">
         <div className="login-title text-primary mb-1vw">
           Atmospheric {<br />} Arcana™
@@ -58,7 +53,10 @@ const ForgotPw = (props: IProps) => {
         <div className="login-title-sm mb-1vw">Let us help you! </div>
       </Dialog.Title>
       <Dialog.Description>
-        <p className="landing-text-sm my-4">
+        <p
+          className="landing-text-sm text-primary my-1vw"
+          style={{ lineHeight: '1.4' }}
+        >
           Please enter your email address below, and we will send your login
           information{' '}
         </p>
@@ -84,7 +82,7 @@ const ForgotPw = (props: IProps) => {
         <Link href="#">
           <p
             onClick={() => setShowLoginForm(true)}
-            className="landing-text-sm my-4"
+            className="landing-text-sm my-4 text-primary"
           >
             Or Login here
           </p>

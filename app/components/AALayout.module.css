@@ -107,13 +107,13 @@
 .breadcrumb a {
   color: #043c71;
   text-decoration: none;
-  font-family: 'Aksara Bali Galang', sans-serif;
+  font-family: 'NotoSans-Regular', sans-serif;
   font-weight: bold;
   font-size: 1.3rem;
 }
 
-.breadcrumbLastItem  {
-  font-family: 'Aksara Bali Galang', sans-serif;
+.breadcrumbLastItem {
+  font-family: 'NotoSans-Regular', sans-serif;
   font-weight: normal;
   font-size: 1.1rem;
 }
@@ -160,10 +160,11 @@
 }
 
 .membershipinfo {
-  font-family: 'Aksara Bali Galang', sans-serif;
+  font-family: 'NotoSans-Regular', sans-serif;
 }
 
-.statusbar span, .statusbar svg {
+.statusbar span,
+.statusbar svg {
   margin-right: 10px;
 }
 
@@ -178,7 +179,8 @@
   .content {
     max-width: 100%;
   }
-  .h1, .p {
+  .h1,
+  .p {
     font-size: 1.5rem;
     font-size: 1rem;
   }
