@@ -250,3 +250,10 @@
   margin-bottom: 1.1vw;
   margin-top: 1.1vw;
 }
+
+.responsive-text-sm {
+  font-size: 1.2vw;
+}
+.font-noto {
+  font-family: 'NotoSans-Regular', sans-serif;
+}
