@@ -17,6 +17,9 @@
     "@radix-ui/react-primitive": "1.0.3",
     "@radix-ui/react-slot": "^1.0.2",
     "@radix-ui/themes": "^3.0.2",
+    "@react-three/fiber": "^8.16.6",
+    "@tweenjs/tween.js": "^23.1.2",
+    "@types/three": "^0.164.1",
     "axios": "^1.6.7",
     "braintree-web-drop-in-react": "^1.2.1",
     "class-variance-authority": "^0.7.0",
@@ -24,6 +27,7 @@
     "date-fns": "^3.6.0",
     "echarts": "^5.5.0",
     "echarts-for-react": "^3.0.2",
+    "gsap": "^3.12.5",
     "jwt-decode": "^4.0.0",
     "lucide-react": "^0.373.0",
     "next": "14.2.3",
@@ -37,6 +41,8 @@
     "sharp": "^0.33.4",
     "tailwind-merge": "^2.3.0",
     "tailwindcss-animate": "^1.0.7",
+    "three": "^0.164.1",
+    "three-stdlib": "^2.30.1",
     "zustand": "^4.5.2"
   },
   "devDependencies": {
