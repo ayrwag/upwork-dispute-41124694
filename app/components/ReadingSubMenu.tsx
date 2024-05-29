@@ -21,7 +21,11 @@ const ReadingSubMenu = (props: any) => {
           <Link href="/" className={`${styles.breadcramp} text-primary`}>
             Back to Home
           </Link>
-          <Image src={ChevronLeftIcon} alt="arrow" className="mx-3" />
+          <Image
+            src={ChevronLeftIcon}
+            alt="arrow"
+            className={`${styles.mxSm}`}
+          />
           <div className={`text-primary ${styles.pageName}`}>
             {pageName.slice(1)}
           </div>

@@ -91,6 +91,10 @@
   margin-left: 2vw;
   margin-right: 2vw;
 }
+.mxSm {
+  margin-left: 0.5vw;
+  margin-right: 0.5vw;
+}
 .pageName {
   font-family: Playfair_Display_Medium;
   text-transform: capitalize;
