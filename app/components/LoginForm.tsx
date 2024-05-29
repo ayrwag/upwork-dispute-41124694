@@ -40,7 +40,7 @@ const LoginForm = (props: IProps) => {
     }
   };
   return (
-    <form onClick={handleLogin}>
+    <form onSubmit={handleLogin}>
       <Flex direction="column" gap="5">
         <TextField.Root
           placeholder="Login"

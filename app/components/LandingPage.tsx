@@ -93,7 +93,7 @@ const LandingPage = () => {
         <Link href="/do/form" style={{ zIndex: 200 }}>
           <div
             className="enter-btn-img"
-            style={{ boxShadow: '0 4px 4px 0px rgba(0,0,0,0.25)', display: 'inline-block' }}
+            style={{ boxShadow: '0 8px 8px 0px rgba(0,0,0,0.25)', display: 'inline-block' }}
           >
             <div className="flex enter-btn-content">
               <div className="enter-btn-sub-text noto-reg">get your</div>
