@@ -13,7 +13,6 @@ import { useSpring, a } from '@react-spring/web';
 import { motion } from 'framer-motion';
 
 import styles from './flip.module.css';
-import TextCard from './TestCard';
 
 const DailyOutlook = () => {
   const token = useAuthConfig();

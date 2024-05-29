@@ -14,25 +14,35 @@ interface IProps {
 const ReadingLayout = (props: IProps) => {
   return (
     <div className={styles.bgImg}>
-      <div className={`${styles.logo} flex items-center`}>
-        <Image src={LogoReading} alt="Atomos Logo" />
-        <h1 className={`${styles.logotext} mb-5`}>Atmospheric Arcana </h1>
-        <p className={`text-xs primary-bold ${styles.tm}`}>TM</p>
+      <div className={`${styles.logoNav} flex items-center justify-between`}>
+        <div className="flex items-center">
+          <Image
+            src={LogoReading}
+            alt="Atomos Logo"
+            className={styles.logoImg}
+          />
+          <h1 className={`${styles.logotext} mb-5`}>Atmospheric Arcana </h1>
+          <p className={`text-xs primary-bold ${styles.tm}`}>TM</p>
+        </div>
+        <div className={styles.menu}>
+          <p className="text-white secondary-normal">Hello John,</p>
+          <Image src={LoginImg} alt="Login to Atomos" className="ml-4" />
+          <DropdownMenu.Root>
+            <DropdownMenu.Trigger>
+              <Button variant="soft" className="text-white bg-transparent">
+                <DropdownMenu.TriggerIcon className="text-white bg-transparent" />
+              </Button>
+            </DropdownMenu.Trigger>
+          </DropdownMenu.Root>
+          <IconButton variant="ghost">
+            <HamburgerMenuIcon
+              color="white"
+              className={`${styles.hamburgerIcon}`}
+            />
+          </IconButton>
+        </div>
       </div>
-      <div className={styles.menu}>
-        <p className="text-white secondary-normal">Hello John,</p>
-        <Image src={LoginImg} alt="Login to Atomos" className="ml-4" />
-        <DropdownMenu.Root>
-          <DropdownMenu.Trigger>
-            <Button variant="soft" className="text-white bg-transparent">
-              <DropdownMenu.TriggerIcon className="text-white bg-transparent" />
-            </Button>
-          </DropdownMenu.Trigger>
-        </DropdownMenu.Root>
-        <IconButton variant="ghost">
-          <HamburgerMenuIcon width="70" height="35" color="white" />
-        </IconButton>
-      </div>
+
       <ReadingSubMenu />
 
       <div className={styles.outer}>{props.children}</div>
