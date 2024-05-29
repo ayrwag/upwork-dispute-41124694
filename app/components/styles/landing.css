@@ -58,7 +58,7 @@
   letter-spacing: 4px;
 }
 .login-title-md {
-  font-family: Playfair_Display_Medium;
+  font-family: NotoSans-Regular;
   line-height: 1.2;
   font-size: 1.8vw;
   color: #043c71;
@@ -66,7 +66,7 @@
   font-weight: 400;
 }
 .login-title-sm {
-  font-family: Playfair_Display_Medium;
+  font-family: NotoSans-Regular;
   line-height: 1.2;
   font-size: 1.4vw;
   color: #043c71;
@@ -162,6 +162,7 @@
   transform: translate(-50%, 0%);
   width: 95%;
   height: auto;
+  max-height: 114vh;
 }
 .enter-btn-img {
   border-radius: 9.5vw;
@@ -199,7 +200,11 @@
 }
 .logo-center {
   width: 23vw;
-  margin-bottom: -3vw;
+  margin-bottom: -3vh;
+  margin-right: 3.5vw;
+}
+.arrow-icon {
+  height: 5vh;
 }
 .cloud1 {
   -webkit-animation: animateCloud 170s linear infinite;

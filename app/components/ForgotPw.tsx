@@ -44,7 +44,7 @@ const ForgotPw = (props: IProps) => {
   };
   return (
     <Dialog.Content className={styles.glassmorphism}>
-      <Image src={LoginLogo} alt="Atmos login" className="mx-auto modalLogo" />
+      <Image src={LoginLogo} alt="Atmos logo" className="mx-auto translate-x-[-1.5vw] modalLogo" />
       <Dialog.Title className="flex flex-col gap-3">
         <div className="login-title text-primary mb-1vw">
           Atmospheric {<br />} Arcana™

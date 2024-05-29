@@ -23,7 +23,7 @@ const LandingPage = () => {
       href: '/newreading',
     },
     {
-      title: 'Fun! Quizzes! Slots!',
+      title: 'Fun! Quizzes!',
       styles: { left: '70%', top: '16%' },
       href: '/fun',
     },
@@ -62,7 +62,7 @@ const LandingPage = () => {
               style={link.styles}
               className="absolute z-100 w-12-percent text-primary"
             >
-              <div className="">
+              <div style={{width: '93%'}}>
                 <Image
                   src={cardImg}
                   alt={link.title}
@@ -93,11 +93,11 @@ const LandingPage = () => {
         <Link href="/do/form" style={{ zIndex: 200 }}>
           <div
             className="enter-btn-img"
-            style={{ boxShadow: '0 4px 4px 0px rgba(0,0,0,0.25)' }}
+            style={{ boxShadow: '0 4px 4px 0px rgba(0,0,0,0.25)', display: 'inline-block' }}
           >
             <div className="flex enter-btn-content">
               <div className="enter-btn-sub-text noto-reg">get your</div>
-              <div className="flex items-center">
+              <div className="flex items-center" style={{ flex: '1', justifyContent: 'center' }}>
                 <div
                   className="enter-btn-text noto-reg"
                   style={{ fontFamily: 'NotoSans-Regular' }}
@@ -105,12 +105,13 @@ const LandingPage = () => {
                   Daily Outlook
                 </div>
               </div>
-
-              <Image
-                src={ArrowRight}
-                alt="Arrow Right"
-                className="arrow-icon"
-              />
+              <div style={{ display: 'inline-flex', alignItems: 'center' }}>
+                <Image
+                  src={ArrowRight}
+                  alt="Arrow Right"
+                  className="arrow-icon"
+                />
+              </div>
             </div>
           </div>
         </Link>
