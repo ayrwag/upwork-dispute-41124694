@@ -1,13 +1,9 @@
 'use client';
-import { Dialog, Button } from '@radix-ui/themes';
+import { Dialog } from '@radix-ui/themes';
 import styles from './styles/login.module.css';
 import LoginLogo from '../../public/layouts/logo-login.svg';
-
 import React, { useState } from 'react';
 import Image from 'next/image';
-import axios from 'axios';
-import { useRouter } from 'next/navigation';
-import { useUserStore } from '../store/userStore';
 import LoginForm from './LoginForm';
 import ForgotPw from './ForgotPw';
 import GoToSignupTextBox from './GoToSignupTextBox';
@@ -27,7 +23,7 @@ const LoginModal = () => {
       <Image src={LoginLogo} alt="Atmos login" className="mx-auto translate-x-[-1.736vw] modalLogo" />
       <Dialog.Title>
         <div className="login-title text-primary">
-          Atmospheric {<br />} Arcana™
+          Atmospheric {<br />} Arcana<span className="tm">TM</span>
         </div>
       </Dialog.Title>
       {showLoginForm ? (
