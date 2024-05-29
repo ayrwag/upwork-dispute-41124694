@@ -156,19 +156,19 @@
   margin-top: 0.6vw;
 }
 .logo-img {
-  object-fit: contain;
+  object-fit: fill;
   position: absolute;
   left: 54%;
   transform: translate(-50%, 0%);
   width: 95%;
-  height: auto;
+  height: 100%;
 }
 .enter-btn-img {
   border-radius: 9.5vw;
   width: 19.1vw;
   background-image: url('../../../public/layouts/enter-btn.svg');
   background-repeat: no-repeat;
-  background-size: cover;
+  background-size: contain;
   height: 6.35vw;
   margin-top: 1vw;
 }

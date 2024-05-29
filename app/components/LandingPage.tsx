@@ -3,7 +3,7 @@ import './styles/landing.css';
 import Shines from '../../public/layouts/logo-shines.svg';
 import Image from 'next/image';
 import React, { CSSProperties, useState } from 'react';
-import cardImg from '../../public/icons/card-icon.svg';
+import cardImg from '../../public/icons/two_cards.png';
 import Link from 'next/link';
 import EnterBtn from '../../public/layouts/enter-btn.svg';
 import ArrowRight from '../../public/icons/arrow_right.svg';

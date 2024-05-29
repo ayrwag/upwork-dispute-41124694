@@ -181,7 +181,9 @@ const DailyOutlook = () => {
 
     return () => clearInterval(intervalId);
   }, [token, interpretationId]);
-
+  const handleAnimationComplete = () => {
+    console.log('Animation complete');
+  };
   return (
     <ReadingLayout>
       {/* <TextCard /> */}
@@ -206,6 +208,7 @@ const DailyOutlook = () => {
         onClick={() => set((state) => !state)}
       >
         <motion.div
+          onAnimationComplete={handleAnimationComplete}
           animate={{
             scale: [1, 1, 1, 2, 1],
             rotate: [0, 0, 0, 0, 360],
@@ -214,11 +217,11 @@ const DailyOutlook = () => {
             borderRadius: ['0%', '0%', '50%', '50%', '0%'],
           }}
           transition={{
-            duration: 2,
+            duration: 5,
             ease: 'easeInOut',
             times: [0, 0.2, 0.5, 0.8, 1],
             repeat: 1,
-            repeatDelay: 1,
+            // repeatDelay: 1,
           }}
         >
           <a.div
