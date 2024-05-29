@@ -13,10 +13,7 @@ import { useSpring, a } from '@react-spring/web';
 import { motion } from 'framer-motion';
 
 import styles from './flip.module.css';
-// import Deck from 'react-poker';
 import TextCard from './TestCard';
-// import Deck from '../components/reactPoker/Deck';
-// import 'react-poker/dist/styles.css';
 
 const DailyOutlook = () => {
   const token = useAuthConfig();
@@ -187,7 +184,7 @@ const DailyOutlook = () => {
 
   return (
     <ReadingLayout>
-      <TextCard />
+      {/* <TextCard /> */}
       {/* {!reading && !isLoading && domLoaded && (
         <DailyOutlookForm
           onFormSubmit={handleDailyOutlookFormSubmit}
@@ -205,22 +202,22 @@ const DailyOutlook = () => {
         />
       )} */}
       <div
-        className="flex fill justify-center"
+        className="flex fill justify-left"
         onClick={() => set((state) => !state)}
       >
         <motion.div
-          // className="box"
           animate={{
-            // scale: [1, 2, 2, 1, 1],
-            rotate: [0, 0, 90, 90, 0],
-            translateX: [0, 100, 150, 250, 300],
+            scale: [1, 1, 1, 2, 1],
+            rotate: [0, 0, 0, 0, 360],
+            translateX: [100, 200, 300, 400, 500],
+            translateY: [0, 100, 100, 100, 100],
             borderRadius: ['0%', '0%', '50%', '50%', '0%'],
           }}
           transition={{
             duration: 2,
             ease: 'easeInOut',
             times: [0, 0.2, 0.5, 0.8, 1],
-            repeat: Infinity,
+            repeat: 1,
             repeatDelay: 1,
           }}
         >
@@ -238,23 +235,8 @@ const DailyOutlook = () => {
           />
         </motion.div>
       </div>
-      {/* <motion.div
-        className="box"
-        animate={{
-          scale: [1, 2, 2, 1, 1],
-          rotate: [0, 0, 180, 180, 0],
-          borderRadius: ['0%', '0%', '50%', '50%', '0%'],
-        }}
-        transition={{
-          duration: 2,
-          ease: 'easeInOut',
-          times: [0, 0.2, 0.5, 0.8, 1],
-          repeat: 1,
-          repeatDelay: 1,
-        }}
-      /> */}
 
-      <motion.div
+      {/* <motion.div
         style={{ width: '20rem', height: '10rem' }}
         transition={{ duration: 0.7 }}
         animate={{ rotateY: flip ? 0 : 180 }}
@@ -284,7 +266,7 @@ const DailyOutlook = () => {
             Click me
           </button>
         </motion.div>
-      </motion.div>
+      </motion.div> */}
     </ReadingLayout>
   );
 };

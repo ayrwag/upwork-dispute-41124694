@@ -3,7 +3,7 @@
   max-width: 300px;
   max-height: 300px;
   width: 80vw;
-  height: 30vw;
+  height: 50vw;
   cursor: pointer;
   will-change: transform, opacity;
 }
