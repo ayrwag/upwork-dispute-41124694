@@ -23,9 +23,8 @@ const PrivacyPolicyPage: React.FC = () => {
     return (
         <PubLayout>
             <div className={styles.statusbar}>
-                <LogoComponent />
+                <LogoComponent linkDisabled={true} />
             </div>
-            <BreadcrumbComponent location="Join" />
             <div className={styles.contentContainer}>
                 <div className={styles.summary}>
                     <PrivacyPolicy />

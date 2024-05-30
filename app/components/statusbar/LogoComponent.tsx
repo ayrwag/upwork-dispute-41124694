@@ -4,23 +4,33 @@ import Image from 'next/image';
 import Logo from '../../../public/layouts/logo-login.svg';
 import styles from '../styles/TopStatusBar.module.css';
 
-const LogoComponent = () => (
-    <div className={styles.logoContainer}>
-        <Link href="/" passHref>
-            <div className={styles.logoLink}>
-                <Image
-                    src={Logo}
-                    alt="Atmospheric Arcana™ Logo"
-                    width={135}
-                    height={135}
-                    priority
-                />
-                <div className={styles.logoText}>
-                    Atmospheric Arcana™
-                </div>
+const LogoComponent = ({ linkDisabled = false }) => {
+    const logoImage = (
+        <div className={styles.logoLink}>
+            <Image
+                src={Logo}
+                alt="Atmospheric Arcana™ Logo"
+                width={135}
+                height={135}
+                priority
+            />
+            <div className={styles.logoText}>
+                Atmospheric Arcana™
             </div>
-        </Link>
-    </div>
-);
+        </div>
+    );
+
+    return (
+        <div className={styles.logoContainer}>
+            {linkDisabled ? (
+                logoImage
+            ) : (
+                <Link href="/" passHref>
+                    {logoImage}
+                </Link>
+            )}
+        </div>
+    );
+};
 
 export default LogoComponent;
