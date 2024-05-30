@@ -39,6 +39,7 @@ const ForgotPw = (props: IProps) => {
     //   router.push('/dashboard');
     // } catch (error) {
     //   console.error('Login failed:', error);
+    //   router.push('/error');
     //   setErrorMessage('Login failed. Please try again.');
     // }
   };

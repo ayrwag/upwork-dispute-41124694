@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { CoinPackage } from '../types';
+import { useRouter } from 'next/navigation';
 
 interface OutOfCoinsPopupProps {
   isOpen: boolean;
@@ -10,6 +11,7 @@ interface OutOfCoinsPopupProps {
 
 const OutOfCoinsPopup: React.FC<OutOfCoinsPopupProps> = ({ isOpen, onClose }) => {
   const [coinPackages, setCoinPackages] = useState<CoinPackage[]>([]);
+  const router = useRouter();
 
   useEffect(() => {
     const fetchCoinPackages = async () => {
@@ -19,11 +21,12 @@ const OutOfCoinsPopup: React.FC<OutOfCoinsPopupProps> = ({ isOpen, onClose }) =>
         setCoinPackages(data);
       } catch (error) {
         console.error('Failed to fetch coin packages:', error);
+        router.push('/error');
       }
     };
 
     fetchCoinPackages();
-  }, [isOpen]);
+  }, [isOpen, router]);
 
   if (!isOpen) return null;
 

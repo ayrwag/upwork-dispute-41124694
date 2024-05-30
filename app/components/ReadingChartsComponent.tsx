@@ -7,12 +7,14 @@ import LineChart from './chartcomponents/LineChart';
 import BarChart from './chartcomponents/BarChart';
 import PieChart from './chartcomponents/PieChart';
 import CalendarChart from './chartcomponents/CalendarChart';
+import { useRouter } from 'next/navigation';
 
 const Charts: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const token = useAuthConfig();
   const user = useUserStore((state) => state.user);
+  const router = useRouter();
 
   useEffect(() => {
     if (!token || token === 'invalid token') return;
@@ -31,11 +33,12 @@ const Charts: React.FC = () => {
       } catch (error) {
         console.error("Error fetching data:", error);
         setLoading(false);
+        router.push('/error');
       }
     };
 
     fetchData();
-  }, [user, token]);
+  }, [user, token, router]);
 
   const processSummaries = (transactions: any[]) => {
     const summaryMap = transactions.reduce((acc, txn) => {

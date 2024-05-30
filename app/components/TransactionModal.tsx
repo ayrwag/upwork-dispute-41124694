@@ -24,12 +24,13 @@ const TransactionModal = ({ transaction, closeModal }: { transaction: CoinTransa
           setReadingDetails(response.data);
         } catch (error) {
           console.error('Error fetching reading details:', error);
+          router.push('/error');
         }
       }
     };
 
     fetchReadingDetails();
-  }, [transaction, token]);
+  }, [transaction, token, router]);
 
   const handleLinkClick = (readingId: number) => {
     closeModal();

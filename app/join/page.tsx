@@ -142,7 +142,7 @@ const SignUpPage: React.FC = () => {
       referralCode,
     }).then((response) => {
       console.log('Sign up response:', response);
-      router.push('/login');
+      router.push('/');
     }).catch((error) => {
       console.error('Sign up error:', error);
       setError('An error occurred. Please try again later.');

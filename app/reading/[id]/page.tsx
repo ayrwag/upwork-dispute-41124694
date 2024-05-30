@@ -56,6 +56,7 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
                 setLayout(layoutResponse.data);
             } catch (error) {
               console.error('Error fetching history:', error);
+              router.push('/error');
             } finally {
               setIsLoading(false);
             }
@@ -63,7 +64,7 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
         setDomLoaded(true);
         const headers = createAuthHeaders(token);
         fetchReadingAndLayout(headers);
-    }, [token, params.id]);
+    }, [token, params.id, router]);
     
     return (
       <AALayout>

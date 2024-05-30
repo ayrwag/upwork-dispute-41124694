@@ -49,13 +49,13 @@ const DailyOutlookFormPage: React.FC = () => {
                 setDomLoaded(true);
             } catch (error) {
                 console.error('Error fetching layout data:', error);
-                setDomLoaded(true); // Ensure that we update the state to stop showing the loading indicator
+                router.push('/error');
             }
         };
 
         const headers = createAuthHeaders(token);
         fetchDailyOutlookLayout(headers);
-    }, [isLoggedIn, token]);
+    }, [isLoggedIn, token, router]);
 
     useEffect(() => {
         const fetchReadingForToday = async (headers?: AxiosRequestConfig) => {
@@ -66,12 +66,13 @@ const DailyOutlookFormPage: React.FC = () => {
                 }
             } catch (error) {
                 console.error('Error fetching reading data:', error);
+                router.push('/error');
             }
         };
 
         const headers = isLoggedIn ? createAuthHeaders(token) : undefined;
         fetchReadingForToday(headers);
-    }, [isLoggedIn, token]);
+    }, [isLoggedIn, token, router]);
 
     const handleDailyOutlookFormSubmit = (newReading: Reading) => {
         setReading(newReading);

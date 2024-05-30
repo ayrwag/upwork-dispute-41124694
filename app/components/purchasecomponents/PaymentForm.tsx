@@ -5,6 +5,7 @@ import { useAuthConfig } from '../../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../../lib/utils';
 import { CoinPackage } from '../../types/coinpackage';
 import axios, { AxiosRequestConfig } from 'axios';
+import { useRouter } from 'next/navigation';
 
 interface PaymentFormProps {
     product: CoinPackage;
@@ -17,6 +18,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ product, handlePaymentSuccess
     const [isFormValid, setIsFormValid] = useState(false);
     const dropInInstance = useRef<any>(null); // Using 'any' temporarily for the instance type
     const token = useAuthConfig();
+    const router = useRouter();
 
     useEffect(() => {
         const fetchClientToken = async (headers: AxiosRequestConfig) => {
@@ -27,6 +29,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ product, handlePaymentSuccess
                 }
             } catch (error) {
                 console.error("Error fetching client token:", error);
+                router.push('/error');
             }
         };
         if (isLoading && token && token !== 'invalid token') {
@@ -34,7 +37,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ product, handlePaymentSuccess
             fetchClientToken(headers);
             setIsLoading(false);
         }
-    }, [isLoading, token]);
+    }, [isLoading, token, router]);
 
     useEffect(() => {
         console.log('clientToken:', clientToken);
@@ -43,7 +46,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ product, handlePaymentSuccess
     const handlePaymentMethod = async () => {
         if (!dropInInstance.current) {
             console.error("Drop-in instance is not loaded.");
-            return;
+            router.push('/error');
         }
         try {
             const { nonce } = await dropInInstance.current.requestPaymentMethod();
@@ -59,6 +62,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ product, handlePaymentSuccess
             }
         } catch (error) {
             console.error("Error processing payment:", error);
+            router.push('/error');
         }
     };
 
