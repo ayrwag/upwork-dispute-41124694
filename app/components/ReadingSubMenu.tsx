@@ -10,6 +10,7 @@ import styles from './ReadingLayout.module.css';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import page from '../analytics/page';
+import { Skeleton } from '@radix-ui/themes';
 import './styles/accordion.css';
 
 const ReadingSubMenu = (props: any) => {
@@ -17,8 +18,12 @@ const ReadingSubMenu = (props: any) => {
   console.log('pathname', pathname);
   const pageName = pathname.replace('-', ' ');
   const [open, setOpen] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [interpretation, setInterpretation] = useState<string>('');
   const toggleAccordion = () => {
+    setIsLoading(true);
     setOpen(!open);
+    // fetch(url ...).then((res) => { setIsLoading(false), setInterpretation(res.text)})
   };
   return (
     <div className={`flex justify-center ${styles.submenu}`}>
@@ -73,7 +78,11 @@ const ReadingSubMenu = (props: any) => {
                       Interpretation
                     </div>
                     <p className="interpretation-text text-primary">
-                      {mockText}
+                      {isLoading ? (
+                        <Skeleton> {mockText}</Skeleton>
+                      ) : (
+                        interpretation
+                      )}
                     </p>
                   </>
                 )}
