@@ -63,7 +63,6 @@ const NewReading: React.FC = () => {
             }
           }
         } catch (error) {
-          console.error('API call failed:', error);
           retryCount++;
           if (retryCount >= maxRetries) {
             clearInterval(intervalId);
@@ -100,7 +99,7 @@ const NewReading: React.FC = () => {
       setCurrentPhase(Phase.DISPLAY);
     } catch (error) {
       console.error('Error fetching layout:', error);
-      // Handle error (e.g., show error message)
+      router.push('/error');
     }
   };
 
@@ -120,6 +119,7 @@ const NewReading: React.FC = () => {
       setReading(updatedReading); // Update the state with the new reading
     } catch (error) {
       console.error('Error requesting interpretation:', error);
+      router.push('/error');
     }
   };
 
@@ -137,6 +137,7 @@ const NewReading: React.FC = () => {
       setReading(response.data); // Update the state with the new reading
     } catch (error) {
       console.error('Error navigating stages:', error);
+      router.push('/error');
     }
   };
 

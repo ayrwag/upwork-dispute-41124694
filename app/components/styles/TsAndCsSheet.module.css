@@ -1,0 +1,18 @@
+/* styles/TsAndCsSheet.module.css */
+.modal {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 800px;
+    height: 100vh; /* Full viewport height */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  
+  .modal iframe {
+    flex: 1;
+    height: 100%; /* Ensure iframe takes full height */
+  }
+  

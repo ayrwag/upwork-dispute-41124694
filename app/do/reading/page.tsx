@@ -42,13 +42,14 @@ const DailyOutlookReading: React.FC = () => {
                 layoutRef.current = response.data;
             } catch (error) {
                 console.error('Error fetching layout data:', error);
+                router.push('/error');
             }
         };
 
         const headers = createAuthHeaders(token);
         fetchDailyOutlookLayout(headers);
         setDing(true);
-    }, [token]);
+    }, [token, router]);
 
     useEffect(() => {
         if (!ding || !token) return;
@@ -61,6 +62,7 @@ const DailyOutlookReading: React.FC = () => {
                 }
             } catch (error) {
                 console.error('Error fetching reading data:', error);
+                router.push('/error');
             } finally {
                 setIsLoading(false);
             }
@@ -69,7 +71,7 @@ const DailyOutlookReading: React.FC = () => {
         const headers = createAuthHeaders(token);
         fetchReadingForToday(headers);
         setDing(false);
-    }, [token, ding]);
+    }, [token, ding, router]);
 
     useEffect(() => {
         if (!reading || !reading.readingstages) {
@@ -123,12 +125,13 @@ const DailyOutlookReading: React.FC = () => {
                 }
             } catch (error) {
                 console.error('Error fetching record:', error);
+                router.push('/error');
             }
         };
 
         const intervalId = setInterval(pollData, 2300);
         return () => clearInterval(intervalId);
-    }, [token, interpretationId]);
+    }, [token, interpretationId, router]);
 
     const handleRequestInterpretation = async () => {
         checkTokenAndLogout();
@@ -147,6 +150,7 @@ const DailyOutlookReading: React.FC = () => {
             setDing(true);
         } catch (error) {
             console.error('Error requesting interpretation:', error);
+            router.push('/error');
         }
     };
 
@@ -164,6 +168,7 @@ const DailyOutlookReading: React.FC = () => {
             console.log('Navigation successful:', response.data);
         } catch (error) {
             console.error('Error navigating stages:', error);
+            router.push('/error');
         }
     };
 

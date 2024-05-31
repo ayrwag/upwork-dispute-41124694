@@ -46,6 +46,7 @@ const HistoryPage: React.FC = () => {
         setHistory(response.data);
       } catch (error) {
         console.error('Error fetching history:', error);
+        router.push('/error');
       } finally {
         setIsLoading(false);
       }
@@ -53,7 +54,7 @@ const HistoryPage: React.FC = () => {
     setDomLoaded(true);
     const headers = createAuthHeaders(token);
     fetchHistory(headers);
-  }, [token]);
+  }, [token, router]);
 
 const handleRowClick = (readingId: string) => {
   checkTokenAndLogout();

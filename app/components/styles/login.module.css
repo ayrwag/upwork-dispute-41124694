@@ -1,5 +1,5 @@
 .glassmorphism {
-  background: rgba(171, 204, 252, 0.7);
+  background: rgba(110, 167, 252, 0.8);
   box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(4px);
@@ -26,7 +26,7 @@
   height: 3vw;
   width: 100%;
   color: #043c71;
-  font-family: MakBold;
+  font-family: NotoSans-Regular;
   letter-spacing: 1px;
   font-size: 1.2vw;
 }

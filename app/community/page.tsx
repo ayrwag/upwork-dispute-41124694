@@ -83,10 +83,11 @@ const CommunityPage: React.FC = () => {
                 setCollectiveCard(response.data);
             } catch (error) {
                 console.error('Error fetching collective card:', error);
+                router.push('/error');
             }
         };
         fetchCollectiveCard();
-    }, []);
+    }, [router]);
 
     useEffect(() => {
         if (collectiveCard) {

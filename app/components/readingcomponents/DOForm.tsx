@@ -39,6 +39,7 @@ const DailyOutlookForm: React.FC<FormComponentProps> = ({ onFormSubmit, layout, 
                 onFormSubmit(newReading);
             } catch (error) {
                 console.error('Error creating reading:', error);
+                router.push('/error');
             }
         } else {
             onFormSubmit(reading);

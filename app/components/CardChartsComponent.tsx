@@ -5,6 +5,7 @@ import { useUserStore } from '../store/userStore';
 import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../lib/utils';
 import { title } from 'process';
+import { useRouter } from 'next/navigation';
 
 interface CardStat {
   deckId: string;
@@ -29,6 +30,7 @@ const Charts: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const token = useAuthConfig();
   const user = useUserStore((state) => state.user);
+  const router = useRouter();
 
   useEffect(() => {
     if (!token || token === 'invalid token') return;
@@ -46,11 +48,12 @@ const Charts: React.FC = () => {
       } catch (error) {
         console.error("Error fetching data:", error);
         setLoading(false);
+        router.push('/error');
       }
     };
 
     fetchData();
-  }, [user, token]);
+  }, [user, token, router]);
 
   const rankToIndex = (cardTitle: string): number => {
     const rankMap: { [key: string]: number } = {

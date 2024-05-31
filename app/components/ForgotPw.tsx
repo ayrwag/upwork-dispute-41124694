@@ -39,29 +39,30 @@ const ForgotPw = (props: IProps) => {
     //   router.push('/dashboard');
     // } catch (error) {
     //   console.error('Login failed:', error);
+    //   router.push('/error');
     //   setErrorMessage('Login failed. Please try again.');
     // }
   };
   return (
     <Dialog.Content className={styles.glassmorphism}>
-      <Image src={LoginLogo} alt="Atmos login" className="mx-auto modalLogo" />
+      <Image src={LoginLogo} alt="Atmos logo" className="mx-auto translate-x-[-1.5vw] modalLogo" />
       <Dialog.Title className="flex flex-col gap-3">
         <div className="login-title text-primary mb-1vw">
           Atmospheric {<br />} Arcana™
         </div>
-        <div className="login-title-md mb-1vw">Forgot Login or Password? </div>
-        <div className="login-title-sm mb-1vw">Let us help you! </div>
+        <div className="login-title-sm">Forgot Login or Password? </div>
+        <div className="login-title-sm">Let us help you! </div>
       </Dialog.Title>
       <Dialog.Description>
         <p
           className="landing-text-sm text-primary my-1vw"
-          style={{ lineHeight: '1.4' }}
+          style={{ lineHeight: '1.2' }}
         >
           Please enter your email address below, and we will send your login
           information{' '}
         </p>
       </Dialog.Description>
-      <form onClick={handleForgotPw}>
+      <form onSubmit={handleForgotPw}>
         <Flex direction="column" gap="3">
           <TextField.Root
             placeholder="Email"
@@ -82,7 +83,7 @@ const ForgotPw = (props: IProps) => {
         <Link href="#">
           <p
             onClick={() => setShowLoginForm(true)}
-            className="landing-text-sm my-4 text-primary"
+            className="landing-text-sm my-4 mb-6 text-primary"
           >
             Or Login here
           </p>

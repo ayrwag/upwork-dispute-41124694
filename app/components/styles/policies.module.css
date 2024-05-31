@@ -1,0 +1,74 @@
+/* join.module.css */
+.privacyandterms {
+    margin-top: 10vh;
+    font-family: NotoSans;
+    font-size: 1.8rem;
+    color: #333;
+    max-width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px; /* Add some padding inside the box */
+    border: 3px solid #ccc; /* Light gray border */
+    background-color: #f9f9f9; /* Light background color */
+    border-radius: 10px; /* Optional: add rounded corners */
+}
+
+.privacyandterms h1 {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.privacyandterms h2 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.privacyandterms h3 {
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+@counter-style custom {
+    system: cyclic;
+    symbols: "✩" "✪" "✫" "✪";
+    suffix: " ";
+}
+  
+.privacyandterms ul {
+    padding: 0;
+    margin: 0;
+    list-style-type: custom;
+}
+
+.privacyandterms ul li {
+    margin-right: 10px;
+    font-size: 1.1rem;
+    margin-left: 20px;
+}
+
+.privacyandterms p {
+    font-size: 1.1rem;
+    color: #222;
+}
+
+@media (max-width: 1024px) {
+    .privacyandterms {
+        width: 90%;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .privacyandterms {
+        width: 90%;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .privacyandterms {
+        width: 90%;
+    }
+}
+

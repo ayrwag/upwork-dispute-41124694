@@ -42,6 +42,7 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
             props.onFormSubmit(newReading);
         } catch (error) {
             console.error('Error creating reading:', error);
+            router.push('/error');
         }
     };
 

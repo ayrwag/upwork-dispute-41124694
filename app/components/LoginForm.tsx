@@ -40,10 +40,11 @@ const LoginForm = (props: IProps) => {
     }
   };
   return (
-    <form onClick={handleLogin}>
+    <form onSubmit={handleLogin}>
       <Flex direction="column" gap="5">
         <TextField.Root
           placeholder="Login"
+          autoComplete='username'
           className={styles.inputBox}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -51,6 +52,7 @@ const LoginForm = (props: IProps) => {
 
         <TextField.Root
           type="password"
+          autoComplete='current-password'
           placeholder="Password"
           className={styles.inputBox}
           value={password}
@@ -71,7 +73,7 @@ const LoginForm = (props: IProps) => {
       <Flex gap="3" mt="4" justify="end">
         <Button className={`${styles.loginBtn} text-primary w-full`}>
           Login
-          <Image src={ArrowLogin} alt="login" />
+          <Image src={ArrowLogin} alt="login" style={{ width: "auto", height: "50%" }} />
         </Button>
       </Flex>
     </form>

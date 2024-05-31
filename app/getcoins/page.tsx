@@ -39,6 +39,7 @@ const GetCoinsPage: React.FC = () => {
                 }
             } catch (error) {
                 console.error("Error fetching coin packages:", error);
+                router.push('/error');
             }
         };
 
@@ -47,7 +48,7 @@ const GetCoinsPage: React.FC = () => {
             fetchCoinPackages(headers);
             setIsLoading(false);
         }
-    }, [isLoading, token]);
+    }, [isLoading, token, router]);
 
     const handlePaymentSuccess = (transaction: { transactionId: string; amount: string; status: string }) => {
         console.log('Payment successful:', transaction);

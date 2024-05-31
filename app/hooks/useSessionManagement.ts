@@ -9,7 +9,7 @@ export const useSessionManagement = (checkTokenAndLogout: () => void) => {
 
     const handleStorageChange = (event: StorageEvent) => {
       if (event.key === 'logout-event') {
-        router.push('/login');
+        router.push('/error');
       }
     };
 

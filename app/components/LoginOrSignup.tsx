@@ -11,7 +11,7 @@ const LoginOrSignup = () => (
       variant="ghost"
       size="3"
       style={{ color: 'white', cursor: 'pointer' }}
-      className="cursor-pointer responsive-text-sm font-noto"
+      className="text-white responsive-text-sm font-noto"
     >
       Sign up
     </Button>

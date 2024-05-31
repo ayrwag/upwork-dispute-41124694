@@ -17,6 +17,7 @@ import {
     MenubarSubTrigger,
     MenubarSubContent
   } from "@/components/ui/menubar"
+  import useServerLogout from '../../hooks/useServerLogout';
   
 const UserMenu = () => {
     const { theme, setTheme } = useTheme();
@@ -24,8 +25,13 @@ const UserMenu = () => {
     const logout = useUserStore((state) => state.logout);
     const user = useUserStore((state) => state.user);
     const firstName = user?.firstName || 0;
+    const serverLogout = useServerLogout();
 
     const handleLogout = () => {
+        const token = user?.token || undefined;
+        if (token) {
+          serverLogout(token);
+        }
         logout();
         router.push('/');
     };

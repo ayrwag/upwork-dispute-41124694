@@ -1,11 +1,10 @@
 // ReadingCanvas.tsx
-import React, { useState, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { ReadingCanvasProps } from '../../types/ReadingCanvasProps';
 import { AnimateGroup } from "react-simple-animate";
 import ReadingInterpretationComponent from './ReadingInterpretationComponent';
 import ReadingActionsComponent from './ReadingActionsComponent';
 import ReadingTableComponent from './ReadingTableComponent';
-import CardComponent from './CardComponent';
 import { CardDetail } from '../../types/reading';
 import PlaceholdersRendererComponent from './PlaceholdersRendererComponent';
 import CardDetailExtension from '../../types/cardDetailExtension';
@@ -21,19 +20,27 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
   onCloseReading,
   error=undefined
 }) => {
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [isPolling, setIsPolling] = useState(false);
-  
-  const uiCardDetails = useMemo(() => {
-    console.log('useMemo Reading:', reading); // , layout);
-    if (!reading || !reading.readingstages || !layout || !layout.Stages) return [];
+  type cardDetail = CardDetail & CardDetailExtension;
+  const [isAnimating, setIsAnimating] = useState<boolean>(false);
+  const [isPolling, setIsPolling] = useState<boolean>(false);
+  const [uiCardDetails, setUiCardDetails] = useState<cardDetail[]>([]);
+  const previousLengthRef = useRef(0);
+  const [lengthChanged, setLengthChanged] = useState<boolean>(false);
 
+  useEffect(() => {
+    const currentLength = reading.readingstages.length;
+    if (currentLength !== previousLengthRef.current) {
+      previousLengthRef.current = currentLength;
+      setLengthChanged(true);
+    }
+  }, [reading.readingstages]); 
+
+  useMemo(() => {
+    if (!lengthChanged || !reading || !reading.readingstages || !layout || !layout.Stages) return [];
     const latestStageIndex = reading.readingstages.length - 1;
-    type uiCardDetail = CardDetail & CardDetailExtension;
-
     const initialUiCardDetails = reading.readingstages
       .sort((a, b) => a.position - b.position)
-      .reduce<uiCardDetail[]>((acc, currentStage) => {
+      .reduce<cardDetail[]>((acc, currentStage) => {
       const extendedCardDetails = currentStage.cardDetails.map(cardDetail => ({
         ...cardDetail,
         key: `${Math.abs(cardDetail.cardId)}-${currentStage.position}`,
@@ -65,28 +72,29 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
       });
       return cardDetail;
     });
+    setUiCardDetails(updatedUiCardDetails);
+  }, [lengthChanged, reading, layout]);
 
-    if (updatedUiCardDetails.some(card => card.isAnimated)) {
+  useEffect(() => {
+    if (uiCardDetails.length === 0) return;
+    setLengthChanged(false);
+    if (uiCardDetails.some(card => card.isAnimated)) {
       setIsAnimating(true);
     } else {
       setIsAnimating(false);
     }
+  }, [uiCardDetails]);
 
-    const currentInterpretation = reading.readingstages[reading.readingstages.length - 1].interpretation;
-    if (currentInterpretation.interpretationid && currentInterpretation.status !== 'Complete') {
+  useEffect(() => {
+    if (!reading || !reading.readingstages || !layout || !layout.Stages) return;
+    const latestStageIndex = reading.readingstages.length - 1;
+    const currentInterpretation = reading.readingstages[latestStageIndex].interpretation;
+    if (currentInterpretation.interpretationid && currentInterpretation.status.trim().toLowerCase() !== 'complete') {
       setIsPolling(true);
     } else {
       setIsPolling(false);
     }
-
-    return updatedUiCardDetails;
   }, [reading, layout]);
-
-  const nonAnimatedElements: JSX.Element[] = uiCardDetails.filter(item => !item.isAnimated).map((item, index) => (
-    <div style={item.styleend as React.CSSProperties} key={`div${Math.abs(item.cardId)}-${index}`}>
-      <CardComponent mykey={item.key} source={item.source} alt={item.cardName} title={item.cardName} height={reading.cardheight} width={reading.cardwidth} />
-    </div>
-  ));
 
   const handleAnimationComplete = React.useCallback(() => {
     setIsAnimating(false);
@@ -101,7 +109,6 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
 
   const getInterpretationOutput = (): string => {
     const currentInterpretation = reading.readingstages[reading.readingstages.length - 1].interpretation;
-    console.log('Current interpretation:', currentInterpretation);
     if (currentInterpretation.interpretationid) {
       if (currentInterpretation.status === 'Complete') {
         const displayKeywords = getDisplayKeywords(currentInterpretation.keywords);
@@ -113,6 +120,12 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
     } else {
       return '';
     }
+  };
+
+  // Wrap onNavigate: set isAnimating true to disable buttons
+  const handleNavigate = (stageId: number) => {
+    setIsAnimating(true);
+    onNavigate(stageId);
   };
 
   return (
@@ -147,7 +160,7 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
         reading={reading}
         isAnimating={isAnimating}
         isPolling={isPolling}
-        onNavigate={onNavigate}
+        onNavigate={handleNavigate}
         onRequestInterpretation={onRequestInterpretation}
         onCloseReading={onCloseReading}
       />

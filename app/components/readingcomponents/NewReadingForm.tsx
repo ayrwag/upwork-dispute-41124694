@@ -71,6 +71,7 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
                 }
             } else {
                 setError('An unexpected error occurred while creating the reading:');
+                router.push('/error');
             }
         }
     };
