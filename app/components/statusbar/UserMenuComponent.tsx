@@ -29,9 +29,7 @@ const UserMenu = () => {
 
     const handleLogout = () => {
         const token = user?.token || undefined;
-        console.log('Menu Logging out:', token);
         if (token) {
-            console.log('calling serverLogout');
           serverLogout(token);
         }
         logout();

@@ -25,7 +25,7 @@ const ErrorPage = () => {
     return (
       <div className={`max-w-3xl mx-auto mt-10 p-6 bg-white bg-opacity-35 shadow-md rounded-lg border border-red-300 flex ${styles['form-container']}`}>
         <div className={`w-1/2 ${styles['image-container']}`}>
-          <Image src={towerCardImage} alt="Something went wrong" className="h-full object-cover rounded-l-lg" width="281" height="493" />
+          <Image src={towerCardImage} alt="Something went wrong" className="h-full object-cover rounded-l-lg" width={281} height={493} priority />
         </div>
         <div className={`w-1/2 pl-6 ${styles['form-content']}`}>
         <p>Like the Tower card in tarot, unexpected changes can shake things up. It seems something didn&apos;t go as planned. Maybe you logged out, or perhaps it&apos;s 
