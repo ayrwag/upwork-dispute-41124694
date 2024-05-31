@@ -1,0 +1,42 @@
+.interpretation-header {
+  font-size: 1.3vw;
+  font-family: Playfair_Display_Medium;
+  letter-spacing: 0.5px;
+  margin-bottom: 24px;
+}
+.interpretation-text {
+  font-size: 1vw;
+  font-family: NotoSans-Regular;
+}
+.acc-panel {
+  width: 25vw;
+  right: 2vw;
+  height: 0;
+  background-color: rgba(255, 255, 255, 0.4);
+  position: absolute;
+  transition: all 1s;
+  margin-top: 2.5vw;
+  border-radius: 1vw;
+  overflow: hidden;
+}
+.acc-panel-content {
+  overflow-y: scroll;
+  height: 100%;
+}
+/* width */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 2vw;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #4879de;
+  border-radius: 5px;
+  height: 2vw;
+}

@@ -78,6 +78,7 @@
 }
 .endIcon {
   margin-left: 1vw;
+  transition: all 1s;
 }
 .logoImg {
   width: 12vw;
