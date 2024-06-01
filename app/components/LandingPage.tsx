@@ -89,7 +89,7 @@ const LandingPage = () => {
         <p className="landing-subtitle text-primary noto-reg">
           A new path to tarot insight
         </p>
-        <Link href="/daily-outlook" style={{ zIndex: 200 }}>
+        <Link href="/do/form" style={{ zIndex: 200 }}>
           <div
             className="enter-btn-img"
             style={{ boxShadow: '0 8px 8px 0px rgba(0,0,0,0.25)', display: 'inline-block' }}

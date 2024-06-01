@@ -12,7 +12,7 @@ const StaticCardsComponent: React.FC<StaticCardsProps> = ({ cards, cardHeight, c
   return (
     <>
       {cards.filter(card => !card.isAnimated).map((cardDetail, index) => (
-        <div style={cardDetail.styleend as React.CSSProperties} key={`div${cardDetail.key}-${index}`}>
+        <div style={{ ...cardDetail.styleend, transform: 'translateY(80px)' } as React.CSSProperties} key={`div${cardDetail.key}-${index}`}>
           <CardComponent
             mykey={cardDetail.key}
             source={cardDetail.source}

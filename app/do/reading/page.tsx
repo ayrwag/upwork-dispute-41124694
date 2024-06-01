@@ -9,7 +9,7 @@ import { useAuthConfig } from '../../hooks/useAuthConfig';
 import { useRouter } from 'next/navigation';
 import { createAuthHeaders } from '../../../lib/utils';
 import AALayout from '../../components/AALayout';
-import styles from '../components/AALayout.module.css'
+import styles from '../../components/AALayout.module.css';
 import { useUserStore } from '../../store/userStore';
 import { useSessionManagement } from '../../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../../components/BreadcrumbComponent';
@@ -175,9 +175,9 @@ const DailyOutlookReading: React.FC = () => {
     return (
         <AALayout>
         <BreadcrumbComponent location="Daily Outlook" />
-        <div className="min-h-screen flex flex-col">
-            <div className="header text-center p-6 z-20">
-                <h1 className="text-3xl font-bold">Daily Outlook</h1>
+        <div className={styles.contentContainer}>
+            <div className={styles.content}>
+                <h1>Daily Outlook</h1>
             </div>
             <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8">
                 {isLoading &&

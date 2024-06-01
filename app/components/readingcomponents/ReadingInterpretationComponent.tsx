@@ -1,39 +1,30 @@
 // ReadingInterpretationBox.tsx
-import React from 'react';
+import React, { useState } from 'react';
 import { Skeleton } from "@/components/ui/skeleton"
+import styles from '../ReadingLayout.module.css';
+import '../styles/accordion.css';
 
 const ReadingInterpretationComponent = ({ output }: { output: string }) => {
   return (
     <>
-      {output && output !== 'skeleton' && (
-        <div style={{
-          position: 'absolute',
-          width: '245px', // Width is set to 245px
-          maxHeight: '43%', // Max height set to 30% of the view height
-          bottom: '3px', // Position from the bottom to give it a fixed placement within the view
-          left: '3px', // Position from the left
-          overflowY: 'auto' // Allows for vertical scrolling
-        }}>
-          <div className="p-2 bg-white shadow-lg rounded-lg">
-            <h3 className="text-lg font-bold text-gray-800">Your Interpretation</h3>
-            <p className="text-gray-600 text-sm">{output}</p>
+      {output && (
+        <div className={styles.interpretation}>
+          <div className='acc-panel-content'>
+          <div className={`${styles.interpretationheader} ${styles.textPrimary}`}>
+              Your Interpretation
+            </div>
+            <p className={`${styles.interpretationtext} ${styles.textPrimary}`}>
+              {output === 'skeleton' ? (
+                <Skeleton className="h-[245px] w-[245px] rounded-x1"></Skeleton>
+              ) : (
+                output
+              )}
+            </p>
           </div>
         </div>
       )}
-      {output === 'skeleton' && (
-        <div style={{
-          position: 'absolute',
-          width: '245px',
-          maxHeight: '43%',
-          bottom: '3px',
-          left: '3px',
-          overflowY: 'auto'
-        }}>
-          <Skeleton className="h-[245px] w-[245px] rounded-x1" />
-        </div>
-      )}
-  </>
+    </>
   );
-}
+};
 
 export default ReadingInterpretationComponent;

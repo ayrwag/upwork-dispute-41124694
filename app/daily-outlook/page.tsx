@@ -1,14 +1,11 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import DailyOutlookForm from '../components/readingcomponents/DailyOutlookForm';
-import ReadingCanvas from '../components/readingcomponents/ReadingCanvas';
 import { Reading, Layout } from '../types';
 import axios, { AxiosRequestConfig } from 'axios';
 import { useAuthConfig } from '../hooks/useAuthConfig';
-import { useRouter } from 'next/navigation';
 import { createAuthHeaders } from '../../lib/utils';
-import ReadingLayout from '../components/ReadingLayout';
+import AALayout from '../components/AALayout';
 import { useSpring, a } from '@react-spring/web';
 import { motion } from 'framer-motion';
 
@@ -25,11 +22,8 @@ const DailyOutlook = () => {
   });
   const [reading, setReading] = useState<Reading | null>(null);
   const layoutRef = useRef<Layout | null>(null);
-  const [domLoaded, setDomLoaded] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
   const [interpretationId, setInterpretationId] = useState<number>(0);
   const [ding, setDing] = useState<boolean>(false);
-  const router = useRouter();
 
   const handleDailyOutlookFormSubmit = async (newReading: Reading) => {
     setReading(newReading);
@@ -86,11 +80,10 @@ const DailyOutlook = () => {
         console.error('Error fetching layout data:', error);
       }
     };
-    setDomLoaded(true);
     const headers = createAuthHeaders(token);
     fetchDailyOutlookLayout(headers);
     setDing(true);
-  }, []);
+  }, [token]);
 
   useEffect(() => {
     // ding! Fetch that reaDing!
@@ -106,8 +99,6 @@ const DailyOutlook = () => {
         }
       } catch (error) {
         console.error('Error fetching reading data:', error);
-      } finally {
-        setIsLoading(false);
       }
     };
     const headers = createAuthHeaders(token);
@@ -184,7 +175,7 @@ const DailyOutlook = () => {
     console.log('Animation complete');
   };
   return (
-    <ReadingLayout>
+    <AALayout>
       {/* <TextCard /> */}
       {/* {!reading && !isLoading && domLoaded && (
         <DailyOutlookForm
@@ -269,7 +260,7 @@ const DailyOutlook = () => {
           </button>
         </motion.div>
       </motion.div> */}
-    </ReadingLayout>
+    </AALayout>
   );
 };
 

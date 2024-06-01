@@ -11,6 +11,7 @@ import CardDetailExtension from '../../types/cardDetailExtension';
 import AnimatedCardsComponent from './AnimatedCardsComponent';
 import StaticCardsComponent from './StaticCardsComponent';
 import ErrorComponent from '../ErrorComponent';
+import styles from '../ReadingLayout.module.css';
 
 const ReadingCanvas: React.FC<ReadingCanvasProps> = ({ 
   reading, 
@@ -129,42 +130,50 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
   };
 
   return (
-    <ReadingTableComponent>
-      <ReadingInterpretationComponent 
-        output = {getInterpretationOutput()} 
-      />
-      <PlaceholdersRendererComponent reading={reading} layout={layout} />
-      {reading && reading.readingstages && (
-        <AnimateGroup play={true}>
-          <StaticCardsComponent
-            cards={uiCardDetails.filter(item => !item.isAnimated)}
-            cardHeight={reading.cardheight}
-            cardWidth={reading.cardwidth}
+    <div className={styles.full}>
+      <ReadingTableComponent>
+        <div className={styles.interpretationpanel}>
+          <ReadingInterpretationComponent 
+            output = {getInterpretationOutput()} 
           />
-          <AnimatedCardsComponent
-            cards={uiCardDetails.filter(item => item.isAnimated)}
-            cardHeight={reading.cardheight}
-            cardWidth={reading.cardwidth}
-            onComplete={handleAnimationComplete}
+        </div>
+        <PlaceholdersRendererComponent reading={reading} layout={layout} />
+        {reading && reading.readingstages && (
+          <AnimateGroup play={true}>
+            <StaticCardsComponent
+              cards={uiCardDetails.filter(item => !item.isAnimated)}
+              cardHeight={reading.cardheight}
+              cardWidth={reading.cardwidth}
+            />
+            <AnimatedCardsComponent
+              cards={uiCardDetails.filter(item => item.isAnimated)}
+              cardHeight={reading.cardheight}
+              cardWidth={reading.cardwidth}
+              onComplete={handleAnimationComplete}
+            />
+          </AnimateGroup>
+        )}
+        {error && 
+          <div className={styles.readingerror}>
+            <ErrorComponent
+              error={error}
+              onButtonClick={onCloseReading}
+            />
+          </div>
+        }
+        <div className={styles.actionContainer}>
+          <ReadingActionsComponent
+            layout={layout}
+            reading={reading}
+            isAnimating={isAnimating}
+            isPolling={isPolling}
+            onNavigate={handleNavigate}
+            onRequestInterpretation={onRequestInterpretation}
+            onCloseReading={onCloseReading}
           />
-        </AnimateGroup>
-      )}
-      {error && 
-        <ErrorComponent
-          error={error}
-          onButtonClick={onCloseReading}
-        />
-      }
-      <ReadingActionsComponent
-        layout={layout}
-        reading={reading}
-        isAnimating={isAnimating}
-        isPolling={isPolling}
-        onNavigate={handleNavigate}
-        onRequestInterpretation={onRequestInterpretation}
-        onCloseReading={onCloseReading}
-      />
-    </ReadingTableComponent>
+        </div>
+      </ReadingTableComponent>
+    </div>
   );
 };
 

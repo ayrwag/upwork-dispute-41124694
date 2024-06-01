@@ -4,6 +4,10 @@ import { Layout, Stage, StageCost } from '../../types/layout';
 import { useUserStore } from '../../store/userStore';
 import { Reading } from '../../types';
 import CostBadgeComponent from './CostBadgeComponent';
+import TwoCards from '../../../public/icons/two_cards_sm.svg';
+import styles from '../ReadingLayout.module.css';
+import Image from 'next/image';
+import ArrowDownIcon from '@/public/icons/arrow_down.svg';
 
 interface ReadingActionsComponentProps {
   layout: Layout | null | undefined;
@@ -33,23 +37,41 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
     return currentStage?.StageCosts?.find(cost => cost.costtype === costType && cost.ismember === isMember);
   };
 
+  const toggleAccordion = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+    console.log('Toggling accordion');
+    if (!isAnimating && !isPolling) {
+      e.preventDefault();
+      onRequestInterpretation();
+    }
+  };
+
   // Prepare action buttons with cost badges
   let actionButtons: JSX.Element[] = [];
 
   if (reading && layout && !reading.iscomplete) {
     // Advance action button
     if (currentStageIndex < layout?.Stages?.length - 1) {
+      // TODO: give button a "disabled" look if isAnimating or isPolling is true
+      // TODO: rename "styles.addTwoCard" (it's not necessarily two cards)
+      // TODO: button should become a separate component
       actionButtons.push(
-        <div key="navigateNext" className="grid grid-cols-2 gap-1 items-center">
-          <button className="btn btn-primary col-span-1 min-w-[200px]" onClick={(e) => {
-            e.preventDefault();
-            onNavigate(currentStageIndex + 1)}} disabled={isAnimating || isPolling}>
+        <div key="navigateNext">
+          <div className={`${styles.actionButton} ${styles.addTwoCard}`} onClick={(e) => {
+            if (!isAnimating && !isPolling) {
+              e.preventDefault();
+              onNavigate(currentStageIndex + 1)
+            }}}>
+            <Image
+              src={TwoCards}
+              alt={currentStage?.advancetext + ''}
+              className={styles.startIcon}
+            />
             {currentStage?.advancetext}
-          </button>
-          <div className='col-span-1'>
-            {getCostForAction('Advance') && (
-              <CostBadgeComponent cost={getCostForAction('Advance')?.cost ?? 0} coins={userCoins} />
-            )}
+            <div className='col-span-1'>
+              {getCostForAction('Advance') && (
+                <CostBadgeComponent cost={getCostForAction('Advance')?.cost ?? 0} coins={userCoins} />
+              )}
+            </div>
           </div>
         </div>
       );
@@ -60,17 +82,21 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
       const actionCost = getCostForAction('Skip');
       if (actionCost) {
         actionButtons.push(
-          <div key="skipAhead" className="grid grid-cols-2 gap-1 items-center">
-            <button className="btn btn-primary col-span-1 min-w-[200px]" onClick={(e) => {
-              e.preventDefault();
-              onNavigate(currentStageIndex + currentStage.skipcount + 1);
-              }} disabled={isAnimating || isPolling}>
+          <div key="skipAhead">
+            <div className={styles.actionButton} onClick={(e) => {
+              if (!isAnimating && !isPolling) {
+                e.preventDefault();
+                onNavigate(currentStageIndex + currentStage.skipcount + 1)
+              }}}>
+              <Image
+                src={TwoCards}
+                alt={currentStage.skiptext}
+                className={styles.startIcon}
+              />
               {currentStage.skiptext}
-            </button>
-            <div className='col-span-1'>
-              {getCostForAction('Skip') && (
-                <CostBadgeComponent cost={actionCost.cost} coins={ userCoins } />
-              )}
+              <div className='col-span-1'>
+                <CostBadgeComponent cost={actionCost.cost} coins={userCoins} />
+              </div>
             </div>
           </div>
         );
@@ -80,19 +106,22 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
     // Interpret action button
     if (!reading?.iscomplete && (currentStage?.interpretationtype === 'Terminus' || currentStage?.interpretationtype === 'Offramp')) {
       actionButtons.push(
-        <div key="interpretation" className="grid grid-cols-2 gap-1 items-center">
-          <button className="btn btn-primary col-span-1 min-w-[200px]" 
-            onClick={(e) => {
-              e.preventDefault();
-              onRequestInterpretation();
-            }} 
-            disabled={isAnimating || isPolling}>
+        <div>
+          <div
+            onClick={(e) => toggleAccordion(e)}
+            className={`${styles.actionButton} primary-color flex ${styles.getReading}`}
+          >
             {currentStage?.interprettext}
-          </button>
-          <div className='col-span-1'>
-            {getCostForAction('Interpret') && (
-              <CostBadgeComponent cost={getCostForAction('Interpret')?.cost ?? 0} coins={ userCoins } />
-            )}
+            <div className='col-span-1'>
+              {getCostForAction('Interpret') && (
+                <CostBadgeComponent cost={getCostForAction('Interpret')?.cost ?? 0} coins={ userCoins } />
+              )}
+            </div>
+            <Image
+              src={ArrowDownIcon}
+              alt={currentStage?.interprettext + ''}
+              className={styles.endIcon}
+            />
           </div>
         </div>
       );
@@ -100,12 +129,13 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
   }
 
   return (
-    <div className="absolute top-0 left-0 flex flex-col space-y-2 p-4">
+    <div className={styles.topRightActions}>
       {actionButtons}
-      <div className='grid grid-cols-2 gap-1 items-center'>
-        <button onClick={onCloseReading} className="btn btn-secondary action-button min-w-[200px]">
-          Close Reading
-        </button>
+      <div
+        onClick={onCloseReading}
+        className={`${styles.actionButton} ${styles.getReading}`}
+      >
+        Close Reading
       </div>
     </div>
   );

@@ -14,7 +14,7 @@ const ReadingTableComponent: React.FC<ReadingTableProps> = ({ children }) => {
           top: 10,
           width: '95vw', 
           height: '90vh', 
-          border: '2px solid black', 
+          border: 'none', 
           overflow: 'hidden', 
           transform: 'scale(1)',
         }}

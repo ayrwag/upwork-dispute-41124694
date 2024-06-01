@@ -1,20 +1,23 @@
-import type { Config } from "tailwindcss"
+import type { Config } from "tailwindcss";
 
-const config = {
+const config: Config = {
   darkMode: ["class"],
   content: [
     './pages/**/*.{ts,tsx}',
     './components/**/*.{ts,tsx}',
     './app/**/*.{ts,tsx}',
     './src/**/*.{ts,tsx}',
-	],
-  prefix: "",
+],
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: '1rem',
       screens: {
-        "2xl": "1400px",
+        '2xl': '1780px',  // default is 1280px;
+        'xl': '1400px',   // default is 1124px;
+        'lg': '1100px',    // default is 1024px;
+        'md': '800px',    // default is 768px;
+        'sm': '640px',    // default is 640px;
       },
     },
     extend: {
@@ -74,7 +77,27 @@ const config = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
-} satisfies Config
+  plugins: [
+    require("daisyui"),
+    require("tailwindcss-animate"),
+  ],
+  daisyui: {
+    themes: [
+      {
+        mytheme: {
+          "primary": "#c084fc",
+          "secondary": "#d8b4fe",
+          "accent": "#38bdf8",
+          "neutral": "#9E6DCE",
+          "base-100": "#ffffff",
+          "info": "#0000ff",
+          "success": "#00ff00",
+          "warning": "#fde047",
+          "error": "#e11d48",
+        },
+      },
+    ],
+  },
+};
 
-export default config
+export default config;

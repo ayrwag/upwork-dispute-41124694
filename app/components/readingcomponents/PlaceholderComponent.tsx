@@ -1,7 +1,7 @@
 import { Reading } from '../../types/reading';
 import Image from 'next/image';
 import { Placeholder, StagePlaceholder } from '../../types';
-import styles from './ReadingCanvas.module.css';
+import styles from './PlaceholderComponent.module.css';
 
 const getBackSrc = ( reading: Reading ) => {
     return `/decks/${reading.folder}/${reading.deckBackImage}`;
@@ -20,6 +20,7 @@ const getImageSrc = (placeholder: Placeholder | StagePlaceholder, reading: Readi
 
 const PlaceholderComponent = ({ placeholder, index, reading }: { placeholder: Placeholder | StagePlaceholder, index: number, reading: Reading }) => (
   <div key={`ph${index}`} style={placeholder.style as React.CSSProperties}>
+    <div style={{transform: 'translateY(80px)'}}>
     <Image
       src={getImageSrc(placeholder, reading)}
       alt=""
@@ -27,10 +28,11 @@ const PlaceholderComponent = ({ placeholder, index, reading }: { placeholder: Pl
         height={placeholder.height > 0 ? placeholder.height : reading.cardheight}
     />
     {placeholder.labeltext && (
-      <div className={styles.readingplaceholdertitle}>
+      <div className={styles.title}>
         {placeholder.labeltext}
       </div>
     )}
+    </div>
   </div>
 );
 

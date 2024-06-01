@@ -24,7 +24,7 @@ const AnimatedCardsComponent: React.FC<AnimatedCardsProps> = ({ cards, cardWidth
           key={cardDetail.key}
           sequenceIndex={cardDetail.sequence}
         >
-          <div style={{ position: 'relative' }}>
+          <div style={{ position: 'relative', transform: 'translateY(80px)' }}>
             <CardComponent
               mykey={cardDetail.key}
               source={cardDetail.source}

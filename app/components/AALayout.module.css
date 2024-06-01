@@ -1,6 +1,7 @@
 .outer {
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   position: relative;
   padding-top: 0;
   padding-bottom: 20px;
@@ -46,7 +47,8 @@
 }
 
 .contentContainer {
-  min-height: 100vh;
+  height: 90vh;
+  width: 100%;
   display: flex;
   flex-direction: column;
 }
