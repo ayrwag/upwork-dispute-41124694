@@ -2,7 +2,6 @@
 import { Dialog, Button, Flex, Text, TextField } from '@radix-ui/themes';
 import styles from './styles/login.module.css';
 import LoginLogo from '../../public/layouts/logo-login.svg';
-
 import React, { useState, Dispatch, SetStateAction } from 'react';
 import Image from 'next/image';
 import axios from 'axios';
@@ -44,23 +43,21 @@ const ForgotPw = (props: IProps) => {
     // }
   };
   return (
-    <Dialog.Content className={styles.glassmorphism}>
-      <Image src={LoginLogo} alt="Atmos logo" className="mx-auto translate-x-[-1.5vw] modalLogo" />
-      <Dialog.Title className="flex flex-col gap-3">
-        <div className="login-title text-primary mb-1vw">
-          Atmospheric {<br />} Arcana™
-        </div>
-        <div className="login-title-sm">Forgot Login or Password? </div>
-        <div className="login-title-sm">Let us help you! </div>
-      </Dialog.Title>
+    <>
       <Dialog.Description>
-        <p
-          className="landing-text-sm text-primary my-1vw"
-          style={{ lineHeight: '1.2' }}
-        >
-          Please enter your email address below, and we will send your login
-          information{' '}
-        </p>
+        <div className={styles.logintitlearea}>
+          <div className={styles.logintitlesm}>Forgot Username or Password? </div>
+          <div className={styles.logintitlesm}>Let us help you! </div>
+        </div>
+        <div className={styles.loginsubtitlearea}>
+          <p
+            className={styles.landingtextsm} 
+            style={{ lineHeight: '1.2', paddingBottom: '1vh' }}
+          >
+            Please enter your email address below, and<br />
+            we will send your login information
+          </p>
+        </div>
       </Dialog.Description>
       <form onSubmit={handleForgotPw}>
         <Flex direction="column" gap="3">
@@ -79,24 +76,25 @@ const ForgotPw = (props: IProps) => {
             type="email"
           />
         </Flex>
-        {errorMessage && <div className="text-sm">{errorMessage}</div>}
-        <Link href="#">
-          <p
-            onClick={() => setShowLoginForm(true)}
-            className="landing-text-sm my-4 mb-6 text-primary"
-          >
-            Or Login here
-          </p>
-        </Link>
-        <Flex gap="3" mt="4" justify="end">
+        {errorMessage && <div className={styles.landingtextsm}>{errorMessage}</div>}
+        <div className={styles.loginlinkarea}>
+          <Link href="#">
+            <p
+              onClick={() => setShowLoginForm(true)}
+              className={styles.landingtextsm} 
+            >
+              Or Login here
+            </p>
+          </Link>
+        </div>
+        <Flex gap="1" mt="4" justify="end">
           <Button className={`${styles.loginBtn} text-primary w-full`}>
             Email me with login
             <Image src={ArrowLogin} alt="login" />
           </Button>
         </Flex>
       </form>
-      <GoToSignupTextBox />
-    </Dialog.Content>
+    </>
   );
 };
 

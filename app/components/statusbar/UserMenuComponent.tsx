@@ -47,6 +47,7 @@ const UserMenu = () => {
                     <MenubarContent>
                         <MenubarItem onClick={() => router.push('/account')}>My Account</MenubarItem>
                         <MenubarItem onClick={() => router.push('/membership')}>Membership</MenubarItem>
+                        <MenubarItem onClick={() => router.push('/getcoins')}>Purchase Cloud Coins</MenubarItem>
                         <MenubarSeparator />
                         <MenubarSub>
                             <MenubarSubTrigger data-side='left'>Readings</MenubarSubTrigger>

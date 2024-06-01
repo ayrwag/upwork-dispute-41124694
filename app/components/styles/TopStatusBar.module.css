@@ -49,6 +49,7 @@
 
 .membershipinfo {
   font-family: 'NotoSans-Regular', sans-serif;
+  font-size: medium;
   color: white;
   margin-right: 20px;
 }
@@ -115,4 +116,25 @@
 
 .dropdownMenu ul li:hover {
   background-color: #f0f0f0;
+}
+
+.coinimage {
+    width: 1.5vw;
+    height: 1.5vw;
+    margin-right: 0.5vw;
+}
+
+.cointext {
+    color: #fff;
+    text-shadow: 0 0 3px gray;
+    font-weight: 400;
+    font-size: 0.7vw;
+    margin-right: 3.5vw;
+}
+
+.tm {
+  font-size: xx-small;
+  position: absolute;
+  top: 0;
+  right: -0.7vw;
 }

@@ -1,0 +1,20 @@
+.signuparea {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3vh;
+    font-family: NotoSans, sans-serif; /* Adjust based on your actual font setup */
+  }
+  
+  .signuptext {
+    margin-right: 1vw;
+    color: var(--primary-color); /* Replace with your actual primary color variable */
+    font-size: 1.6vh;
+  }
+  
+  .signupbutton {
+    color: var(--primary-color); /* Replace with your actual primary color variable */
+    font-weight: 600;
+    font-size: 1.6vh;
+  }
+  

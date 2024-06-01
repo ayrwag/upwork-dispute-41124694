@@ -1,17 +1,18 @@
 import { Button } from '@radix-ui/themes';
+import styles from './GoToSignupTextBox.module.css';
 
 const GoToSignupTextBox = () => {
   return (
-    <div className="flex items-center justify-center mt5vw noto-reg">
-      <p className="mr-5 text-primary landing-text-sm">
+    <div className={styles.signuparea}>
+      <p className={styles.signuptext}>
         Don’t have an account?
       </p>
 
       <Button
         variant="ghost"
         size="3"
-        className="text-primary font-semibold landing-text-sm noto-reg"
-        style={{ color: '#043c71', fontWeight: 'bold' }}
+        className={styles.signupbutton}
+        style={{ color: '#1e354b', fontWeight: 'bold' }}
       >
         Sign Up
       </Button>

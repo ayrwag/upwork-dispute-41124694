@@ -14,18 +14,18 @@ const LoginModal = () => {
   const onCloseAutoFocus = () => {
     setShowLoginForm(true);
   };
+  
   return (
-    <Dialog.Content
-      maxWidth="450px"
-      className={styles.glassmorphism}
-      onCloseAutoFocus={onCloseAutoFocus}
-    >
-      <Image src={LoginLogo} alt="Atmos login" style={{ width: "auto", height: "100%" }} className="mx-auto translate-x-[-1.736vw] modalLogo" />
-      <Dialog.Title>
-        <div className="login-title text-primary">
-          Atmospheric {<br />} Arcana<span className="tm">TM</span>
-        </div>
-      </Dialog.Title>
+    <Dialog.Content className={styles.glassmorphism }>
+      <Image src={LoginLogo} alt="Atmos logo" className={styles.modalLogo} />
+      <div className={styles.loginlinkarea}>
+        <Dialog.Title className="flex flex-col">
+          <div className={styles.logintitle}>
+            Atmospheric {<br />} Arcana
+            <span className={styles.tm}>TM</span>
+          </div>
+          </Dialog.Title>
+      </div>
       {showLoginForm ? (
         <LoginForm setShowLoginForm={setShowLoginForm} />
       ) : (

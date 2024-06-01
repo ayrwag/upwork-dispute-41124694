@@ -1,0 +1,28 @@
+<svg width="31" height="31" viewBox="0 0 31 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_b_1622_562)">
+<rect x="14.2109" y="1.65918" width="16.7046" height="24.8271" rx="1" transform="rotate(10.0856 14.2109 1.65918)" fill="white" fill-opacity="0.2"/>
+<rect x="14.5347" y="2.12305" width="15.9046" height="24.0271" rx="0.6" transform="rotate(10.0856 14.5347 2.12305)" stroke="#043C71" stroke-width="0.8"/>
+</g>
+<g filter="url(#filter1_b_1622_562)">
+<rect width="18.3869" height="28.1438" rx="1" transform="matrix(-0.98358 0.180472 0.180472 0.98358 18.0859 0)" fill="url(#paint0_linear_1622_562)" fill-opacity="0.15"/>
+<rect x="-0.321243" y="0.465621" width="17.5869" height="27.3438" rx="0.6" transform="matrix(-0.98358 0.180472 0.180472 0.98358 17.3647 0.0656208)" stroke="#043C71" stroke-width="0.8"/>
+</g>
+<defs>
+<filter id="filter0_b_1622_562" x="-9.97656" y="-18.1812" width="60.4727" height="67.0498" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feGaussianBlur in="BackgroundImageFix" stdDeviation="10"/>
+<feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_1622_562"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_1622_562" result="shape"/>
+</filter>
+<filter id="filter1_b_1622_562" x="-29.8359" y="-29.8359" width="82.8359" height="90.6719" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feGaussianBlur in="BackgroundImageFix" stdDeviation="15"/>
+<feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_1622_562"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_1622_562" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_1622_562" x1="18.9568" y1="-2.27218" x2="1.21794" y2="27.7363" gradientUnits="userSpaceOnUse">
+<stop stop-color="#7A9FDD" stop-opacity="0.64"/>
+<stop offset="1" stop-color="#6E9AEB" stop-opacity="0.6"/>
+</linearGradient>
+</defs>
+</svg>

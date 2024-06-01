@@ -15,7 +15,8 @@ const LogoComponent = ({ linkDisabled = false }) => {
                 priority
             />
             <div className={styles.logoText}>
-                Atmospheric Arcana™
+                Atmospheric Arcana
+                <span className={styles.tm}>TM</span>
             </div>
         </div>
     );
