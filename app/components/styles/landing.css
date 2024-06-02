@@ -262,3 +262,41 @@
 .font-noto {
   font-family: 'NotoSans-Regular', sans-serif;
 }
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.sparkle1 {
+  animation: sparkle 9.3s ease-in-out infinite;
+  position: absolute;
+}
+
+.sparkle2 {
+  animation: sparkle 6.8s ease-in-out infinite;
+  animation-delay: 1s;
+  position: absolute;
+}
+
+.sparkle3 {
+  animation: sparkle 9s ease-in-out infinite;
+  animation-delay: 2s;
+  position: absolute;
+}
+
+.sparkle4 {
+  animation: sparkle 8s ease-in-out infinite;
+  animation-delay: 2s;
+  position: absolute;
+}
+
+.sparklebig {
+  animation: sparkle 10s ease-in-out infinite;
+  animation-delay: 2s;
+  position: absolute;
+}
