@@ -8,9 +8,12 @@
     text-align: center;
     transition: background-color 0.3s;
     position: relative;
-    width: 11vw;
-    height: 30vh;
+    width: 12.5vw;
+    height: 35vh;
     margin: 1vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
   .h3 {
@@ -19,6 +22,9 @@
     font-weight: 700;
     color: rgba(4, 60, 113, 1);
     margin-bottom: 1.3vh;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    height: 5vh;
   }
 
   .p {
@@ -27,10 +33,13 @@
     font-weight: 500;
     color: rgba(4, 60, 113, 1);
     margin-bottom: 1.3vh;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    height: 10vh;
   }
 
   .journey-item-container:hover {
-    background-color:  rgba(48, 125, 187, 0.7);
+    background-color: rgba(48, 125, 187, 0.7);
   }
   
   .image-container {
