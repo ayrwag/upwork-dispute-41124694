@@ -40,7 +40,7 @@ const features: Feature[] = [
     { "ID": 24, "Description": "All deck access" },
     { "ID": 25, "Description": "early access and free quizzes" },
     { "ID": 26, "Description": "free slot pulls and lower cost" },
-    { "ID": 27, "Description": "spiriti animal, and elemental spirit guides" },
+    { "ID": 27, "Description": "spirit animal, and elemental spirit guides" },
     { "ID": 28, "Description": "Cloud coins per month" }
 ];
 
