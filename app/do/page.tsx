@@ -3,19 +3,19 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import DailyOutlookForm from '../components/readingcomponents/DailyOutlookFormNew';
 import { Layout, Reading } from '../types';
 import axios, { AxiosRequestConfig } from 'axios';
 import { useAuthConfig } from '../hooks/useAuthConfig';
 import { useUserStore } from '../store/userStore';
 import { createAuthHeaders } from '../../lib/utils';
+import VisitorDailyOutlook, { VisitorReading } from '../components/readingcomponents/VisitorDailyOutlook';
 import PubLayout from '../components/PubLayout';
 import styles from '../components/AALayout.module.css'
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 import TopStatusBar from '../components/TopStatusBar';
 import LogoComponent from '../components/statusbar/LogoComponent';
 import LoginOrSignup from '../components/LoginOrSignup';
-import DailyOutlookForm from '../components/readingcomponents/DailyOutlookFormNew';
-import VisitorDailyOutlook, { VisitorReading } from '../components/readingcomponents/VisitorDailyOutlook';
 
 const getKeyForToday = (isLoggedIn: boolean) => {
     if (isLoggedIn) {
@@ -79,29 +79,29 @@ const DOPage: React.FC = () => {
         router.push('/do/reading');
     };
 
-  return (
-    <PubLayout>
-    <BreadcrumbComponent location="Daily Outlook" />
-    {user ? (
-            <TopStatusBar />
-    ) : (
-        <>
-            <div className={styles.statusbar}>
-                <LogoComponent />
-            </div>
-            <div
-                className="flex fixed text-white items-center"
-                style={{ right: 35, top: 24, zIndex: 20 }}
-            >
-                <LoginOrSignup />
-            </div>
-        </>
-    )}
-     <div className={styles.contentContainer}>
-        <div className={styles.content}>
-           <h1>Daily Outlook</h1>
-        </div>
-        <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    return (
+        <PubLayout>
+            <BreadcrumbComponent location="Daily Outlook" />
+            {user ? (
+                <TopStatusBar />
+            ) : (
+                <>
+                    <div className={styles.statusbar}>
+                        <LogoComponent />
+                    </div>
+                    <div
+                        className="flex fixed text-white items-center"
+                        style={{ right: 35, top: 24, zIndex: 20 }}
+                    >
+                        <LoginOrSignup />
+                    </div>
+                </>
+            )}
+            <div className={styles.contentContainer}>
+                <div className={styles.content}>
+                <h1>Daily Outlook</h1>
+                </div>
+                <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
                     {!domLoaded && <div>Loading...</div>}
                     {domLoaded && isLoggedIn && (
                         <DailyOutlookForm 
@@ -125,6 +125,5 @@ const DOPage: React.FC = () => {
         </PubLayout>
     );
 };
-
 
 export default DOPage;
