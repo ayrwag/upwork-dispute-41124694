@@ -1,20 +1,19 @@
 'use client';
 import './styles/landing.css';
-import Shines from '../../public/layouts/logo-shines.svg';
 import Image from 'next/image';
 import React, { CSSProperties, useState } from 'react';
 import cardImg from '../../public/icons/two_cards.png';
 import Link from 'next/link';
 import ArrowRight from '../../public/icons/arrow_right.svg';
 import { useUserStore } from '../store/userStore';
-import LandingLayout from './LandingLayout';
-import LoginImg from '../../public/icons/login-btn.svg';
+import PubLayout from './PubLayout';
 import AtmosLogo from '@/public/icons/logo-landing.png';
 import TopStatusBar from './TopStatusBar';
 import LoginOrSignup from './LoginOrSignup';
 import Sparkle from '../../public/icons/sparkle.svg';
 import SparkleBig from '../../public/icons/sparklebig.svg';
 import SunFlares from '../../public/icons/sunflares.svg';
+import CloudBanner from './CloudBanner';
 
 const LandingPage = () => {
   const user = useUserStore((state) => state.user);
@@ -47,7 +46,8 @@ const LandingPage = () => {
   ];
 
   return (
-    <LandingLayout>
+    <PubLayout>
+      <CloudBanner />
       <div
         className="flex fixed text-white items-center"
         style={{ right: 35, top: 24, zIndex: 200 }}
@@ -122,7 +122,7 @@ const LandingPage = () => {
           </div>
         </Link>
       </div>
-    </LandingLayout>
+    </PubLayout>
   );
 };
 
