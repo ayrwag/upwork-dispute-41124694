@@ -18,13 +18,15 @@ const AALayout: React.FC<AALayoutProps> = ({ children, showStatusBar = true }) =
         <div className={styles.outer}>
             {showStatusBar && <TopStatusBar />}
             <div className={styles.clouds}>
-                <Image src={Cloud1} alt="Cloud 1" className={styles.cloud} fill style={{ top: '5%', left: '2%', zIndex: '1', objectFit: 'contain' }} priority />
-                <Image src={Cloud2} alt="Cloud 2" className={styles.cloud} fill style={{ top: '30%', right: '3%', zIndex: '1', objectFit: 'contain' }} priority />
-                <Image src={Cloud3} alt="Cloud 3" className={styles.cloud} fill style={{ bottom: '5%', left: '15%', zIndex: '1', objectFit: 'contain' }} priority />
-                <Image src={Cloud4} alt="Cloud 4" className={styles.cloud} fill style={{ top: '10%', right: '20%', zIndex: '1', objectFit: 'contain' }} priority />
-                <Image src={Cloud5} alt="Cloud 5" className={styles.cloud} fill style={{ bottom: '1%', right: '2%', zIndex: '1', objectFit: 'contain' }} priority />
+                <Image src={Cloud1} alt="Cloud 1" className={styles.cloud} fill style={{ top: '5%', left: '2%', objectFit: 'contain' }} priority />
+                <Image src={Cloud2} alt="Cloud 2" className={styles.cloud} fill style={{ top: '30%', right: '3%', objectFit: 'contain' }} priority />
+                <Image src={Cloud3} alt="Cloud 3" className={styles.cloud} fill style={{ bottom: '5%', left: '15%', objectFit: 'contain' }} priority />
+                <Image src={Cloud4} alt="Cloud 4" className={styles.cloud} fill style={{ top: '10%', right: '20%', objectFit: 'contain' }} priority />
+                <Image src={Cloud5} alt="Cloud 5" className={styles.cloud} fill style={{ bottom: '1%', right: '2%', objectFit: 'contain' }} priority />
             </div>
-            <main>{children}</main>
+            <div className={styles.inner}>
+                <main>{children}</main>
+            </div>
         </div>
     );
 };

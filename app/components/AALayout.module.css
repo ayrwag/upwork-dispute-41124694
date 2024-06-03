@@ -12,6 +12,11 @@
   );
 }
 
+.inner {
+  position: relative;
+  z-index: 10;
+}
+
 .clouds {
   position: absolute;
   top: 0;
