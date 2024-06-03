@@ -1,0 +1,188 @@
+.container {
+    padding: 2vw;
+    background-color: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .boxContainer {
+    display: flex;
+    gap: 4%;
+    justify-content: center;
+    background-color: transparent;
+  }
+  
+  .leftBox, .rightBox {
+    width: 45%;
+    padding: 0px;
+    background-color: transparent;
+    position: relative;
+  }
+  
+  .leftBox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+    box-sizing: border-box;
+    aspect-ratio: 16 / 9;
+  }
+
+  .backgroundImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 1;
+}
+
+  .cardsContainer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .card {
+    position: absolute;
+    width: 8%;
+    height: auto;
+    aspect-ratio: 3.75 / 5.625;
+    box-shadow: 0.25rem 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+  }
+  
+  .card1 {
+    transform: translate(-185%, 70%) rotate(-80deg) scale(1.6);
+    z-index: 8;
+  }
+  .card2 {
+    transform: translate(-150%, 30%) rotate(-62deg) scale(1.6);
+    z-index: 7;
+  }
+  .card3 {
+    transform: translate(-125%, 10%) rotate(-45deg) scale(1.6);
+    z-index: 6;
+  }
+  .card4 {
+    transform: translate(0px, -50px) scale(1.7);
+    z-index: 8;
+  }
+  .card5 {
+    transform: translate(125%, 10%) rotate(45deg) scale(1.6);
+    z-index: 6;
+  }
+  .card6 {
+    transform: translate(150%, 30%) rotate(62deg) scale(1.6);
+    z-index: 7;
+  }
+  .card7 {
+    transform: translate(185%, 70%) rotate(80deg) scale(1.6);
+    z-index: 8;
+  }
+  
+  .image {
+    width: 100%;
+    height: 100%;
+  }
+  
+  .separator {
+    margin: 10px 0;
+    border: 0;
+    height: 1px;
+    background: #B0E0E6;
+  }
+  
+  .costBadge {
+    margin-top: 10px;
+    font-weight: bold;
+  }
+
+  .buttonContainer {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 4%;
+    width: 100%;
+  }
+  
+  .leftButton, .rightButton {
+    background-color: #4682B4; /* Steel blue */
+    color: #FFFFFF; /* White */
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+  }
+  
+  .leftButton {
+    margin-right: 4%;
+  }
+  
+  .rightButton {
+    margin-left: 4%;
+  }
+  
+  .button {
+    background-color: #4682B4; /* Steel blue */
+    color: #FFFFFF; /* White */
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+  }
+  
+  .actionButton {
+    border: 0.0625rem solid #b0c4de;
+    border-radius: 1.5625rem;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.625rem 1.25rem;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0.125rem 0.125rem 0.3125rem rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    font-family: NotoSans-Regular;
+    margin-right: 1rem;
+    background: #043c71;
+  }
+  
+  .actionButton:hover {
+    background: linear-gradient(145deg, #d6d9e0, #e5e8f0); /* Slightly darker gradient on hover */
+    box-shadow: 0.25rem 0.25rem 0.625rem rgba(0, 0, 0, 0.2); /* Slightly larger shadow on hover */
+  }
+  
+  .actionButton-icon {
+    margin-right: 0.625rem; /* Space between icon and text */
+  }
+  
+  .actionButton:hover {
+    filter: brightness(0.9);
+  }
+  
+  .rightBox h1 {
+    font-size: 1.3rem;
+    font-family: NotoSans-Regular;
+    font-weight: 500;
+    color: #00008B; /* Dark blue */
+    margin-bottom: 3vh;
+  }
+
+  .rightBox p {
+    font-size: 1rem;
+    font-family: NotoSans-Regular;
+    color: #00008B; /* Dark blue */
+    margin-bottom: 2vh;
+  }
+  
+  .rightBox {
+    color: #00008B; /* Dark blue */
+  }
+  
+  .cardImage {
+    width: 100%;
+    height: 100%;
+  }

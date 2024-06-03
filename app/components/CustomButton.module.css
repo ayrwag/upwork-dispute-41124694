@@ -1,0 +1,24 @@
+.actionButton {
+    border: 0.0625rem solid #b0c4de; /* Light blue border */
+    border-radius: 1.5625rem; /* Rounded corners */
+    color: #ffffff; /* White text color */
+    display: inline-flex; /* Flexbox for alignment */
+    align-items: center; /* Center items vertically */
+    justify-content: center; /* Center items horizontally */
+    padding: 0.625rem 1.25rem; /* Padding around the text */
+    font-size: 1rem; /* Adjust font size as needed */
+    font-weight: bold; /* Bold text */
+    text-decoration: none; /* Remove underline */
+    cursor: pointer; /* Pointer cursor on hover */
+    box-shadow: 0.125rem 0.125rem 0.3125rem rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    transition: all 0.3s ease; /* Smooth transition */
+    font-family: NotoSans-Regular;
+    margin-right: 1rem;
+    position: relative; /* Ensure proper stacking context */
+    z-index: 10; /* Ensure it is on top of overlapping elements */
+  }
+  
+  .startIcon {
+    height: 100%;
+  }
+  
