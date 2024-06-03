@@ -1,7 +1,6 @@
 'use client';
 import { Dialog, Button, Flex, Text, TextField } from '@radix-ui/themes';
 import styles from './styles/login.module.css';
-import LoginLogo from '../../public/layouts/logo-login.svg';
 import React, { useState, Dispatch, SetStateAction } from 'react';
 import Image from 'next/image';
 import axios from 'axios';

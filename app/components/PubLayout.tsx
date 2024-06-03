@@ -4,14 +4,14 @@ import './styles/landing.css';
 interface IProps {
   children: ReactNode;
 }
-const LandingLayout = (props: IProps) => {
+const PubLayout = (props: IProps) => {
   return (
     <div className="bg-img">
       <div className="outer">
-        <div className="">{props.children}</div>
+        <div>{props.children}</div>
       </div>
     </div>
   );
 };
 
-export default LandingLayout;
+export default PubLayout;
