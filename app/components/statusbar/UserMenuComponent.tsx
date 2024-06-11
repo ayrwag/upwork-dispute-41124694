@@ -52,7 +52,7 @@ const UserMenu = () => {
                         <MenubarSub>
                             <MenubarSubTrigger data-side='left'>Readings</MenubarSubTrigger>
                             <MenubarSubContent>
-                                <MenubarItem onClick={() => router.push('/do/form')}>Daily Outlook</MenubarItem>
+                                <MenubarItem onClick={() => router.push('/do')}>Daily Outlook</MenubarItem>
                                 <MenubarItem onClick={() => router.push('/newreading')}>New Reading</MenubarItem>
                                 <MenubarItem onClick={() => router.push('/community')}>Collective Card</MenubarItem>
                                 <MenubarItem onClick={() => router.push('/reading')}>My History</MenubarItem>
