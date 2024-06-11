@@ -11,7 +11,7 @@ const LogoComponent = ({ linkDisabled = false }) => {
                 src={Logo}
                 alt="Atmospheric Arcana™ Logo"
                 width={135}
-                height={135}
+                style={{height: 'auto'}}
                 priority
             />
             <div className={styles.logoText}>
