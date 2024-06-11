@@ -13,7 +13,8 @@
 
 .outer {
   height: 100vh;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: linear-gradient(
     61deg,
     rgba(123, 184, 255, 0.8) 0%,
