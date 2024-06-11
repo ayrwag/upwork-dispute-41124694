@@ -189,7 +189,7 @@ const DailyOutlookReading: React.FC = () => {
                         layout={layoutRef.current}
                         onRequestInterpretation={handleRequestInterpretation}
                         onNavigate={handleNavigation}
-                        onCloseReading={() => router.push('/do/form')}
+                        onCloseReading={() => router.push('/do')}
                         error={error}
                     />
                 }
