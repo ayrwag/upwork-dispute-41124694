@@ -9,14 +9,13 @@ import axios, { AxiosRequestConfig } from 'axios';
 import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../lib/utils';
 import { useRouter } from 'next/navigation';
-import { Header } from "../components/Header";
 import { useTheme } from "next-themes";
-import DarkModeImage from "../components/DarkModeImage";
 import AALayout from '../components/AALayout';
 import styles from '../components/AALayout.module.css'
 import { useUserStore } from '../store/userStore';
 import { useSessionManagement } from '../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
+import CustomButton from '../components/CustomButton';
 
 const GetCoinsPage: React.FC = () => {
     const [selectedProduct, setSelectedProduct] = useState<CoinPackage | null>(null);
@@ -27,7 +26,12 @@ const GetCoinsPage: React.FC = () => {
     const router = useRouter();
     const { theme } = useTheme();
     const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
-
+    const customButtonStyle = {
+        bottom: '0',
+        left: '86vw',
+        width: '12vw'
+    };
+    
     useSessionManagement(checkTokenAndLogout);
 
     useEffect(() => {
@@ -81,9 +85,9 @@ const GetCoinsPage: React.FC = () => {
                     )
                 )}
             </main>
-            <button type='submit' className='fixed bottom-4 right-4 btn btn-secondary' onClick={() => router.back()}>
+            <CustomButton type='submit' onClick={() => router.back()} overrideStyles={customButtonStyle}>
                 Close
-            </button>
+            </CustomButton>
         </div>
         </AALayout>
     );

@@ -1,4 +1,5 @@
 import React from 'react';
+import styles from './InfoBox.module.css';
 
 interface InfoBoxProps {
     children: React.ReactNode;
@@ -6,7 +7,7 @@ interface InfoBoxProps {
 
 const InfoBox: React.FC<InfoBoxProps> = ({ children }) => {
     return (
-        <div className="max-w-4xl mx-auto mt-2 mb-3 p-4 bg-purple-100 bg-opacity-70 rounded-lg shadow-md text-center">
+        <div className={styles.infoBox} >
             {children}
         </div>
     );

@@ -2,6 +2,8 @@ import React from 'react';
 import CoinImages from './CoinImages';
 import { CoinPackage } from '../../types/coinpackage';
 import InfoBox from '../InfoBox';
+import styles from './ProductList.module.css';
+import CustomButton from '../CustomButton';
 
 interface ProductListProps {
     products: CoinPackage[];
@@ -16,39 +18,48 @@ const ProductList: React.FC<ProductListProps> = ({ products, onSelectProduct }) 
         return Math.round((1 - (discountedPrice / originalPrice)) * 100);
     };
 
+    const customButtonStyle = {
+        color: '#043B71',
+        paddingLeft: '1rem',
+        paddingRight: '1rem',
+        backgroundColor: '#ffffff',
+        width: '12vw'
+    };
+ 
     return (
-        <div className="container mx-auto">
+        <div className={styles.container}>
             <InfoBox>
-                <p className="text-lg text-gray-700">
+                <p className={styles.infoBoxText}>
                     Cloud coins are used for purchasing additional readings and activities on our site. While members enjoy up to 3 card interpretations in their daily outlook as part of their membership, these coins provide more opportunities for deeper exploration and engagement.
                 </p>
             </InfoBox>
-            <div className="max-w-5xl mx-auto grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-2">
+            <div className={styles.productGrid}>
                 {products.map(product => (
-                    <div key={product.coinpackageid} className="bg-white bg-opacity-70 hover:bg-opacity-90 p-4 rounded-lg shadow-md flex flex-col items-center transition duration-300">
-                        <div className="relative mb-4">
+                    <div key={product.coinpackageid} className={styles.productCard}>
+                        <div className={styles.relative}>
                             <CoinImages coinCount={product.coincount} minCoinCount={minCoinCount} maxCoinCount={maxCoinCount} />
                         </div>
-                        <h3 className="text-xl font-semibold mb-2 text-center">{product.name}</h3>
-                        <p className="text-gray-600 text-center mb-2">{product.description}</p>
-                        <p className="text-gray-700 text-center">{product.coincount} Coins</p>
-                        <div className="text-center">
+                        <h3 className={styles.productName}>{product.name}</h3>
+                        <div className={styles.priceSection}>
                             {Number(product.price) !== Number(product.discountedprice) ? (
                                 <>
-                                    <p className="text-gray-700 line-through text-lg">${Number(product.price).toFixed(2)}</p>
-                                    <p className="text-green-600 text-xl font-bold">${Number(product.discountedprice).toFixed(2)}</p>
-                                    <p className="text-green-500 text-sm">Save {calculateDiscount(Number(product.price), Number(product.discountedprice))}%</p>
+                                    <p><span className={styles.originalPrice}>${Number(product.price).toFixed(2)}</span>
+                                    <span className={styles.discountedPrice}>${Number(product.discountedprice).toFixed(2)}</span>
+                                    <span className={styles.savePercentage}>(save {calculateDiscount(Number(product.price), Number(product.discountedprice))}%)</span>
+                                    </p>
                                 </>
                             ) : (
-                                <p className="text-gray-700 text-xl font-bold">${Number(product.price).toFixed(2)}</p>
+                                <p className={styles.discountedPrice}>${Number(product.price).toFixed(2)}</p>
                             )}
                         </div>
-                        <button 
-                            className="mt-4 w-full bg-purple-500 text-white py-2 px-4 rounded hover:bg-purple-700 transition duration-300"
+                        <p className={styles.productDescription}>{product.description}</p>
+                        <p className={styles.productCoinCount}>{product.coincount} Coins</p>
+                        <CustomButton 
                             onClick={() => onSelectProduct(product)}
-                        >
-                            Select
-                        </button>
+                            buttonText = "Select"
+                            type = 'submit'
+                            overrideStyles = {customButtonStyle}
+                        />
                     </div>
                 ))}
             </div>
