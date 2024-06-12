@@ -1,20 +1,19 @@
   .layout {
     cursor: pointer;
-    border: 2px solid #ccc;
-    border-radius: 0.8vw;
+    border: 2px solid #b0cdff;
+    border-radius: 1vw;
     padding: 0.8vw;
     box-shadow: 0 0.4vw 0.8vw rgba(0, 0, 0, 0.1);
     display: inline-block;
+    justify-content: center;
     align-items: center;
-    gap: 0.8vw;
-    background-color: rgba(249, 249, 249, 0.3);
+    background-color: rgba(249, 249, 249, 0.2);
     margin: 1vw;
     text-align: center;
     transition: transform 0.3s ease;
-    max-width: 33vw;
     position: relative;
-    width: 28vw;
-    height: 53vh;
+    width: 25vw;
+    height: 48vh;
     overflow: hidden;
   }
 
@@ -34,6 +33,14 @@
   width: 100%;
   height: 60%;
   overflow: hidden;
+}
+
+.imageOverlay {
+  position: relative;
+  padding: 3vw;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .responsiveImage {
@@ -57,12 +64,25 @@
   text-align: center;
 }
 
-.layoutInfo h3 {
-  font-size: 1.5vw;
+.layoutTitle {
+  font-family: NotoSans, sans-serif;
+  font-size: 1.2vw;
   margin-bottom: 0.5vw;
 }
 
-.layoutInfo p {
-  font-size: 1vw;
+.layoutDescription {
+  font-family: NotoSans, sans-serif;
+  font-size: 0.9vw !important;
   margin-bottom: 0.5vw;
+}
+
+.costBadge {
+  position: absolute;
+  top: 59%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: NotoSans, sans-serif;
+  font-size: 1vw;
+  width: 30%;
+  max-width: 30%;
 }

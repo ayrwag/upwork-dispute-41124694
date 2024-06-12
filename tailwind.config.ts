@@ -21,6 +21,10 @@ const config: Config = {
       },
     },
     extend: {
+      backgroundImage: {
+        'gradient-default': 'linear-gradient(to right, #c08f31, #f6e3ac)',
+        'gradient-secondary': 'linear-gradient(to right, #ff7327, pink)'
+      },      
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

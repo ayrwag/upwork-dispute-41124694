@@ -20,7 +20,7 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, isSe
 
   return (
     <div
-      className={`layout ${styles.layout} ${isSelected ? styles.selected : ''}`}
+      className={`${styles.layout} ${isSelected ? styles.selected : ''}`}
       onClick={onSelect}
       tabIndex={0}
       role="button"
@@ -30,20 +30,23 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, isSe
         <Image
           src='/clouds/cloudyback.png'
           alt=''
+          priority
           fill
           className={styles.responsiveImage}
           z-index={1}
         />
-        <Image
-          src={`/layouts/${layout.thumbnail}`}
-          alt={layout.name}
-          priority
-          className={styles.responsiveImage}
-          width={242}
-          height={146}
-          z-index={17}
-          sizes="(max-width: 600px) 80vw, (max-width: 1200px) 50vw, 20vw"
-        />
+        <div className={styles.imageOverlay}>
+          <Image
+            src={`/layouts/${layout.thumbnail}`}
+            alt={layout.name}
+            priority
+            className={styles.responsiveImage}
+            width={242}
+            height={146}
+            z-index={2}
+            sizes="(max-width: 600px) 80vw, (max-width: 1200px) 50vw, 20vw"
+          />
+        </div>
         {layout.introduction && (
           <span className={styles.infoIcon} title={layout.introduction}>
             <FiInfo size="1.7em" />
@@ -51,14 +54,18 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, isSe
         )}
       </div>
       <div className={styles.layoutInfo}>
-        <h3>{layout.name}</h3>
         {user!.roleName === '2' && layout.membercost > 0 && (
-          <CostBadgeComponent key={layout.layoutid + 'cbc' } coins={user!.coins} cost={layout.membercost}/>
+          <div className={styles.costBadge}>
+            <CostBadgeComponent key={layout.layoutid + 'cbc' } coins={user!.coins} cost={layout.membercost}/>
+          </div>
         )}
         {user!.roleName !== '2' && layout.usercost > 0 && (
-          <CostBadgeComponent key={layout.layoutid + 'cbc' } coins={user!.coins} cost={layout.usercost}/>
+          <div className={styles.costBadge}>
+            <CostBadgeComponent key={layout.layoutid + 'cbc' } coins={user!.coins} cost={layout.usercost}/>
+          </div>
         )}
-        <p>{layout.description}</p>
+        <h3 className={styles.layoutTitle}>{layout.name}</h3>
+        <p className={styles.layoutDescription}>{layout.description}</p>
       </div>
     </div>
   );
