@@ -85,7 +85,7 @@ const GetCoinsPage: React.FC = () => {
                     )
                 )}
             </main>
-            <CustomButton type='submit' onClick={() => router.back()} overrideStyles={customButtonStyle}>
+            <CustomButton type='close' onClick={() => router.back()} overrideStyles={customButtonStyle}>
                 Close
             </CustomButton>
         </div>

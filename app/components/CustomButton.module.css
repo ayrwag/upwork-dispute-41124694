@@ -1,25 +1,38 @@
 /* app/components/CustomButton.module.css */
+.actionButton, 
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.25rem;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0.125rem 0.125rem 0.3125rem rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  font-family: NotoSans-Regular;
+  margin-right: 1rem;
+  position: relative;
+  z-index: 10;
+  border-radius: 2rem;
+}
+
 .actionButton {
-    border: 0.0625rem solid #b0c4de;
-    border-radius: 1.5625rem;
-    color: #ffffff;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.625rem 1.25rem;
-    font-size: 1rem;
-    font-weight: bold;
-    text-decoration: none;
-    cursor: pointer;
-    box-shadow: 0.125rem 0.125rem 0.3125rem rgba(0, 0, 0, 0.1);
-    transition: all 0.2s ease;
-    font-family: NotoSans-Regular;
-    margin-right: 1rem;
-    position: relative;
-    z-index: 10;
-  }
-  
-  .startIcon {
-    height: 100%;
-  }
-  
+  color: #ffffff;
+}
+ 
+.closeButton {
+  position: absolute;
+  color: #043B71;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  background-color: #ffffff;
+  bottom: 0;
+  left: 86vw;
+  width: 12vw
+}
+
+.startIcon {
+  height: 100%;
+}

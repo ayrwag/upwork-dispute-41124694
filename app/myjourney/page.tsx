@@ -10,6 +10,7 @@ import { useSessionManagement } from '../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 import JourneyItem from '../components/JourneyItem';
 import pageStyles from './MyJourneyPage.module.css';
+import CustomButton from '../components/CustomButton';
 
 const MyJourneyPage: React.FC = () => {
   const router = useRouter();
@@ -50,9 +51,11 @@ const MyJourneyPage: React.FC = () => {
             url="/transactions"
           />
         </div>
-        <button type="submit" className={pageStyles.closeButton} onClick={() => router.push('/')}>
-          Close
-        </button>
+        <CustomButton 
+          onClick={() => router.push('/')}
+          buttonText = "Close"
+          type = 'close'
+        />
       </div>
     </AALayout>
   );

@@ -112,6 +112,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
     <div className={styles.topRightActions}>
       {actionButtons}
       <CustomButton
+        type='submit'
         onClick={handleButtonClick(onCloseReading)}
         buttonText="Close Reading"
       />
