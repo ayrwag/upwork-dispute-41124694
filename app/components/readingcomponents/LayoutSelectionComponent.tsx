@@ -1,3 +1,4 @@
+// app/components/readingcomponents/LayoutSelectionComponent.tsx
 import React from 'react';
 import { Layout } from '../../types';
 import Image from 'next/image';
@@ -27,12 +28,21 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, isSe
     >
       <div className={styles.imageContainer}>
         <Image
+          src='/clouds/cloudyback.png'
+          alt=''
+          fill
+          className={styles.responsiveImage}
+          z-index={1}
+        />
+        <Image
           src={`/layouts/${layout.thumbnail}`}
           alt={layout.name}
           priority
           className={styles.responsiveImage}
           width={242}
           height={146}
+          z-index={17}
+          sizes="(max-width: 600px) 80vw, (max-width: 1200px) 50vw, 20vw"
         />
         {layout.introduction && (
           <span className={styles.infoIcon} title={layout.introduction}>

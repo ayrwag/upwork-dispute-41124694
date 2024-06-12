@@ -1,4 +1,5 @@
-// app/components/NewReadingForm.tsx
+// app/components/readingcomponents/NewReadingForm.tsx
+'use client';
 import React, { useState } from 'react';
 import axios from 'axios';
 import { Reading } from '../../types';
@@ -8,6 +9,8 @@ import { useAuthConfig } from '../../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../../lib/utils';
 import { useRouter } from 'next/navigation';
 import InsufficientCoinsAlert from '../purchasecomponents/InsufficientCoinsAlert';
+import CustomButton from '../CustomButton';
+import styles from './NewReadingForm.module.css';
 
 interface FormComponentProps {
     onFormSubmit: (data: Reading) => void;
@@ -22,7 +25,7 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
         layoutId: 0
     });
     const [newReading, setNewReading] = useState<Reading | null>(null);
-    const [showInsufficientCoinsAlert, setShowInsufficientCoinsAlert] = useState(false); // State for the alert visibility
+    const [showInsufficientCoinsAlert, setShowInsufficientCoinsAlert] = useState(false);
     const [error, setError] = useState('');
     const token = useAuthConfig();
     const router = useRouter();
@@ -77,39 +80,42 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
     };
 
     return (
-        <>
-            <div className="mx-auto my-8 p-4 shadow-lg rounded-lg bg-white bg-opacity-35 max-w-7x1">
-                {!newReading && (
-                    <div>
-                        <h2 className="text-center text-3xl font-semibold mb-4">Choose the Spread for your New Reading</h2>
-                        <p className="text-center text-lg mb-6">
-                            Select a layout and let the natural flow of insights shape your reading like the landscape is shaped by the elements.<br /> 
-                            Each layout brings a different perspective, like viewing the world through the lens of the changing seasons. Consider<br />
-                            your current situation as you would the weather, and choose a layout that suits your needs as a coat suits the climate.<br />
-                            For a forecast to prepare for what&apos;s ahead or for understanding the current storm, the right layout is here to guide you.
-                        </p>
-                        <form onSubmit={handleSubmit} className="flex flex-col items-center">
-                            <LayoutSelectorComponent onLayoutSelect={handleLayoutSelect} />
-                            {error && <div className="text-red-500 mt-2">{error}</div>}
-                            <button type="submit" className="mt-4 btn btn-primary transition-colors duration-150 ease-in-out">Start Reading</button>
-                        </form>
-                        <InsufficientCoinsAlert
-                            isOpen={showInsufficientCoinsAlert}
-                            closeAlert={() => setShowInsufficientCoinsAlert(false)}
-                            onPurchaseCoins={() => router.push('/getcoins')}
-                        />
-                    </div>
-                )}
+        <div className={styles.container}>
+            {!newReading && (
+                <>
+                    <h2 className={styles.title}>Choose the Spread for your New Reading</h2>
+                    <p className={styles.subtitle}>
+                        Select a layout and let the natural flow of insights shape your reading like the landscape is shaped by the elements.<br /> 
+                        Each layout brings a different perspective, like viewing the world through the lens of the changing seasons. Consider<br />
+                        your current situation as you would the weather, and choose a layout that suits your needs as a coat suits the climate.<br />
+                        For a forecast to prepare for what&apos;s ahead or for understanding the current storm, the right layout is here to guide you.
+                    </p>
+                    <form onSubmit={handleSubmit} className={styles.form}>
+                        <LayoutSelectorComponent onLayoutSelect={handleLayoutSelect} />
+                        {error && <div className={styles.error}>{error}</div>}
+                        <button type="submit" className={styles.actionButton}>Start Reading</button>
+                    </form>
+                    <InsufficientCoinsAlert
+                        isOpen={showInsufficientCoinsAlert}
+                        closeAlert={() => setShowInsufficientCoinsAlert(false)}
+                        onPurchaseCoins={() => router.push('/getcoins')}
+                    />
+                </>
+            )}
+            <div className={styles.buttonContainer}>
+                <CustomButton
+                    onClick={() => router.push('/reading')}
+                    buttonText="View Reading History"
+                    type="button"
+                />
+                <CustomButton
+                    onClick={handleCancel}
+                    buttonText="Return to Home"
+                    type="button"
+                    overrideStyles={{ marginLeft: '0.5rem' }}
+                />
             </div>
-            <div className="flex justify-end">
-                <button type='submit' className='btn btn-secondary' onClick={() => router.push('/reading')}>
-                    View Reading History
-                </button>
-                <button type='submit' className='btn btn-secondary ml-2' onClick={ handleCancel }>
-                    Return to Home
-                </button>
-            </div>
-        </>
+        </div>
     );
 };
 

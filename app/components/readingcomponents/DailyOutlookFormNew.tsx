@@ -58,7 +58,6 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit, layout, rea
 
     const userCoins = user?.coins || 0;
     const isMember = user?.roleName === 'Member';
-    const creditCost = (isMember ? layout?.membercost : layout?.usercost) || 0;
 
     const getButtonText = () => {
         if (!reading) return "Let's Go!";

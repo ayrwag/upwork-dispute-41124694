@@ -1,10 +1,12 @@
+// app/components/readingcomponents/LayoutSelectorComponent.tsx
 import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { Layout } from '../../types';
-import LayoutSelectionComponent from './LayoutSelectionComponent'; // Import the new component
+import LayoutSelectionComponent from './LayoutSelectionComponent';
 import { useAuthConfig } from '../../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../../lib/utils';
 import { useRouter } from 'next/navigation';
+import styles from './layoutselectioncomponent.module.css';
 
 interface LayoutSelectorProps {
   onLayoutSelect: (layoutId: number) => void;
@@ -50,7 +52,7 @@ const LayoutSelectorComponent: React.FC<LayoutSelectorProps> = ({ onLayoutSelect
   };
 
   return (
-    <div className="layout-selector">
+    <div className={styles.layoutSelector}>
       {layouts.map((layout, index) => (
         <LayoutSelectionComponent
           key={layout.layoutid}
