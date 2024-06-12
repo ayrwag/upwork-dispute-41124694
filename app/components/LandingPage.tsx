@@ -19,7 +19,7 @@ const LandingPage = () => {
   const user = useUserStore((state) => state.user);
   const links = [
     {
-      title: 'New Tarot Reading',
+      title: 'Tarot Reading Market',
       styles: { left: '22%', top: '16%' },
       href: '/newreading',
     },

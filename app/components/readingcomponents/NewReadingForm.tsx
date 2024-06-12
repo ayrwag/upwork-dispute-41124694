@@ -83,7 +83,7 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
         <div className={styles.container}>
             {!newReading && (
                 <>
-                    <h2 className={styles.title}>Choose the Spread for your New Reading</h2>
+                    <h2 className={styles.title}>Choose a spread from the Tarot Reading Marketplace</h2>
                     <p className={styles.subtitle}>
                         Select a layout and let the natural flow of insights shape your reading like the landscape is shaped by the elements.<br /> 
                         Each layout brings a different perspective, like viewing the world through the lens of the changing seasons. Consider<br />

@@ -143,10 +143,10 @@ const NewReading: React.FC = () => {
 
   return (
     <AALayout>
-      <BreadcrumbComponent location="New Reading" />
+      <BreadcrumbComponent location="Marketplace" />
       <div className={styles.contentContainer}>
         <div className={styles.content}>
-          <h1>New Reading</h1>
+          <h1>Reading Marketplace</h1>
           <main className="flex-grow px-4 sm:px-6 lg:px-8 py-12">
             {currentPhase === Phase.COLLECT_DATA && (
                 <NewReadingForm onFormSubmit={handleNewReadingFormSubmit} />

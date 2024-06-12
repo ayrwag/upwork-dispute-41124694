@@ -25,7 +25,7 @@
   }
 
 .selected {
-  border: 0.2vw solid #043c71;
+  border: 0.2vw solid rgba(226, 202, 65, 0.6);
 }
 
 .imageContainer {
@@ -65,15 +65,18 @@
 }
 
 .layoutTitle {
-  font-family: NotoSans, sans-serif;
-  font-size: 1.2vw;
+  font-family: 'Caudex', 'NotoSans', sans-serif;
+  font-size: 1.5vw;
+  font-weight: 600;
+  color: #193147;
   margin-bottom: 0.5vw;
 }
 
 .layoutDescription {
-  font-family: NotoSans, sans-serif;
+  font-family: 'NotoSans', sans-serif;
   font-size: 0.9vw !important;
   margin-bottom: 0.5vw;
+  color: #193147 !important;
 }
 
 .costBadge {

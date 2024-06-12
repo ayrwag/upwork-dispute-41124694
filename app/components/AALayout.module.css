@@ -76,19 +76,18 @@
   justify-content: center;
   width: 100%;
   margin: 0;
-  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.7);
   box-sizing: border-box;
   margin-top: 5vh;
   text-align: justify;
 }
 
 .content h1 {
+  font-family: 'Caudex', sans-serif;
   color: inherit;
   text-shadow: inherit;
-  font-size: 2.5rem;
+  font-size: 3.7rem;
   text-align: center;
   margin-bottom: 1rem;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .content p {
@@ -97,7 +96,6 @@
   font-size: 1.2rem;
   line-height: 1.8;
   margin-bottom: 1rem;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .article {
@@ -121,17 +119,17 @@
 }
 
 .breadcrumb a {
-  color: #043c71;
+  color: #193147;
   text-decoration: none;
-  font-family: 'NotoSans-Regular', sans-serif;
+  font-family: 'Caudex', 'NotoSans-Regular', sans-serif;
   font-weight: bold;
-  font-size: 1.3rem;
+  font-size: 1.7rem;
 }
 
 .breadcrumbLastItem {
-  font-family: 'NotoSans-Regular', sans-serif;
+  font-family: 'Caudex', 'NotoSans-Regular', sans-serif;
   font-weight: normal;
-  font-size: 1.1rem;
+  font-size: 1.5rem;
 }
 
 .statusbar {
@@ -219,7 +217,7 @@
   font-family: MakBold;
   line-height: 1.2;
   font-size: 15px;
-  color: #043c71;
+  color: #033a6e;
   text-align: left;
 }
 
