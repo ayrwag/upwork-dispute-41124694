@@ -118,7 +118,7 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit, layout, rea
                     )}
                     <form onSubmit={handleSubmit}>
                         <div className="form-group">
-                            <label>You have {userCoins} coins</label>&nbsp;
+                            <p><strong className="font-semibold">You have {userCoins} coins</strong></p>&nbsp;
                             <br />
                             <CustomButton
                                 onClick={() => {}}
