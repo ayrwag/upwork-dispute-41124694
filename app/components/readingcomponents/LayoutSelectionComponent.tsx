@@ -15,9 +15,10 @@ interface LayoutSelectionProps {
 
 const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, isSelected, onSelect }) => {
   const user = useUserStore((state) => state.user);
+  if (!user) return null;
 
-  if (!user) return;
-
+  const cost = Number(user.roleId) === 2 ? layout.membercost : layout.usercost;
+  
   return (
     <div
       className={`${styles.layout} ${isSelected ? styles.selected : ''}`}
@@ -54,14 +55,9 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, isSe
         )}
       </div>
       <div className={styles.layoutInfo}>
-        {user!.roleName === '2' && layout.membercost > 0 && (
+        {cost > 0 && (
           <div className={styles.costBadge}>
-            <CostBadgeComponent key={layout.layoutid + 'cbc' } coins={user!.coins} cost={layout.membercost}/>
-          </div>
-        )}
-        {user!.roleName !== '2' && layout.usercost > 0 && (
-          <div className={styles.costBadge}>
-            <CostBadgeComponent key={layout.layoutid + 'cbc' } coins={user!.coins} cost={layout.usercost}/>
+            <CostBadgeComponent key={layout.layoutid + 'cbc' } coins={user!.coins} cost={cost}/>
           </div>
         )}
         <h3 className={styles.layoutTitle}>{layout.name}</h3>
