@@ -1,5 +1,5 @@
 // app/components/readingcomponents/LayoutSelectorComponent.tsx
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Layout } from '../../types';
 import LayoutSelectionComponent from './LayoutSelectionComponent';
@@ -9,13 +9,11 @@ import { useRouter } from 'next/navigation';
 import styles from './layoutselectioncomponent.module.css';
 
 interface LayoutSelectorProps {
-  onLayoutSelect: (layoutId: number) => void;
+    onStartReading: (layoutId: number) => void;
 }
 
-const LayoutSelectorComponent: React.FC<LayoutSelectorProps> = ({ onLayoutSelect }) => {
+const LayoutSelectorComponent: React.FC<LayoutSelectorProps> = ({ onStartReading }) => {
   const [layouts, setLayouts] = useState<Layout[]>([]);
-  const [selectedLayoutId, setSelectedLayoutId] = useState<number | null>(null);
-  const currentIndexRef = useRef(0);
   const token = useAuthConfig();
   const router = useRouter();
 
@@ -35,30 +33,13 @@ const LayoutSelectorComponent: React.FC<LayoutSelectorProps> = ({ onLayoutSelect
     fetchLayouts();
   }, [token, router]);
 
-  const handleLayoutSelect = (layoutId: number) => {
-    setSelectedLayoutId(layoutId);
-    onLayoutSelect(layoutId);
-  };
-
-  // TODO Reconnect this method
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>, layoutId: number, index: number) => {
-    if (event.key === 'ArrowRight' && index < layouts.length - 1) {
-      currentIndexRef.current = index + 1;
-      handleLayoutSelect(layouts[currentIndexRef.current].layoutid);
-    } else if (event.key === 'ArrowLeft' && index > 0) {
-      currentIndexRef.current = index - 1;
-      handleLayoutSelect(layouts[currentIndexRef.current].layoutid);
-    }
-  };
-
   return (
     <div className={styles.layoutSelector}>
-      {layouts.map((layout, index) => (
+      {layouts.map((layout) => (
         <LayoutSelectionComponent
           key={layout.layoutid}
           layout={layout}
-          isSelected={selectedLayoutId === layout.layoutid}
-          onSelect={() => handleLayoutSelect(layout.layoutid)}
+          onStartReading={() => onStartReading(layout.layoutid)}
         />
       ))}
     </div>

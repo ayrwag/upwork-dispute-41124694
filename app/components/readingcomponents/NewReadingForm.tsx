@@ -16,31 +16,16 @@ interface FormComponentProps {
     onFormSubmit: (data: Reading) => void;
 };
 
-const FormComponent: React.FC<FormComponentProps> = (props) => {
+const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit }) => {
     const user = useUserStore((state) => state.user);
-    const [formState, setFormState] = useState({
-        readingtype: 'Daily', 
-        question: 'Work', 
-        coins: 0,
-        layoutId: 0
-    });
     const [newReading, setNewReading] = useState<Reading | null>(null);
     const [showInsufficientCoinsAlert, setShowInsufficientCoinsAlert] = useState(false);
     const [error, setError] = useState('');
     const token = useAuthConfig();
     const router = useRouter();
 
-    const handleLayoutSelect = (layoutId: number) => {
-        setFormState({ ...formState, layoutId });
-        setError('');
-    };
-
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (formState.layoutId === 0) {
-            setError('Please select a spread type.');
-            return;
-        }
+    const handleStartReading = async (layoutId: number) => {
+        if (!user) return;
         try {
             const headers = createAuthHeaders(token);
             const response = await axios.post(
@@ -48,18 +33,15 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
                 {
                     userId: user?.userId,
                     deckId: 2,
-                    layoutId: formState.layoutId,
-                    readingtype: formState.readingtype,
-                    coins: formState.coins,
+                    layoutId: layoutId,
                 },
                 headers
             );
             const newReading: Reading = {
                 ...response.data.reading
             };
-            console.log(newReading);
             setNewReading(newReading);
-            props.onFormSubmit(newReading);
+            onFormSubmit(newReading);
         } catch (error: unknown) {
             console.error('Error creating reading:', error);
             if (axios.isAxiosError(error)) {
@@ -86,11 +68,17 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
                         your current situation as you would the weather, and choose a layout that suits your needs as a coat suits the climate.<br />
                         For a forecast to prepare for what&apos;s ahead or for understanding the current storm, the right layout is here to guide you.
                     </p>
-                    <form onSubmit={handleSubmit} className={styles.form}>
-                        <LayoutSelectorComponent onLayoutSelect={handleLayoutSelect} />
-                        {error && <div className={styles.error}>{error}</div>}
-                        <button type="submit" className={styles.actionButton}>Start Reading</button>
-                    </form>
+                    <div className={styles.buttonContainer}>
+                        <CustomButton
+                            onClick={() => router.push('/reading')}
+                            buttonText="View Reading History"
+                            type="action"
+                        />
+                    </div>
+
+                    <LayoutSelectorComponent onStartReading={handleStartReading} />
+                    {error && <div className={styles.error}>{error}</div>}
+
                     <InsufficientCoinsAlert
                         isOpen={showInsufficientCoinsAlert}
                         closeAlert={() => setShowInsufficientCoinsAlert(false)}
@@ -98,16 +86,9 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
                     />
                 </>
             )}
-            <div className={styles.buttonContainer}>
-                <CustomButton
-                    onClick={() => router.push('/reading')}
-                    buttonText="View Reading History"
-                    type="action"
-                />
-                <CustomButton type='close' onClick={() => router.push('/')}>
-                    Close
-                </CustomButton>
-            </div>
+            <CustomButton type='close' onClick={() => router.push('/')}>
+                Close
+            </CustomButton>
         </div>
     );
 };

@@ -6,14 +6,14 @@ import styles from './layoutselectioncomponent.module.css';
 import { FiInfo } from 'react-icons/fi';
 import CostBadgeComponent from './CostBadgeComponent';
 import { useUserStore } from '../../store/userStore';
+import CustomButton from '../CustomButton';
 
 interface LayoutSelectionProps {
   layout: Layout;
-  isSelected: boolean;
-  onSelect: () => void;
+  onStartReading: () => void;
 }
 
-const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, isSelected, onSelect }) => {
+const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, onStartReading }) => {
   const user = useUserStore((state) => state.user);
   if (!user) return null;
 
@@ -21,11 +21,9 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, isSe
   
   return (
     <div
-      className={`${styles.layout} ${isSelected ? styles.selected : ''}`}
-      onClick={onSelect}
+      className={`${styles.layout}`}
       tabIndex={0}
       role="button"
-      aria-pressed={isSelected}
     >
       <div className={styles.imageContainer}>
         <Image
@@ -62,6 +60,9 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, isSe
         )}
         <h3 className={styles.layoutTitle}>{layout.name}</h3>
         <p className={styles.layoutDescription}>{layout.description}</p>
+        <CustomButton onClick={onStartReading} type='action'>
+          Start Reading
+        </CustomButton>
       </div>
     </div>
   );
