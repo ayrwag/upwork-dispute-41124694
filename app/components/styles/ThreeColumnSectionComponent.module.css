@@ -1,0 +1,47 @@
+.section {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    position: relative;
+    padding: 2rem;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.section.none {
+    margin-bottom: 0;
+}
+
+.section.narrow {
+    margin-bottom: 1rem;
+}
+
+.section.standard {
+    margin-bottom: 2rem;
+}
+
+.section.wide {
+    margin-bottom: 4rem;
+}
+
+.column {
+    flex: 1;
+    padding: 0 1rem;
+    text-align: center;
+}
+
+.sectionImage {
+    border-radius: 8px;
+    width: 100%;
+    height: auto;
+}
+
+.column h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.column p {
+    font-size: 1rem;
+}
