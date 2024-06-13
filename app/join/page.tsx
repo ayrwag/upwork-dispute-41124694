@@ -12,7 +12,7 @@ import TsAndCsSheet from '../components/TsAndCsSheet';
 
 const SignUpForm = () => {
   return (
-    <div className={`max-w-4xl mx-auto mt-10 p-6 bg-white shadow-md rounded-lg border border-gray-300 flex ${styles['form-container']}`}>
+    <div className={`max-w-4xl mx-auto mt-10 p-6 bg-white shadow-md rounded-lg border border-gray-300 flex ${styles['form-container']}`} style={{opacity: 0.8}}>
       <div className={`w-1/3 ${styles['image-container']}`}>
         <Image src="/signup.png" alt="Sign Up" className="h-full object-cover rounded-l-lg" width="512" height="896" />
       </div>

@@ -75,6 +75,7 @@
 .layoutDescription {
   font-family: 'NotoSans', sans-serif;
   font-size: 0.9vw !important;
+  line-height: 1.5rem !important;
   margin-bottom: 0.5vw;
   color: #193147 !important;
 }

@@ -15,6 +15,7 @@ import AALayout from '../components/AALayout';
 import styles from '../components/AALayout.module.css'
 import { useSessionManagement } from '../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
+import CustomButton from '../components/CustomButton';
 
 const formatDate = (dateString: string) => {
   const date = new Date(dateString);
@@ -94,9 +95,9 @@ const TransactionHistoryPage: React.FC = () => {
           </table>
         )}
       </main>
-      <button type='button' className='fixed bottom-4 right-4 btn btn-primary' onClick={() => router.back()}>
+      <CustomButton type='close' onClick={() => router.back()}>
         Close
-      </button>
+      </CustomButton>
       {isModalOpen && selectedTransaction && (
         <TransactionModal
           transaction={selectedTransaction}

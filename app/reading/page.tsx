@@ -8,14 +8,13 @@ import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../lib/utils';
 import { ReadingHistory } from '../types';
 import { format, isWithinInterval, subDays } from 'date-fns'; // For date manipulation
-import { useTheme } from "next-themes";
 import { PlayIcon } from '@heroicons/react/24/solid';
-import DarkModeImage from "../components/DarkModeImage";
 import AALayout from '../components/AALayout';
 import styles from '../components/AALayout.module.css';
 import { useUserStore } from '../store/userStore';
 import { useSessionManagement } from '../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
+import CustomButton from '../components/CustomButton';
 
 const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -32,7 +31,6 @@ const HistoryPage: React.FC = () => {
   const router = useRouter();
   const token = useAuthConfig();
   const [domLoaded, setDomLoaded] = useState(false);
-  const { theme } = useTheme();
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
 
   useSessionManagement(checkTokenAndLogout);
@@ -102,9 +100,9 @@ return (
           </table>
         )}
       </main>
-      <button type='submit' className='fixed bottom-4 right-4 btn btn-secondary' onClick={() => router.back()}>
-        Close
-      </button>
+      <CustomButton type='close' onClick={() => router.back()}>
+          Close
+      </CustomButton>
     </div>
     </AALayout>
   );

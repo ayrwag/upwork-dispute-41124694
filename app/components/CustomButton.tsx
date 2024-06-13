@@ -12,7 +12,7 @@ interface CustomButtonProps {
   cost?: number;
   userCoins?: number;
   children?: React.ReactNode;
-  type?: 'button' | 'submit' | 'reset' | 'close';
+  type?: 'action' | 'submit' | 'step' | 'close';
   overrideStyles?: React.CSSProperties;
 }
 
@@ -25,14 +25,27 @@ const CustomButton: React.FC<CustomButtonProps> = ({
   cost = 0,
   userCoins = 0,
   children,
-  type = 'button',
+  type = 'action',
   overrideStyles,
 }) => {
+
+  let buttonStyle = styles.actionButton;
+  switch (type) {
+    case 'close':
+      buttonStyle = styles.closeButton;
+      break;
+    case 'step':
+      buttonStyle = styles.stepButton;
+      break;
+    case 'submit':
+      buttonStyle = styles.submitButton;
+      break;
+  }
   return (
     <button 
-      className={type === 'close' ? styles.closeButton : styles.actionButton} 
+      className={buttonStyle} 
       onClick={onClick} 
-      type={type==='close'? 'submit' : type} 
+      type={type==='close'? 'submit' : 'button'} 
       style={overrideStyles}>
       {iconSrc && (
         <Image

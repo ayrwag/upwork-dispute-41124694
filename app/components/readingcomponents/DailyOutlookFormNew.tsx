@@ -52,10 +52,6 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit, layout, rea
         }
     };
 
-    const handleCancel = () => {
-        router.push('/');
-    };
-
     const userCoins = user?.coins || 0;
     const isMember = user?.roleName === 'Member';
 
@@ -140,10 +136,9 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit, layout, rea
                     onClick={() => router.push('/reading')}
                     buttonText="View Reading History"
                 />&nbsp;
-                <CustomButton
-                    onClick={handleCancel}
-                    buttonText="Return to Home"
-                />
+                <CustomButton type='close' onClick={() => router.push('/')}>
+                    Close
+                </CustomButton>
             </div>
         </div>
     );

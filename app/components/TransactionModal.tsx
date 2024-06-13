@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../lib/utils';
 import axios, { AxiosRequestConfig } from 'axios';
+import CustomButton from './CustomButton';
 
 const TransactionModal = ({ transaction, closeModal }: { transaction: CoinTransactionSummary, closeModal: () => void }) => {
   const [readingDetails, setReadingDetails] = useState<any[]>([]);
@@ -86,13 +87,9 @@ const TransactionModal = ({ transaction, closeModal }: { transaction: CoinTransa
               </div>
             </div>
             <div className="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={closeModal}
-              >
-                Close
-              </button>
+              <CustomButton type='action' onClick={closeModal}>
+                  Close
+              </CustomButton>
             </div>
           </div>
         </div>

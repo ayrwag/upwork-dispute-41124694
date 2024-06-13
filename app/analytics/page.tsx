@@ -11,6 +11,7 @@ import { useUserStore } from '../store/userStore';
 import { useSessionManagement } from '../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 import Spinner from '../components/Spinner';
+import CustomButton from '../components/CustomButton';
 
 const AnalyticsPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -47,9 +48,9 @@ const AnalyticsPage: React.FC = () => {
           </>
         )}
       </main>
-      <button type='button' className='fixed bottom-4 right-4 btn btn-primary' onClick={() => router.push('/myjourney')}>
+      <CustomButton type='close' onClick={() => router.push('/myjourney')}>
         Close
-      </button>
+      </CustomButton>
     </div>
     </AALayout>
   );

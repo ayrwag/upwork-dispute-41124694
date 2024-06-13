@@ -1,6 +1,8 @@
 /* app/components/CustomButton.module.css */
-.actionButton, 
-.closeButton {
+.actionButton,
+.closeButton,
+.stepButton,
+.submitButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -13,24 +15,36 @@
   transition: all 0.2s ease;
   font-family: NotoSans-Regular;
   margin-right: 1rem;
-  position: relative;
   z-index: 10;
   border-radius: 2rem;
+  color: #043B71;
 }
 
 .actionButton {
-  color: #ffffff;
-}
- 
-.closeButton {
-  position: absolute;
-  color: #043B71;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  position: relative;
   background-color: #ffffff;
-  bottom: 0;
-  left: 86vw;
-  width: 12vw
+  opacity: 1.0;
+  width: 9vw;
+  font-size: 1.4vh;
+}
+
+.closeButton {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  background-color: #ffffff;
+  width: 10vw;
+  opacity: 1.0;
+}
+
+.stepButton {
+  position: relative;
+  opacity: 0.6;
+}
+
+.submitButton {
+  position: relative;
+  opacity: 0;
 }
 
 .startIcon {

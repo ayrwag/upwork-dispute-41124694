@@ -26,11 +26,6 @@ const GetCoinsPage: React.FC = () => {
     const router = useRouter();
     const { theme } = useTheme();
     const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
-    const customButtonStyle = {
-        bottom: '0',
-        left: '86vw',
-        width: '12vw'
-    };
     
     useSessionManagement(checkTokenAndLogout);
 
@@ -85,7 +80,7 @@ const GetCoinsPage: React.FC = () => {
                     )
                 )}
             </main>
-            <CustomButton type='close' onClick={() => router.back()} overrideStyles={customButtonStyle}>
+            <CustomButton type='close' onClick={() => router.back()}>
                 Close
             </CustomButton>
         </div>

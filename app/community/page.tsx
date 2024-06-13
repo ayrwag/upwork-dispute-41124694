@@ -16,6 +16,7 @@ import { useUserStore } from '../store/userStore';
 import TopStatusBar from '../components/TopStatusBar';
 import LogoComponent from '../components/statusbar/LogoComponent';
 import LoginOrSignup from '../components/LoginOrSignup';
+import CustomButton from '../components/CustomButton';
 
 const getBackSrc = ( card: CollectiveCard ) => {
     return `/decks/${card.folder}/${card.deckbackimageurl}`;
@@ -133,11 +134,9 @@ const CommunityPage: React.FC = () => {
             {!collectiveCard && (
                 <LoadingPage />
             )};
-            <div className="flex justify-center mt-8 mb-4">
-                <Link href="/" className="btn btn-primary fixed right-3 bottom-3">
-                    Return to Home
-                </Link>
-            </div>
+            <CustomButton type='close' onClick={() => router.push('/')}>
+                Close
+            </CustomButton>
         </div>
       </PubLayout>
     );

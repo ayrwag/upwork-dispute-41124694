@@ -13,6 +13,7 @@ import styles from '../../components/AALayout.module.css'
 import { useUserStore } from '../../store/userStore';
 import { useSessionManagement } from '../../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../../components/BreadcrumbComponent';
+import CustomButton from '@/app/components/CustomButton';
 
 interface PageProps {
     id: string;
@@ -109,9 +110,9 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
           </main>
         )}
       </div>
-      <button type='submit' className='fixed bottom-4 right-4 btn btn-secondary' onClick={() => router.back()}>
+      <CustomButton type='close' onClick={() => router.back()}>
         Close
-      </button>
+      </CustomButton>
       </AALayout>
     );
 };
