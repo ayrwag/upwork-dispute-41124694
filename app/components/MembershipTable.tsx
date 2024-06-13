@@ -45,15 +45,6 @@ const features: Feature[] = [
 ];
 
 const membershipOptions: { [key: string]: MembershipOption } = {
-    "Visitor - no email": {
-        "Cost": "Free",
-        "Features": "1,2,3"
-    },
-    "User - email sign up": {
-        "Notes": "12 months",
-        "Cost": "Free",
-        "Features": "1,2,3,4,5,6,7,8,9"
-    },
     "Base Member": {
         "Notes": "12 months",
         "Cost": "5.95",
