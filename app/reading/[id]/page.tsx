@@ -81,7 +81,7 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
             <section className="text-lg leading-loose">
               <h2 className="text-2xl font-bold">{layout.name}</h2>
               <p>{layout.description}</p>
-              <p className="font-semibold">Reading date/time: {new Date(reading.timestamputc).toLocaleString()}</p>
+              <p>Reading date/time: {new Date(reading.timestamputc).toLocaleString()}</p>
             </section>
             <section className="flex flex-wrap justify-center items-center">
                 {reading.readingstages.flatMap(stage => stage.cardDetails.map(card => (
