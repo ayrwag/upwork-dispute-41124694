@@ -35,10 +35,6 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
         setError('');
     };
 
-    const handleCancel = () => {
-        router.push('/');
-    };
-
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (formState.layoutId === 0) {
@@ -106,14 +102,11 @@ const FormComponent: React.FC<FormComponentProps> = (props) => {
                 <CustomButton
                     onClick={() => router.push('/reading')}
                     buttonText="View Reading History"
-                    type="button"
+                    type="action"
                 />
-                <CustomButton
-                    onClick={handleCancel}
-                    buttonText="Return to Home"
-                    type="button"
-                    overrideStyles={{ marginLeft: '0.5rem' }}
-                />
+                <CustomButton type='close' onClick={() => router.push('/')}>
+                    Close
+                </CustomButton>
             </div>
         </div>
     );
