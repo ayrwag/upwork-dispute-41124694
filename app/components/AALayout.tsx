@@ -26,6 +26,9 @@ const AALayout: React.FC<AALayoutProps> = ({ children, showStatusBar = true }) =
             </div>
             <div className={styles.inner}>
                 <main>{children}</main>
+                <div className='footer'>
+                    &copy; 2024 ZeminiBlue Technologies, LLC. All rights reserved.
+                </div>
             </div>
         </div>
     );
