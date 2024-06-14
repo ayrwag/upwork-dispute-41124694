@@ -152,7 +152,7 @@
   grid-template-areas:
     "topSection topSection"
     "leftSection rightSection";
-  height: 77vh;
+  height: 97vh;
   width: 90vw;
 }
 
@@ -175,11 +175,11 @@
   width: 0;
   border-radius: 1vw;
   z-index: 25;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
 .rightSection.visible {
   width: 22vw;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
 .leftSection {
