@@ -256,9 +256,9 @@
   }
 }
 
-@media (min-width: 1600px) {
+@media (min-width: 1400px) {
   .gridContainer {
-    width: 83vw;
+    width: 77vw;
   }
   
   .rightSection.visible {
