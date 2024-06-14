@@ -24,17 +24,15 @@ const AnimatedCardsComponent: React.FC<AnimatedCardsProps> = ({ cards, cardWidth
           key={cardDetail.key}
           sequenceIndex={cardDetail.sequence}
         >
-          <div style={{ position: 'relative', transform: 'translateY(80px)' }}>
-            <CardComponent
-              mykey={cardDetail.key}
-              source={cardDetail.source}
-              alt={cardDetail.cardName}
-              title={cardDetail.cardName}
-              width={cardWidth}
-              height={cardHeight}
-            />
-            {/* Consider including the card name or other details here */}
-          </div>
+          <CardComponent
+            mykey={cardDetail.key}
+            source={cardDetail.source}
+            alt={cardDetail.cardName}
+            title={cardDetail.cardName}
+            width={cardWidth}
+            height={cardHeight}
+          />
+          {/* Consider including the card name or other details here */}
         </Animate>
       ))}
     </>
