@@ -45,7 +45,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
     <button 
       className={buttonStyle} 
       onClick={onClick} 
-      type={type==='close'? 'submit' : 'button'} 
+      type={type === 'submit' ? 'submit' : 'button'} 
       style={overrideStyles}>
       {iconSrc && (
         <Image

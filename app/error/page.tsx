@@ -9,6 +9,7 @@ import Image from 'next/image';
 import LogoComponent from '../components/statusbar/LogoComponent';
 import towerCardImage from '/public/somethingwentwrong.png';
 import { useUserStore } from '../store/userStore';
+import CustomButton from '../components/CustomButton';
 
      
 const ErrorPage = () => {
@@ -33,7 +34,9 @@ const ErrorPage = () => {
         <p>If you were attempting to access a specific part of our site, it might have moved or no longer exists. Please use the navigation to find what you were looking 
           for or start again from our homepage.</p>
         <p>Feel free to head back to the home page and continue your exploration of Atmospheric Arcana!</p>
-          <button className='btn btn-primary' onClick={() => router.push('/')} style={{ margin: '20px', padding: '10px 20px' }}>Go Home</button>
+        <CustomButton type='action' onClick={() => router.push('/')}>
+          Go Home
+        </CustomButton>
         </div>
       </div>
     );

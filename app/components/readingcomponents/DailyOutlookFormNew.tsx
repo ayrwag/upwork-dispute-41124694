@@ -71,6 +71,13 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit, layout, rea
 
     return (
         <div className={styles.container}>
+            <div style={{transform: 'translateY(-4vh)'}}>
+                <CustomButton
+                    onClick={() => router.push('/reading')}
+                    buttonText="View Reading History"
+                    overrideStyles={{ marginBottom: '2vh', width: '13vw' }}
+                />
+            </div>
             <div className={styles.boxContainer}>
                 <div className={styles.leftBox}>
                     <Image 
@@ -131,15 +138,9 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit, layout, rea
                     </form>
                 </div>
             </div>
-            <div className={styles.buttonContainer}>
-                <CustomButton
-                    onClick={() => router.push('/reading')}
-                    buttonText="View Reading History"
-                />&nbsp;
-                <CustomButton type='close' onClick={() => router.push('/')}>
-                    Close
-                </CustomButton>
-            </div>
+            <CustomButton type='close' onClick={() => router.push('/')}>
+                Close
+            </CustomButton>
         </div>
     );
 };

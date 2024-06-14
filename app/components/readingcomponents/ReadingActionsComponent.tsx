@@ -56,6 +56,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
     if (currentStageIndex < layout?.Stages?.length - 1) {
       actionButtons.push(
         <CustomButton
+          type='step'
           key="navigateNext"
           onClick={handleButtonClick(() => onNavigate(currentStageIndex + 1))}
           iconSrc={TwoCards}
@@ -74,6 +75,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
       if (actionCost) {
         actionButtons.push(
           <CustomButton
+            type='step'
             key="skipAhead"
             onClick={handleButtonClick(() => onNavigate(currentStageIndex + currentStage.skipcount + 1))}
             iconSrc={TwoCards}
@@ -91,12 +93,14 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
     if (!reading?.iscomplete && (currentStage?.interpretationtype === 'Terminus' || currentStage?.interpretationtype === 'Offramp')) {
       actionButtons.push(
         <CustomButton
+          type='action'
           key="interpret"
           onClick={toggleAccordion}
           buttonText={currentStage?.interprettext ?? ''}
           showCostBadge={Boolean(getCostForAction('Interpret'))}
           cost={getCostForAction('Interpret')?.cost ?? 0}
           userCoins={userCoins}
+          overrideStyles={{ width: '13vw', height: '5.4vh' }}
         >
           <Image
             src={ArrowDownIcon}
@@ -115,7 +119,8 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
         type='submit'
         onClick={handleButtonClick(onCloseReading)}
         buttonText="Close Reading"
-      />
+        overrideStyles={{ height: '5.4vh' }}
+        />
     </div>
   );
 };
