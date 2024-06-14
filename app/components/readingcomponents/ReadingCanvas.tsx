@@ -4,7 +4,6 @@ import { ReadingCanvasProps } from '../../types/ReadingCanvasProps';
 import { AnimateGroup } from "react-simple-animate";
 import ReadingInterpretationComponent from './ReadingInterpretationComponent';
 import ReadingActionsComponent from './ReadingActionsComponent';
-import ReadingTableComponent from './ReadingTableComponent';
 import { CardDetail } from '../../types/reading';
 import PlaceholdersRendererComponent from './PlaceholdersRendererComponent';
 import CardDetailExtension from '../../types/cardDetailExtension';
@@ -129,50 +128,53 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
     onNavigate(stageId);
   };
 
+  const interpretationOutput = getInterpretationOutput();
+  const isVisible = interpretationOutput !== '' && interpretationOutput !== 'skeleton';
+
   return (
-    <div className={styles.full}>
-      <ReadingTableComponent>
-        <div className={styles.interpretationpanel}>
-          <ReadingInterpretationComponent 
-            output = {getInterpretationOutput()} 
-          />
+    <div className={styles.gridContainer}>
+      <div className={styles.topSection}>
+        <ReadingActionsComponent
+          layout={layout}
+          reading={reading}
+          isAnimating={isAnimating}
+          isPolling={isPolling}
+          onNavigate={handleNavigate}
+          onRequestInterpretation={onRequestInterpretation}
+          onCloseReading={onCloseReading}
+        />
+      </div>
+      <div className={`${styles.rightSection} ${isVisible ? styles.visible : ''}`}>
+        <ReadingInterpretationComponent output={interpretationOutput} />
+      </div>
+      <div className={styles.leftSection}>
+        <div className={styles.canvasContent}>
+          <PlaceholdersRendererComponent reading={reading} layout={layout} />
+          {reading && reading.readingstages && (
+            <AnimateGroup play={true}>
+              <StaticCardsComponent
+                cards={uiCardDetails.filter(item => !item.isAnimated)}
+                cardHeight={reading.cardheight}
+                cardWidth={reading.cardwidth}
+              />
+              <AnimatedCardsComponent
+                cards={uiCardDetails.filter(item => item.isAnimated)}
+                cardHeight={reading.cardheight}
+                cardWidth={reading.cardwidth}
+                onComplete={handleAnimationComplete}
+              />
+            </AnimateGroup>
+          )}
+          {error && (
+            <div className={styles.readingerror}>
+              <ErrorComponent
+                error={error}
+                onButtonClick={onCloseReading}
+              />
+            </div>
+          )}
         </div>
-        <PlaceholdersRendererComponent reading={reading} layout={layout} />
-        {reading && reading.readingstages && (
-          <AnimateGroup play={true}>
-            <StaticCardsComponent
-              cards={uiCardDetails.filter(item => !item.isAnimated)}
-              cardHeight={reading.cardheight}
-              cardWidth={reading.cardwidth}
-            />
-            <AnimatedCardsComponent
-              cards={uiCardDetails.filter(item => item.isAnimated)}
-              cardHeight={reading.cardheight}
-              cardWidth={reading.cardwidth}
-              onComplete={handleAnimationComplete}
-            />
-          </AnimateGroup>
-        )}
-        {error && 
-          <div className={styles.readingerror}>
-            <ErrorComponent
-              error={error}
-              onButtonClick={onCloseReading}
-            />
-          </div>
-        }
-        <div className={styles.actionContainer}>
-          <ReadingActionsComponent
-            layout={layout}
-            reading={reading}
-            isAnimating={isAnimating}
-            isPolling={isPolling}
-            onNavigate={handleNavigate}
-            onRequestInterpretation={onRequestInterpretation}
-            onCloseReading={onCloseReading}
-          />
-        </div>
-      </ReadingTableComponent>
+      </div>
     </div>
   );
 };
