@@ -20,7 +20,6 @@ const getImageSrc = (placeholder: Placeholder | StagePlaceholder, reading: Readi
 
 const PlaceholderComponent = ({ placeholder, index, reading }: { placeholder: Placeholder | StagePlaceholder, index: number, reading: Reading }) => (
   <div key={`ph${index}`} style={placeholder.style as React.CSSProperties}>
-    <div style={{transform: 'translateY(80px)'}}>
     <Image
       src={getImageSrc(placeholder, reading)}
       alt=""
@@ -32,7 +31,6 @@ const PlaceholderComponent = ({ placeholder, index, reading }: { placeholder: Pl
         {placeholder.labeltext}
       </div>
     )}
-    </div>
   </div>
 );
 
