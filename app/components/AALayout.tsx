@@ -7,6 +7,7 @@ import Cloud2 from '../../public/landing/clouds/cloud2.png';
 import Cloud3 from '../../public/landing/clouds/cloud3.png';
 import Cloud4 from '../../public/landing/clouds/cloud4.png';
 import Cloud5 from '../../public/landing/clouds/cloud5.png';
+import Footer from './Footer';
 
 interface AALayoutProps {
   children: ReactNode;
@@ -26,9 +27,7 @@ const AALayout: React.FC<AALayoutProps> = ({ children, showStatusBar = true }) =
             </div>
             <div className={styles.inner}>
                 <main>{children}</main>
-                <div className='footer'>
-                    &copy; 2024 ZeminiBlue Technologies, LLC. All rights reserved.
-                </div>
+                <Footer />
             </div>
         </div>
     );

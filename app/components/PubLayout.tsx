@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import './styles/landing.css';
+import Footer from './Footer';
 
 interface IProps {
   children: ReactNode;
@@ -10,9 +11,7 @@ const PubLayout = (props: IProps) => {
       <div className="outer">
         <div>{props.children}</div>
       </div>
-      <div className='footer'>
-        &copy; 2024 ZeminiBlue Technologies, LLC. All rights reserved.
-      </div>
+      <Footer />
     </div>
   );
 };
