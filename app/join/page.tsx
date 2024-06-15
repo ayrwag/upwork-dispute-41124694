@@ -1,110 +1,20 @@
 // app/join/page.tsx
 'use client';
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import axios, { AxiosError } from 'axios';
 import { useRouter } from 'next/navigation';
 import PubLayout from '../components/PubLayout';
 import styles from '../components/AALayout.module.css';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
-import Image from 'next/image';
 import LogoComponent from '../components/statusbar/LogoComponent';
-import TsAndCsSheet from '../components/TsAndCsSheet';
+import SignupForm from '../components/SignupForm';
 
-const SignUpForm = () => {
-  return (
-    <div className={`max-w-4xl mx-auto mt-10 p-6 bg-white shadow-md rounded-lg border border-gray-300 flex ${styles['form-container']}`} style={{opacity: 0.8}}>
-      <div className={`w-1/3 ${styles['image-container']}`}>
-        <Image src="/signup.png" alt="Sign Up" className="h-full object-cover rounded-l-lg" width="512" height="896" />
-      </div>
-      <div className={`w-2/3 pl-6 ${styles['form-content']}`}>
-        <h2 className="text-2xl font-bold mb-6 text-center">Create Your Account</h2>
-        <p className="mb-6 text-gray-700 text-center">Sign up to access exclusive content and features!</p>
-        <form>
-          <div className="mb-4">
-            <label className="block text-gray-700 mb-2" htmlFor="email">Email:</label>
-            <input
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-              type="email"
-              id="email"
-              name="email"
-              required
-            />
-          </div>
-          <div className="mb-4">
-            <label className="block text-gray-700 mb-2" htmlFor="password">Password:</label>
-            <input
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-              type="password"
-              id="password"
-              name="password"
-              required
-            />
-          </div>
-          <div className="mb-4">
-            <label className="block text-gray-700 mb-2" htmlFor="verify-password">Verify Password:</label>
-            <input
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-              type="password"
-              id="verify-password"
-              name="verify-password"
-              required
-            />
-          </div>
-          <div className="mb-4">
-            <label className="block text-gray-700 mb-2" htmlFor="firstname">First Name:</label>
-            <input
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-              type="text"
-              id="firstname"
-              name="firstname"
-              required
-            />
-          </div>
-          <div className="mb-4">
-            <label className="block text-gray-700 mb-2" htmlFor="birthdate">Birthdate (optional):</label>
-            <input
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-              type="date"
-              id="birthdate"
-              name="birthdate"
-            />
-          </div>
-          <div className="mb-4">
-            <label className="inline-flex items-center">
-              <input
-                className="form-checkbox text-blue-600 focus:ring-blue-500 focus:ring-2"
-                type="checkbox"
-                id="terms"
-                name="terms"
-                required
-              />
-              <span className="ml-2 text-gray-700">
-                I accept the{" "}
-                <span onClick={(e) => e.preventDefault()}>
-                  <TsAndCsSheet title="Terms & Conditions" link="/join/termsandconditions" />
-                </span>{" "}
-                and{" "}
-                <span onClick={(e) => e.preventDefault()}>
-                  <TsAndCsSheet title="Privacy Policy" link="/join/privacypolicy" />
-                </span>.
-              </span>
-            </label>
-          </div>
-          <div>
-            <button
-              className="w-full py-2 px-4 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              type="submit"
-            >
-              Sign Up
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  );
-};
+interface ErrorDetail {
+  msg: string;
+  param: string;
+}
 
-const SignUpPage: React.FC = () => {
+const SignupPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [verifyPassword, setVerifyPassword] = useState('');
@@ -120,7 +30,7 @@ const SignUpPage: React.FC = () => {
     setIsClient(true);
   }, []);
 
-  const handleSignUp = () => {
+  const handleSignup = async () => {
     if (password !== verifyPassword) {
       setError('Passwords do not match');
       return;
@@ -131,22 +41,31 @@ const SignUpPage: React.FC = () => {
       return;
     }
 
-    // Call API to see if email address is already in use
-    const response = axios.get(`/api/signup?email=${email}`);
-
-    axios.post('/api/signup', {
-      email,
-      password,
-      firstName,
-      birthdate,
-      referralCode,
-    }).then((response) => {
-      console.log('Sign up response:', response);
+    try {
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/users`, 
+        {
+          email,
+          password,
+          firstname: firstName,
+          birthdate,
+          referralcode: referralCode
+        }
+      );
       router.push('/');
-    }).catch((error) => {
-      console.error('Sign up error:', error);
-      setError('An error occurred. Please try again later.');
-    });
+    } catch (error: unknown) {
+      if (error instanceof AxiosError) {
+        const axiosError = error as AxiosError<{ errors: ErrorDetail[] }>;
+        if (axiosError.response && Array.isArray(axiosError.response.data.errors)) {
+          const message = axiosError.response.data.errors.map((e: ErrorDetail) => `${e.msg}`).join(', ');
+          setError(message || 'An error occurred. Please try again later.');
+        } else {
+          setError(axiosError.message || 'An error occurred. Please try again later.');
+        }
+      } else {
+        setError('An unexpected error occurred.');
+      }
+    }
   };
 
   if (!isClient) {
@@ -162,11 +81,28 @@ const SignUpPage: React.FC = () => {
       <div className={styles.contentContainer}>
         <div className={styles.content}>
           <h1>Sign Up</h1>
-          <SignUpForm />
+          <SignupForm
+            email={email}
+            setEmail={setEmail}
+            password={password}
+            setPassword={setPassword}
+            verifyPassword={verifyPassword}
+            setVerifyPassword={setVerifyPassword}
+            firstName={firstName}
+            setFirstName={setFirstName}
+            birthdate={birthdate}
+            setBirthdate={setBirthdate}
+            referralCode={referralCode}
+            setReferralCode={setReferralCode}
+            acceptTerms={acceptTerms}
+            setAcceptTerms={setAcceptTerms}
+            onSignup={handleSignup}
+            error={error}
+          />
         </div>
       </div>
     </PubLayout>
   );
 };
 
-export default SignUpPage;
+export default SignupPage;

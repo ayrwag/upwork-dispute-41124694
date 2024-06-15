@@ -1,10 +1,162 @@
-import * as Dialog from '@radix-ui/react-dialog';
+import React, { useState } from 'react';
+import Image from 'next/image';
+import styles from './SignupForm.module.css';
+import TsAndCsSheet from './TsAndCsSheet';
 
-const SignupForm = () => {
+interface SignupFormProps {
+  email: string;
+  setEmail: (value: string) => void;
+  password: string;
+  setPassword: (value: string) => void;
+  verifyPassword: string;
+  setVerifyPassword: (value: string) => void;
+  firstName: string;
+  setFirstName: (value: string) => void;
+  birthdate: string;
+  setBirthdate: (value: string) => void;
+  referralCode: string;
+  setReferralCode: (value: string) => void;
+  acceptTerms: boolean;
+  setAcceptTerms: (value: boolean) => void;
+  onSignup: () => void;
+  error: string | undefined;
+}
+
+const SignupForm: React.FC<SignupFormProps> = ({
+  email,
+  setEmail,
+  password,
+  setPassword,
+  verifyPassword,
+  setVerifyPassword,
+  firstName,
+  setFirstName,
+  birthdate,
+  setBirthdate,
+  referralCode,
+  setReferralCode,
+  acceptTerms,
+  setAcceptTerms,
+  onSignup,
+  error,
+}) => {
   return (
-    <Dialog.Portal>
-      <Dialog.Content></Dialog.Content>
-    </Dialog.Portal>
+    <div className={styles.container}>
+      <div className={styles['image-container']}>
+        <Image src="/signup.png" alt="Sign Up" className={styles.image} width="512" height="896" priority />
+      </div>
+      <div className={styles['form-content']}>
+        <h2 className={styles.title}>Create Your Account</h2>
+        <p className={styles.description}>Sign up to access exclusive content and features!</p>
+        {error && <p className={styles.error}>{error}</p>}
+        <form onSubmit={(e) => { e.preventDefault(); onSignup(); }}>
+          <div className={styles['input-group']}>
+            <label className={styles.label} htmlFor="email">Email:</label>
+            <input
+              className={styles.input}
+              type="email"
+              id="email"
+              name="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              autoComplete="email"
+            />
+          </div>
+          <div className={styles['input-group']}>
+            <label className={styles.label} htmlFor="password">Password:</label>
+            <input
+              className={styles.input}
+              type="password"
+              id="password"
+              name="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              autoComplete="new-password"
+            />
+          </div>
+          <div className={styles['input-group']}>
+            <label className={styles.label} htmlFor="verify-password">Verify Password:</label>
+            <input
+              className={styles.input}
+              type="password"
+              id="verify-password"
+              name="verify-password"
+              value={verifyPassword}
+              onChange={(e) => setVerifyPassword(e.target.value)}
+              required
+              autoComplete="new-password"
+            />
+          </div>
+          <div className={styles['input-group']}>
+            <label className={styles.label} htmlFor="firstname">First Name:</label>
+            <input
+              className={styles.input}
+              type="text"
+              id="firstname"
+              name="firstname"
+              value={firstName}
+              onChange={(e) => setFirstName(e.target.value)}
+              required
+            />
+          </div>
+          <div className={styles['input-group']}>
+            <label className={styles.label} htmlFor="birthdate">Birthdate (optional):</label>
+            <input
+              className={styles.input}
+              type="date"
+              id="birthdate"
+              name="birthdate"
+              value={birthdate}
+              onChange={(e) => setBirthdate(e.target.value)}
+            />
+          </div>
+          <div className={styles['input-group']}>
+            <label className={styles.label} htmlFor="referralCode">Referral Code (optional):</label>
+            <input
+              className={styles.input}
+              type="text"
+              id="referralCode"
+              name="referralCode"
+              value={referralCode}
+              onChange={(e) => setReferralCode(e.target.value)}
+            />
+          </div>
+          <div className={styles['input-group']}>
+            <label className={styles['checkbox-container']}>
+              <input
+                className={styles.checkbox}
+                type="checkbox"
+                id="terms"
+                name="terms"
+                checked={acceptTerms}
+                onChange={(e) => setAcceptTerms(e.target.checked)}
+                required
+              />
+              <span className={styles['checkbox-text']}>
+                I accept the{" "}
+                <span onClick={(e) => e.preventDefault()}>
+                  <TsAndCsSheet title="Terms & Conditions" link="/join/termsandconditions" />
+                </span>{" "}
+                and{" "}
+                <span onClick={(e) => e.preventDefault()}>
+                  <TsAndCsSheet title="Privacy Policy" link="/join/privacypolicy" />
+                </span>.
+              </span>
+            </label>
+          </div>
+          <div>
+            <button
+              className={styles.button}
+              type="submit"
+            >
+              Sign Up
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
   );
 };
 
