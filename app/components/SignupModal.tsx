@@ -10,10 +10,10 @@ import axios, { AxiosError } from 'axios';
 import { useRouter } from 'next/navigation';
 
 interface ErrorDetail {
-    msg: string;
-    param: string;
-  }
-  
+  msg: string;
+  param: string;
+}
+
 const SignupModal = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -73,37 +73,39 @@ const SignupModal = () => {
   }
 
   return (
-    <Dialog.Content className={styles.glassmorphism }>
-      <Image src={SignupLogo} alt="Atmos logo" className={styles.modalLogo} />
-      <div className={styles.signuplinkarea}>
-        <Dialog.Title className="flex flex-col">
-          <div className={styles.signuptitle}>
-            Atmospheric {<br />} Arcana
-            <span className={styles.tm}>TM</span>
-          </div>
+    <div className={styles.modalWrapper}>
+      <Dialog.Content className={styles.glassmorphism}>
+        <Image src={SignupLogo} alt="Atmos logo" className={styles.modalLogo} />
+        <div className={styles.atmosnamearea}>
+          <Dialog.Title className="flex flex-col">
+            <div className={styles.signuptitle}>
+              Atmospheric {<br />} Arcana
+              <span className={styles.tm}>TM</span>
+            </div>
           </Dialog.Title>
-      </div>
-      <div className={styles.content}>
-        <SignupForm
-        email={email}
-        setEmail={setEmail}
-        password={password}
-        setPassword={setPassword}
-        verifyPassword={verifyPassword}
-        setVerifyPassword={setVerifyPassword}
-        firstName={firstName}
-        setFirstName={setFirstName}
-        birthdate={birthdate}
-        setBirthdate={setBirthdate}
-        referralCode={referralCode}
-        setReferralCode={setReferralCode}
-        acceptTerms={acceptTerms}
-        setAcceptTerms={setAcceptTerms}
-        onSignup={handleSignup}
-        error={error}
-        />
+        </div>
+        <div className={styles.content}>
+          <SignupForm
+            email={email}
+            setEmail={setEmail}
+            password={password}
+            setPassword={setPassword}
+            verifyPassword={verifyPassword}
+            setVerifyPassword={setVerifyPassword}
+            firstName={firstName}
+            setFirstName={setFirstName}
+            birthdate={birthdate}
+            setBirthdate={setBirthdate}
+            referralCode={referralCode}
+            setReferralCode={setReferralCode}
+            acceptTerms={acceptTerms}
+            setAcceptTerms={setAcceptTerms}
+            onSignup={handleSignup}
+            error={error}
+          />
+        </div>
+      </Dialog.Content>
     </div>
-    </Dialog.Content>
   );
 };
 

@@ -1,5 +1,5 @@
+// app/components/SignupForm.tsx
 import React, { useState } from 'react';
-import Image from 'next/image';
 import styles from './SignupForm.module.css';
 import TsAndCsSheet from './TsAndCsSheet';
 
@@ -42,10 +42,7 @@ const SignupForm: React.FC<SignupFormProps> = ({
 }) => {
   return (
     <div className={styles.container}>
-      <div className={styles['image-container']}>
-        <Image src="/signup.png" alt="Sign Up" className={styles.image} width="512" height="896" priority />
-      </div>
-      <div className={styles['form-content']}>
+      <div className={styles.formcontent}>
         <h2 className={styles.title}>Create Your Account</h2>
         <p className={styles.description}>Sign up to access exclusive content and features.</p>
         <p className={styles.description}>The <strong>waitlist</strong> is now open!</p>
