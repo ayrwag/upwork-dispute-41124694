@@ -2,11 +2,10 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import PubLayout from '../../components/PubLayout';
-import styles from '../../components/AALayout.module.css';
-import { BreadcrumbComponent } from '../../components/BreadcrumbComponent';
-import LogoComponent from '../../components/statusbar/LogoComponent';
-import TermsAndConditions from '../../components/TermsAndConditions';
+import PubLayout from '../components/PubLayout';
+import styles from '../components/AALayout.module.css';
+import LogoComponent from '../components/statusbar/LogoComponent';
+import TermsAndConditions from '../components/TermsAndConditions';
 
 const TermsAndConditionsPage: React.FC = () => {
     const [isClient, setIsClient] = useState(false);

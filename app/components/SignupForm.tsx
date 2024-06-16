@@ -137,11 +137,11 @@ const SignupForm: React.FC<SignupFormProps> = ({
               <span className={styles['checkbox-text']}>
                 I accept the{" "}
                 <span onClick={(e) => e.preventDefault()}>
-                  <TsAndCsSheet title="Terms & Conditions" link="/join/termsandconditions" />
+                  <TsAndCsSheet title="Terms & Conditions" link="/termsandconditions" />
                 </span>{" "}
                 and{" "}
                 <span onClick={(e) => e.preventDefault()}>
-                  <TsAndCsSheet title="Privacy Policy" link="/join/privacypolicy" />
+                  <TsAndCsSheet title="Privacy Policy" link="/privacypolicy" />
                 </span>.
               </span>
             </label>
