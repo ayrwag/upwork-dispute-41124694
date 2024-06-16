@@ -8,13 +8,14 @@ import { useRouter } from 'next/navigation';
 import { useUserStore } from '../store/userStore';
 import Link from 'next/link';
 import ArrowLogin from '../../public/icons/arrow-login.svg';
+
 interface IProps {
-  setShowLoginForm: Dispatch<SetStateAction<boolean>>;
+    setFace: Dispatch<SetStateAction<string>>
 }
 
 const LoginForm = (props: IProps) => {
   const router = useRouter();
-  const { setShowLoginForm } = props;
+  const { setFace } = props;
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const { login } = useUserStore();
@@ -66,7 +67,7 @@ const LoginForm = (props: IProps) => {
         <div className={styles.loginlinkarea}>
           <Link href="#">
             <p
-              onClick={() => setShowLoginForm(false)}
+              onClick={() => setFace('forgotpassword')}
               className={styles.landingtextsm}
             >
               Forgot Username or Password?

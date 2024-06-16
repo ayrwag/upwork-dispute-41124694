@@ -9,12 +9,13 @@ import { useUserStore } from '../store/userStore';
 import Link from 'next/link';
 import ArrowLogin from '../../public/icons/arrow-login.svg';
 import GoToSignupTextBox from './GoToSignupTextBox';
+
 interface IProps {
-  setShowLoginForm: Dispatch<SetStateAction<boolean>>;
+  setFace: Dispatch<SetStateAction<string>>
 }
 
 const ForgotPw = (props: IProps) => {
-  const { setShowLoginForm } = props;
+  const { setFace } = props;
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [confirmEmail, setConfirmEmail] = useState('');
@@ -79,7 +80,7 @@ const ForgotPw = (props: IProps) => {
         <div className={styles.loginlinkarea}>
           <Link href="#">
             <p
-              onClick={() => setShowLoginForm(true)}
+              onClick={() => setFace('login')}
               className={styles.landingtextsm} 
             >
               Or Login here

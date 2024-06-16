@@ -1,0 +1,99 @@
+.glassmorphism {
+    background: rgba(110, 167, 252, 0.5);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(4px);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    max-width: 30vw;
+    padding-left: 5vw;
+    padding-right: 5vw;
+    padding-top: 1.6vw;
+    padding-bottom: 1vw;
+    z-index: 5;
+    position: absolute;
+    top: 13vh;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .glassmorphism.wideglass {
+    max-width: 36vw;
+    top: 9vh;
+  }
+  
+  .inputBox {
+    border-radius: 1.5vw;
+    height: 2.4vw;
+    width: 87%;
+    margin-left: 6.5%;
+    background-color: rgba(255, 255, 255, 0.5);
+  }
+  .inputBox > input {
+    padding-left: 12px;
+    font-size: 1vw;
+  }
+  .loginBtn {
+    background-color: white;
+    border-radius: 1.5vw;
+    height: 2.6vw;
+    width: 95%;
+    color: #1e354b;
+    font-family: NotoSans-Regular;
+    letter-spacing: 1px;
+    font-size: 1vw;
+  }
+  
+  .tm {
+    position: relative;
+    font-size: medium;
+    vertical-align: super;
+    margin-left: 0.1vw;
+  }
+  
+  .logintitlesm {
+    font-family: NotoSans-Regular;
+    line-height: 1.2;
+    font-size: 1.1vw;
+    color: #1e354b;
+    text-align: center;
+    font-weight: 400;
+  }
+  
+  .landingtextsm {
+    font-family: NotoSans-Regular;
+    font-size: 0.72vw;
+    text-align: center;
+  }
+  
+  .title {
+    font-family: MakBold;
+    line-height: 1;
+    font-size: 2.4vw;
+    color: #1e354b;
+    text-align: center;
+    margin-bottom: 0.7vw;
+    letter-spacing: 4px;
+  }
+  
+  .logintitlearea {
+    padding-bottom: 1vh;
+  }
+  
+  .loginsubtitlearea {
+    padding-bottom: 1vh;
+  }
+  
+  .atmosnamearea {
+    padding-top: 1.6vh;
+  }
+  
+  .modalLogo {
+    width: 11vw;
+    height: auto;
+    margin-bottom: -3vw;
+    margin-left: auto;
+    margin-right: auto;
+    transform: translateX(-1vw);
+  }
+  

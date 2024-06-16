@@ -5,11 +5,12 @@ import Logo from '../../public/layouts/logo-login.svg';
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import LoginForm from './LoginForm';
-import ForgotPasswordForm from './ForgotPw';
+import ForgotPasswordForm from './ForgotPasswordForm';
 import SignupForm from './SignupForm';
 import GoToSignupTextBox from './GoToSignupTextBox';
 import axios, { AxiosError } from 'axios';
 import { useRouter } from 'next/navigation';
+import GoToLoginTextBox from './GoToLoginTextBox';
 
 interface AccountModalProps {
     startingFace: string;
@@ -94,28 +95,34 @@ return (
                 </Dialog.Title>
             </div>
             {face === 'login' && (
-              <LoginForm setFace={setFace} />
+                <>
+                    <LoginForm setFace={setFace} />
+                    <GoToSignupTextBox setFace={setFace} />
+                </>
             )}
             {face === 'signup' && (
-                <SignupForm
-                    email={email}
-                    setEmail={setEmail}
-                    password={password}
-                    setPassword={setPassword}
-                    verifyPassword={verifyPassword}
-                    setVerifyPassword={setVerifyPassword}
-                    firstName={firstName}
-                    setFirstName={setFirstName}
-                    birthdate={birthdate}
-                    setBirthdate={setBirthdate}
-                    referralCode={referralCode}
-                    setReferralCode={setReferralCode}
-                    acceptTerms={acceptTerms}
-                    setAcceptTerms={setAcceptTerms}
-                    onSignup={handleSignup}
-                    error={error}
-                    setFace={setFace}
-                />
+                <>
+                    <SignupForm
+                        email={email}
+                        setEmail={setEmail}
+                        password={password}
+                        setPassword={setPassword}
+                        verifyPassword={verifyPassword}
+                        setVerifyPassword={setVerifyPassword}
+                        firstName={firstName}
+                        setFirstName={setFirstName}
+                        birthdate={birthdate}
+                        setBirthdate={setBirthdate}
+                        referralCode={referralCode}
+                        setReferralCode={setReferralCode}
+                        acceptTerms={acceptTerms}
+                        setAcceptTerms={setAcceptTerms}
+                        onSignup={handleSignup}
+                        error={error}
+                        setFace={setFace}
+                    />
+                    <GoToLoginTextBox setFace={setFace} />
+                </>
             )}
             {face === 'forgotpassword' && (
                 <>

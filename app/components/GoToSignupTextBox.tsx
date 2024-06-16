@@ -1,11 +1,18 @@
+import React, { Dispatch, SetStateAction } from 'react';
 import { Button } from '@radix-ui/themes';
 import styles from './GoToSignupTextBox.module.css';
 
-const GoToSignupTextBox = () => {
+interface IProps {
+  setFace: Dispatch<SetStateAction<string>>
+}
+
+const GoToSignupTextBox = (props: IProps) => {
+  const { setFace } = props;
+
   return (
     <div className={styles.signuparea}>
       <p className={styles.signuptext}>
-        Don’t have an account?
+        Don&apos;t have an account?
       </p>
 
       <Button
@@ -13,6 +20,7 @@ const GoToSignupTextBox = () => {
         size="3"
         className={styles.signupbutton}
         style={{ color: '#1e354b', fontWeight: 'bold' }}
+        onClick={() => setFace('signup')}
       >
         Sign Up
       </Button>

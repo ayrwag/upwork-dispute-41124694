@@ -20,6 +20,7 @@ interface SignupFormProps {
   setAcceptTerms: (value: boolean) => void;
   onSignup: () => void;
   error: string | undefined;
+  setFace: (value: string) => void;
 }
 
 const SignupForm: React.FC<SignupFormProps> = ({
@@ -39,6 +40,7 @@ const SignupForm: React.FC<SignupFormProps> = ({
   setAcceptTerms,
   onSignup,
   error,
+  setFace
 }) => {
   return (
     <div className={styles.container}>
