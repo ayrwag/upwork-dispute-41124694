@@ -15,6 +15,10 @@ import { createAuthHeaders } from '../../lib/utils';
 import axios, { AxiosError } from 'axios';
 import { useRouter } from 'next/navigation';
 
+interface BackendError {
+    message?: string;
+}
+
 const ValidatePage: React.FC = () => {
     const [code, setCode] = useState('');
     const user = useUserStore((state) => state.user);
@@ -40,8 +44,9 @@ const ValidatePage: React.FC = () => {
             router.push('/');
         } catch (error: unknown) {
             if (error instanceof AxiosError) {
-                const axiosError = error as AxiosError;
-                setError(axiosError.message || defaultError);
+                const axiosError = error as AxiosError<BackendError>;
+                const backendMessage = axiosError.response?.data?.message || axiosError.message || defaultError;
+                setError(backendMessage);
             } else {
                 setError(defaultError);
             }
