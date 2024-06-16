@@ -10,18 +10,42 @@ import LogoComponent from '../components/statusbar/LogoComponent';
 import LoginOrSignup from '../components/LoginOrSignup';
 import Section from '../components/SectionComponent';
 import CustomButton from '../components/CustomButton';
+import { useAuthConfig } from '../hooks/useAuthConfig';
+import { createAuthHeaders } from '../../lib/utils';
+import axios, { AxiosError } from 'axios';
+import { useRouter } from 'next/navigation';
 
 const ValidatePage: React.FC = () => {
     const [code, setCode] = useState('');
     const user = useUserStore((state) => state.user);
+    const [error, setError] = useState<string | undefined>(undefined);
+    const router = useRouter();
+    const token = useAuthConfig();
 
     const handleCodeChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setCode(event.target.value);
     };
 
-    const handleSubmit = (event: React.FormEvent) => {
+    const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
-        // TODO: Add code validation logic here
+        if (!user) return;
+        const defaultError = 'An error occurred. Please try again later.';
+        try {
+            const headers = createAuthHeaders(token);
+            const response = await axios.post(
+                `${process.env.NEXT_PUBLIC_API_BASE_URL}/users/verifycode`, { code },
+                headers
+            );
+            user.isEmailVerified = true;
+            router.push('/');
+        } catch (error: unknown) {
+            if (error instanceof AxiosError) {
+                const axiosError = error as AxiosError;
+                setError(axiosError.message || defaultError);
+            } else {
+                setError(defaultError);
+            }
+        }
     };
 
     return (
@@ -49,8 +73,6 @@ const ValidatePage: React.FC = () => {
                 <div className={styles.article}>
                     <Section
                         title='Welcome to Atmospheric Arcana!'
-                        imgSrc='/validate.png'
-                        imgAlt='Welcome!'
                         roundedCorners='top'
                         backgroundColor='#f0f0f0'
                         backgroundOpacity={0.3}
@@ -61,16 +83,28 @@ const ValidatePage: React.FC = () => {
                             This step will unlock the door to the enchanting world of tarot, where wisdom and guidance await you.
                     </Section>
                     <Section
-                        title='Enter the code sent to your email'
+                        title=''
+                        imgSrc='/validate.png'
+                        imgAlt='Welcome!'
+                        roundedCorners='none'
+                        backgroundColor='#f0f0f0'
+                        backgroundOpacity={0.3}
+                        spacingBelow='none'
+                    />
+                    <Section
+                        title='Enter the validation code sent to your email'
                         backgroundColor='#f0f0f0'
                         backgroundOpacity={0.3}
                         roundedCorners='bottom'
                     >
                         <form onSubmit={handleSubmit}>
-                            <label>
-                                <input type="text" value={code} onChange={handleCodeChange} />
-                            </label>
-                            <CustomButton type="submit" onClick={()=>{}}>Validate</CustomButton>
+                            <span className="flex">
+                                <label>
+                                    <input type="text" className="mr-4" value={code} onChange={handleCodeChange} />
+                                </label>
+                                <CustomButton type="submit" onClick={()=>{}}>Validate</CustomButton>
+                            </span>
+                            {error && <p>{error}</p>}
                         </form>
                     </Section>
                 </div>

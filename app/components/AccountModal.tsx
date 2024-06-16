@@ -11,6 +11,7 @@ import GoToSignupTextBox from './GoToSignupTextBox';
 import axios, { AxiosError } from 'axios';
 import { useRouter } from 'next/navigation';
 import GoToLoginTextBox from './GoToLoginTextBox';
+import { useUserStore } from '../store/userStore';
 
 interface AccountModalProps {
     startingFace: string;
@@ -35,6 +36,7 @@ const AccountModal: React.FC<AccountModalProps> = (
     const [error, setError] = useState<string | undefined>(undefined);
     const [isClient, setIsClient] = useState(false);
     const router = useRouter();
+    const { login } = useUserStore();
 
     useEffect(() => {
         setError(undefined);
@@ -67,8 +69,21 @@ const AccountModal: React.FC<AccountModalProps> = (
                     referralcode: referralCode
                 }
             );
-            // TODO Get token from user creation response. Log in!
-            router.push('/validate');
+            try {
+                const loginResponse = await axios.post(
+                  `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/login`,
+                  {
+                    email,
+                    password,
+                  }
+                );
+          
+                login(loginResponse.data);
+                router.push('/validate');
+            } catch (error) {
+                console.error('Login failed:', error);
+                setError('Unable to establish your session. An unexpected error occurred. Please contact support@atmostarot.com');
+            }
         } catch (error: unknown) {
             if (error instanceof AxiosError) {
             const axiosError = error as AxiosError<{ errors: ErrorDetail[] }>;

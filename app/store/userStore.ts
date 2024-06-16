@@ -13,6 +13,7 @@ interface User {
     isTestAccount: boolean;
     lastLogin: string;
     coins: number;
+    isEmailVerified: boolean;
 }
 
 interface Preferences {
@@ -39,7 +40,7 @@ interface StoreState {
     preferences: Preferences | null;
     readings: Reading[] | null;
     membership: Membership | null;
-    login: (userData: {role: {id: number, name: string}, token: string, user: {id: number, name: string, coins: number}}) => void;
+    login: (userData: {role: {id: number, name: string}, token: string, user: {id: number, name: string, coins: number, isEmailVerified: boolean}}) => void;
     updateMembership: (membership: Membership) => void;
     updatePreferences: (preferences: Preferences) => void;
     logout: () => void;
@@ -71,6 +72,7 @@ export const useUserStore = create<StoreState>()(
           isTestAccount: false,
           lastLogin: '',
           coins: userData.user.coins,
+          isEmailVerified: userData.user.isEmailVerified
         },
       }),
       updateMembership: (membership) => set({ membership }),
