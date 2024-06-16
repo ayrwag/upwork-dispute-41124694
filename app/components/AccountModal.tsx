@@ -35,47 +35,53 @@ const AccountModal: React.FC<AccountModalProps> = (
     const [error, setError] = useState<string | undefined>(undefined);
     const [isClient, setIsClient] = useState(false);
     const router = useRouter();
+
+    useEffect(() => {
+        setError(undefined);
+    }, [email, password, verifyPassword,firstName, birthdate, acceptTerms]);
   
     useEffect(() => {
         setIsClient(true);
       }, []);
     
     const handleSignup = async () => {
-    if (password !== verifyPassword) {
-        setError('Passwords do not match');
-        return;
-    }
+        const defaultError = 'An error occurred. Please try again later.';
+        if (password !== verifyPassword) {
+            setError('Passwords do not match');
+            return;
+        }
 
-    if (!acceptTerms) {
-        setError('You must accept the terms and conditions');
-        return;
-    }
+        if (!acceptTerms) {
+            setError('You must accept the terms and conditions');
+            return;
+        }
 
-    try {
-        const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/users`, 
-        {
-            email,
-            password,
-            firstname: firstName,
-            birthdate,
-            referralcode: referralCode
+        try {
+            const response = await axios.post(
+                `${process.env.NEXT_PUBLIC_API_BASE_URL}/users`, 
+                {
+                    email,
+                    password,
+                    firstname: firstName,
+                    birthdate,
+                    referralcode: referralCode
+                }
+            );
+            // TODO Get token from user creation response. Log in!
+            router.push('/validate');
+        } catch (error: unknown) {
+            if (error instanceof AxiosError) {
+            const axiosError = error as AxiosError<{ errors: ErrorDetail[] }>;
+            if (axiosError.response && Array.isArray(axiosError.response.data.errors)) {
+                const message = axiosError.response.data.errors.map((e: ErrorDetail) => `${e.msg}`).join(', ');
+                setError(message || defaultError);
+            } else {
+                setError(axiosError.message || defaultError);
+            }
+            } else {
+            setError('An unexpected error occurred.');
+            }
         }
-        );
-        router.push('/');
-    } catch (error: unknown) {
-        if (error instanceof AxiosError) {
-        const axiosError = error as AxiosError<{ errors: ErrorDetail[] }>;
-        if (axiosError.response && Array.isArray(axiosError.response.data.errors)) {
-            const message = axiosError.response.data.errors.map((e: ErrorDetail) => `${e.msg}`).join(', ');
-            setError(message || 'An error occurred. Please try again later.');
-        } else {
-            setError(axiosError.message || 'An error occurred. Please try again later.');
-        }
-        } else {
-        setError('An unexpected error occurred.');
-        }
-    }
     };
 
     if (!isClient) {
