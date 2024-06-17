@@ -50,18 +50,18 @@ const ExploreTarotPage: React.FC = () => {
                         spacingBelow="none"
                         roundedCorners="both"
                     >
-                        Welcome to Explore Tarot at Atmospheric Arcana, where the timeless tradition of Tarot meets innovative interpretation through our custom,
+                        <p>Welcome to Explore Tarot at Atmospheric Arcana, where the timeless tradition of Tarot meets innovative interpretation through our custom,
                         rebalanced deck. This section of our site is dedicated to introducing you to the world of Tarot, providing a foundational understanding of its
                         history, symbolism, and uses, while also highlighting how Atmospheric Arcana reinterprets this mystical tool with a unique twist that integrates
-                        weather phenomena into the fabric of each reading.
+                        weather phenomena into the fabric of each reading.</p>
                     </Section>
                     <Section title="History of Tarot" imgSrc="/explore/tradtarotcards2.png" imgSize='small' imgAlt="History of Tarot" imgPosition="center" backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="both" backgroundOpacity={0.2}>
-                        Tarot has been used for centuries by spiritualists seeking guidance through life&apos;s journey. Created as a card playing game by Duke Filippo Maria Visconti of Milan who, in 1425, commissioned an allegorical card game
-                        based on virtues and temptations, Tarot has become something entirely different leaving an imprint on cultures around the globe (and the common bicycle deck!).
+                        <p>Tarot has been used for centuries by spiritualists seeking guidance through life&apos;s journey. Created as a card playing game by Duke Filippo Maria Visconti of Milan who, in 1425, commissioned an allegorical card game
+                        based on virtues and temptations, Tarot has become something entirely different leaving an imprint on cultures around the globe (and the common bicycle deck!).</p>
                     </Section>
                     <Section title="Our Unique Approach" imgSrc="/explore/cloudshadow5.png" imgAlt="Our Unique Approach" imgPosition="center" backgroundImage='/explore/rainblue1.png' backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="top" backgroundOpacity={0.3}>
-                        At Atmospheric Arcana we honor the tradition of Tarot-driven guidance with our own twist- bringing Tarot to the earth and sky. Weather often behaves and looks like how we feel. Drawing comparisons with weather and using 
-                        A.I., Atmospheric Arcana aims to provide a comprehensive platform that not only educates but also inspires visitors to integrate the wisdom of Tarot into their daily life, with the added dimension of atmospheric insights.
+                        <p>At Atmospheric Arcana we honor the tradition of Tarot-driven guidance with our own twist- bringing Tarot to the earth and sky. Weather often behaves and looks like how we feel. Drawing comparisons with weather and using 
+                        A.I., Atmospheric Arcana aims to provide a comprehensive platform that not only educates but also inspires visitors to integrate the wisdom of Tarot into their daily life, with the added dimension of atmospheric insights.</p>
                     </Section>
                     <ThreeColumnSection
                         columns={[
@@ -87,16 +87,16 @@ const ExploreTarotPage: React.FC = () => {
                         roundedCorners="bottom"
                     />
                     <Section title="Tarot Marketplace" imgSrc="/explore/Sparklehands.png" imgSize='small' imgAlt="Tarot Marketplace" imgPosition="center" backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="top" backgroundOpacity={0.2}>
-                        Tarot Marketplace allows you to choose among traditional and dynamic Tarot spreads for more in-depth readings with specificity on relationships, the future, the past, and the present.
+                        <p>Tarot Marketplace allows you to choose among traditional and dynamic Tarot spreads for more in-depth readings with specificity on relationships, the future, the past, and the present.</p>
                     </Section>
                     <Section title="My Tarot Journey" imgSrc="/explore/pathstone.png" imgAlt="My Tarot Journey" imgPosition="left" backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="both" backgroundOpacity={0.3}>
-                        My Tarot Journey archives your readings for enhanced intro and retrospection. Cloud Coins are available for purchase on this page.
+                        <p>My Tarot Journey archives your readings for enhanced intro and retrospection. Cloud Coins are available for purchase on this page.</p>
                     </Section>
                     <Section title="Fun! And Quizzes!" imgSrc="/explore/fire.png" imgAlt="Fun! And Quizzes!" imgPosition="right" backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="both" backgroundOpacity={0.2}>
-                        Fun! And Quizzes! Is under construction and we can&apos;t wait to reveal the fun Tarot adjacent activities and resources available to our users and members.
+                        <p>Fun! And Quizzes! Is under construction and we can&apos;t wait to reveal the fun Tarot adjacent activities and resources available to our users and members.</p>
                     </Section>
                     <Section title="About Us" imgSrc="/explore/forestscene.png" imgAlt="About us" imgPosition="center" backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="both" backgroundOpacity={0.3}>
-                        At the intersection of technology and intuition, you find us!
+                        <p>At the intersection of technology and intuition, you find us!</p>
                     </Section>
                 </div>
             </div>

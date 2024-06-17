@@ -105,6 +105,13 @@
   padding: 20px;
 }
 
+.prose {
+  font-family: 'NotoSans', sans-serif;
+  font-size: 1.2rem !important;
+  font-weight: regular;
+  margin-top: 2vh;
+}
+
 .breadcrumbList {
   display: inline-flex;
   align-items: baseline;

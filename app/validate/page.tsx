@@ -53,6 +53,8 @@ const ValidatePage: React.FC = () => {
         }
     };
 
+    const isWaitlist = user?.roleId ? Number(user!.roleId) === 6 : 0;
+
     return (
         <PubLayout>
             <BreadcrumbComponent location="Email Validation" />
@@ -77,29 +79,26 @@ const ValidatePage: React.FC = () => {
                 </div>
                 <div className={styles.article}>
                     <Section
-                        title='Welcome to Atmospheric Arcana!'
+                        title={isWaitlist ? 'Welcome to the Atmospheric Arcana Waitlist!' : 'Welcome to Atmospheric Arcana!'}
                         roundedCorners='top'
                         backgroundColor='#f0f0f0'
                         backgroundOpacity={0.3}
                         spacingBelow='none'
                     >
-                        We&apos;re delighted to have you embark on this mystical journey with us. 
+                        <p className={styles.prose}>We&apos;re delighted to have you embark on this mystical journey with us. 
                             To ensure the security of your account, please enter the unique code sent to your email. 
-                            This step will unlock the door to the enchanting world of tarot, where wisdom and guidance await you.
+                            This step will unlock the door to the enchanting world of tarot, where wisdom and guidance await you.</p>
+                        {isWaitlist && (
+                            <p className={styles.prose}>On the waitlist you will have access to part of Atmospheric Arcana. Once the waitlist period has concluded, you will be able to access the entire site. We encourage exploration!</p>
+                        )}
                     </Section>
                     <Section
-                        title=''
+                        title='Enter the validation code sent to your email'
                         imgSrc='/validate.png'
                         imgAlt='Welcome!'
-                        roundedCorners='none'
                         backgroundColor='#f0f0f0'
                         backgroundOpacity={0.3}
                         spacingBelow='none'
-                    />
-                    <Section
-                        title='Enter the validation code sent to your email'
-                        backgroundColor='#f0f0f0'
-                        backgroundOpacity={0.3}
                         roundedCorners='bottom'
                     >
                         <form onSubmit={handleSubmit}>

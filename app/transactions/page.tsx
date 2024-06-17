@@ -67,32 +67,37 @@ const TransactionHistoryPage: React.FC = () => {
         {response.data === null ? (
           <div>Loading...</div>
         ) : (
-          <table className="min-w-full leading-normal bg-opacity-20">
-            <thead>
-              <tr className="text-left">
-                <th>Description</th>
-                <th>Date</th>
-                <th>Amount</th>
-                <th>Total</th>
-              </tr>
-            </thead>
-            <tbody>
-              {response.data.map((item, index) => (
-                <tr key={`${item.id}-${index}`}
-                  className={`cursor-pointer bg-opacity-60 hover:bg-purple-200 ${index % 6 < 3 ? 'bg-white' : 'bg-gray-100'}`}
-                  onClick={() => handleRowClick(item)}>
-                  <td>
-                    <PlayIcon className="inline-block h-5 w-5 text-blue-500" /> {item.description}
-                  </td>
-                  <td title={format(new Date(item.timestamp), 'MM-dd-yyyy hh:mm a')}>
-                    {formatDate(item.timestamp)}
-                  </td>
-                  <td>{item.amount}</td>
-                  <td>{response.data ? response.data.slice(0, index + 1).reduce((acc, t) => acc + Number(t.amount), 0) : 0}</td>
+          <>
+            <CustomButton type='action' onClick={() => router.push('/getcoins')}>
+              Purchase Cloud Coins
+            </CustomButton>
+            <table className="min-w-full leading-normal bg-opacity-20">
+              <thead>
+                <tr className="text-left">
+                  <th>Description</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Total</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {response.data.map((item, index) => (
+                  <tr key={`${item.id}-${index}`}
+                    className={`cursor-pointer bg-opacity-60 hover:bg-purple-200 ${index % 6 < 3 ? 'bg-white' : 'bg-gray-100'}`}
+                    onClick={() => handleRowClick(item)}>
+                    <td>
+                      <PlayIcon className="inline-block h-5 w-5 text-blue-500" /> {item.description}
+                    </td>
+                    <td title={format(new Date(item.timestamp), 'MM-dd-yyyy hh:mm a')}>
+                      {formatDate(item.timestamp)}
+                    </td>
+                    <td>{item.amount}</td>
+                    <td>{response.data ? response.data.slice(0, index + 1).reduce((acc, t) => acc + Number(t.amount), 0) : 0}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
         )}
       </main>
       <CustomButton type='close' onClick={() => router.back()}>

@@ -1,10 +1,10 @@
 .glassmorphism {
-    background: rgba(110, 167, 252, 0.5);
+    background: rgba(163, 183, 209, 0.7);
     box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(4px);
     border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border: 2.2px solid rgba(72, 234, 255, 0.6);
     max-width: 30vw;
     padding-left: 5vw;
     padding-right: 5vw;

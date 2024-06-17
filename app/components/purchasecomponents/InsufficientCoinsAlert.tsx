@@ -1,6 +1,7 @@
 import { Dialog, Transition } from '@headlessui/react';
 import { Fragment } from 'react';
 import { ExclamationCircleIcon } from '@heroicons/react/24/solid';
+import CustomButton from '../CustomButton';
 
 interface InsufficientCoinsAlertProps {
   isOpen: boolean;
@@ -33,14 +34,13 @@ const InsufficientCoinsAlert: React.FC<InsufficientCoinsAlertProps> = ({ isOpen,
               </div>
             </div>
             <div className="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
-              <button type="button" className="btn btn-primary"
+              <CustomButton type="action" 
                       onClick={onPurchaseCoins}>
                 Purchase Coins
-              </button>
-              <button type="button" className="btn btn-secondary mr-2"
-                      onClick={closeAlert}>
+              </CustomButton>
+              <CustomButton type="action" onClick={closeAlert}>
                 Cancel
-              </button>
+              </CustomButton>
             </div>
           </div>
         </div>

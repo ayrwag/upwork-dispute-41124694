@@ -151,7 +151,7 @@ const SignupForm: React.FC<SignupFormProps> = ({
               className={styles.button}
               type="submit"
             >
-              Sign Up
+              Sign Up for the Waitlist
             </button>
           </div>
         </form>
