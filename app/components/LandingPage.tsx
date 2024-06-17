@@ -45,6 +45,14 @@ const LandingPage = () => {
     },
   ];
 
+  if (user && !user.isEmailVerified) {
+    links.push({
+      title: 'Verify Email',
+      styles: { left: '70%', top: '70%' },
+      href: '/validate',
+    });
+  }
+
   return (
     <PubLayout>
       <CloudBanner />

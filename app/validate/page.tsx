@@ -85,11 +85,17 @@ const ValidatePage: React.FC = () => {
                         backgroundOpacity={0.3}
                         spacingBelow='none'
                     >
+                        {isWaitlist && (
+                            <p className={styles.prose}>Thank you for signing up! You are <strong>on the waitlist</strong> to be one of the first users of 
+                            Atmospheric Arcana Tarot!</p>
+                        )}
                         <p className={styles.prose}>We&apos;re delighted to have you embark on this mystical journey with us. 
                             To ensure the security of your account, please enter the unique code sent to your email. 
                             This step will unlock the door to the enchanting world of tarot, where wisdom and guidance await you.</p>
                         {isWaitlist && (
-                            <p className={styles.prose}>On the waitlist you will have access to part of Atmospheric Arcana. Once the waitlist period has concluded, you will be able to access the entire site. We encourage exploration!</p>
+                            <p className={styles.prose}>On the waitlist, you can still read your Daily Outlook, view the Collective Forecast Center, and read the 
+                            Explore Tarot links. We encourage exploration! Once the waitlist period has concluded, you will have full access to the site. In the 
+                            meantime, sit back, relax, enjoy the Daily Outlook and we will email you when we launch!</p>
                         )}
                     </Section>
                     <Section
