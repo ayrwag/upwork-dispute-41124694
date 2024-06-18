@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import axios, { AxiosRequestConfig } from 'axios';
 import { useAuthConfig } from '../../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../../lib/utils';
-import { Reading, Layout, ReadingStage } from '../../types';
+import { Reading, Layout, ReadingStage, SharedReading } from '../../types';
 import Image from 'next/image';
 import AALayout from '../../components/AALayout';
 import styles from '../../components/AALayout.module.css'
@@ -29,10 +29,10 @@ const getDisplayKeywords = (keywords: string | undefined) => {
 const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) => {
     const [reading, setReading] = useState<Reading | null>(null);
     const [layout, setLayout] = useState<Layout | null>(null);
+    const [sharedReading, setSharedReading] = useState<SharedReading | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const router = useRouter();
     const token = useAuthConfig();
-    const [domLoaded, setDomLoaded] = useState(false);
     const [cardCount, setCardCount] = useState(0);
     const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
 
@@ -55,6 +55,9 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
                 url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/${readingResponse.data.layoutid}`;
                 const layoutResponse = await axios.get(url, headers);
                 setLayout(layoutResponse.data);
+                url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/shared/reading/${params.id}`;
+                const sharedReadingResponse = await axios.get(url, headers);
+                setSharedReading(sharedReadingResponse.data);
             } catch (error) {
               console.error('Error fetching history:', error);
               router.push('/error');
@@ -62,59 +65,133 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
               setIsLoading(false);
             }
         };
-        setDomLoaded(true);
+        setIsLoading(false);
         const headers = createAuthHeaders(token);
         fetchReadingAndLayout(headers);
     }, [token, params.id, router]);
-    
+
+    const updateSharedReading = async (isShared: boolean) => {
+      try {
+        const headers = createAuthHeaders(token);
+        const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/shared/${sharedReading?.sharedreadingkey}`;
+        const response = await axios.put(url, 
+          {
+            "readingid": parseInt(params.id), 
+            "cardcount": sharedReading?.cardcount || 1, // TODO - get card count from user
+            "isinterpretationshown": sharedReading?.isinterpretationshown || true, // TODO - get from user
+            "isusernameshown": sharedReading?.isusernameshown || true, // TODO - get from user
+            "isshared": sharedReading?.isshared || false
+          }, headers);
+        setSharedReading(response.data);
+      } catch (error) {
+        console.error('Error sharing reading:', error);
+        router.push('/error');
+      }
+    };
+
+    const handleShareReading = async () => {
+      if (sharedReading && sharedReading.isshared) return;
+      if (!sharedReading) {
+        updateSharedReading(true);
+        return;
+      }
+      try {
+        const headers = createAuthHeaders(token);
+        const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/shared/reading/${params.id}`;
+        const response = await axios.post(url, 
+          {
+            "readingid": parseInt(params.id), 
+            "cardcount": 1, // TODO - get card count from user
+            "isinterpretationshown": true, // TODO - get from user
+            "isusernameshown": true, // TODO - get from user
+            "isshared": true
+          }, headers);
+        setSharedReading(response.data);
+      } catch (error) {
+        console.error('Error sharing reading:', error);
+        router.push('/error');
+      }
+    };
+
+    const handleUnshareReading = async () => {
+      updateSharedReading(false);
+    };
+
     return (
       <AALayout>
-      <BreadcrumbComponent location="Reading Detail" />
-      <div className={styles.contentContainer}>
-        <div className={styles.content}>
-          <h1>Reading From Your History</h1>
-        </div>
-        {isLoading && (
-          <div>Loading...</div>
-        )}
-        {reading && layout && (
-          <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <section className="text-lg leading-loose">
-              <h2 className="text-2xl font-bold">{layout.name}</h2>
-              <p>{layout.description}</p>
-              <p>Reading date/time: {new Date(reading.timestamputc).toLocaleString()}</p>
-            </section>
-            <section className="flex flex-wrap justify-center items-center">
-                {reading.readingstages.flatMap(stage => stage.cardDetails.map(card => (
-                  <div key={card.cardId} className="p-2">
-                    <Image 
-                      src={`/decks/${reading.folder}/${card.cardImageLink}`} 
-                      alt={card.cardName} 
-                      className="rounded shadow-lg" 
-                      width={cardCount < 4 ? (reading.cardwidth / 2)  : (reading.cardwidth / 3)}
-                      height={cardCount < 4 ? (reading.cardheight / 2) : (reading.cardheight / 3)}
-                    />
-                    <p className="text-center mt-1">{card.cardName}</p>
-                  </div>
-                )))}
-              </section>
-              {reading.readingstages.map(stage => stage.interpretation.interpretation && (
-                <div key={stage.readingstageid} className="mt-4 p-4 bg-blue-100 rounded">
-                  <h2 className="text-xl font-semibold">Interpretation for Stage {stage.position}</h2>
-                  <p>{stage.interpretation.interpretation}</p>
-                  {stage.interpretation.keywords && (
-                    <p className="mt-2"><strong>Keywords:</strong> {getDisplayKeywords(stage.interpretation.keywords)}</p>
-                  )}
-                </div>
-              ))}
-          </main>
-        )}
-      </div>
-      <CustomButton type='close' onClick={() => router.back()}>
-        Close
-      </CustomButton>
+          <BreadcrumbComponent location="Reading Detail" />
+          <div className={styles.contentContainer}>
+              <div className={styles.content}>
+                  <h1>Reading From Your History</h1>
+              </div>
+              {isLoading && (
+                  <div>Loading...</div>
+              )}
+              {reading && layout && (
+                  <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                      <section className="text-lg leading-loose">
+                          <h2 className="text-2xl font-bold">{layout.name}</h2>
+                          <p>{layout.description}</p>
+                          <p>Reading date/time: {new Date(reading.timestamputc).toLocaleString()}</p>
+                      </section>
+                      {!sharedReading || (sharedReading && !sharedReading.isshared) && (
+                          <div className="flex flex-col items-center my-4">
+                              <div className="p-2">
+                                  <CustomButton type='action' onClick={handleShareReading}>
+                                      Share Reading
+                                  </CustomButton>
+                              </div>
+                          </div>
+                      )}
+                      {sharedReading && sharedReading.isshared && (
+                          <div className="flex flex-col items-center my-4">
+                              <p className="text-center mb-4">
+                                  This reading has been shared. Share link: 
+                                  <a 
+                                    href={`/share/${sharedReading.sharedreadingkey}`} 
+                                    target="_blank" 
+                                    rel="noopener noreferrer" 
+                                    className="text-blue-600 underline ml-1"
+                                >
+                                    {`/shared/reading/${sharedReading.sharedreadingkey}`}
+                                </a>
+                              </p>
+                              <CustomButton type='action' onClick={handleUnshareReading}>
+                                  Un-share Reading
+                              </CustomButton>
+                          </div>
+                      )}
+                      <section className="flex flex-wrap justify-center items-center">
+                          {reading.readingstages.flatMap(stage => stage.cardDetails.map(card => (
+                              <div key={card.cardId} className="p-2">
+                                  <Image 
+                                      src={`/decks/${reading.folder}/${card.cardImageLink}`} 
+                                      alt={card.cardName} 
+                                      className="rounded shadow-lg" 
+                                      width={cardCount < 4 ? (reading.cardwidth / 2)  : (reading.cardwidth / 3)}
+                                      height={cardCount < 4 ? (reading.cardheight / 2) : (reading.cardheight / 3)}
+                                  />
+                                  <p className="text-center mt-1">{card.cardName}</p>
+                              </div>
+                          )))}
+                      </section>
+                      {reading.readingstages.map(stage => stage.interpretation.interpretation && (
+                          <div key={stage.readingstageid} className="mt-4 p-4 bg-blue-100 rounded">
+                              <h2 className="text-xl font-semibold">Interpretation for Stage {stage.position}</h2>
+                              <p>{stage.interpretation.interpretation}</p>
+                              {stage.interpretation.keywords && (
+                                  <p className="mt-2"><strong>Keywords:</strong> {getDisplayKeywords(stage.interpretation.keywords)}</p>
+                              )}
+                          </div>
+                      ))}
+                  </main>
+              )}
+          </div>
+          <CustomButton type='close' onClick={() => router.back()}>
+              Close
+          </CustomButton>
       </AALayout>
-    );
+  );
 };
 
 export default withAuth(ReadingDisplayPage);
