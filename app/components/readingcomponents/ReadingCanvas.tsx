@@ -129,7 +129,7 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
   };
 
   const interpretationOutput = getInterpretationOutput();
-  const isVisible = interpretationOutput !== '' && interpretationOutput !== 'skeleton';
+  const isVisible = interpretationOutput !== ''; // && interpretationOutput !== 'skeleton';
 
   return (
     <div className={styles.gridContainer}>
