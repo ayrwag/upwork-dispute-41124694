@@ -10,3 +10,4 @@ export * from './coinpackage';
 export * from './collectiveCard';
 export * from './readinghistory';
 export * from './coinTransactionSummary';
+export * from './sharedReading';
