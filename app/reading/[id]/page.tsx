@@ -80,10 +80,6 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
         const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/shared/${sharedReading?.sharedreadingkey}`;
         const response = await axios.put(url, 
           {
-            "readingid": parseInt(params.id), 
-            "cardcount": sharedReading?.cardcount || 1, // TODO - get card count from user
-            "isinterpretationshown": sharedReading?.isinterpretationshown || true, // TODO - get from user
-            "isusernameshown": sharedReading?.isusernameshown || true, // TODO - get from user
             "isshared": sharedReading?.isshared || false
           }, headers);
         setSharedReading(response.data);
@@ -94,14 +90,15 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
     };
 
     const handleShareReading = async () => {
-      if (sharedReading && sharedReading.isshared) return;
-      if (!sharedReading) {
-        updateSharedReading(true);
+      if (sharedReading) {
+        if (!sharedReading.isshared) {
+            updateSharedReading(true);
+        }
         return;
       }
       try {
         const headers = createAuthHeaders(token);
-        const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/shared/reading/${params.id}`;
+        const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/shared/`;
         const response = await axios.post(url, 
           {
             "readingid": parseInt(params.id), 
@@ -115,10 +112,6 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
         console.error('Error sharing reading:', error);
         router.push('/error');
       }
-    };
-
-    const handleUnshareReading = async () => {
-      updateSharedReading(false);
     };
 
     return (
@@ -160,9 +153,6 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
                                     {`/shared/reading/${sharedReading.sharedreadingkey}`}
                                 </a>
                               </p>
-                              <CustomButton type='action' onClick={handleUnshareReading}>
-                                  Un-share Reading
-                              </CustomButton>
                           </div>
                       )}
                       <section className="flex flex-wrap justify-center items-center">
