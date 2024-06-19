@@ -42,7 +42,7 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
         if (!token || token === 'invalid token') return;
         const fetchReadingAndLayout = async (headers: AxiosRequestConfig) => {
             try {
-              let url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${params.id}`;
+                let url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${params.id}`;
                 const readingResponse = await axios.get(url, headers);
                 if (readingResponse) {
                     setReading(readingResponse.data);
@@ -55,14 +55,18 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
                 url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/${readingResponse.data.layoutid}`;
                 const layoutResponse = await axios.get(url, headers);
                 setLayout(layoutResponse.data);
-                url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/shared/reading/${params.id}`;
+            } catch (error) {
+                console.error('Error fetching history:', error);
+                router.push('/error');
+            }
+            try {  
+                const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/shared/reading/${params.id}`;
                 const sharedReadingResponse = await axios.get(url, headers);
                 setSharedReading(sharedReadingResponse.data);
             } catch (error) {
-              console.error('Error fetching history:', error);
-              router.push('/error');
+                setSharedReading(null);
             } finally {
-              setIsLoading(false);
+                setIsLoading(false);
             }
         };
         setIsLoading(false);
@@ -134,7 +138,7 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
                           <p>{layout.description}</p>
                           <p>Reading date/time: {new Date(reading.timestamputc).toLocaleString()}</p>
                       </section>
-                      {!sharedReading || (sharedReading && !sharedReading.isshared) && (
+                      {(!sharedReading || (sharedReading && !sharedReading.isshared)) && reading.iscomplete && (
                           <div className="flex flex-col items-center my-4">
                               <div className="p-2">
                                   <CustomButton type='action' onClick={handleShareReading}>
