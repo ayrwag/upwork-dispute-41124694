@@ -1,0 +1,215 @@
+/* SharedReadingDisplayPage.module.css */
+
+.pageContainer {
+    min-height: 100vh;
+    display: flex;
+    padding: 20px;
+    background: linear-gradient(
+      61deg,
+      rgba(123, 184, 255, 0.8) 0%,
+      rgba(10, 82, 220, 0.8) 100%
+    );
+  }
+  
+  .statusBar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-sizing: border-box;
+    z-index: 10;
+    background: linear-gradient(
+      61deg,
+      rgba(125, 176, 247, 0.8) 0%,
+      rgba(62, 120, 228, 0.8) 100%
+    );
+  }
+  
+  .logoContainer {
+    display: flex;
+    align-items: center;
+    background-size: cover;
+  }
+  
+  .loginSignupContainer {
+    display: flex;
+    position: fixed;
+    top: 24px;
+    right: 35px;
+    z-index: 20;
+    color: white;
+    align-items: center;
+  }
+  
+  .contentContainer {
+    display: flex;
+    width: 100%;
+    height: calc(100vh - 90px);
+    flex-direction: row;
+  }
+  
+  .leftPanel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  
+  .rightPanel {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+  }
+  
+  .content {
+    max-width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-top: 5vh;
+    text-align: justify;
+  }
+  
+  .content h1 {
+    font-family: 'Caudex', sans-serif;
+    font-size: 3.7rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  
+  .content p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  
+  .notFoundContainer {
+    padding-bottom: 11vh;
+  }
+  
+  .notFoundSection {
+    font-size: 1.125rem;
+  }
+  
+  .notFoundTitle {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+  
+  .cardsContainer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .cardItem {
+    padding: 0.5rem;
+  }
+  
+  .cardImage {
+    border-radius: 0.25rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+  
+  .cardName {
+    text-align: center;
+    margin-top: 0.25rem;
+  }
+  
+  .exampleReadingContainer {
+    margin-top: 2rem;
+    padding: 1rem;
+    background-color: #f0f9ff;
+    border-radius: 0.25rem;
+  }
+  
+  .exampleReadingTitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  
+  .layoutContainer {
+    border: 2px solid #b0cdff;
+    border-radius: 1vw;
+    padding: 0.8vw;
+    box-shadow: 0 0.4vw 0.8vw rgba(0, 0, 0, 0.1);
+    display: inline-block;
+    text-align: center;
+    transition: transform 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(249, 249, 249, 0.2);
+  }
+  
+  .imageContainer {
+    position: relative;
+    width: 100%;
+    height: 60%;
+    overflow: hidden;
+  }
+  
+  .imageOverlay {
+    position: relative;
+    padding: 3vw;
+    left: 50%;
+    transform: translate(-40%, 0%);
+  }
+  
+  .responsiveImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .layoutTitle {
+    font-family: 'NotoSans', sans-serif;
+    font-size: 1.2rem;
+    color: #193147;
+  }
+  
+  .layoutSubtitle {
+    font-family: 'NotoSans', sans-serif;
+    font-size: 0.8rem !important;
+    color: #193147;
+  }
+  
+  .flexGrowContainer {
+    flex-grow: 1;
+    width: 100%;
+    padding: 4rem 1rem;
+  }
+  
+  .flexSection {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .stageContainer {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #f0f9ff;
+    border-radius: 0.25rem;
+  }
+  
+  .stageTitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  
+  .stageKeywords {
+    margin-top: 0.5rem;
+  }
+  

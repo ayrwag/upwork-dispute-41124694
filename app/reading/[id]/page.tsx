@@ -14,6 +14,7 @@ import { useUserStore } from '../../store/userStore';
 import { useSessionManagement } from '../../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../../components/BreadcrumbComponent';
 import CustomButton from '@/app/components/CustomButton';
+import ShareComponent from '../../components/ShareComponent';
 
 interface PageProps {
     id: string;
@@ -143,6 +144,7 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
                       {sharedReading && sharedReading.isshared && (
                           <div className="flex flex-col items-center my-4">
                               <p className="text-center mb-4">
+                                  <ShareComponent targetUrl={`${window.location.origin}/share/${sharedReading.sharedreadingkey}`} />
                                   This reading has been shared. Share link: 
                                   <a 
                                     href={`/share/${sharedReading.sharedreadingkey}`} 

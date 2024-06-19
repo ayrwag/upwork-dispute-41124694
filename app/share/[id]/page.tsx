@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import { Reading, Layout, ReadingStage, SharedReading } from '../../types';
 import Image from 'next/image';
-import styles from '../../components/AALayout.module.css';
+import styles from '../../components/styles/Share.module.css';
 import { useUserStore } from '../../store/userStore';
 import { BreadcrumbComponent } from '../../components/BreadcrumbComponent';
 import CustomButton from '@/app/components/CustomButton';
@@ -102,33 +102,48 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
                 <TopStatusBar />
             ) : (
                 <>
-                    <div className={styles.statusbar}>
+                    <div className={styles.statusBar}>
                         <LogoComponent />
                     </div>
-                    <div
-                        className="flex fixed text-white items-center"
-                        style={{ right: 35, top: 24, zIndex: 20 }}
-                    >
+                    <div className={styles.loginSignupContainer}>
                         <LoginOrSignup />
                     </div>
                 </>
             )}
             <div className={styles.contentContainer}>
-                <div className={styles.content}>
-                    <h1>Shared Reading</h1>
+                <div className={styles.leftPanel}>
+                    <div className={styles.layoutContainer}>
+                        <div className={styles.imageContainer}>
+                            <Image
+                                src='/clouds/cloudyback.png'
+                                alt=''
+                                priority
+                                fill
+                                className={styles.responsiveImage}
+                                z-index={1}
+                            />
+                            <div className={styles.imageOverlay}>
+                                <Image src={`/layouts/${layout?.thumbnail}`} alt={layout!.name} width={242} height={146} />
+                            </div>
+                        </div>
+                        <p className={styles.layoutTitle}>This spread is: {layout?.name}</p>
+                        <p className={styles.layoutSubtitle}>Reading date/time: {reading ? new Date(reading.timestamputc).toLocaleString() : ''}</p>
+                    </div>
+                </div>
+                <div className={styles.rightPanel}>
                     {isLoading ? (
                         <div>Loading...</div>
                     ) : (
                         <>
                             {isGeneric || !reading || !layout || !sharedReading ? (
-                                <main className="flex">
-                                    <div style={{ paddingBottom: '11vh' }}>
-                                        <section className="text-lg">
-                                            <h2 className="text-2xl font-bold">Reading not found</h2>
+                                <main className={styles.notFoundContainer}>
+                                    <div>
+                                        <section className={styles.notFoundSection}>
+                                            <h2 className={styles.notFoundTitle}>Reading not found</h2>
                                             <p>
                                                 I couldn&apos;t find that reading. Here is a sample of what you might find on Atmospheric Arcana.
                                             </p>
-                                            <section className="flex flex-wrap justify-center items-center">
+                                            <section className={styles.cardsContainer}>
                                                 {[
                                                     { name: 'The Fool', file: 'fool.jpg' },
                                                     { name: 'Ace of Cups', file: 'cups01.jpg' },
@@ -136,20 +151,20 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
                                                     { name: 'Six of Swords', file: 'swords06.jpg' },
                                                     { name: 'Ten of Pentacles', file: 'pents10.jpg' }
                                                 ].map((card, index) => (
-                                                    <div key={index} className="p-2">
+                                                    <div key={index} className={styles.cardItem}>
                                                         <Image
                                                             src={`/decks/riderwaite/${card.file}`}
                                                             alt={card.name}
-                                                            className="rounded shadow-lg"
+                                                            className={styles.cardImage}
                                                             width={200}
                                                             height={300}
                                                         />
-                                                        <p className="text-center mt-1">{card.name}</p>
+                                                        <p className={styles.cardName}>{card.name}</p>
                                                     </div>
                                                 ))}
                                             </section>
-                                            <section className="mt-8 p-4 bg-blue-100 rounded">
-                                                <h2 className="text-xl font-semibold">Interpretation for Example Reading</h2>
+                                            <section className={styles.exampleReadingContainer}>
+                                                <h2 className={styles.exampleReadingTitle}>Interpretation for Example Reading</h2>
                                                 <p>
                                                     Today, embrace the spirit of <strong>The Fool</strong>, stepping forward with the optimism of a clear, sunny morning. This card
                                                     encourages you to take a leap of faith into new experiences with a heart full of spontaneity and innocence. Like the first light of
@@ -171,35 +186,30 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
                                     </div>
                                 </main>
                             ) : (
-                                <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                                    <section className="text-lg leading-loose">
-                                        <h2 className="text-2xl font-bold">{layout.name}</h2>
-                                        <p>{layout.description}</p>
-                                        <p>Reading date/time: {new Date(reading.timestamputc).toLocaleString()}</p>
-                                    </section>
-                                    <section className="flex flex-wrap justify-center items-center">
+                                <main className={styles.flexGrowContainer}>
+                                    <section className={styles.flexSection}>
                                         {reading.readingstages.flatMap((stage) =>
                                             stage.cardDetails.map((card) => (
-                                                <div key={card.cardId} className="p-2">
+                                                <div key={card.cardId} className={styles.cardItem}>
                                                     <Image
                                                         src={`/decks/${sharedReading.folder}/${card.cardImageLink}`}
                                                         alt={card.cardName}
-                                                        className="rounded shadow-lg"
+                                                        className={styles.cardImage}
                                                         width={cardCount < 4 ? sharedReading.imagewidth / 2 : sharedReading.imagewidth / 3}
                                                         height={cardCount < 4 ? sharedReading.imageheight / 2 : sharedReading.imageheight / 3}
                                                     />
-                                                    <p className="text-center mt-1">{card.cardName}</p>
+                                                    <p className={styles.cardName}>{card.cardName}</p>
                                                 </div>
                                             ))
                                         )}
                                     </section>
                                     {reading.readingstages.map((stage) => (
                                         stage.interpretation && stage.interpretation.interpretation && (
-                                            <div key={stage.readingstageid} className="mt-4 p-4 bg-blue-100 rounded">
-                                                <h2 className="text-xl font-semibold">Interpretation for Stage {stage.position}</h2>
+                                            <div key={stage.readingstageid} className={styles.stageContainer}>
+                                                <h2 className={styles.stageTitle}>Interpretation for Stage {stage.position}</h2>
                                                 <p>{stage.interpretation.interpretation}</p>
                                                 {stage.interpretation.keywords && (
-                                                    <p className="mt-2"><strong>Keywords:</strong> {getDisplayKeywords(stage.interpretation.keywords)}</p>
+                                                    <p className={styles.stageKeywords}><strong>Keywords:</strong> {getDisplayKeywords(stage.interpretation.keywords)}</p>
                                                 )}
                                             </div>
                                         )
