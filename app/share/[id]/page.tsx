@@ -38,6 +38,7 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
 
     useEffect(() => {
         const fetchReadingAndLayout = async () => {
+            let isVisit = false;
             try {
                 let url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/shared/${params.id}`;
                 const readingResponse = await axios.get(url);
@@ -65,14 +66,7 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
                     setCardCount(myCardCount);
 
                     if (differenceInHours(new Date(), new Date(sharedReading.createdat)) <= 36) {
-                        const payload = JSON.stringify({
-                            sharedreadingkey: readingResponse.data.sharedreadingkey
-                        });
-                        await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}/visitor`, payload, {
-                            headers: {
-                                'Content-Type': 'application/json'
-                            }
-                        });
+                        isVisit = true;
                     }
                 }
                 url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/shared/${readingResponse.data.reading.layoutid}`;
@@ -82,6 +76,20 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
                 setIsGeneric(true);
             } finally {
                 setIsLoading(false);
+            }
+            if (isVisit) {
+                try {
+                    const payload = JSON.stringify({
+                        sharedreadingkey: params.id
+                    });
+                    await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}/visitor`, payload, {
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                } catch (_) {
+                    // do nothing
+                }
             }
         };
         fetchReadingAndLayout();
