@@ -150,7 +150,7 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
                                     rel="noopener noreferrer" 
                                     className="text-blue-600 underline ml-1"
                                 >
-                                    {`/shared/reading/${sharedReading.sharedreadingkey}`}
+                                    {`/share/${sharedReading.sharedreadingkey}`}
                                 </a>
                               </p>
                           </div>

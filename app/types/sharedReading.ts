@@ -10,4 +10,5 @@ export interface SharedReading {
     imagewidth: number;
     imageheight: number;
     imageurl: string;
+    createdat: string;
 }

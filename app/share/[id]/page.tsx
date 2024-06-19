@@ -13,6 +13,7 @@ import PubLayout from '../../components/PubLayout';
 import TopStatusBar from '../../components/TopStatusBar';
 import LogoComponent from '../../components/statusbar/LogoComponent';
 import LoginOrSignup from '../../components/LoginOrSignup';
+import { differenceInHours } from 'date-fns';
 
 interface PageProps {
     id: string;
@@ -52,7 +53,8 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
                         folder: readingResponse.data.folder,
                         imagewidth: readingResponse.data.imagewidth,
                         imageheight: readingResponse.data.imageheight,
-                        imageurl: readingResponse.data.imageurl
+                        imageurl: readingResponse.data.imageurl,
+                        createdat: readingResponse.data.createdat
                     };
                     setSharedReading(sharedReading);
 
@@ -61,6 +63,17 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
                         myCardCount += readingStage.cardDetails.length;
                     });
                     setCardCount(myCardCount);
+
+                    if (differenceInHours(new Date(), new Date(sharedReading.createdat)) <= 36) {
+                        const payload = JSON.stringify({
+                            sharedreadingkey: readingResponse.data.sharedreadingkey
+                        });
+                        await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}/visitor`, payload, {
+                            headers: {
+                                'Content-Type': 'application/json'
+                            }
+                        });
+                    }
                 }
                 url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/shared/${readingResponse.data.reading.layoutid}`;
                 const layoutResponse = await axios.get(url);
