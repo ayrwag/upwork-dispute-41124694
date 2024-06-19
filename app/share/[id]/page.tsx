@@ -141,7 +141,7 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
                                                     nourishing your spiritual garden and helping new relationships blossom.
                                                 </p>
                                                 <p>
-                                                    Channel <strong>The Magician</strong>&amp;s mastery, transforming your ideas into reality with skill and confidence. Today is a
+                                                    Channel <strong>The Magician</strong>&apos;s mastery, transforming your ideas into reality with skill and confidence. Today is a
                                                     day for making things happen, much like a brisk wind that clears the skies for a brighter tomorrow.
                                                 </p>
                                                 <p>Keywords: New beginnings, intuition, transformation</p>
