@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { SocialIcon } from 'react-social-icons';
+import { HiChat, HiSaveAs } from 'react-icons/hi';
 import styles from './styles/ShareComponent.module.css';
 
 interface ShareComponentProps {
   targetUrl: string;
+  firstCardImage: string;
 }
 
-const ShareComponent: React.FC<ShareComponentProps> = ({ targetUrl }) => {
+const ShareComponent: React.FC<ShareComponentProps> = ({ targetUrl, firstCardImage }) => {
   const encodedUrl = encodeURIComponent(targetUrl);
   const shareText = 'Check out my reading on Atmospheric Arcana!';
   const encodedShareText = encodeURIComponent(shareText);
@@ -64,9 +66,18 @@ const ShareComponent: React.FC<ShareComponentProps> = ({ targetUrl }) => {
       outlet: 'SMS',
       href: `sms:?body=${encodedUrl}`,
       background: '#7bcb20',
-      color: 'white',
+      color: 'green',
       label: 'Share via SMS',
-      icon: <SocialIcon network="sms" />
+      icon: <HiChat />
+    },
+    {
+      outlet: 'Open Image',
+      href: firstCardImage,
+      background: '#E1306C',
+      color: 'blue',
+      label: 'Open image in new window',
+      icon: <HiSaveAs />,
+      openImage: true
     }
   ];
 
@@ -74,6 +85,19 @@ const ShareComponent: React.FC<ShareComponentProps> = ({ targetUrl }) => {
 
   const handleToggleMenu = () => {
     setMenuActive(!menuActive);
+  };
+
+  const handleOpenImageAndCopy = async (imageUrl: string) => {
+    window.open(imageUrl, '_blank');
+    try {
+      const response = await fetch(imageUrl);
+      const blob = await response.blob();
+      const item = new ClipboardItem({ 'image/png': blob });
+      await navigator.clipboard.write([item]);
+      alert('Image copied to clipboard!');
+    } catch (error) {
+      console.error('Error copying image to clipboard:', error);
+    }
   };
 
   return (
@@ -85,21 +109,24 @@ const ShareComponent: React.FC<ShareComponentProps> = ({ targetUrl }) => {
           aria-expanded={menuActive}
           onClick={handleToggleMenu}
         >
-          <SocialIcon url="#" />
+          <SocialIcon url="#" style={{ borderRadius: '50%' }} />
         </button>
         {menuActive && (
           <div className={styles.socialLinks}>
             {socials.map((social, index) => (
               <a
                 key={index}
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
+                href={social.openImage ? undefined : social.href}
+                target={social.openImage ? undefined : "_blank"}
+                rel={social.openImage ? undefined : "noreferrer"}
                 aria-label={social.label}
                 className={styles.socialLink}
                 style={{ backgroundColor: social.background, color: social.color }}
+                onClick={social.openImage ? () => handleOpenImageAndCopy(firstCardImage) : undefined}
               >
-                {social.icon}
+                <div className={styles.socialIconContainer}>
+                  {social.icon}
+                </div>
               </a>
             ))}
           </div>

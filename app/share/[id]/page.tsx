@@ -3,6 +3,7 @@
 import React, {useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
+import Head from 'next/head';
 import { Reading, Layout, ReadingStage, SharedReading } from '../../types';
 import Image from 'next/image';
 import styles from '../../components/styles/Share.module.css';
@@ -30,6 +31,7 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
     const [reading, setReading] = useState<Reading | null>(null);
     const [layout, setLayout] = useState<Layout | null>(null);
     const [isLoading, setIsLoading] = useState(true);
+    const [firstCardImage, setFirstCardImage] = useState<string>('');
     const router = useRouter();
     const [cardCount, setCardCount] = useState(0);
     const user = useUserStore((state) => state.user);
@@ -65,6 +67,10 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
                     });
                     setCardCount(myCardCount);
 
+                    if (readingResponse.data.reading.readingstages.length > 0 && readingResponse.data.reading.readingstages[0].cardDetails.length > 0) {
+                        setFirstCardImage(`/decks/${readingResponse.data.folder}/${readingResponse.data.reading.readingstages[0].cardDetails[0].cardImageLink}`);
+                    }
+
                     if (differenceInHours(new Date(), new Date(sharedReading.createdat)) <= 36) {
                         isVisit = true;
                     }
@@ -97,6 +103,19 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
 
     return (
         <PubLayout>
+            <Head>
+                <title>Check out my reading on Atmospheric Arcana!&tm;</title>
+                <meta property="og:title" content="Check out my reading on Atmospheric Arcana!&tm;" />
+                <meta property="og:description" content="I just had a Tarot reading on Atmospheric Arcana&tm;. Click to see the details!" />
+                <meta property="og:image" content={firstCardImage} />
+                <meta property="og:url" content={`${window.location.origin}/share/${params.id}`} />
+                <meta property="og:type" content="website" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="Check out my reading on Atmospheric Arcana!&tm;" />
+                <meta name="twitter:description" content="I just had a Tarot reading on Atmospheric Arcana&tm;. Click to see the details!" />
+                <meta name="twitter:image" content={firstCardImage} />
+                <meta name="twitter:url" content={`${window.location.origin}/share/${params.id}`} />
+            </Head>
             <BreadcrumbComponent location="Shared!" />
             {user ? (
                 <TopStatusBar />
@@ -111,7 +130,40 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
                 </>
             )}
             <div className={styles.contentContainer}>
+                <div className={styles.content}>
+                    <h1>Shared Reading</h1>
+                </div>
                 <div className={styles.leftPanel}>
+                    {isLoading ? (
+                    <div>Loading...</div>
+                    ) : (
+                    <>
+                        {isGeneric || !reading || !layout || !sharedReading ? (
+                            <>
+                                <div className={styles.fullWidthSection}>
+                                    <h2 className={styles.stageTitle}>Reading not found</h2>
+                                    <p className={styles.infoText}>
+                                        I couldn&apos;t find that reading. Here is a sample of what you might find on Atmospheric Arcana.
+                                    </p>
+                                </div>
+                                <div className={styles.layoutContainer}>
+                                    <div className={styles.imageContainer}>
+                                    <Image
+                                        src='/clouds/cloudyback.png'
+                                        alt=''
+                                        priority
+                                        fill
+                                        className={styles.responsiveImage}
+                                        z-index={1}
+                                    />
+                                    <div className={styles.imageOverlay}>
+                                        <Image src={`/layouts/do.png`} alt='Sample Daily Outlook' width={242} height={146} />
+                                    </div>
+                                    </div>
+                                    <p className={styles.layoutTitle}>This spread is: Sample Daily Outlook</p>
+                                </div>
+                            </>
+                        ) : (
                     <div className={styles.layoutContainer}>
                         <div className={styles.imageContainer}>
                             <Image
@@ -129,6 +181,9 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
                         <p className={styles.layoutTitle}>This spread is: {layout?.name}</p>
                         <p className={styles.layoutSubtitle}>Reading date/time: {reading ? new Date(reading.timestamputc).toLocaleString() : ''}</p>
                     </div>
+                    )}
+                </>
+                )}
                 </div>
                 <div className={styles.rightPanel}>
                     {isLoading ? (
@@ -136,14 +191,10 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
                     ) : (
                         <>
                             {isGeneric || !reading || !layout || !sharedReading ? (
-                                <main className={styles.notFoundContainer}>
+                                <main className={styles.flexGrowContainer}>
                                     <div>
-                                        <section className={styles.notFoundSection}>
-                                            <h2 className={styles.notFoundTitle}>Reading not found</h2>
-                                            <p>
-                                                I couldn&apos;t find that reading. Here is a sample of what you might find on Atmospheric Arcana.
-                                            </p>
-                                            <section className={styles.cardsContainer}>
+                                        <section className={styles.flexSection}>
+                                            <section className={styles.flexSection}>
                                                 {[
                                                     { name: 'The Fool', file: 'fool.jpg' },
                                                     { name: 'Ace of Cups', file: 'cups01.jpg' },
@@ -156,31 +207,12 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
                                                             src={`/decks/riderwaite/${card.file}`}
                                                             alt={card.name}
                                                             className={styles.cardImage}
-                                                            width={200}
-                                                            height={300}
+                                                            width={150}
+                                                            height={250}
                                                         />
                                                         <p className={styles.cardName}>{card.name}</p>
                                                     </div>
                                                 ))}
-                                            </section>
-                                            <section className={styles.exampleReadingContainer}>
-                                                <h2 className={styles.exampleReadingTitle}>Interpretation for Example Reading</h2>
-                                                <p>
-                                                    Today, embrace the spirit of <strong>The Fool</strong>, stepping forward with the optimism of a clear, sunny morning. This card
-                                                    encourages you to take a leap of faith into new experiences with a heart full of spontaneity and innocence. Like the first light of
-                                                    dawn, let fresh opportunities illuminate your path, inviting you to explore uncharted territories in your personal or professional
-                                                    life.
-                                                </p>
-                                                <p>
-                                                    As you embark on this journey, carry with you the emotional richness of the <strong>Ace of Cups</strong>. Let your intuition be
-                                                    your compass, guiding you through the emotional landscapes you encounter today. Imagine each interaction as a gentle rain,
-                                                    nourishing your spiritual garden and helping new relationships blossom.
-                                                </p>
-                                                <p>
-                                                    Channel <strong>The Magician</strong>&apos;s mastery, transforming your ideas into reality with skill and confidence. Today is a
-                                                    day for making things happen, much like a brisk wind that clears the skies for a brighter tomorrow.
-                                                </p>
-                                                <p>Keywords: New beginnings, intuition, transformation</p>
                                             </section>
                                         </section>
                                     </div>
@@ -203,6 +235,37 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
                                             ))
                                         )}
                                     </section>
+                    </main>
+                    )}
+                </>
+                )}
+            </div>
+            {isGeneric || !reading || !layout || !sharedReading ? (
+                <div className={styles.fullWidthSection}>
+                    <section className={styles.stageContainer}>
+                        <h2 className={styles.stageTitle}>Sample Interpretation</h2>
+                        <p>
+                            Today, embrace the spirit of <strong>The Fool</strong>, stepping forward with the optimism of a clear, sunny morning. This card
+                            encourages you to take a leap of faith into new experiences with a heart full of spontaneity and innocence. Like the first light of
+                            dawn, let fresh opportunities illuminate your path, inviting you to explore uncharted territories in your personal or professional
+                            life.
+                        </p>
+                        <p>
+                            As you embark on this journey, carry with you the emotional richness of the <strong>Ace of Cups</strong>. Let your intuition be
+                            your compass, guiding you through the emotional landscapes you encounter today. Imagine each interaction as a gentle rain,
+                            nourishing your spiritual garden and helping new relationships blossom.
+                        </p>
+                        <p>
+                            Channel <strong>The Magician</strong>&apos;s mastery, transforming your ideas into reality with skill and confidence. Today is a
+                            day for making things happen, much like a brisk wind that clears the skies for a brighter tomorrow.
+                        </p>
+                        <p>Keywords: New beginnings, intuition, transformation</p>
+                    </section>
+                </div>
+            ) : (
+                <div className={styles.fullWidthSection}>
+                    {reading && !isGeneric && (
+                    <>
                                     {reading.readingstages.map((stage) => (
                                         stage.interpretation && stage.interpretation.interpretation && (
                                             <div key={stage.readingstageid} className={styles.stageContainer}>
@@ -214,11 +277,10 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
                                             </div>
                                         )
                                     ))}
-                                </main>
-                            )}
                         </>
                     )}
                 </div>
+            )}
             </div>
             <CustomButton type='close' onClick={() => router.push('/')}>
                 Close

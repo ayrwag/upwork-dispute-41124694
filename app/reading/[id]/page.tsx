@@ -144,7 +144,10 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
                       {sharedReading && sharedReading.isshared && (
                           <div className="flex flex-col items-center my-4">
                               <p className="text-center mb-4">
-                                  <ShareComponent targetUrl={`${window.location.origin}/share/${sharedReading.sharedreadingkey}`} />
+                                  <ShareComponent 
+                                      targetUrl={`${window.location.origin}/share/${sharedReading.sharedreadingkey}`} 
+                                      firstCardImage={`/decks/${reading.folder}/${reading.readingstages[0].cardDetails[0].cardImageLink}`}
+                                  />
                                   This reading has been shared. Share link: 
                                   <a 
                                     href={`/share/${sharedReading.sharedreadingkey}`} 
