@@ -33,7 +33,7 @@ const UserMenu = () => {
           serverLogout(token);
         }
         logout();
-        router.push('/');
+        router.push('/sunset');
     };
 
     return (

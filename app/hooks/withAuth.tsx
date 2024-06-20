@@ -22,7 +22,7 @@ const withAuth = <P extends object>(WrappedComponent: ComponentType<P>) => {
             serverLogout(token);
           }
           logout();
-          window.location.href = '/error';
+          window.location.href = '/sunset';
         }
       }
     }, [isMounted, isTokenExpired, logout, serverLogout, user?.token]);
