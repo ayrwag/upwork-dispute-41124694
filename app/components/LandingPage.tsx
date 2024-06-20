@@ -15,6 +15,7 @@ import LandingLinks from './LandingLinks';
 
 const LandingPage = () => {
   const user = useUserStore((state) => state.user);
+  const showVerify = user ? !user.isEmailVerified : false;
 
   return (
     <PubLayout>
@@ -26,7 +27,7 @@ const LandingPage = () => {
         {user ? <TopStatusBar /> : <LoginOrSignup />}
       </div>
 
-      <LandingLinks isEmailVerified={user && user.isEmailVerified ? false : true} />
+      <LandingLinks isEmailVerified={showVerify} />
       <Sparkles />
       <div className="landing-box">
         <Image src={AtmosLogo} alt="Atmos logo" className="logo-center" />
