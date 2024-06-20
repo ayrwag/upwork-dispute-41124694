@@ -26,7 +26,7 @@ const LandingPage = () => {
         {user ? <TopStatusBar /> : <LoginOrSignup />}
       </div>
 
-      <LandingLinks isEmailVerified={user && user.isEmailVerified ? true : false} />
+      <LandingLinks isEmailVerified={user && user.isEmailVerified ? false : true} />
       <Sparkles />
       <div className="landing-box">
         <Image src={AtmosLogo} alt="Atmos logo" className="logo-center" />
