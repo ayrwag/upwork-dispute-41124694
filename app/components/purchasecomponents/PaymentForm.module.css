@@ -1,0 +1,42 @@
+/* PaymentForm.css */
+.paymentFormContainer {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.loadingMessage {
+    font-family: 'NotoSans', sans-serif;
+}
+
+.paymentForm {
+    width: 33.3333%; /* 1/3 */
+    margin: 1rem auto;
+    padding: 1rem;
+    background-color: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.paymentFormTitle {
+    font-size: 1.5rem; /* 2xl */
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.productDescription {
+    margin-bottom: 0.5rem;
+}
+
+.productImage {
+    margin-bottom: 0.5rem;
+}
+
+.productPrice {
+    color: #4a5568; /* gray-700 */
+}
+
+.discountedPrice {
+    color: #4a5568; /* gray-700 */
+    font-weight: bold;
+}

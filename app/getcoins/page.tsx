@@ -3,28 +3,28 @@ import React, { useState, useEffect } from 'react';
 import withAuth from '../hooks/withAuth';
 import PaymentForm from '../components/purchasecomponents/PaymentForm';
 import ProductList from '../components/purchasecomponents/ProductList';
-import SuccessMessage from '../components/purchasecomponents/SuccessMessage';
 import { CoinPackage } from '../types/coinpackage';
 import axios, { AxiosRequestConfig } from 'axios';
 import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../lib/utils';
 import { useRouter } from 'next/navigation';
-import { useTheme } from "next-themes";
 import AALayout from '../components/AALayout';
 import styles from '../components/AALayout.module.css'
 import { useUserStore } from '../store/userStore';
 import { useSessionManagement } from '../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 import CustomButton from '../components/CustomButton';
+import FeaturedPackage from '../components/purchasecomponents/FeaturedPackage';
 
 const GetCoinsPage: React.FC = () => {
     const [selectedProduct, setSelectedProduct] = useState<CoinPackage | null>(null);
+    const [purchasedProduct, setPurchasedProduct] = useState<CoinPackage | null>(null);
     const [coinPackages, setCoinPackages] = useState<CoinPackage[]>([]);
     const [isLoading, setIsLoading] = useState(true);
-    const [paymentSuccess, setPaymentSuccess] = useState<{ transactionId: string; amount: string } | null>(null);
+    const [isPurchased, setIsPurchased] = useState(false);
     const token = useAuthConfig();
     const router = useRouter();
-    const { theme } = useTheme();
+    const user = useUserStore((state) => state.user);
     const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
     
     useSessionManagement(checkTokenAndLogout);
@@ -49,16 +49,27 @@ const GetCoinsPage: React.FC = () => {
         }
     }, [isLoading, token, router]);
 
-    const handlePaymentSuccess = (transaction: { transactionId: string; amount: string; status: string }) => {
-        console.log('Payment successful:', transaction);
-        setPaymentSuccess({ transactionId: transaction.transactionId, amount: transaction.amount });
-        // Handle post-payment logic here, such as updating the user's order status or redirecting to a success page
+    const handlePaymentSuccess = (newCoinBalance: number) => {
+        console.log('Payment successful. New coin balance is:', newCoinBalance);
+        user!.coins = newCoinBalance;
+        setPurchasedProduct(selectedProduct);
+        setSelectedProduct(null);
+        setIsPurchased(true);
     };
 
     const handleProductSelect = (product: CoinPackage) => {
         checkTokenAndLogout();
         setSelectedProduct(product);
     };
+
+    const handleCancelPayment = () => {
+        checkTokenAndLogout();
+        setSelectedProduct(null);
+    };
+
+    if (isLoading) {
+        return <div>Loading...</div>;
+    }
 
     return (
         <AALayout>
@@ -68,16 +79,16 @@ const GetCoinsPage: React.FC = () => {
                 <h1>Purchase Cloud Coins</h1>
             </div>
             <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                {paymentSuccess ? (
-                    <SuccessMessage transactionId={paymentSuccess.transactionId} amount={paymentSuccess.amount} />
-                ) : selectedProduct ? (
-                    <PaymentForm product={selectedProduct} handlePaymentSuccess={handlePaymentSuccess} />
+                {isPurchased && purchasedProduct? (
+                    <div className={styles.content}>
+                        <h1>Purchase successful!</h1>
+                        <FeaturedPackage product={purchasedProduct} />
+                    </div>
                 ) : (
-                    isLoading ? (
-                        <div>Loading...</div>
-                    ) : (
-                        <ProductList products={coinPackages} onSelectProduct={handleProductSelect} />
-                    )
+                    <ProductList products={coinPackages} onSelectProduct={handleProductSelect} />
+                )}
+                {selectedProduct && (
+                    <PaymentForm product={selectedProduct} handlePaymentSuccess={handlePaymentSuccess} handleCancelPurchase={handleCancelPayment} />
                 )}
             </main>
             <CustomButton type='close' onClick={() => router.back()}>
