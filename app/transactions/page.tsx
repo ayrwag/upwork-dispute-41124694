@@ -67,7 +67,7 @@ const TransactionHistoryPage: React.FC = () => {
         {response.data === null ? (
           <div>Loading...</div>
         ) : (
-          <>
+          <div className={styles.bottomSpace}>
             <CustomButton type='action' onClick={() => router.push('/getcoins')}>
               Purchase Cloud Coins
             </CustomButton>
@@ -97,7 +97,7 @@ const TransactionHistoryPage: React.FC = () => {
                 ))}
               </tbody>
             </table>
-          </>
+          </div>
         )}
       </main>
       <CustomButton type='close' onClick={() => router.back()}>

@@ -4,8 +4,7 @@ import { useSessionManagement } from '../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 import AALayout from '../components/AALayout';
 import styles from '../components/AALayout.module.css';
-import MembershipTable from '../components/MembershipTable';
-import MembershipCarousel from '../components/MembershipCarousel';
+import MembershipList from '../components/purchasecomponents/MembershipList';
 
 const MembershipPage = () => {
     const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
@@ -19,8 +18,7 @@ const MembershipPage = () => {
                 <div className={styles.contentContainer}>
                     <div className={styles.content}>
                         <h1>Membership</h1>
-                        <MembershipCarousel />
-                        <MembershipTable />
+                        <MembershipList />
                     </div>
                 </div>
             </div>

@@ -1,0 +1,179 @@
+.membershipList {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  
+  .membershipCard {
+    background: linear-gradient(180deg, #e0eaff, #a3c1ff);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 16px 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center; /* Center text for main content */
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  
+  .membershipCard .centered {
+    text-align: center;
+  }
+  
+  .membershipCard h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  
+  .membershipCard h3 {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+  
+  .membershipCard p {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+  
+  .cardContent {
+    display: flex;
+    justify-content: space-between;
+    text-align: left; /* Left-align text within columns */
+  }
+  
+  .column {
+    flex: 1;
+    padding: 0 8px;
+  }
+  
+  .column ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .column li {
+    margin-bottom: 8px;
+  }
+  
+  .cardActions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+  }
+  
+  .selectButton {
+    background-color: white;
+    border: none;
+    border-radius: 24px;
+    padding: 8px 16px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  .selectButton:hover {
+    background-color: #f0f0f0;
+  }
+  
+  .moreInfoLink {
+    color: #007bff;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 14px;
+  }
+  
+  .moreInfoLink:hover {
+    color: #0056b3;
+  }
+  
+  .compareCheckbox {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  
+  .h2 {
+    font-family: NotoSans, sans-serif;
+    font-size: 1.4rem;
+    font-weight: 520;
+    text-align: left;
+    margin: 1vh 0 1vh 1vw;
+    padding-bottom: 1vh;
+    color: #003366; /* Dark blue text color */
+  }
+  
+  .tableContainer {
+    width: 94%;
+    overflow-x: auto;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #e5efff; /* Light blue background color */
+    border-radius: 10px;
+  }
+  
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 auto;
+    background-color: #fff; /* White background for the table */
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  
+  .tableHeading {
+    padding: 12px 15px;
+    font-size: 1.8rem;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    border: 2px solid #eee;
+  }
+  
+  .table th {
+    padding: 12px 15px;
+    text-align: center;
+    font-weight: 800;
+    border-bottom: 1px solid #ddd;
+    border: 2px solid #eee;
+  }
+  
+  .table td {
+    padding: 12px 15px;
+    text-align: center;
+    font-weight: 500;
+    border-bottom: 1px solid #ddd;
+    border: 2px solid #eee;
+    max-width: 11vw;
+    height: 7.3vh;
+  }
+  
+  .table thead th {
+    font-family: NotoSans, sans-serif;
+    background-color: rgba(164, 196, 241, 1);
+    color: rgba(4, 60, 113, 1);
+  }
+  
+  .table tbody tr:nth-child(even) {
+    background-color: #abcbfc;
+  }
+  
+  .table tbody tr:nth-child(odd) {
+    background-color: #bcd5fa;
+  }
+  
+  .table tbody tr:hover {
+    background-color: #e0f0ff; /* Light blue row hover effect */
+  }
+  
+  .table td span {
+    color: green;
+    font-size: 18px;
+    font-weight: bold;
+  }
+  
+  .feature {
+    font-family: NotoSans, sans-serif;
+    font-size: 0.97rem;
+    font-weight: 500;
+    color: rgba(4, 60, 113, 1);
+  }
+  
