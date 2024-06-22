@@ -48,7 +48,7 @@ const ShareComponent: React.FC<ShareComponentProps> = ({ targetUrl, firstCardIma
     },
     {
       outlet: 'Pinterest',
-      href: `https://pinterest.com/pin/create/button/?url=${encodedUrl}&description=${encodedShareText}`,
+      href: `https://pinterest.com/pin/create/button/?url=${encodedUrl}&description=${encodedShareText}&image_url=${firstCardImage}`,
       background: '#bd081c',
       color: 'white',
       label: 'Share on Pinterest',
