@@ -80,7 +80,6 @@ const CommunityPage: React.FC = () => {
         const fetchCollectiveCard = async () => {
             try {
                 const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/collectiveCards`);
-                console.log(response);
                 setCollectiveCard(response.data);
             } catch (error) {
                 console.error('Error fetching collective card:', error);
@@ -89,16 +88,6 @@ const CommunityPage: React.FC = () => {
         };
         fetchCollectiveCard();
     }, [router]);
-
-    useEffect(() => {
-        if (collectiveCard) {
-            console.log('Collective card is', collectiveCard);
-        }
-    }, [collectiveCard]);
-
-    console.log(collectiveCard?.outlookdate?.toString());
-    const formattedDate = collectiveCard?.outlookdate? `Collective Card for ${format(collectiveCard?.outlookdate, 'MMMM do')}` : null;
-    console.log(formattedDate);
 
     return ( 
         <PubLayout>

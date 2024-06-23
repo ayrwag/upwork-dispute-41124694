@@ -19,7 +19,6 @@ const Charts: React.FC = () => {
   useEffect(() => {
     if (!token || token === 'invalid token') return;
     if (!user) {
-      console.log('No user');
       return;
     }
     const fetchData = async () => {
