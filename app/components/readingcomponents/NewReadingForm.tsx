@@ -18,6 +18,7 @@ interface FormComponentProps {
 
 const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit }) => {
     const user = useUserStore((state) => state.user);
+    const { fetchCoins } = useUserStore();
     const [newReading, setNewReading] = useState<Reading | null>(null);
     const [showInsufficientCoinsAlert, setShowInsufficientCoinsAlert] = useState(false);
     const [error, setError] = useState('');
@@ -40,6 +41,7 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit }) => {
             const newReading: Reading = {
                 ...response.data.reading
             };
+            fetchCoins();
             setNewReading(newReading);
             onFormSubmit(newReading);
         } catch (error: unknown) {

@@ -14,7 +14,7 @@ interface LayoutSelectionProps {
 }
 
 const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, onStartReading }) => {
-  const user = useUserStore((state) => state.user);
+  const { user, coins } = useUserStore(state => ({ user: state.user, coins: state.coins }));
   if (!user) return null;
 
   const cost = Number(user.roleId) === 2 ? layout.membercost : layout.usercost;
@@ -55,7 +55,7 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, onSt
       <div className={styles.layoutInfo}>
         {cost > 0 && (
           <div className={styles.costBadge}>
-            <CostBadgeComponent key={layout.layoutid + 'cbc' } coins={user!.coins} cost={cost}/>
+            <CostBadgeComponent key={layout.layoutid + 'cbc' } coins={coins} cost={cost}/>
           </div>
         )}
         <h3 className={styles.layoutTitle}>{layout.name}</h3>

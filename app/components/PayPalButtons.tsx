@@ -10,7 +10,7 @@ import { useRouter } from 'next/navigation';
 
 interface PayPalButtonProps {
   amount: string;
-  handlePaymentSuccess: (newCoinBalance: number) => void;
+  handlePaymentSuccess: () => void;
   handleCancelPurchase: () => void;
 }
 
@@ -39,7 +39,6 @@ const PayPalButton: FC<PayPalButtonProps> = ({ amount, handlePaymentSuccess, han
   };
 
   const executePayPalPayment = async (data: any, token: string, paymentId: string) => {
-    console.log('data:', data, 'paymentId:', paymentId);
     try {
       const headers = createAuthHeaders(token);
       const response = await axios.post(
@@ -51,7 +50,7 @@ const PayPalButton: FC<PayPalButtonProps> = ({ amount, handlePaymentSuccess, han
         },
         headers
       );
-      handlePaymentSuccess(response.data.newCoinBalance);
+      handlePaymentSuccess();
     } catch (error) {
       console.error("Error approving payment:", error);
       handleCancelPurchase();

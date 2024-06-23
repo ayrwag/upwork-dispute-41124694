@@ -28,7 +28,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
   onRequestInterpretation,
   onCloseReading,
 }) => {
-  const userCoins = useUserStore((state) => state.user?.coins) || 0;
+  const coins = useUserStore(state => state.coins);
   const currentStageIndex = reading?.readingstages?.length ? reading.readingstages.length - 1 : 0;
   const currentStage = layout?.Stages[currentStageIndex];
   const isMember = useUserStore?.getState().user?.roleName === 'Member';
@@ -64,7 +64,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
           buttonText={currentStage?.advancetext}
           showCostBadge={Boolean(getCostForAction('Advance'))}
           cost={getCostForAction('Advance')?.cost ?? 0}
-          userCoins={userCoins}
+          userCoins={coins}
         />
       );
     }
@@ -83,7 +83,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
             buttonText={currentStage.skiptext}
             showCostBadge={true}
             cost={actionCost.cost}
-            userCoins={userCoins}
+            userCoins={coins}
           />
         );
       }
@@ -99,7 +99,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
           buttonText={currentStage?.interprettext ?? ''}
           showCostBadge={Boolean(getCostForAction('Interpret'))}
           cost={getCostForAction('Interpret')?.cost ?? 0}
-          userCoins={userCoins}
+          userCoins={coins}
           overrideStyles={{ width: '13vw', height: '5.4vh' }}
         >
           <Image

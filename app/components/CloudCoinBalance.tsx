@@ -1,16 +1,15 @@
 'use client';
-import React, { useState } from 'react';
+import React from 'react';
 import styles from './styles/TopStatusBar.module.css';
 import Image from 'next/image';
 import CoinImg from '../../public/icons/cloudcoin.svg';
-import { useUserStore } from '../store/userStore';
 import Link from 'next/link';
 
-const CloudCoinBalance = () => {
-    const [balance, setBalance] = useState<number>(0); // Initialize balance state with 0
-    const user = useUserStore((state) => state.user);
-    const coins = user?.coins || 0;
+interface CloudCoinBalanceProps {
+    coins: number;
+}
 
+const CloudCoinBalance: React.FC<CloudCoinBalanceProps> = ({ coins }) => {
     return (
         <div className='flex items-center'>
             <Link href='/transactions' className='flex items-center'>

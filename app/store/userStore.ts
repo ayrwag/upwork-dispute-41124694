@@ -1,5 +1,7 @@
+// userStore.ts
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import axios from 'axios';
 import { jwtDecode } from 'jwt-decode';
 
 interface User {
@@ -12,7 +14,6 @@ interface User {
     referredAccountsCount: number;
     isTestAccount: boolean;
     lastLogin: string;
-    coins: number;
     isEmailVerified: boolean;
 }
 
@@ -37,15 +38,17 @@ interface Membership {
 
 interface StoreState {
     user: User | null;
+    coins: number;
     preferences: Preferences | null;
     readings: Reading[] | null;
     membership: Membership | null;
-    login: (userData: {role: {id: number, name: string}, token: string, user: {id: number, name: string, coins: number, isEmailVerified: boolean}}) => void;
+    login: (userData: {role: {id: number, name: string}, token: string, user: {id: number, name: string, isEmailVerified: boolean}}) => void;
     updateMembership: (membership: Membership) => void;
     updatePreferences: (preferences: Preferences) => void;
     logout: () => void;
     isTokenExpired: () => boolean;
     checkTokenAndLogout: () => void;
+    fetchCoins: () => Promise<void>;
 }
 
 const initialPreferences: Preferences = {
@@ -56,30 +59,34 @@ export const useUserStore = create<StoreState>()(
   persist(
     (set, get) => ({
       user: null,
+      coins: 0,
       preferences: initialPreferences,
       readings: null,
       membership: null,
 
-      login: (userData) => set({
-        user: {
-          userId: userData.user.id,
-          token: userData.token,
-          firstName: userData.user.name,
-          roleId: userData.role.id,
-          roleName: userData.role.name,
-          referralCode: '',
-          referredAccountsCount: 0,
-          isTestAccount: false,
-          lastLogin: '',
-          coins: userData.user.coins,
-          isEmailVerified: userData.user.isEmailVerified
-        },
-      }),
+      login: (userData) => {
+        set({
+          user: {
+            userId: userData.user.id,
+            token: userData.token,
+            firstName: userData.user.name,
+            roleId: userData.role.id,
+            roleName: userData.role.name,
+            referralCode: '',
+            referredAccountsCount: 0,
+            isTestAccount: false,
+            lastLogin: '',
+            isEmailVerified: userData.user.isEmailVerified
+          },
+        });
+        get().fetchCoins(); // Fetch coins on login
+      },
+
       updateMembership: (membership) => set({ membership }),
       updatePreferences: (preferences) => set({ preferences }),
+      
       logout: () => {
         set({ user: null, preferences: null, membership: null, readings: null });
-        // Notify all tabs about logout using localStorage
         localStorage.setItem('logout-event', Date.now().toString());
       },
 
@@ -99,11 +106,31 @@ export const useUserStore = create<StoreState>()(
         if (get().isTokenExpired()) {
           get().logout();
         }
-      }
+      },
+
+      fetchCoins: async () => {
+        const token = get().user?.token;
+        if (!token || get().isTokenExpired()) {
+          get().checkTokenAndLogout(); // Ensure active token or logout
+          return;
+        }
+        try {
+          const headers = { Authorization: `Bearer ${token}` };
+          const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/users/coins`, { headers });
+          if (response.status === 200 && typeof response.data === 'number') {
+            set({ coins: response.data });
+          } else {
+            throw new Error('Failed to fetch coins');
+          }
+        } catch (error) {
+          console.error('Error fetching coins:', error);
+          setTimeout(get().fetchCoins, 1000); // Retry logic with delay
+        }
+      },
     }), 
     {
       name: "user-storage",
-      storage: createJSONStorage(() => sessionStorage), // or localStorage
+      storage: createJSONStorage(() => sessionStorage), // Customize depending on your needs
     }
   )
 );

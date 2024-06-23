@@ -21,6 +21,7 @@ const getKeyForToday = () => {
 
 const DailyOutlookReading: React.FC = () => {
     const token = useAuthConfig();
+    const { fetchCoins } = useUserStore();
     const [reading, setReading] = useState<Reading | null>(null);
     const layoutRef = useRef<Layout | null>(null);
     const [isLoading, setIsLoading] = useState(true);
@@ -107,21 +108,17 @@ const DailyOutlookReading: React.FC = () => {
                 return;
             }
             retryCount += 1;
-            console.log(`Polling attempt ${retryCount}...`);
 
             try {
                 const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations/${interpretationId}`;
                 const headers = createAuthHeaders(token);
                 const response = await axios.get(url, headers);
-                console.log('Polling response:', response.data);
                 if (response.data.interpretation && response.data.status === 'Complete') {
                     clearInterval(intervalId);
                     setInterpretationId(0);
-                    console.log('About to setDing to reload reading after interpretation...');
                     setDing(true);
-                    console.log('Interpretation complete. Stopping polling.');
                 } else {
-                    console.log('Interpretation not yet complete');
+                    console.log('Waiting for the interpretation...');
                 }
             } catch (error) {
                 console.error('Error fetching record:', error);
@@ -141,12 +138,10 @@ const DailyOutlookReading: React.FC = () => {
         try {
             const headers = createAuthHeaders(token);
             const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations`;
-            console.log('Requesting new interpretation...');
             const response = await axios.post(url, { 
                 readingId: reading.readingid, 
                 stageId: reading.readingstages[lastStageIndex].readingstageid 
             }, headers);
-            console.log('Interpretation response:', response.data);
             setDing(true);
         } catch (error) {
             console.error('Error requesting interpretation:', error);
@@ -160,12 +155,11 @@ const DailyOutlookReading: React.FC = () => {
         try {
             const endpoint = stageId > reading.readingstages.length ? 'skip' : 'stages';
             const headers = createAuthHeaders(token);
-            console.log(`Navigating to stage ${stageId}...`);
             const response = await axios.post(
                 `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${reading.readingid}/${endpoint}`, {}, headers
             );
             setReading(response.data);
-            console.log('Navigation successful:', response.data);
+            fetchCoins();
         } catch (error) {
             console.error('Error navigating stages:', error);
             router.push('/error');

@@ -24,7 +24,7 @@ const GetCoinsPage: React.FC = () => {
     const [isPurchased, setIsPurchased] = useState(false);
     const token = useAuthConfig();
     const router = useRouter();
-    const user = useUserStore((state) => state.user);
+    const { fetchCoins } = useUserStore();
     const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
     
     useSessionManagement(checkTokenAndLogout);
@@ -49,9 +49,8 @@ const GetCoinsPage: React.FC = () => {
         }
     }, [isLoading, token, router]);
 
-    const handlePaymentSuccess = (newCoinBalance: number) => {
-        console.log('Payment successful. New coin balance is:', newCoinBalance);
-        user!.coins = newCoinBalance;
+    const handlePaymentSuccess = () => {
+        fetchCoins();
         setPurchasedProduct(selectedProduct);
         setSelectedProduct(null);
         setIsPurchased(true);

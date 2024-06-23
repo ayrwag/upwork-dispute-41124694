@@ -7,7 +7,7 @@ import FeaturedPackage from './FeaturedPackage';
 
 interface PaymentFormProps {
     product: CoinPackage;
-    handlePaymentSuccess: (newCoinBalance: number) => void;
+    handlePaymentSuccess: () => void;
     handleCancelPurchase: () => void;
 }
 

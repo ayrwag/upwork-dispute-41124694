@@ -12,7 +12,6 @@ import axios, { AxiosError } from 'axios';
 import { useRouter } from 'next/navigation';
 import GoToLoginTextBox from './GoToLoginTextBox';
 import { useUserStore } from '../store/userStore';
-
 interface AccountModalProps {
     startingFace: string;
 }
@@ -36,7 +35,7 @@ const AccountModal: React.FC<AccountModalProps> = (
     const [error, setError] = useState<string | undefined>(undefined);
     const [isClient, setIsClient] = useState(false);
     const router = useRouter();
-    const { login } = useUserStore();
+    const { login, fetchCoins } = useUserStore();
 
     useEffect(() => {
         setError(undefined);
@@ -79,6 +78,7 @@ const AccountModal: React.FC<AccountModalProps> = (
                 );
           
                 login(loginResponse.data);
+                fetchCoins();
                 router.push('/validate');
             } catch (error) {
                 console.error('Login failed:', error);

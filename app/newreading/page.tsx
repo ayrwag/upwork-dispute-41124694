@@ -29,6 +29,7 @@ const NewReading: React.FC = () => {
   const token = useAuthConfig();
   const router = useRouter();
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+  const { fetchCoins } = useUserStore();
 
   useSessionManagement(checkTokenAndLogout);
 
@@ -46,7 +47,6 @@ const NewReading: React.FC = () => {
         try {
           const headers = createAuthHeaders(token);
           const response = await axios.get(url, headers);
-          console.log('Poll interpretation response:', response.data);
           if (response.data.interpretation) {
             setReading((currentReading: Reading | null) => {
               const updatedReading: Reading = { ...currentReading! };
@@ -135,6 +135,7 @@ const NewReading: React.FC = () => {
       );
       setCurrentPhase(Phase.DISPLAY);
       setReading(response.data); // Update the state with the new reading
+      fetchCoins();
     } catch (error) {
       console.error('Error navigating stages:', error);
       router.push('/error');

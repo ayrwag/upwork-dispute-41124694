@@ -21,7 +21,7 @@ interface FormComponentProps {
 const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit, layout, reading }) => {
     const [formState, setFormState] = useState({ coins: 0 });
     const router = useRouter();
-    const user = useUserStore((state) => state.user);
+    const { user, coins } = useUserStore(state => ({ user: state.user, coins: state.coins }));
     const token = useAuthConfig();
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -52,7 +52,6 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit, layout, rea
         }
     };
 
-    const userCoins = user?.coins || 0;
     const isMember = user?.roleName === 'Member';
 
     const getButtonText = () => {
@@ -121,14 +120,14 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit, layout, rea
                     )}
                     <form onSubmit={handleSubmit}>
                         <div className="form-group">
-                            <p><strong className="font-semibold">You have {userCoins} coins</strong></p>&nbsp;
+                            <p><strong className="font-semibold">You have {coins} coins</strong></p>&nbsp;
                             <br />
                             <CustomButton
                                 onClick={() => {}}
                                 buttonText={getButtonText()}
                                 showCostBadge={false}
                                 cost={0}
-                                userCoins={userCoins}
+                                userCoins={coins}
                                 type='submit'
                             />
                             {getButtonText() === 'Let\'s Go!' && (

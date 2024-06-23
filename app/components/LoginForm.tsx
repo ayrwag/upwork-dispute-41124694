@@ -1,5 +1,5 @@
 'use client';
-import { Button, Flex, TextField, Text } from '@radix-ui/themes';
+import { Button, Flex, TextField } from '@radix-ui/themes';
 import styles from './styles/login.module.css';
 import React, { useState, Dispatch, SetStateAction } from 'react';
 import Image from 'next/image';
@@ -18,7 +18,7 @@ const LoginForm = (props: IProps) => {
   const { setFace } = props;
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const { login } = useUserStore();
+  const { login, fetchCoins } = useUserStore();
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -35,13 +35,13 @@ const LoginForm = (props: IProps) => {
           password,
         }
       );
-      console.log('Login response:', response);
 
       setSuccessMessage('Login successful. Redirecting...');
       setTimeout(() => {
         login(response.data);
+        fetchCoins();
         router.push('/');
-      }, 2000);
+      }, 1300);
     } catch (error) {
       console.error('Login failed:', error);
       setErrorMessage('Login failed. Please try again.');
