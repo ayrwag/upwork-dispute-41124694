@@ -50,6 +50,12 @@ const MyJourneyPage: React.FC = () => {
             description="View your Cloud Coin transaction history and keep track of your purchases and spending."
             url="/transactions"
           />
+          <JourneyItem
+            imageSrc="/icons/journey-membership.svg"
+            title="Membership"
+            description="Update your membership history and purchase options."
+            url="/membership"
+          />
         </div>
         <CustomButton 
           onClick={() => router.push('/')}
