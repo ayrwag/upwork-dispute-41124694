@@ -1,11 +1,11 @@
-// components/PayPalButton.tsx
+// components/CoinPayPalButton.tsx
 'use client';
 
 import React, { FC } from 'react';
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import axios from 'axios';
-import { useAuthConfig } from '../hooks/useAuthConfig';
-import { createAuthHeaders } from '../../lib/utils';
+import { useAuthConfig } from '../../hooks/useAuthConfig';
+import { createAuthHeaders } from '../../../lib/utils';
 import { useRouter } from 'next/navigation';
 
 interface PayPalButtonProps {
@@ -14,7 +14,7 @@ interface PayPalButtonProps {
   handleCancelPurchase: () => void;
 }
 
-const PayPalButton: FC<PayPalButtonProps> = ({ amount, handlePaymentSuccess, handleCancelPurchase }) => {
+const CoinPayPalButtons: FC<PayPalButtonProps> = ({ amount, handlePaymentSuccess, handleCancelPurchase }) => {
   const token = useAuthConfig();
   const router = useRouter();
   const clientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID + ''; // 'AU-hzNCfGvlWeK0o3uekaxlZqVrIocZ6OQhvdLt8jKLCVDAncKYKPNMRj1q6s-Cl5sNbz5RDPd-gz_T_';
@@ -42,7 +42,7 @@ const PayPalButton: FC<PayPalButtonProps> = ({ amount, handlePaymentSuccess, han
     try {
       const headers = createAuthHeaders(token);
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/paypal/execute-payment`,
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/paypal/buycoins`,
         {
           payerId: data.payerID,
           paymentId: paymentId,
@@ -80,4 +80,4 @@ const PayPalButton: FC<PayPalButtonProps> = ({ amount, handlePaymentSuccess, han
   );
 };
 
-export default PayPalButton;
+export default CoinPayPalButtons;

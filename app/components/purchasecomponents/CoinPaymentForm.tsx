@@ -1,7 +1,7 @@
 // app/components/purchasecomponents/CoinPaymentForm.tsx
 import React, { useState, useEffect, useRef } from 'react';
 import { CoinPackage } from '../../types/coinpackage';
-import PayPalButton from '../PayPalButtons';
+import CoinPayPalButtons from './CoinPayPalButtons';
 import styles from './PaymentForm.module.css';
 import FeaturedPackage from './FeaturedPackage';
 
@@ -26,7 +26,7 @@ const CoinPaymentForm: React.FC<PaymentFormProps> = ({ product, handlePaymentSuc
         <div className={styles.paymentFormContainer}>
             <div className={styles.paymentForm}>
                 <FeaturedPackage product={product} />
-                <PayPalButton 
+                <CoinPayPalButtons
                     key={product.discountedprice.toString()}
                     amount={product.discountedprice.toString()} 
                     handlePaymentSuccess={handlePaymentSuccess} 
