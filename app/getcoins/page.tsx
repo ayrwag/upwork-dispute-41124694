@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import withAuth from '../hooks/withAuth';
-import PaymentForm from '../components/purchasecomponents/PaymentForm';
+import CoinPaymentForm from '../components/purchasecomponents/CoinPaymentForm';
 import ProductList from '../components/purchasecomponents/ProductList';
 import { CoinPackage } from '../types/coinpackage';
 import axios, { AxiosRequestConfig } from 'axios';
@@ -87,7 +87,7 @@ const GetCoinsPage: React.FC = () => {
                     <ProductList products={coinPackages} onSelectProduct={handleProductSelect} />
                 )}
                 {selectedProduct && (
-                    <PaymentForm product={selectedProduct} handlePaymentSuccess={handlePaymentSuccess} handleCancelPurchase={handleCancelPayment} />
+                    <CoinPaymentForm product={selectedProduct} handlePaymentSuccess={handlePaymentSuccess} handleCancelPurchase={handleCancelPayment} />
                 )}
             </main>
             <CustomButton type='close' onClick={() => router.back()}>

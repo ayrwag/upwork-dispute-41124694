@@ -1,4 +1,4 @@
-// app/components/purchasecomponents/PaymentForm.tsx
+// app/components/purchasecomponents/CoinPaymentForm.tsx
 import React, { useState, useEffect, useRef } from 'react';
 import { CoinPackage } from '../../types/coinpackage';
 import PayPalButton from '../PayPalButtons';
@@ -11,7 +11,7 @@ interface PaymentFormProps {
     handleCancelPurchase: () => void;
 }
 
-const PaymentForm: React.FC<PaymentFormProps> = ({ product, handlePaymentSuccess, handleCancelPurchase }) => {
+const CoinPaymentForm: React.FC<PaymentFormProps> = ({ product, handlePaymentSuccess, handleCancelPurchase }) => {
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
@@ -27,6 +27,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ product, handlePaymentSuccess
             <div className={styles.paymentForm}>
                 <FeaturedPackage product={product} />
                 <PayPalButton 
+                    key={product.discountedprice.toString()}
                     amount={product.discountedprice.toString()} 
                     handlePaymentSuccess={handlePaymentSuccess} 
                     handleCancelPurchase={handleCancelPurchase} 
@@ -36,4 +37,4 @@ const PaymentForm: React.FC<PaymentFormProps> = ({ product, handlePaymentSuccess
     );
 };
 
-export default PaymentForm;
+export default CoinPaymentForm;
