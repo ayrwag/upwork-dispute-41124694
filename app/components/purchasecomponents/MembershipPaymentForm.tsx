@@ -8,7 +8,7 @@ import FeaturedMembership from './FeaturedMembership';
 interface PaymentFormProps {
     membershipType: MembershipType;
     handlePaymentSuccess: () => void;
-    handleCancelPurchase: () => void;
+    handleCancelPurchase: (message: string) => void;
     onClose: () => void;
 }
 
