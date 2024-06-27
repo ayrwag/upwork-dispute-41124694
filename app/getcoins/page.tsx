@@ -87,7 +87,12 @@ const GetCoinsPage: React.FC = () => {
                     <ProductList products={coinPackages} onSelectProduct={handleProductSelect} />
                 )}
                 {selectedProduct && (
-                    <CoinPaymentForm product={selectedProduct} handlePaymentSuccess={handlePaymentSuccess} handleCancelPurchase={handleCancelPayment} />
+                    <CoinPaymentForm 
+                        product={selectedProduct} 
+                        handlePaymentSuccess={handlePaymentSuccess} 
+                        handleCancelPurchase={handleCancelPayment}  
+                        onClose={() => setSelectedProduct(null)}
+                    />
                 )}
             </main>
             <CustomButton type='close' onClick={() => router.back()}>

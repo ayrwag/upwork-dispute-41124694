@@ -3,7 +3,7 @@ import styles from './Membership.module.css';
 
 interface MembershipComparisonProps {
   comparison: string[];
-  selectedOptions: { title: string; features: string[] }[];
+  selectedOptions: { title: string; features: string[] }[] | null;
   allFeatures: string[];
 }
 
@@ -23,8 +23,12 @@ const MembershipComparison: React.FC<MembershipComparisonProps> = ({ comparison,
           {allFeatures.map((feature, index) => (
             <tr key={index}>
               <td className={styles.feature}>{feature}</td>
-              <td>{selectedOptions[0].features.includes(feature) ? '✔' : ''}</td>
-              <td>{selectedOptions[1].features.includes(feature) ? '✔' : ''}</td>
+              {selectedOptions && (
+                <>
+                  <td>{selectedOptions[0].features.includes(feature) ? '✔' : ''}</td>
+                  <td>{selectedOptions[1].features.includes(feature) ? '✔' : ''}</td>
+                </>
+             )}
             </tr>
           ))}
         </tbody>

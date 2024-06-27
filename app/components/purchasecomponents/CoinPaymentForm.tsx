@@ -1,5 +1,5 @@
 // app/components/purchasecomponents/CoinPaymentForm.tsx
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CoinPackage } from '../../types/coinpackage';
 import CoinPayPalButtons from './CoinPayPalButtons';
 import styles from './PaymentForm.module.css';
@@ -9,14 +9,34 @@ interface PaymentFormProps {
     product: CoinPackage;
     handlePaymentSuccess: () => void;
     handleCancelPurchase: () => void;
+    onClose: () => void;
 }
 
-const CoinPaymentForm: React.FC<PaymentFormProps> = ({ product, handlePaymentSuccess, handleCancelPurchase }) => {
+const CoinPaymentForm: React.FC<PaymentFormProps> = ({ 
+    product, 
+    handlePaymentSuccess, 
+    handleCancelPurchase,
+    onClose
+}) => {
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         setIsLoading(false);
     }, []);
+
+    useEffect(() => {
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                onClose();
+            }
+        };
+
+        document.addEventListener('keydown', handleKeyDown);
+
+        return () => {
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [onClose]);
 
     if (isLoading) {
         return <div className={styles.loadingMessage}>Loading...</div>;

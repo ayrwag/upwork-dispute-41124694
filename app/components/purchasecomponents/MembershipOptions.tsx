@@ -1,15 +1,11 @@
+import { MembershipType } from '../../types/membershiptype';
+
 export interface Feature {
   ID: number;
   Description: string;
 }
 
-export interface MembershipOption {
-  Notes: string;
-  Cost: string;
-  Features: string;
-}
-
-const features: Feature[] = [
+const featureList: Feature[] = [
   { ID: 1, Description: "1 card- daily collective with interpretation" },
   { ID: 2, Description: "Some tarot knowledge" },
   { ID: 3, Description: "Membership plans table" },
@@ -40,32 +36,52 @@ const features: Feature[] = [
   { ID: 28, Description: "Cloud coins per month" }
 ];
 
-const membershipOptions: { [key: string]: MembershipOption } = {
-  "Zephyr Member": {
-    Notes: "4 MONTHS",
-    Cost: "5.95",
-    Features: "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15"
+const membershipTypeList: { [key: number]: MembershipType } = {
+  1: {
+    name: 'Zephyr Member',
+    description: 'TBD',
+    duration: '4 MONTHS',
+    price: 5.95,
+    discountedprice: 5.95,
+    image: '/mem/zephyr.png',
+    featurekeys: "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15"
   },
-  "Celestial Member": {
-    Notes: "1 YEAR",
-    Cost: "12.95",
-    Features: "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20"
+  2: {
+    name: 'Celestial Member',
+    description: 'TBD',
+    duration: '1 YEAR',
+    price: 12.95,
+    discountedprice: 12.95,
+    image: '/mem/celestial.png',
+    featurekeys: "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20"
   },
-  "Ethereal Member": {
-    Notes: "5 YEARS",
-    Cost: "33.95",
-    Features: "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27"
+  3: {
+    name: 'Ethereal Member',
+    description: 'TBD',
+    duration: '1 YEAR',
+    price: 33.95,
+    discountedprice: 33.95,
+    image: '/mem/ethereal.png',
+    featurekeys: "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27"
   },
-  "Astral Member": {
-    Notes: "5 YEARS",
-    Cost: "75.95",
-    Features: "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27"
+  4: {
+    name: 'Astral Member',
+    description: 'TBD',
+    duration: '5 YEARS',
+    price: 75.95,
+    discountedprice: 75.95,
+    image: '/mem/astral.png',
+    featurekeys: "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27"
   },
-  "Infinite Skies Member": {
-    Notes: "UNTIL THE END OF ATMOSPHERIC ARCANA",
-    Cost: "99.99",
-    Features: "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27"
+  5: {
+    name: 'Infinite Skies Member',
+    description: 'TBD',
+    duration: 'UNLIMITED',
+    price: 99.99,
+    discountedprice: 99.99,
+    image: '/mem/infiniteskies.png',
+    featurekeys: "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27"
   }
 };
 
-export { features, membershipOptions };
+export { featureList, membershipTypeList };

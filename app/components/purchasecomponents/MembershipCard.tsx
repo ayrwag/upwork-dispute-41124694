@@ -1,19 +1,28 @@
 import React, { useState } from 'react';
 import styles from './Membership.module.css';
+import { MembershipType } from '../../types/membershiptype';
 
 interface MembershipCardProps {
-  title: string;
-  duration: string;
-  price: string;
+  membershipType: MembershipType; // Gives me membershipType (name, description, duration, price, discountedprice, image, featurekeys)
   highlights: string[];
   details: string[];
-  onSelect: (title: string, price: string) => void;
+  onSelect: (membershipType: MembershipType) => void;
   onCompare: (title: string) => void;
   isComparing: boolean;
   isDisabled: boolean;
+  isSelectable: boolean;
 }
 
-const MembershipCard: React.FC<MembershipCardProps> = ({ title, duration, price, highlights, details, onSelect, onCompare, isComparing, isDisabled }) => {
+const MembershipCard: React.FC<MembershipCardProps> = ({ 
+  membershipType, 
+  highlights, 
+  details, 
+  onSelect, 
+  onCompare, 
+  isComparing, 
+  isDisabled,
+  isSelectable
+}) => {
   const [expanded, setExpanded] = useState(false);
 
   const toggleExpand = () => {
@@ -21,15 +30,17 @@ const MembershipCard: React.FC<MembershipCardProps> = ({ title, duration, price,
   };
 
   const initialItems = 4;
-  const displayedItems = expanded ? [...highlights, ...details] : [...highlights, ...details].slice(0, initialItems);
+  const displayedItems = expanded ? 
+    [...highlights, ...details] : 
+    [...highlights, ...details].slice(0, initialItems);
   const firstColumnItems = displayedItems.slice(0, Math.ceil(displayedItems.length / 2));
   const secondColumnItems = displayedItems.slice(Math.ceil(displayedItems.length / 2));
 
   return (
     <div className={styles.membershipCard}>
-      <h2 className={styles.centered}>{duration}</h2>
-      <h3 className={styles.centered}>{title}</h3>
-      <p className={styles.centered}>{price}</p>
+      <h2 className={styles.centered}>{membershipType.duration}</h2>
+      <h3 className={styles.centered}>{membershipType.name}</h3>
+      <p className={styles.centered}>{membershipType.price}</p>
       <div className={styles.cardContent}>
         <div className={styles.column}>
           <ul>
@@ -50,12 +61,19 @@ const MembershipCard: React.FC<MembershipCardProps> = ({ title, duration, price,
         <a className={styles.moreInfoLink} onClick={toggleExpand}>
           {expanded ? 'Less' : 'More info'}
         </a>
-        <button className={styles.selectButton} onClick={() => onSelect(title, price)}>Select</button>
-        <label className={styles.compareCheckbox} style={{ color: isDisabled && !isComparing ? 'gray' : 'inherit' }}>
+        {isSelectable && (
+          <button className={styles.selectButton} 
+            onClick={() => onSelect(membershipType)}>Select
+          </button>
+        )}
+        <label 
+          className={styles.compareCheckbox} 
+          style={{ color: isDisabled && !isComparing ? 'gray' : 'inherit' }}
+        >
           <input 
             type="checkbox" 
             checked={isComparing} 
-            onChange={() => onCompare(title)} 
+            onChange={() => onCompare(membershipType.name)} 
             disabled={isDisabled && !isComparing}
           />&nbsp;Compare
         </label>

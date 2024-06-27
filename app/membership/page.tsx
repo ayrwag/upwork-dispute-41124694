@@ -2,19 +2,38 @@
 import { useUserStore } from '../store/userStore';
 import { useSessionManagement } from '../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
-import AALayout from '../components/AALayout';
 import styles from '../components/AALayout.module.css';
 import MembershipList from '../components/purchasecomponents/MembershipList';
+import PubLayout from '../components/PubLayout';
+import TopStatusBar from '../components/TopStatusBar';
+import LogoComponent from '../components/statusbar/LogoComponent';
+import LoginOrSignup from '../components/LoginOrSignup';
 
 const MembershipPage = () => {
     const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+    const user = useUserStore((state) => state.user);
 
     useSessionManagement(checkTokenAndLogout);
 
     return ( 
-        <AALayout>
+        <PubLayout>
+            {user ? (
+                <TopStatusBar />
+            ) : (
+                <>
+                    <div className={styles.statusbar}>
+                        <LogoComponent />
+                    </div>
+                    <div 
+                        className="flex fixed text-white items-center" 
+                        style={{ right: 35, top: 24, zIndex: 20 }}
+                        >
+                        <LoginOrSignup />
+                    </div>
+                </>
+            )}
+            <BreadcrumbComponent location="Membership" />
             <div>
-                <BreadcrumbComponent location="Membership" />
                 <div className={styles.contentContainer}>
                     <div className={styles.content}>
                         <h1>Membership</h1>
@@ -28,7 +47,7 @@ const MembershipPage = () => {
                     </div>
                 </div>
             </div>
-        </AALayout>
+        </PubLayout>
     );
 }
 

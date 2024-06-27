@@ -1,5 +1,10 @@
 export interface MembershipType {
     name: string;
-    // Add other properties as needed
+    description: string;
+    price: number;
+    discountedprice: number;
+    duration: string;
+    image: string;
+    featurekeys: string;
   }
   
