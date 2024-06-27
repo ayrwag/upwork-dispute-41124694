@@ -21,7 +21,7 @@ const MembershipList: React.FC = () => {
   const [isPurchased, setIsPurchased] = useState<boolean>(false);
   const [comparison, setComparison] = useState<string[]>([]);
   const [error, setError] = useState<string>('');
-  const { fetchCoins } = useUserStore();
+  const { fetchCoins, fetchMembership } = useUserStore();
   const user = useUserStore((state) => state.user);
   const token = useAuthConfig();
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
@@ -46,6 +46,7 @@ const MembershipList: React.FC = () => {
 
   const handlePaymentSuccess = () => {
     fetchCoins();
+    fetchMembership();
     setPurchasedMembership(selectedMembership);
     setSelectedMembership(null);
     setIsPurchased(true);
