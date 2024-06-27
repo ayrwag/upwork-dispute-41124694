@@ -20,6 +20,7 @@ const MembershipList: React.FC = () => {
   const [purchasedMembership, setPurchasedMembership] = useState<MembershipType | null>(null);
   const [isPurchased, setIsPurchased] = useState<boolean>(false);
   const [comparison, setComparison] = useState<string[]>([]);
+  const [error, setError] = useState<string>('');
   const { fetchCoins } = useUserStore();
   const user = useUserStore((state) => state.user);
   const token = useAuthConfig();
@@ -50,9 +51,12 @@ const MembershipList: React.FC = () => {
     setIsPurchased(true);
   };
 
-  const handleCancelPayment = () => {
+  const handleCancelPayment = (message: string) => {
     checkTokenAndLogout();
     setSelectedMembership(null);
+    if (message && message.length > 0) {
+      setError(message);
+    }
   };
 
   const buildSelectedOptions = () => {
@@ -76,6 +80,12 @@ const MembershipList: React.FC = () => {
   
   return (
     <>
+      {error && (
+        <div className={styles.error}>
+          <h2>An error occurred</h2>
+          <p>{error}</p>
+        </div>
+      )}
       {!isPurchased && (
         <div className={styles.membershipList}>
           {Object.keys(membershipTypeList).map((key, index) => {

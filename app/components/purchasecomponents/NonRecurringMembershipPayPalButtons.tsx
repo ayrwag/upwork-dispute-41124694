@@ -6,19 +6,17 @@ import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import axios from 'axios';
 import { useAuthConfig } from '../../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../../lib/utils';
-import { useRouter } from 'next/navigation';
 
 interface PayPalButtonProps {
   amount: string;
   duration: string;
   name: string;
   handlePaymentSuccess: () => void;
-  handleCancelPurchase: () => void;
+  handleCancelPurchase: (message: string) => void;
 }
 
 const NonRecurringMembershipPayPalButtons: FC<PayPalButtonProps> = ({ amount, handlePaymentSuccess, handleCancelPurchase }) => {
   const token = useAuthConfig();
-  const router = useRouter();
   const clientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID + '';
 
   const createPayPalOrder = async (amount: string, token: string) => {
@@ -55,7 +53,12 @@ const NonRecurringMembershipPayPalButtons: FC<PayPalButtonProps> = ({ amount, ha
       handlePaymentSuccess();
     } catch (error) {
       console.error("Error approving payment:", error);
-      handleCancelPurchase();
+      if (axios.isAxiosError(error)) {
+        const errorMessage = error.response?.data?.error || "An error occurred with your payment attempt.";
+        handleCancelPurchase(errorMessage);
+      } else {
+        handleCancelPurchase("An unexpected error occurred. Please try again.");
+      }
     }
   };
 
