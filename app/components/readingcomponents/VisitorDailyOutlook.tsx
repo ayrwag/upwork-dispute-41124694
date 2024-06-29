@@ -2,6 +2,7 @@ import React from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import CustomButton from '../CustomButton';
+import CreateAccountButton from '../CreateAccountButton';
 
 export type VisitorReading = {
     cardId: number;
@@ -42,9 +43,7 @@ const VisitorDailyOutlook: React.FC<VisitorReading> = ({ cardId, imageUrl, title
                 </p>
             </div>
             <div className="flex justify-center mb-4">
-                <CustomButton type='action' onClick={handleCreateAccount}>
-                    Create an Account
-                </CustomButton>
+                <CreateAccountButton />
             </div>
             <CustomButton type='close' onClick={() => router.push('/')}>
                 Close

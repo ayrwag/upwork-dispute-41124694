@@ -3,6 +3,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-direction: column;
     min-height: 100vh;
     padding: 1rem;
 }
@@ -10,24 +11,33 @@
 .contentWrapper {
     display: flex;
     flex-direction: column;
-    max-width: 1200px;
+    max-width: 1400px;
     width: 100%;
     background: rgba(255, 255, 255, 0);
     padding: 2rem;
 }
 
 .columnLeft, .columnCenter, .columnRight {
-    flex: 1;
-    margin: 0rem;
+    margin: 0.5rem;
     padding: 1rem;
     background-color: rgba(255, 255, 255, 0.3);
-    border-radius: 0.5rem;
     text-align: center;
 }
 
+.columnLeft, .columnRight {
+    flex: 0 0 35%;
+    border-radius: 10px;
+    border: 2.2px solid rgba(72, 234, 255, 0.6);
+    align-self: flex-start;
+}
+
 .columnCenter {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     background-color: rgba(255, 255, 255, 0);
-    min-width: 26vw;
+    margin: 0 2rem;
 }
 
 .columnLeft {
@@ -65,12 +75,6 @@
     margin-bottom: 1.5vh;
 }
 
-.columnCenter {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
 .cardDisplay {
     position: relative;
     display: flex;
@@ -92,6 +96,13 @@
     top: 9.5vh;
 }
 
+.createAccountButtonContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1.5rem;
+}
+
 @media (min-width: 640px) {
     .contentWrapper {
         flex-direction: row;
@@ -101,5 +112,11 @@
 @media (min-width: 1024px) {
     .pageContainer {
         padding: 4rem;
+    }
+    .columnLeft, .columnRight {
+        flex: 0 0 35%;
+    }
+    .columnCenter {
+        margin: 0 3rem;
     }
 }
