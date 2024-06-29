@@ -1,0 +1,39 @@
+.section {
+    width: calc(100vw - 100% + 50vw); /* Base width starts at 50vw and adjusts */
+    margin: 0 auto;
+}
+
+.h2 {
+    font-family: 'NotoSans', sans-serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    margin: 0 auto;
+}
+
+.p {
+    font-family: 'NotoSans', sans-serif;
+    /* Add more styles for p here */
+    /* For example: */
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #666;
+}
+
+@media (max-width: 600px) {
+    .section {
+        width: 100vw;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 1440px) {
+    .section {
+        width: calc(33vw + 17vw * ((100vw - 600px) / 840));
+    }
+}
+
+@media (min-width: 1440px) {
+    .section {
+        width: 33vw;
+    }
+}

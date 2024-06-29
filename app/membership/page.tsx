@@ -8,12 +8,18 @@ import PubLayout from '../components/PubLayout';
 import TopStatusBar from '../components/TopStatusBar';
 import LogoComponent from '../components/statusbar/LogoComponent';
 import LoginOrSignup from '../components/LoginOrSignup';
+import CurrentMembership from '../components/CurrentMembership';
+import MembershipHistory from '../components/MembershipHistoryComponent';
 
 const MembershipPage = () => {
     const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
     const user = useUserStore((state) => state.user);
+    const currentMembership = useUserStore((state) => state.currentMembership);
 
     useSessionManagement(checkTokenAndLogout);
+
+    console.log('MembershipPage user:', user);
+    console.log('MembershipPage currentMembership:', currentMembership);
 
     return ( 
         <PubLayout>
@@ -38,12 +44,21 @@ const MembershipPage = () => {
                     <div className={styles.content}>
                         <h1>Membership</h1>
                         <h3>Welcome to Atmospheric Arcana Memberships</h3>
+                        {user && (
+                            <CurrentMembership />
+                        )}
+                        {user && currentMembership?.nextmembershipid && (
+                            <MembershipHistory />
+                        )}
                         <p className={styles.narrow}>Explore our range of membership tiers, each designed to enhance your tarot journey. Whether you&apos;re new to tarot 
                             or an experienced practitioner, we have a plan to suit your needs.</p>
                         <p className={styles.narrow}>Each tier offers an increasing array of features, from daily card draws to comprehensive readings and exclusive deck 
                             access. Compare the plans below to find the one that best aligns with your interests and goals. With Atmospheric Arcana, discover new 
                             perspectives and insights through the art of tarot.</p>
                         <MembershipList />
+                        {user && !currentMembership?.nextmembershipid && (
+                            <MembershipHistory />
+                        )}
                     </div>
                 </div>
             </div>

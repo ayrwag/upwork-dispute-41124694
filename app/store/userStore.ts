@@ -4,6 +4,21 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import axios from 'axios';
 import { jwtDecode } from 'jwt-decode';
 
+interface LoginData {
+  role: {
+      id: number;
+      name: string;
+  };
+  token: string;
+  user: {
+      id: number;
+      name: string;
+      isEmailVerified: boolean;
+      coins: number;
+  };
+  memberships: Membership[];
+}
+
 interface User {
     userId: number;
     token: string;
@@ -29,21 +44,31 @@ interface Reading {
     layoutId: number;
 }
 
-interface Membership {
-    typeName: string;
-    startDate: string;
-    endDate: string;
-    status: string;
+export interface MembershipTypeDetails {
+  membershiptypeid: number;
+  name: string;
+  duration: string;
+}
+
+export interface Membership {
+  membershipid: string;
+  startdateutc: string;
+  enddateutc: string;
+  status: string;
+  pricepaid: string;
+  nextmembershipid: number | null;
+  createdat: string;
+  updatedat: string;
+  MembershipType: MembershipTypeDetails;
 }
 
 interface StoreState {
     user: User | null;
     coins: number;
     preferences: Preferences | null;
-    readings: Reading[] | null;
-    membership: Membership | null;
-    login: (userData: {role: {id: number, name: string}, token: string, user: {id: number, name: string, isEmailVerified: boolean}}) => void;
-    updateMembership: (membership: Membership) => void;
+    memberships: Membership[] | null;
+    currentMembership: Membership | null; 
+    login: (userData: LoginData) => void;
     updatePreferences: (preferences: Preferences) => void;
     logout: () => void;
     isTokenExpired: () => boolean;
@@ -56,45 +81,88 @@ const initialPreferences: Preferences = {
     isSoundOn: true
 };
 
+// Extracted method to determine the current membership based on dates
+function getCurrentMembership(Memberships: Membership[]): Membership | null {
+  for (let i = 0; i < Memberships.length; i++) {
+    if (new Date(Memberships[i].startdateutc) <= new Date() && new Date(Memberships[i].enddateutc) >= new Date()) {
+      return {
+        membershipid: Memberships[i].membershipid,
+        startdateutc: Memberships[i].startdateutc,
+        enddateutc: Memberships[i].enddateutc,
+        status: Memberships[i].status,
+        pricepaid: Memberships[i].pricepaid,
+        nextmembershipid: Memberships[i].nextmembershipid,
+        createdat: Memberships[i].createdat,
+        updatedat: Memberships[i].updatedat,
+        MembershipType: {
+          membershiptypeid: Memberships[i].MembershipType.membershiptypeid,
+          name: Memberships[i].MembershipType.name,
+          duration: Memberships[i].MembershipType.duration
+        }
+      };
+    }
+  }
+  return null;
+}
+
 export const useUserStore = create<StoreState>()(
   persist(
     (set, get) => ({
       user: null,
       coins: 0,
       preferences: initialPreferences,
-      readings: null,
-      membership: null,
+      memberships: [],
+      currentMembership: null,
 
-      login: (userData) => {
-        set({
-          user: {
-            userId: userData.user.id,
-            token: userData.token,
-            firstName: userData.user.name,
-            roleId: userData.role.id,
-            roleName: userData.role.name,
-            referralCode: '',
-            referredAccountsCount: 0,
-            isTestAccount: false,
-            lastLogin: '',
-            isEmailVerified: userData.user.isEmailVerified
+      // Method to handle user login
+      login: ({ role, token, user, memberships }) => {
+        set(
+          {
+            user: {
+            userId: user.id,
+            token: token,
+            firstName: user.name,
+            roleId: role.id,
+            roleName: role.name,
+            referralCode: '', // TODO Placeholder if not provided
+            referredAccountsCount: 0, // TODO Placeholder if not provided
+            isTestAccount: false, // TODO Placeholder if not provided
+            lastLogin: '', // TODO Placeholder if not provided
+            isEmailVerified: user.isEmailVerified
           },
+          coins: user.coins,
+          currentMembership: getCurrentMembership(memberships),
+          memberships: memberships.map(m => ({
+            membershipid: m.membershipid,
+            startdateutc: m.startdateutc,
+            enddateutc: m.enddateutc,
+            status: m.status,
+            pricepaid: m.pricepaid,
+            nextmembershipid: m.nextmembershipid,
+            createdat: m.createdat,
+            updatedat: m.updatedat,
+            duration: m.MembershipType.duration,
+            MembershipType: {
+              membershiptypeid: m.MembershipType.membershiptypeid,
+              name: m.MembershipType.name,
+              duration: m.MembershipType.duration
+            }
+          }))
         });
+        console.log(get().currentMembership);
         get().fetchCoins(); // Fetch coins on login
       },
 
-      updateMembership: (membership) => set({ membership }),
       updatePreferences: (preferences) => set({ preferences }),
       
       logout: () => {
-        set({ user: null, preferences: null, membership: null, readings: null });
-        set({ coins: 0 });
+        set({ user: null, coins: 0, preferences: initialPreferences, memberships: [] });
         localStorage.setItem('logout-event', Date.now().toString());
       },
 
       isTokenExpired: () => {
         const { user } = get();
-        if (!user || !user.token) return true;
+        if (!user || !user.token) { return true; }
 
         try {
           const decoded: { exp: number } = jwtDecode<{ exp: number }>(user.token);
@@ -110,58 +178,49 @@ export const useUserStore = create<StoreState>()(
         }
       },
 
-      fetchMembership: async() => {
+      fetchMembership: async () => {
         const token = get().user?.token;
         if (!token || get().isTokenExpired()) {
-          get().checkTokenAndLogout(); // Ensure active token or logout
-          return;
+            get().checkTokenAndLogout(); // Ensure active token or logout
+            return;
         }
         try {
-          const headers = { Authorization: `Bearer ${token}` };
-          const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/users/membership`, { headers });
-          if (response.status === 200 && typeof response.data === 'object') {
-            const { Memberships, Role } = response.data;
-            const { user } = get();
-            let currentMembership: Membership | undefined;
-            // go through Memberships to find the one with startdateutc and endateutc around today
-            for (let i = 0; i < Memberships.length; i++) {
-              if (new Date(Memberships[i].startdateutc) <= new Date() && new Date(Memberships[i].enddateutc) >= new Date()) {
-                currentMembership = Memberships[i];
-                break;
-              }
-            }
-            if (user && currentMembership) {
-              set((state) => ({
-                user: {
-                  userId: user.userId,
-                  token: user.token,
-                  firstName: user.firstName,
-                  roleId: Role.roleid,
-                  roleName: Role.rolename,
-                  referralCode: user.referralCode,
-                  referredAccountsCount: user.referredAccountsCount,
-                  isTestAccount: user.isTestAccount,
-                  lastLogin: user.lastLogin,
-                  isEmailVerified: user.isEmailVerified
-                },
-                membership: {
-                  typeName: currentMembership.typeName,
-                  startDate: currentMembership.startDate,
-                  endDate: currentMembership.endDate,
-                  status: currentMembership.status
-                }
-              }));
+            const headers = { Authorization: `Bearer ${token}` };
+            const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/users/memberships`, { headers });
+            if (response.status === 200 && typeof response.data === 'object') {
+                const { Memberships, Role } = response.data;
+                const { user } = get();
+                const currentMembership = getCurrentMembership(Memberships);
+    
+                // Set the current membership and update roles if needed
+                set({
+                    currentMembership,
+                    memberships: Memberships.map((m: Membership) => ({
+                        membershipId: m.membershipid,
+                        typeName: m.MembershipType.name,
+                        startDate: m.startdateutc,
+                        endDate: m.enddateutc,
+                        status: m.status,
+                        pricePaid: m.pricepaid,
+                        nextMembershipId: m.nextmembershipid,
+                        createdAt: m.createdat,
+                        updatedAt: m.updatedat,
+                        duration: m.MembershipType.duration
+                    })),
+                    user: user ? {
+                        ...user,
+                        roleId: Role.id,  // Assuming you update the role ID here
+                        roleName: Role.rolename
+                    } : null
+                });
             } else {
-              throw new Error('Failed to fetch membership');
+                throw new Error('Failed to fetch membership details');
             }
-          } else {
-            throw new Error('Failed to fetch membership');
-          }
-      } catch (error) {
-          console.error('Error fetching membership:', error);
+        } catch (error) {
+            console.error('Error fetching membership:', error);
         }
-      },
-
+    },
+    
       fetchCoins: async () => {
         const token = get().user?.token;
         if (!token || get().isTokenExpired()) {
