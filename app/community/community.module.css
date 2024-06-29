@@ -1,50 +1,105 @@
+/* community.module.css */
+.pageContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.contentWrapper {
+    display: flex;
+    flex-direction: column;
+    max-width: 1200px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0);
+    padding: 2rem;
+}
+
+.columnLeft, .columnCenter, .columnRight {
+    flex: 1;
+    margin: 0rem;
+    padding: 1rem;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 0.5rem;
+    text-align: center;
+}
+
+.columnCenter {
+    background-color: rgba(255, 255, 255, 0);
+    min-width: 26vw;
+}
+
+.columnLeft {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.columnheader {
+    font-family: 'NotoSans', sans-serif;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #033a6e;
+    margin-top: 1.5vh;
+}
+
+.columnsubheader {
+    font-family: 'NotoSans', sans-serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #033a6e;
+    margin-top: 1.5vh;
+}
+
+.cardtitle {
+    font-family: 'NotoSans', sans-serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #033a6e;
+    margin-top: 1.5vh;
+}
+
+.columntext {
+    color: #033a6e;
+    margin-bottom: 1.5vh;
+}
+
+.columnCenter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 .cardDisplay {
     position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 370px;
+    height: 37vh;
 }
 
-.cardContainer {
-    margin-left: auto;
-    margin-right: auto;
+.cardBack {
+    position: absolute;
+    width: 6vw;
+    height: 8.5vh;
 }
 
-.card {
-    margin-top: 0.5rem;
-    text-align: center;
-    padding: 1rem;
-    border-radius: 0.5rem;
-    background-color: rgba(164, 181, 183, 0.9);
+.cardFront {
+    position: absolute;
+    width: 9vw;
+    height: 15vh;
+    top: 9.5vh;
 }
 
 @media (min-width: 640px) {
-    .cardDisplay {
-        height: 450px;
-    }
-    .cardContainer {
-        width: 100%;
-    }
-    .card {
-        padding: 0.5rem;
-    }
-}
-
-@media (min-width: 768px) {
-    .cardDisplay {
-        height: 500px;
-    }
-    .cardContainer {
-        width: 50%;
+    .contentWrapper {
+        flex-direction: row;
     }
 }
 
 @media (min-width: 1024px) {
-    .cardDisplay {
-        height: 550px;
-    }
-    .cardContainer {
-        width: 33%;
+    .pageContainer {
+        padding: 4rem;
     }
 }

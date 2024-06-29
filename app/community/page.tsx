@@ -5,9 +5,7 @@ import LoadingPage from '../components/LoadingPage';
 import { CollectiveCard } from '../types';
 import axios from 'axios';
 import { useRouter } from 'next/navigation';
-import { format } from 'date-fns';
 import Image from 'next/image';
-import Link from 'next/link';
 import cardstyles from './community.module.css';
 import PubLayout from '../components/PubLayout';
 import styles from '../components/AALayout.module.css';
@@ -20,7 +18,7 @@ import CustomButton from '../components/CustomButton';
 
 const getBackSrc = ( card: CollectiveCard ) => {
     return `/decks/${card.folder}/${card.deckbackimageurl}`;
-}
+};
 
 const getImageSrc = ( card: CollectiveCard ) => {
     return `/decks/${card.folder}/${card.imageurl}`;
@@ -29,45 +27,35 @@ const getImageSrc = ( card: CollectiveCard ) => {
 function CardDisplay({ card }: { card: CollectiveCard }) {
     const cardBack = getBackSrc(card);
     return (
-        <>
         <div className={cardstyles.cardDisplay}>
-            <div className="absolute" style={{ width: '100px', height: '150px', transform: 'translateY(-120px)' }}>
-                <Image src={cardBack} alt="Card Back" width={100} height={150} layout="fixed"  className='opacity-60'/>
-            </div>
-            <div className="absolute" style={{ width: '100px', height: '150px', transform: 'translate(-97px, -75px)' }}>
+            <div className={cardstyles.cardBack} style={{ top: '4vh', left: '-2.6vw' }}>
                 <Image src={cardBack} alt="Card Back" width={100} height={150} layout="fixed" className='opacity-60' />
             </div>
-            <div className="absolute" style={{ width: '100px', height: '150px', transform: 'translate(97px, -75px)' }}>
-                <Image src={cardBack} alt="Card Back" width={100} height={150} layout="fixed"  className='opacity-60'/>
+            <div className={cardstyles.cardBack} style={{ top: '7vh', left: '-7.5vw' }}>
+                <Image src={cardBack} alt="Card Back" width={100} height={150} layout="fixed" className='opacity-60' />
             </div>
-            <div className="absolute" style={{ width: '100px', height: '150px', transform: 'translate(-97px, 75px)' }}>
-                <Image src={cardBack} alt="Card Back" width={100} height={150} layout="fixed"  className='opacity-60'/>
+            <div className={cardstyles.cardBack} style={{ top: '7vh', left: '2.5vw' }}>
+                <Image src={cardBack} alt="Card Back" width={100} height={150} layout="fixed" className='opacity-60' />
             </div>
-            <div className="absolute" style={{ width: '100px', height: '150px', transform: 'translate(97px, 75px)' }}>
-                <Image src={cardBack} alt="Card Back" width={100} height={150} layout="fixed"  className='opacity-60'/>
+            <div className={cardstyles.cardBack} style={{ top: '25vh', left: '-7.5vw' }}>
+                <Image src={cardBack} alt="Card Back" width={100} height={150} layout="fixed" className='opacity-60' />
             </div>
-            <div className="absolute" style={{ width: '100px', height: '150px', transform: 'translateY(120px)' }}>
-                <Image src={cardBack} alt="Card Back" width={100} height={150} layout="fixed"  className='opacity-60'/>
+            <div className={cardstyles.cardBack} style={{ top: '25vh', left: '2.5vw' }}>
+                <Image src={cardBack} alt="Card Back" width={100} height={150} layout="fixed" className='opacity-60' />
             </div>
-
-            <div className="absolute" style={{ width: '165px', height: '275px', transform: 'translate(1px, 1px)' }}>
-                <Image 
-                    src={getImageSrc(card)} 
-                    alt={card.title} 
-                    width={200}
-                    height={300}
+            <div className={cardstyles.cardBack} style={{ top: '30vh', left: '-2.6vw' }}>
+                <Image src={cardBack} alt="Card Back" width={100} height={150} layout="fixed" className='opacity-60' />
+            </div>
+            <div className={cardstyles.cardFront}>
+                <Image
+                    src={getImageSrc(card)}
+                    alt={card.title}
+                    width={300}
+                    height={500}
                     layout="intrinsic"
                 />
             </div>
         </div>
-        <div className={cardstyles.cardContainer}>
-            <div className={cardstyles.card}>
-                <h2 className="text-lg font-bold">{card.title} ({card.arcana} arcana)</h2>
-                <p className="text-lg text-gray-700">{card.interpretation}</p>
-                <p className="text-sm text-gray-500 mt-1 italic">{card.keywords}</p>
-            </div>
-        </div>
-        </>
     );
 }
 
@@ -89,46 +77,59 @@ const CommunityPage: React.FC = () => {
         fetchCollectiveCard();
     }, [router]);
 
-    return ( 
+    return (
         <PubLayout>
-        <BreadcrumbComponent location="Community" />
-        {user ? (
-            <TopStatusBar />
-        ) : (
-            <>
-                <div className={styles.statusbar}>
-                    <LogoComponent />
-                </div>
-                <div
-                    className="flex fixed text-white items-center"
-                    style={{ right: 35, top: 24, zIndex: 20 }}
-                >
-                    <LoginOrSignup />
-                </div>
-            </>
-        )}
-        <div className="min-h-screen flex flex-col">
-            {collectiveCard && (
+            <BreadcrumbComponent location="Community" />
+            {user ? (
+                <TopStatusBar />
+            ) : (
                 <>
-                    <div className={styles.contentContainer}>
-                        <div className={styles.content}>
-                            <h1>Today&apos;s Collective Card</h1>
-                        </div>
-                        <main className="flex-grow px-4 sm:px-6 lg:px-8">
-                            <CardDisplay card={collectiveCard} />
-                        </main>
+                    <div className={styles.statusbar}>
+                        <LogoComponent />
+                    </div>
+                    <div
+                        className="flex fixed text-white items-center"
+                        style={{ right: '35px', top: '24px', zIndex: 20 }}
+                    >
+                        <LoginOrSignup />
                     </div>
                 </>
-            )};
-            {!collectiveCard && (
-                <LoadingPage />
-            )};
+            )}
+            <div className={cardstyles.pageContainer}>
+                <div className={cardstyles.contentWrapper}>
+                    <div className={cardstyles.columnLeft}>
+                        <Image src="/landing/semisun.png" alt='' width={320} height={140} style={{ width: '50%', height: 'auto' }} />
+                        <h2 className={cardstyles.columnheader}>Welcome to our Collective Daily Draw!</h2>
+                        <p className={cardstyles.columntext}>Each day, we unveil a new Tarot card drawn from our Atmospheric Arcana deck, providing a collective interpretation to guide and inspire 
+                            you. Whether you are a first-time visitor or a returning enthusiast, this page invites you to reflect on the card&apos;s message as it 
+                            relates to both the personal and the universal. Explore, connect with others, and find new perspectives or reaffirm your path. Curious? 
+                            Sign in or join us to delve deeper into the mysteries of Tarot.</p>
+                        <Image src="/landing/semisun.png" alt='' width={320} height={140} style={{ width: '50%', height: 'auto', transform: 'rotate(180deg)'}} />
+                    </div>
+                    <div className={cardstyles.columnCenter}>
+                        <h1 className={cardstyles.columnheader}>Today&apos;s Collective Card</h1>
+                        {collectiveCard ? (
+                            <CardDisplay card={collectiveCard} />
+                        ) : (
+                            <LoadingPage />
+                        )}
+                    </div>
+                    <div className={cardstyles.columnRight}>
+                        {collectiveCard && (
+                            <>
+                                <h2 className={cardstyles.columnsubheader}>Interpretation</h2>
+                                <h2 className={cardstyles.cardtitle}>{collectiveCard.title} ({collectiveCard.arcana} arcana)</h2>
+                                <p>{collectiveCard.interpretation}</p>
+                            </>
+                        )}
+                    </div>
+                </div>
+            </div>
             <CustomButton type='close' onClick={() => router.push('/')}>
                 Close
             </CustomButton>
-        </div>
-      </PubLayout>
+        </PubLayout>
     );
-  };
-  
+};
+
 export default CommunityPage;
