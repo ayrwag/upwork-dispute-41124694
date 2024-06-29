@@ -101,7 +101,7 @@ const CommunityPage: React.FC = () => {
                     <div className={cardstyles.columnLeft}>
                         <Image src="/landing/semisun.png" alt='' width={320} height={140} style={{ width: '50%', height: 'auto' }} />
                         <h2 className={cardstyles.columnheader}>Welcome to our Collective Daily Draw!</h2>
-                        <p className={cardstyles.columntext}>Each day, we unveil a new Tarot card drawn from our Atmospheric Arcana deck, providing a collective interpretation to guide and inspire 
+                        <p className={cardstyles.columntext}>Each day, we unveil a new Tarot card, providing a collective interpretation to guide and inspire 
                             you. Whether you are a first-time visitor or a returning enthusiast, this page invites you to reflect on the card&apos;s message as it 
                             relates to both the personal and the universal. Explore, connect with others, and find new perspectives or reaffirm your path. Curious? 
                             Sign in or join us to delve deeper into the mysteries of Tarot.</p>
