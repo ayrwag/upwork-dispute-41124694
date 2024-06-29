@@ -11,10 +11,12 @@ import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 import JourneyItem from '../components/JourneyItem';
 import pageStyles from './MyJourneyPage.module.css';
 import CustomButton from '../components/CustomButton';
+import { ValidateCtaToast } from '../components/ValidateCtaToast';
 
 const MyJourneyPage: React.FC = () => {
   const router = useRouter();
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+  const user = useUserStore((state) => state.user);
 
   useSessionManagement(checkTokenAndLogout);
 
@@ -63,6 +65,7 @@ const MyJourneyPage: React.FC = () => {
           type = 'close'
         />
       </div>
+      <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
     </AALayout>
   );
 };

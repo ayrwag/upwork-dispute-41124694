@@ -1,0 +1,71 @@
+/* ValidateCtaToast.module.css */
+.toastRoot {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.1);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    max-width: 320px;
+    border: 1px solid #e0e0e0;
+    animation: fadeIn 200ms ease-in-out, slideOut 500ms ease-in-out 7.5s;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes slideOut {
+    from {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+  }
+  
+  .toastTitle {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  
+  .toastDescription {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  
+  .toastButton {
+    background-color: #0070f3;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  .toastButton:hover {
+    background-color: #005bb5;
+  }
+  
+  .toastViewport {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 1000;
+  }
+  

@@ -14,6 +14,7 @@ import styles from '../components/AALayout.module.css';
 import { useUserStore } from '../store/userStore';
 import { useSessionManagement } from '../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
+import { ValidateCtaToast } from '../components/ValidateCtaToast';
 
 // Define the states as an enum or object for clarity
 enum Phase {
@@ -30,6 +31,7 @@ const NewReading: React.FC = () => {
   const router = useRouter();
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
   const { fetchCoins } = useUserStore();
+  const { user } = useUserStore();
 
   useSessionManagement(checkTokenAndLogout);
 
@@ -164,6 +166,9 @@ const NewReading: React.FC = () => {
             )}
           </main>
         </div>
+      </div>
+      <div>
+        <ValidateCtaToast showOnLoad={true} />
       </div>
     </AALayout>
   );
