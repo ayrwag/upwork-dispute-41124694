@@ -107,9 +107,11 @@ const CommunityPage: React.FC = () => {
                             relates to both the personal and the universal. Explore, connect with others, and find new perspectives or reaffirm your path. Curious? 
                             Sign in or join us to delve deeper into the mysteries of Tarot.</p>
                         <Image src="/landing/semisun.png" alt='' width={320} height={140} style={{ width: '50%', height: 'auto', transform: 'rotate(180deg)'}} />
-                        <div className={cardstyles.createAccountButtonContainer}>
-                            <CreateAccountButton />
-                        </div>
+                        {!user && (
+                            <div className={cardstyles.createAccountButtonContainer}>
+                                <CreateAccountButton />
+                            </div>
+                        )}
                     </div>
                     <div className={cardstyles.columnCenter}>
                         <h1 className={cardstyles.columnheader}>Today&apos;s Collective Card</h1>
