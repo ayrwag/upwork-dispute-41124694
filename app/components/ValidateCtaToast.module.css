@@ -9,7 +9,7 @@
     align-items: start;
     max-width: 320px;
     border: 1px solid #e0e0e0;
-    animation: fadeIn 200ms ease-in-out, slideOut 500ms ease-in-out 7.5s;
+    animation: fadeIn 200ms ease-in-out, slideOut 500ms ease-in-out 7.5s forwards;
   }
   
   @keyframes fadeIn {

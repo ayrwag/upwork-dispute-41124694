@@ -16,6 +16,7 @@ import LogoComponent from '../components/statusbar/LogoComponent';
 import LoginOrSignup from '../components/LoginOrSignup';
 import CustomButton from '../components/CustomButton';
 import CreateAccountButton from '../components/CreateAccountButton';
+import { ValidateCtaToast } from '../components/ValidateCtaToast';
 
 const getBackSrc = ( card: CollectiveCard ) => {
     return `/decks/${card.folder}/${card.deckbackimageurl}`;
@@ -128,6 +129,9 @@ const CommunityPage: React.FC = () => {
                         )}
                     </div>
                 </div>
+            </div>
+            <div>
+                <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
             </div>
             <CustomButton type='close' onClick={() => router.push('/')}>
                 Close

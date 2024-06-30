@@ -16,6 +16,7 @@ import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 import TopStatusBar from '../components/TopStatusBar';
 import LogoComponent from '../components/statusbar/LogoComponent';
 import LoginOrSignup from '../components/LoginOrSignup';
+import { ValidateCtaToast } from '../components/ValidateCtaToast';
 
 const getKeyForToday = (isLoggedIn: boolean) => {
     if (isLoggedIn) {
@@ -121,6 +122,9 @@ const DOPage: React.FC = () => {
                         />
                     )}
                 </main>
+            </div>
+            <div>
+                <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
             </div>
         </PubLayout>
     );

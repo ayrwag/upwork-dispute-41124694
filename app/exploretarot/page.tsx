@@ -11,7 +11,7 @@ import LoginOrSignup from '../components/LoginOrSignup';
 import Section from '../components/SectionComponent';
 import ThreeColumnSection from '../components/ThreeColumnSectionComponent';
 import CustomButton from '../components/CustomButton';
-import Image from 'next/image';
+import { ValidateCtaToast } from '../components/ValidateCtaToast';
 
 const ExploreTarotPage: React.FC = () => {
     const router = useRouter();
@@ -99,6 +99,9 @@ const ExploreTarotPage: React.FC = () => {
                         <p>At the intersection of technology and intuition, you find us!</p>
                     </Section>
                 </div>
+            </div>
+            <div>
+                <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
             </div>
             <CustomButton type='close' onClick={() => router.push('/')}>Close</CustomButton>
         </PubLayout>

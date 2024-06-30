@@ -21,7 +21,12 @@ export function ValidateCtaToast({ showOnLoad }: ValidateCtaToastProps) {
 
   return (
     <Toast.Provider swipeDirection="right">
-      <Toast.Root className={styles.toastRoot} open={open} onOpenChange={setOpen} duration={8000}>
+      <Toast.Root 
+        className={styles.toastRoot} 
+        open={open} 
+        onOpenChange={(isOpen) => { if (!isOpen) setOpen(false); }}
+        duration={8000}
+      >
         <Toast.Title className={styles.toastTitle}>Remember to verify your email address!</Toast.Title>
         <Toast.Description className={styles.toastDescription}>
           Click the button to go to the verification screen. The verification code will be in your email inbox.

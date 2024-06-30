@@ -168,7 +168,7 @@ const NewReading: React.FC = () => {
         </div>
       </div>
       <div>
-        <ValidateCtaToast showOnLoad={true} />
+        <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
       </div>
     </AALayout>
   );
