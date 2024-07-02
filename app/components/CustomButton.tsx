@@ -4,7 +4,7 @@ import styles from './CustomButton.module.css';
 import CostBadgeComponent from './readingcomponents/CostBadgeComponent';
 
 interface CustomButtonProps {
-  onClick: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
+  onClick?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
   iconSrc?: string;
   iconAlt?: string;
   buttonText?: string;

@@ -18,6 +18,14 @@
   z-index: 3;
 }
 
+.errortext p {
+  color: maroon !important;
+}
+
+.infotext {
+  color: forestgreen;
+}
+
 .clouds {
   position: absolute;
   top: 0;
@@ -177,6 +185,13 @@
   background-size: cover;
 }
 
+.loginButtonContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
 .rightitems {
   display: flex;
   align-items: center;
@@ -312,4 +327,8 @@
 
 .bottomSpace {
   margin-bottom: 3vh;
+}
+
+.inputField {
+  margin-bottom: 0.6rem;
 }

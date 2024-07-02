@@ -65,7 +65,7 @@ const Section: React.FC<SectionProps> = ({
             )}
             <div className={`${styles.content} ${contentClass}`}>
                 {title && <h2>{title}</h2>}
-                {children && <span>{children}</span>}
+                {children}
             </div>
         </div>
     );

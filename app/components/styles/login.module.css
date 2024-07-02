@@ -61,6 +61,13 @@
   text-align: center;
 }
 
+.errortext {
+  font-family: NotoSans-Regular;
+  font-size: 0.9rem;
+  text-align: center;
+  color: maroon;
+}
+
 .logintitle {
   font-family: MakBold;
   line-height: 1;

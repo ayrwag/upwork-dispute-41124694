@@ -1,14 +1,12 @@
 'use client';
-import { Dialog, Button, Flex, Text, TextField } from '@radix-ui/themes';
+import { Dialog, Button, Flex, TextField } from '@radix-ui/themes';
 import styles from './styles/login.module.css';
-import React, { useState, Dispatch, SetStateAction } from 'react';
+import React, { useState, useEffect, Dispatch, SetStateAction } from 'react';
 import Image from 'next/image';
 import axios from 'axios';
 import { useRouter } from 'next/navigation';
-import { useUserStore } from '../store/userStore';
 import Link from 'next/link';
 import ArrowLogin from '../../public/icons/arrow-login.svg';
-import GoToSignupTextBox from './GoToSignupTextBox';
 
 interface IProps {
   setFace: Dispatch<SetStateAction<string>>
@@ -19,29 +17,42 @@ const ForgotPw = (props: IProps) => {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [confirmEmail, setConfirmEmail] = useState('');
-  const { login } = useUserStore();
   const [errorMessage, setErrorMessage] = useState('');
+  const [infoMessage, setInfoMessage] = useState('');
+
   const handleForgotPw = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // insert function to handle forgot password
+    if (infoMessage) {
+      return;
+    }
+    if (email !== confirmEmail) {
+      setErrorMessage('Emails do not match. Please try again.');
+      return;
+    }
 
-    // try {
-    //   const response = await axios.post(
-    //     `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/login`,
-    //     {
-    //       email,
-    //       confirmEmail,
-    //     }
-    //   );
-
-    //   login(response.data);
-    //   router.push('/dashboard');
-    // } catch (error) {
-    //   console.error('Login failed:', error);
-    //   router.push('/error');
-    //   setErrorMessage('Login failed. Please try again.');
-    // }
+    setInfoMessage('Sending your request...');
+    console.log('Sending password reset request for email:', email);
+    
+    try {
+      await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/forgotpwd`,
+        {
+          email
+        }
+      );
+      console.log('Password reset request successful for email:', email);
+      router.push('/resetlinksent');
+    } catch (error) {
+      console.error('Password reset failed:', error);
+      setInfoMessage('');
+      setErrorMessage('Password reset failed. Please reach out to support@atmostarot.com if you continue to experience issues.');
+    }
   };
+
+  useEffect(() => {
+    setErrorMessage('');
+  }, [email, confirmEmail]);
+
   return (
     <>
       <Dialog.Description>
@@ -65,18 +76,22 @@ const ForgotPw = (props: IProps) => {
             placeholder="Email"
             className={styles.inputBox}
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {setEmail(e.target.value);}}
+            type="email"
+            required
           />
 
           <TextField.Root
             placeholder="Confirm email"
             className={styles.inputBox}
             value={confirmEmail}
-            onChange={(e) => setConfirmEmail(e.target.value)}
+            onChange={(e) => {setConfirmEmail(e.target.value);}}
             type="email"
+            required
           />
         </Flex>
-        {errorMessage && <div className={styles.landingtextsm}>{errorMessage}</div>}
+        {errorMessage && <div className={styles.errortext}>{errorMessage}</div>}
+        {infoMessage && <div className={styles.errortext}>{infoMessage}</div>}
         <div className={styles.loginlinkarea}>
           <Link href="#">
             <p
@@ -88,7 +103,7 @@ const ForgotPw = (props: IProps) => {
           </Link>
         </div>
         <Flex gap="1" mt="4" justify="end">
-          <Button className={`${styles.loginBtn} text-primary w-full`}>
+          <Button type="submit" className={`${styles.loginBtn} text-primary w-full`}>
             Email me with login
             <Image src={ArrowLogin} alt="login" />
           </Button>

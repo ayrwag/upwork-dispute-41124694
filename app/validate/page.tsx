@@ -2,18 +2,16 @@
 'use client';
 import React, { useState } from 'react';
 import styles from '../components/AALayout.module.css';
-import PubLayout from '../components/PubLayout';
+import AALayout from '../components/AALayout';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 import { useUserStore } from '../store/userStore';
-import TopStatusBar from '../components/TopStatusBar';
-import LogoComponent from '../components/statusbar/LogoComponent';
-import LoginOrSignup from '../components/LoginOrSignup';
 import Section from '../components/SectionComponent';
 import CustomButton from '../components/CustomButton';
 import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../lib/utils';
 import axios, { AxiosError } from 'axios';
 import { useRouter } from 'next/navigation';
+import withAuth from '../hooks/withAuth'
 
 interface BackendError {
     message?: string;
@@ -56,23 +54,8 @@ const ValidatePage: React.FC = () => {
     const isWaitlist = user?.roleId ? Number(user!.roleId) === 6 : 0;
 
     return (
-        <PubLayout>
+        <AALayout>
             <BreadcrumbComponent location="Email Validation" />
-            {user ? (
-                <TopStatusBar />
-            ) : (
-                <>
-                    <div className={styles.statusbar}>
-                        <LogoComponent />
-                    </div>
-                    <div 
-                        className="flex fixed text-white items-center" 
-                        style={{ right: 35, top: 24, zIndex: 20 }}
-                        >
-                        <LoginOrSignup />
-                    </div>
-                </>
-            )}
             <div className={styles.contentContainer}>
                 <div className={styles.content}>
                     <h1>Email Validation</h1>
@@ -112,15 +95,15 @@ const ValidatePage: React.FC = () => {
                                 <label>
                                     <input type="text" className="mr-4" value={code} onChange={handleCodeChange} />
                                 </label>
-                                <CustomButton type="submit" onClick={()=>{}}>Validate</CustomButton>
+                                <CustomButton type="submit">Validate</CustomButton>
                             </span>
                             {error && <p>{error}</p>}
                         </form>
                     </Section>
                 </div>
             </div>
-        </PubLayout>
+        </AALayout>
     );
 };
 
-export default ValidatePage;
+export default withAuth(ValidatePage);
