@@ -12,15 +12,22 @@ interface LoginData {
   token: string;
   user: {
       id: number;
+      email: string;
       name: string;
       isEmailVerified: boolean;
       coins: number;
+      referralCode: string;
+      referredAccountsCount: number;
+      isTestAccount: boolean;
+      lastLogin: string;
+      createdAt: string;
   };
   memberships: Membership[];
 }
 
 interface User {
     userId: number;
+    email: string;
     token: string;
     firstName: string;
     roleId: number;
@@ -30,18 +37,11 @@ interface User {
     isTestAccount: boolean;
     lastLogin: string;
     isEmailVerified: boolean;
+    createdAt: string;
 }
 
 interface Preferences {
     isSoundOn: boolean;
-}
-
-interface Reading {
-    readingId: number;
-    timestamputc: string;
-    status: string;
-    deckId: number;
-    layoutId: number;
 }
 
 export interface MembershipTypeDetails {
@@ -119,37 +119,39 @@ export const useUserStore = create<StoreState>()(
         set(
           {
             user: {
-            userId: user.id,
-            token: token,
-            firstName: user.name,
-            roleId: role.id,
-            roleName: role.name,
-            referralCode: '', // TODO Placeholder if not provided
-            referredAccountsCount: 0, // TODO Placeholder if not provided
-            isTestAccount: false, // TODO Placeholder if not provided
-            lastLogin: '', // TODO Placeholder if not provided
-            isEmailVerified: user.isEmailVerified
-          },
-          coins: user.coins,
-          currentMembership: getCurrentMembership(memberships),
-          memberships: memberships.map(m => ({
-            membershipid: m.membershipid,
-            startdateutc: m.startdateutc,
-            enddateutc: m.enddateutc,
-            status: m.status,
-            pricepaid: m.pricepaid,
-            nextmembershipid: m.nextmembershipid,
-            createdat: m.createdat,
-            updatedat: m.updatedat,
-            duration: m.MembershipType.duration,
-            MembershipType: {
-              membershiptypeid: m.MembershipType.membershiptypeid,
-              name: m.MembershipType.name,
-              duration: m.MembershipType.duration
-            }
-          }))
-        });
-        console.log(get().currentMembership);
+              userId: user.id,
+              email: user.email,
+              token: token,
+              firstName: user.name,
+              roleId: role.id,
+              roleName: role.name,
+              referralCode: user.referralCode,
+              referredAccountsCount: user.referredAccountsCount,
+              isTestAccount: user.isTestAccount,
+              lastLogin: '', // TODO Placeholder if not provided
+              isEmailVerified: user.isEmailVerified,
+              createdAt: user.createdAt
+            },
+            coins: user.coins,
+            currentMembership: getCurrentMembership(memberships),
+            memberships: memberships.map(m => ({
+              membershipid: m.membershipid,
+              startdateutc: m.startdateutc,
+              enddateutc: m.enddateutc,
+              status: m.status,
+              pricepaid: m.pricepaid,
+              nextmembershipid: m.nextmembershipid,
+              createdat: m.createdat,
+              updatedat: m.updatedat,
+              duration: m.MembershipType.duration,
+              MembershipType: {
+                membershiptypeid: m.MembershipType.membershiptypeid,
+                name: m.MembershipType.name,
+                duration: m.MembershipType.duration
+              }
+            }))
+          }
+        );
         get().fetchCoins(); // Fetch coins on login
       },
 

@@ -12,11 +12,14 @@ import JourneyItem from '../components/JourneyItem';
 import pageStyles from './MyJourneyPage.module.css';
 import CustomButton from '../components/CustomButton';
 import { ValidateCtaToast } from '../components/ValidateCtaToast';
+import { format } from 'date-fns';
+import Section from '../components/SectionComponent';
 
 const MyJourneyPage: React.FC = () => {
   const router = useRouter();
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
   const user = useUserStore((state) => state.user);
+  const formattedDate = user ? 'Account created: ' + format(new Date(user?.createdAt), "MMMM do, yyyy") : '';
 
   useSessionManagement(checkTokenAndLogout);
 
@@ -58,6 +61,15 @@ const MyJourneyPage: React.FC = () => {
             description="Update your membership history and purchase options."
             url="/membership"
           />
+          {user && (
+            <Section
+              title="My Account"
+            >
+              <p>Email address: {user.email}</p>
+              <p>{formattedDate}</p>
+              <p>Referral code: {user.referralCode}.</p>
+            </Section>
+          )}
         </div>
         <CustomButton 
           onClick={() => router.push('/')}

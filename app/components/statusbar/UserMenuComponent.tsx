@@ -45,7 +45,7 @@ const UserMenu = () => {
                         <Image src={MenuCloudImg} alt="Login to Atmos" className={styles.menuCloudImg} />
                     </MenubarTrigger>
                     <MenubarContent>
-                        <MenubarItem onClick={() => router.push('/account')}>My Account</MenubarItem>
+                        <MenubarItem onClick={() => router.push('/myjourney')}>My Tarot Journey</MenubarItem>
                         <MenubarItem onClick={() => router.push('/membership')}>Membership</MenubarItem>
                         <MenubarItem onClick={() => router.push('/getcoins')}>Purchase Cloud Coins</MenubarItem>
                         <MenubarSeparator />
