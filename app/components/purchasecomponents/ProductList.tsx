@@ -4,7 +4,7 @@ import { CoinPackage } from '../../types/coinpackage';
 import InfoBox from '../InfoBox';
 import styles from './ProductList.module.css';
 import CustomButton from '../CustomButton';
-
+import { useUserStore } from '@/app/store/userStore';
 interface ProductListProps {
     products: CoinPackage[];
     onSelectProduct: (product: CoinPackage) => void;
@@ -13,6 +13,7 @@ interface ProductListProps {
 const ProductList: React.FC<ProductListProps> = ({ products, onSelectProduct }) => {
     const minCoinCount = Math.min(...products.map(product => product.coincount));
     const maxCoinCount = Math.max(...products.map(product => product.coincount));
+    const user = useUserStore(state => state.user);
 
     const calculateDiscount = (originalPrice: number, discountedPrice: number) => {
         return Math.round((1 - (discountedPrice / originalPrice)) * 100);
@@ -32,6 +33,11 @@ const ProductList: React.FC<ProductListProps> = ({ products, onSelectProduct }) 
                 <p className={styles.infoBoxText}>
                     Cloud coins are used for purchasing additional readings and activities on our site. While members enjoy up to 3 card interpretations in their daily outlook as part of their membership, these coins provide more opportunities for deeper exploration and engagement.
                 </p>
+                {user && Number(user.roleId) === 6 && (
+                    <p className={styles.infoBoxText}>
+                        Coin purchase is not available to you just yet as you are on the waiting list. Please try again once we&apos;re live!
+                    </p>
+                )}
             </InfoBox>
             <div className={styles.productGrid}>
                 {products.map(product => (
@@ -54,12 +60,14 @@ const ProductList: React.FC<ProductListProps> = ({ products, onSelectProduct }) 
                         </div>
                         <p className={styles.productDescription}>{product.description}</p>
                         <p className={styles.productCoinCount}>{product.coincount} Coins</p>
-                        <CustomButton 
-                            onClick={() => onSelectProduct(product)}
-                            buttonText = "Select"
-                            type = 'submit'
-                            overrideStyles = {customButtonStyle}
-                        />
+                        {user && Number(user.roleId) !== 6 && (
+                            <CustomButton 
+                                onClick={() => onSelectProduct(product)}
+                                buttonText = "Select"
+                                type = 'submit'
+                                overrideStyles = {customButtonStyle}
+                            />
+                        )}
                     </div>
                 ))}
             </div>
