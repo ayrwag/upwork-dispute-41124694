@@ -5,10 +5,8 @@ import withAuth from '../hooks/withAuth';
 import { useRouter } from 'next/navigation';
 import useApi from '../hooks/useApi';
 import { format, isWithinInterval, subDays } from 'date-fns';
-import { useTheme } from 'next-themes';
 import { CoinTransactionSummary } from '../types';
 import { PlayIcon } from '@heroicons/react/24/solid';
-import Image from 'next/image';
 import { useUserStore } from '../store/userStore';
 import TransactionModal from '../components/TransactionModal';
 import AALayout from '../components/AALayout';
@@ -31,7 +29,6 @@ const TransactionHistoryPage: React.FC = () => {
   const [selectedTransaction, setSelectedTransaction] = useState<CoinTransactionSummary | null>(null);
   const router = useRouter();
   const [domLoaded, setDomLoaded] = useState(false);
-  const { theme } = useTheme();
   const user = useUserStore((state) => state.user);
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
   const { response, callApi } = useApi<CoinTransactionSummary[]>();
@@ -64,13 +61,23 @@ const TransactionHistoryPage: React.FC = () => {
         <h1>Cloud Coin Transactions</h1>
       </div>
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {response.data === null ? (
+        {!domLoaded && (
           <div>Loading...</div>
-        ) : (
-          <div className={styles.bottomSpace}>
-            <CustomButton type='action' onClick={() => router.push('/getcoins')}>
-              Purchase Cloud Coins
-            </CustomButton>
+        )}
+        <div className={styles.bottomSpace}>
+          <CustomButton type='action' onClick={() => router.push('/getcoins')}>
+            Purchase Cloud Coins
+          </CustomButton>
+          {domLoaded && response.data === null && (
+            <div className={styles.content}>
+              <h3>No Cloud Coin Transactions Yet</h3>
+              <p>It looks like you don&apos;t have any Cloud Coin transactions at the moment.<br />
+                 Cloud Coins are our exclusive currency that you can use to unlock special features, enhance your experience with premium readings, 
+                 exclusive offers, and more on our site.</p>
+              <p>Keep an eye on your Cloud Coin balance and transaction history right here.</p>
+            </div>
+          )}
+          {domLoaded && response.data && (
             <table className="min-w-full leading-normal bg-opacity-20">
               <thead>
                 <tr className="text-left">
@@ -97,8 +104,8 @@ const TransactionHistoryPage: React.FC = () => {
                 ))}
               </tbody>
             </table>
-          </div>
-        )}
+          )}
+        </div>
       </main>
       <CustomButton type='close' onClick={() => router.back()}>
         Close
