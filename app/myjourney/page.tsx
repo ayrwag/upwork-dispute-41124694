@@ -19,7 +19,12 @@ const MyJourneyPage: React.FC = () => {
   const router = useRouter();
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
   const user = useUserStore((state) => state.user);
-  const formattedDate = user ? 'Account created: ' + format(new Date(user?.createdAt), "MMMM do, yyyy") : '';
+  let formattedDate;
+  try {
+    formattedDate = user ? 'Account created: ' + format(new Date(user?.createdAt), "MMMM do, yyyy") : '';
+  } catch (error) {
+    formattedDate = '';
+  }  
 
   useSessionManagement(checkTokenAndLogout);
 
