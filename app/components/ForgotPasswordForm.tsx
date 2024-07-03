@@ -31,7 +31,6 @@ const ForgotPw = (props: IProps) => {
     }
 
     setInfoMessage('Sending your request...');
-    console.log('Sending password reset request for email:', email);
     
     try {
       await axios.post(
@@ -40,7 +39,6 @@ const ForgotPw = (props: IProps) => {
           email
         }
       );
-      console.log('Password reset request successful for email:', email);
       router.push('/resetlinksent');
     } catch (error) {
       console.error('Password reset failed:', error);

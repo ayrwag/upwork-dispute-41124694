@@ -18,9 +18,6 @@ const MembershipPage = () => {
 
     useSessionManagement(checkTokenAndLogout);
 
-    console.log('MembershipPage user:', user);
-    console.log('MembershipPage currentMembership:', currentMembership);
-
     return ( 
         <PubLayout>
             {user ? (

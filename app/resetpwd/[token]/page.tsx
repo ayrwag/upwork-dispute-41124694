@@ -32,7 +32,6 @@ const ResetPassword: React.FC<{ params: { token: string } }> = ({ params }) => {
     }
 
     try {
-        console.log('Sending password reset request for token:', params.token);
       await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/resetpwd/${params.token}`, { password });
       setInfoMessage("Let's log in with your new password.");
     } catch (error) {
