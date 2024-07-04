@@ -19,7 +19,7 @@ const GoToLoginTextBox = (props: IProps) => {
         variant="ghost"
         size="3"
         className={styles.signupbutton}
-        style={{ color: '#1e354b', fontWeight: 'bold' }}
+        style={{ color: '#193147', fontWeight: 'bold' }}
         onClick={() => setFace('login')}
       >
         Log in

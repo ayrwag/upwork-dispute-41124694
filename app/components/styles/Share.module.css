@@ -23,7 +23,7 @@
     top: 24px;
     right: 35px;
     z-index: 20;
-    color: white;
+    color: var(--white);
     align-items: center;
   }
   

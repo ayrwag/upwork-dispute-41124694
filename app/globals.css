@@ -33,6 +33,17 @@
     --ring: 0 0% 3.9%;
 
     --radius: 0.5rem;
+
+    --primary-color: #043c71;       /* Primary */
+    --primary-dark: #071649;        /* Darker shade of primary */
+    --secondary-color: #101111;     /* Secondary */
+    --accent-color-red: #800000;    /* Accent */
+    --accent-color-blue: #0363d3;   /* Accent */
+    --accent-color-green: #008000;  /* Accent */
+    --light-gray: #4a5568;          /* Accent/Neutral */
+    --black: #000000;               /* Neutral */
+    --dark-gray: #222;              /* Neutral */
+    --white: #e4dfdf;               /* Neutral */
   }
 
   .dark {
@@ -63,6 +74,23 @@
     --border: 0 0% 14.9%;
     --input: 0 0% 14.9%;
     --ring: 0 0% 83.1%;
+
+    --primary-color: #043c71;       /* Primary (same as light theme) */
+    --primary-dark: #071649;        /* Darker shade of primary (same as light theme) */
+    --secondary-color: #1a1b1e;     /* Secondary (slightly lighter for better contrast) */
+    --accent-color-red: #b30000;    /* Accent (brighter red) */
+    --accent-color-blue: #3a8ef7;   /* Accent (brighter blue) */
+    --accent-color-green: #00cc00;  /* Accent (brighter green) */
+    --light-gray: #6b7280;          /* Accent/Neutral (lighter gray) */
+    --black: #000000;               /* Neutral (same as light theme) */
+    --dark-gray: #333;              /* Neutral (slightly lighter for better contrast) */
+    --white: #f5f5f5;               /* Neutral (brighter white for text) */
+    
+    --background-color: #101111;    /* Background */
+    --text-color: #e4dfdf;          /* Text */
+    --card-background: #1a1b1e;     /* Card Background */
+    --card-text-color: #f5f5f5;     /* Card Text */
+
   }
 }
 

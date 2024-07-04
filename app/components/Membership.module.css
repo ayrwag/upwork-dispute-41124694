@@ -7,7 +7,7 @@
     font-family: 'NotoSans', sans-serif;
     font-size: 1.5rem;
     font-weight: bold;
-    color: #333;
+    color: var(--dark-gray);
     margin: 0 auto;
 }
 
@@ -17,7 +17,7 @@
     /* For example: */
     font-size: 1rem;
     line-height: 1.5;
-    color: #666;
+    color: var(--dark-gray);
 }
 
 @media (max-width: 600px) {

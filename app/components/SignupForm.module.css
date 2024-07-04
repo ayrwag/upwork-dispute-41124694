@@ -49,7 +49,7 @@
   
   .input:focus {
     border: 2px solid #b0cdff;
-    box-shadow: 0 0 0 2px #3b82f6;
+    box-shadow: 0 0 0 2px var(--accent-color-blue);
   }
   
   .checkbox-container {
@@ -58,20 +58,20 @@
   }
   
   .checkbox {
-    color: #3b82f6;
+    color: var(--accent-color-blue);
     margin-right: 0.5rem;
   }
   
   .checkbox-text {
     margin-left: 0.5rem;
-    color: #4b5563;
+    color: var(--light-gray);
   }
   
   .button {
     width: 100%;
     padding: 0.625rem 1.25rem;
     background-color: #ffffff;
-    color: #043B71;
+    color: var(--primary-color);;
     font-weight: bold;
     border-radius: 0.5rem;
     box-shadow: 0.125rem 0.125rem 0.3125rem rgba(0, 0, 0, 0.1);

@@ -4,7 +4,7 @@
   }
   
   .infotext {
-    color: forestgreen;
+    color: var(--accent-color-green);
   }
   
   .loginButtonContainer {

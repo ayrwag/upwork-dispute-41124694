@@ -18,7 +18,7 @@ const ShareComponent: React.FC<ShareComponentProps> = ({ targetUrl, firstCardIma
       outlet: 'LinkedIn',
       href: `https://www.linkedin.com/shareArticle?mini=true&url=${encodedUrl}&title=${encodedShareText}`,
       background: '#0a66c2',
-      color: 'white',
+      color: '#e4dfdf',
       label: 'Share on LinkedIn',
       icon: <SocialIcon network="linkedin" />
     },
@@ -26,7 +26,7 @@ const ShareComponent: React.FC<ShareComponentProps> = ({ targetUrl, firstCardIma
       outlet: 'Facebook',
       href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
       background: '#3b5898',
-      color: 'white',
+      color: '#e4dfdf',
       label: 'Share on Facebook',
       icon: <SocialIcon network="facebook" />
     },
@@ -34,7 +34,7 @@ const ShareComponent: React.FC<ShareComponentProps> = ({ targetUrl, firstCardIma
       outlet: 'Twitter',
       href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedShareText}`,
       background: '#00aced',
-      color: 'white',
+      color: '#e4dfdf',
       label: 'Share on Twitter',
       icon: <SocialIcon network="twitter" />
     },
@@ -42,7 +42,7 @@ const ShareComponent: React.FC<ShareComponentProps> = ({ targetUrl, firstCardIma
       outlet: 'Telegram',
       href: `https://t.me/share/url?url=${encodedUrl}&text=${encodedShareText}`,
       background: '#0088cc',
-      color: 'white',
+      color: '#e4dfdf',
       label: 'Share on Telegram',
       icon: <SocialIcon network="telegram" />
     },
@@ -50,7 +50,7 @@ const ShareComponent: React.FC<ShareComponentProps> = ({ targetUrl, firstCardIma
       outlet: 'Pinterest',
       href: `https://pinterest.com/pin/create/button/?url=${encodedUrl}&description=${encodedShareText}&image_url=${firstCardImage}`,
       background: '#bd081c',
-      color: 'white',
+      color: '#e4dfdf',
       label: 'Share on Pinterest',
       icon: <SocialIcon network="pinterest" />
     },
@@ -58,7 +58,7 @@ const ShareComponent: React.FC<ShareComponentProps> = ({ targetUrl, firstCardIma
       outlet: 'Email',
       href: `mailto:?subject=${encodedShareText}&body=${encodedUrl}`,
       background: '#dd4b39',
-      color: 'white',
+      color: '#e4dfdf',
       label: 'Share via Email',
       icon: <SocialIcon network="email" />
     },

@@ -23,7 +23,7 @@
 }
 
 .infotext {
-  color: forestgreen;
+  color: var(--accent-color-green);
 }
 
 .clouds {
@@ -252,7 +252,7 @@
   font-family: MakBold;
   line-height: 1.2;
   font-size: 15px;
-  color: #033a6e;
+  color: var(--primary-color);;
   text-align: left;
 }
 
@@ -280,7 +280,7 @@
 .logoText {
   margin-left: 10px;
   font-family: 'MakBold', sans-serif;
-  color: white;
+  color: var(--white);
   font-size: 1.5rem;
   font-weight: bold;
   line-height: 1;

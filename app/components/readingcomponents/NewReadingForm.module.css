@@ -55,7 +55,7 @@
 }
 
 .error {
-    color: red;
+    color: var(--accent-color-red);
     margin-top: 0.5rem;
 }
 
@@ -82,7 +82,7 @@
     box-shadow: 0.125rem 0.125rem 0.3125rem rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
     font-family: NotoSans-Regular;
-    background: #033a6e;
+    background: var(--primary-color);;
 }
 
 .actionButton:hover {

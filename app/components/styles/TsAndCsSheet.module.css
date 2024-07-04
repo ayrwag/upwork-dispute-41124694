@@ -1,6 +1,6 @@
 /* styles/TsAndCsSheet.module.css */
 .modal {
-    background: white;
+    background: var(--white);
     padding: 20px;
     border-radius: 10px;
     width: 100%;

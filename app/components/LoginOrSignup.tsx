@@ -17,7 +17,7 @@ const LoginOrSignup: React.FC = () => {
       <Dialog.Root>
         <Dialog.Trigger>
           <Button
-            style={{ color: 'white', cursor: 'pointer' }}
+            style={{ color: '#e4dfdf', cursor: 'pointer' }}
             variant="ghost"
             size="3"
             className="text-white responsive-text-sm font-noto"

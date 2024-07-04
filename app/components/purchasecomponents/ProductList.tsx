@@ -20,7 +20,7 @@ const ProductList: React.FC<ProductListProps> = ({ products, onSelectProduct }) 
     };
 
     const customButtonStyle = {
-        color: '#043B71',
+        color: 'var(--primary-color);',
         paddingLeft: '1rem',
         paddingRight: '1rem',
         backgroundColor: '#ffffff',

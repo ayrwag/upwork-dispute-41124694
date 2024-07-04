@@ -112,8 +112,8 @@
   }
   
   .leftButton, .rightButton {
-    background-color: #4682B4; /* Steel blue */
-    color: #FFFFFF; /* White */
+    background-color: var(--accent-color-blue);
+    color: var(--white);
     border: none;
     padding: 10px 20px;
     cursor: pointer;
@@ -128,8 +128,8 @@
   }
   
   .button {
-    background-color: #4682B4; /* Steel blue */
-    color: #FFFFFF; /* White */
+    background-color: var(--accent-color-blue);
+    color: var(--white);
     border: none;
     padding: 10px 20px;
     cursor: pointer;
@@ -151,7 +151,7 @@
     transition: all 0.3s ease;
     font-family: NotoSans-Regular;
     margin-right: 1rem;
-    background: #033a6e;
+    background: var(--primary-color);;
   }
   
   .actionButton:hover {
@@ -173,13 +173,13 @@
     font-weight: 600;
     margin-bottom: 3vh;
     text-align: center;
-    color: #052038;
+    color: var(--dark-gray);
   }
 
   .rightBox p {
     font-size: 1.2rem;
     font-family: NotoSans-Regular;
-    color: #052038;
+    color: var(--dark-gray);
     margin-bottom: 2vh;
     text-align: center;
   }

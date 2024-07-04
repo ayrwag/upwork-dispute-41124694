@@ -3,7 +3,7 @@
     margin-top: 10vh;
     font-family: NotoSans;
     font-size: 1.8rem;
-    color: #333;
+    color: var(--dark-gray);
     max-width: 90%;
     margin-left: auto;
     margin-right: auto;
@@ -49,7 +49,7 @@
 
 .privacyandterms p {
     font-size: 0.8rem;
-    color: #222;
+    color: var(--dark-gray);
 }
 
 @media (max-width: 1024px) {
