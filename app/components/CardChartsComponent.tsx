@@ -1,10 +1,10 @@
+// app/components/CardChartsComponent.tsx
 import React, { useEffect, useState } from 'react';
 import ReactECharts from 'echarts-for-react';
 import axios from 'axios';
 import { useUserStore } from '../store/userStore';
 import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../lib/utils';
-import { title } from 'process';
 import { useRouter } from 'next/navigation';
 
 interface CardStat {
@@ -23,6 +23,7 @@ interface HeatMapData {
   deckAndSuit: string;
   rankIndex: number;
   timesDrawn: number;
+  cardTitle: string;
 }
 
 const Charts: React.FC = () => {
@@ -81,9 +82,17 @@ const Charts: React.FC = () => {
     return data.map(item => ({
       deckAndSuit: `${item.deckName}\n${item.suit || 'Major Arcana'}`,
       rankIndex: rankToIndex(item.cardTitle),
-      timesDrawn: parseInt(item.timesDrawn, 10)
+      timesDrawn: parseInt(item.timesDrawn, 10),
+      cardTitle: item.cardTitle
     }));
   };
+
+  // Create a map for easy lookup of card titles
+  const cardTitleMap = new Map<string, string>();
+  transformData().forEach(item => {
+    const key = `${item.rankIndex - 1},${item.deckAndSuit}`;
+    cardTitleMap.set(key, item.cardTitle);
+  });
 
   const options = {
     title: {
@@ -91,9 +100,14 @@ const Charts: React.FC = () => {
       left: 'left'
     },
     tooltip: {
-      position: 'top'
+      position: 'top',
+      formatter: (params: any) => {
+        const key = `${params.data[0]},${params.data[1]}`;
+        const cardTitle = cardTitleMap.get(key) || 'Unknown';
+        return `Card: ${cardTitle}<br/>Times Drawn: ${params.data[2]}`;
+      }
     },
-    animation: false,
+    animation: true,
     grid: {
       height: '50%',
       top: '10%'
