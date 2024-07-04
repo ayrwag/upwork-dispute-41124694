@@ -147,7 +147,7 @@
 }
 
 .breadcrumb a {
-  color: #193147;
+  color: var(--primary-color);
   text-decoration: none;
   font-family: 'Caudex', 'NotoSans-Regular', sans-serif;
   font-weight: bold;
@@ -289,8 +289,8 @@
 
 .sidebar {
   padding: 20px;
-  background-color: #f5f5f5;
-  border-right: 1px solid #ddd;
+  background-color: var(--white);
+  border-right: 1px solid var(--white);
 }
 
 .summary {

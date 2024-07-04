@@ -14,7 +14,7 @@
     font-size: 1.5rem;
     font-weight: bold;
     margin-bottom: 1rem;
-    color: #193147;
+    color: var(--primary-dark);
     text-align: center;
   }
   
@@ -22,7 +22,7 @@
     font-family: 'NotoSans', sans-serif;
     margin-bottom: 1rem;
     font-size: 1.2rem;
-    color: #193147;
+    color: var(--primary-dark);
     text-align: center;
   }
   
@@ -34,21 +34,21 @@
     font-family: 'NotoSans', sans-serif;
     font-size: 1.1rem;
     display: block;
-    color: #193147;
+    color: var(--primary-dark);
     margin-bottom: 0.1rem;
   }
   
   .input {
     width: 100%;
     padding: 0.3rem;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--white);
     border-radius: 0.5rem;
     outline: none;
     transition: box-shadow 0.2s ease-in-out;
   }
   
   .input:focus {
-    border: 2px solid #b0cdff;
+    border: 2px solid var(--bright-border);
     box-shadow: 0 0 0 2px var(--accent-color-blue);
   }
   
@@ -70,7 +70,7 @@
   .button {
     width: 100%;
     padding: 0.625rem 1.25rem;
-    background-color: #ffffff;
+    background-color: var(--white);
     color: var(--primary-color);;
     font-weight: bold;
     border-radius: 0.5rem;

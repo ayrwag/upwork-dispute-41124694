@@ -35,7 +35,7 @@
     --radius: 0.5rem;
 
     --primary-color: #043c71;       /* Primary */
-    --primary-dark: #071649;        /* Darker shade of primary */
+    --primary-dark: #193147;        /* Darker shade of primary */
     --secondary-color: #101111;     /* Secondary */
     --accent-color-red: #800000;    /* Accent */
     --accent-color-blue: #0363d3;   /* Accent */
@@ -44,6 +44,8 @@
     --black: #000000;               /* Neutral */
     --dark-gray: #222;              /* Neutral */
     --white: #e4dfdf;               /* Neutral */
+    --bright-border: #b6d4f3;       /* Border */
+    --line-hover: #a772db;          /* Hover color for lines */
   }
 
   .dark {

@@ -115,7 +115,7 @@
 }
 
 .dropdownMenu ul li:hover {
-  background-color: #f0f0f0;
+  background-color: var(--white);
 }
 
 .coinimage {
@@ -125,7 +125,7 @@
 }
 
 .cointext {
-    color: #fff;
+    color: var(--white);
     font-weight: 400;
     font-size: 0.7vw;
     margin-right: 3.5vw;

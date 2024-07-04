@@ -49,7 +49,7 @@
 
 .layoutTitle {
     font-size: 1.5vw;
-    color: #FFFFFF;
+    color: var(--white);
     text-align: center;
     margin-bottom: 1rem;
 }
@@ -70,7 +70,7 @@
 .actionButton {
     border: 0.0625rem solid #b0c4de;
     border-radius: 1.5625rem;
-    color: #ffffff;
+    color: var(--white);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -100,7 +100,7 @@
     font-weight: 600;
     margin-bottom: 1vh;
     text-align: center;
-    color: #193147;
+    color: var(--primary-dark);
 }
 
 .subtitle {

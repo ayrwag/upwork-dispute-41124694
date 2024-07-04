@@ -151,13 +151,13 @@
   .layoutTitle {
     font-family: 'NotoSans', sans-serif;
     font-size: 1.1rem;
-    color: #193147;
+    color: var(--primary-dark);
   }
   
   .layoutSubtitle {
     font-family: 'NotoSans', sans-serif;
     font-size: 0.8rem !important;
-    color: #193147;
+    color: var(--primary-dark);
   }
   
   .flexGrowContainer {

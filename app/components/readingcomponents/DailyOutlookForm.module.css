@@ -138,7 +138,7 @@
   .actionButton {
     border: 0.0625rem solid #b0c4de;
     border-radius: 1.5625rem;
-    color: #ffffff;
+    color: var(--white);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -185,7 +185,7 @@
   }
   
   .rightBox {
-    color: #193147;
+    color: var(--primary-dark);
   }
   
   .cardImage {

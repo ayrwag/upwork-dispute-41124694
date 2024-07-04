@@ -7,7 +7,7 @@
 .infoBoxText {
     font-family: 'NotoSans', sans-serif;
     font-size: 1.3rem;
-    color: #193147;
+    color: var(--primary-dark);
     font-weight: 500;
     margin-bottom: 1.5rem;
 }
@@ -64,19 +64,19 @@
     font-weight: 600;
     margin-bottom: 0.5rem;
     text-align: center;
-    color: #193147;
+    color: var(--primary-dark);
 }
 
 .productDescription {
     font-family: 'NotoSans', sans-serif;
-    color: #193147;
+    color: var(--primary-dark);
     text-align: center;
     margin-bottom: 0.5rem;
     font-size: 1rem;
 }
 
 .productCoinCount {
-    color: #193147;
+    color: var(--primary-dark);
     text-align: center;
     font-size: 1.3rem;
     font-weight: 700;

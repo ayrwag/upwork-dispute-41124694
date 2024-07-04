@@ -2,7 +2,7 @@
     font-family: 'NotoSans', sans-serif;
     font-size: x-small;
     font-weight: normal;
-    color: #363d3c;
+    color: var(--primary-dark);
     position: fixed;
     top: 98%;
     left: 45%;
