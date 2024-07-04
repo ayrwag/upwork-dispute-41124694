@@ -115,7 +115,7 @@
   }
   
   .layoutContainer {
-    border: 2px solid #b0cdff;
+    border: 2px solid var(--bright-border);
     border-radius: 1vw;
     padding: 0.8vw;
     box-shadow: 0 0.4vw 0.8vw rgba(0, 0, 0, 0.1);
@@ -176,7 +176,7 @@
   .stageContainer {
     margin-top: 1rem;
     padding: 1rem;
-    background-color: #f0f9ff;
+    background-color: var(--white);
     border-radius: 0.25rem;
   }
   

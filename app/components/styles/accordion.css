@@ -11,7 +11,7 @@
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #4879de;
+  background: var(--menu-blue);
   border-radius: 5px;
   height: 2vw;
 }

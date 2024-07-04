@@ -133,7 +133,7 @@
 }
 
 .big-enter-btn {
-  background-color: #4e7ad8;
+  background-color: var(--menu-blue);
   border-radius: 60px;
   width: 313px;
   height: 104px;

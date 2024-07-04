@@ -55,7 +55,7 @@
 }
 
 .menubar {
-  background-color: #3f79e5;
+  background-color: var(--menu-blue);
   border: none;
   margin: 0;
 }

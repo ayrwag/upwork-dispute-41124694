@@ -8,9 +8,9 @@
     margin-left: auto;
     margin-right: auto;
     padding: 2vw;
-    border: 3px solid #ccc; /* Light gray border */
-    background-color: #f9f9f9; /* Light background color */
-    border-radius: 10px; /* Optional: add rounded corners */
+    border: 3px solid var(--light-gray);
+    background-color: var(--white);
+    border-radius: 10px;
 }
 
 .privacyandterms h1 {

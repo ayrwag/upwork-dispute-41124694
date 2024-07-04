@@ -34,18 +34,26 @@
 
     --radius: 0.5rem;
 
-    --primary-color: #043c71;       /* Primary */
-    --primary-dark: #193147;        /* Darker shade of primary */
-    --secondary-color: #101111;     /* Secondary */
-    --accent-color-red: #800000;    /* Accent */
-    --accent-color-blue: #0363d3;   /* Accent */
-    --accent-color-green: #008000;  /* Accent */
-    --light-gray: #4a5568;          /* Accent/Neutral */
-    --black: #000000;               /* Neutral */
-    --dark-gray: #222;              /* Neutral */
-    --white: #e4dfdf;               /* Neutral */
-    --bright-border: #b6d4f3;       /* Border */
-    --line-hover: #a772db;          /* Hover color for lines */
+    --primary-color: #043c71;        /* Primary */
+    --primary-dark: #193147;         /* Darker shade of primary */
+    --secondary-color: #101111;      /* Secondary */
+    --accent-color-red: #800000;     /* Accent */
+    --accent-color-blue: #0363d3;    /* Accent */
+    --accent-color-green: #008000;   /* Accent */
+    --light-gray: #4a5568;           /* Accent/Neutral */
+    --black: #000000;                /* Neutral */
+    --dark-gray: #222;               /* Neutral */
+    --white: #e4dfdf;                /* Neutral */
+    --bright-border: #b6d4f3;        /* Border */
+    --line-hover: #a772db;           /* Hover color for lines */
+    --light-line-hover: #e0f0ff;     /* Hover color for lines */
+    --alternating-even: #abcbfc;     /* Even row color in a table */
+    --alternating-odd: #bcd5fa;      /* Odd row color in a table */
+    --light-gradient-start: #e0eaff; /* Light gradient start */
+    --light-gradient-end: #a3c1ff;   /* Light gradient end */
+    --mid-gradient-start: #d6d9e0;   /* Mid gradient start */
+    --mid-gradient-end: #e5e8f0;     /* Mid gradient end */
+    --menu-blue: #3f79e5;            /* Menu blue */
   }
 
   .dark {

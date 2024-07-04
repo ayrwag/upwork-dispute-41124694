@@ -8,7 +8,7 @@
   }
   
   .membershipCard {
-    background: linear-gradient(180deg, #e0eaff, #a3c1ff);
+    background: linear-gradient(180deg, var(--light-gradient-start), var(--light-gradient-end));
     border-radius: 1rem;
     padding: 1rem;
     margin: 1rem 0;
@@ -117,7 +117,7 @@
     overflow-x: auto;
     margin: 0 auto;
     padding: 20px;
-    background-color: #e5efff; /* Light blue background color */
+    background-color: var(--light-line-hover); /* Light blue background color */
     border-radius: 10px;
   }
   
@@ -134,24 +134,24 @@
     padding: 12px 15px;
     font-size: 1.8rem;
     text-align: center;
-    border-bottom: 1px solid #ddd;
-    border: 2px solid #eee;
+    border-bottom: 1px solid var(--white);
+    border: 2px solid var(--white);
   }
   
   .table th {
     padding: 12px 15px;
     text-align: center;
     font-weight: 800;
-    border-bottom: 1px solid #ddd;
-    border: 2px solid #eee;
+    border-bottom: 1px solid var(--white);
+    border: 2px solid var(--white);
   }
   
   .table td {
     padding: 12px 15px;
     text-align: center;
     font-weight: 500;
-    border-bottom: 1px solid #ddd;
-    border: 2px solid #eee;
+    border-bottom: 1px solid var(--white);
+    border: 2px solid var(--white);
     max-width: 11vw;
     height: 7.3vh;
   }
@@ -163,19 +163,19 @@
   }
   
   .table tbody tr:nth-child(even) {
-    background-color: #abcbfc;
+    background-color: var(--alternating-even);
   }
   
   .table tbody tr:nth-child(odd) {
-    background-color: #bcd5fa;
+    background-color: var(--alternating-odd);
   }
   
   .table tbody tr:hover {
-    background-color: #e0f0ff; /* Light blue row hover effect */
+    background-color: var(--light-line-hover);
   }
   
   .table td span {
-    color: green;
+    color: var(--accent-color-green);
     font-size: 18px;
     font-weight: bold;
   }
@@ -191,7 +191,7 @@
     font-family: NotoSans, sans-serif;
     font-size: 1rem;
     font-weight: 700;
-    color: maroon;
+    color: var(--accent-color-red);
     text-align: center;
     margin: 1vh 0 1vh 1vw;
   }
