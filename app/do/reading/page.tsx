@@ -172,6 +172,9 @@ const DailyOutlookReading: React.FC = () => {
         <div className={styles.contentContainer}>
             <div className={styles.content}>
                 <h1>Daily Outlook</h1>
+                <p>The Daily Outlook provides daily guidance through tarot cards. Your reading starts with a single card and its interpretation for today. You can 
+                    deepen your insights by adding more cards, up to a total of 7. (Some actions require Cloud Coins.) At any point, you may request an expanded 
+                    interpretation for a more detailed understanding. Please note, requesting an interpretation will conclude the reading for today.</p>
             </div>
             <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8">
                 {isLoading &&
