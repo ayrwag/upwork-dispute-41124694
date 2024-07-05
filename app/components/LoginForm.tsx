@@ -8,6 +8,8 @@ import { useRouter } from 'next/navigation';
 import { useUserStore } from '../store/userStore';
 import Link from 'next/link';
 import ArrowLogin from '../../public/icons/arrow-login.svg';
+import Eye from '../../public/icons/eye.svg';
+import EyeSlash from '../../public/icons/eyeslash.svg';
 
 interface IProps {
     setFace: Dispatch<SetStateAction<string>>
@@ -18,6 +20,7 @@ const LoginForm = (props: IProps) => {
   const { setFace } = props;
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const { login, fetchCoins } = useUserStore();
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
@@ -65,14 +68,37 @@ const LoginForm = (props: IProps) => {
             onChange={handleInputChange(setEmail)}
           />
 
-          <TextField.Root
-            type="password"
-            autoComplete='current-password'
-            placeholder="Password"
-            className={styles.inputBox}
-            value={password}
-            onChange={handleInputChange(setPassword)}
-          />
+          <div className={styles.passwordContainer}>
+            <TextField.Root
+              type={showPassword ? "text" : "password"}
+              autoComplete='current-password'
+              placeholder="Password"
+              className={styles.inputBox}
+              value={password}
+              onChange={handleInputChange(setPassword)}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className={styles.toggleButton}
+            >
+              {showPassword ? (
+                <Image
+                  src={EyeSlash}
+                  alt=''
+                  className={styles.eyeIcon}
+                  title='Hide Password'
+                />
+              ) : (
+                <Image
+                  src={Eye}
+                  alt=''
+                  className={styles.eyeIcon} 
+                  title='Show Password'
+                />
+              )}
+            </button>
+          </div>
         </Flex>
         {errorMessage && (
           <div className="landing-text-xs pl-1vw" style={{ color: "maroon" }}>{errorMessage}</div>
