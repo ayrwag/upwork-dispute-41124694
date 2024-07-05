@@ -1,5 +1,5 @@
 // app/components/DailyOutlookForm.tsx
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Reading, Layout } from '../../types';
 import { useRouter } from 'next/navigation';
@@ -27,6 +27,9 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit, layout, rea
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!reading) {
+            const isDOSubmitting = localStorage.getItem('isDOSubmitting');
+            if (isDOSubmitting) return;
+            localStorage.setItem('isDOSubmitting', 'true');
             try {
                 const headers = createAuthHeaders(token);
                 const response = await axios.post(
@@ -46,6 +49,8 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit, layout, rea
             } catch (error) {
                 console.error('Error creating reading:', error);
                 router.push('/error');
+            } finally {
+                localStorage.removeItem('isDOSubmitting');
             }
         } else {
             onFormSubmit(reading);
@@ -53,6 +58,12 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit, layout, rea
     };
 
     const isMember = user?.roleName === 'Member';
+
+    useEffect(() => {
+        return () => {
+            localStorage.removeItem('isDOSubmitting');
+        };
+    }, []);
 
     const getButtonText = () => {
         if (!reading) return "Let's Go!";
@@ -123,7 +134,6 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit, layout, rea
                             <p><strong className="font-semibold">You have {coins} coins</strong></p>&nbsp;
                             <br />
                             <CustomButton
-                                onClick={() => {}}
                                 buttonText={getButtonText()}
                                 showCostBadge={false}
                                 cost={0}
