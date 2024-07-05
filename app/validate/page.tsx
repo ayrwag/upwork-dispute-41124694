@@ -23,6 +23,7 @@ const ValidatePage: React.FC = () => {
     const [error, setError] = useState<string | undefined>(undefined);
     const router = useRouter();
     const token = useAuthConfig();
+    const [successMessage, setSuccessMessage] = useState('');
 
     const handleCodeChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setCode(event.target.value);
@@ -39,7 +40,10 @@ const ValidatePage: React.FC = () => {
                 headers
             );
             user.isEmailVerified = true;
-            router.push('/');
+            setSuccessMessage('Validation successful. Redirecting...');
+            setTimeout(() => {
+                router.push('/');
+              }, 1700);
         } catch (error: unknown) {
             if (error instanceof AxiosError) {
                 const axiosError = error as AxiosError<BackendError>;
@@ -99,6 +103,9 @@ const ValidatePage: React.FC = () => {
                             </span>
                             {error && <p>{error}</p>}
                         </form>
+                        {successMessage && (
+                        <div className="landing-text-xs pl-1vw" style={{ color: "darkgreen" }}>{successMessage}</div>
+                        )}
                     </Section>
                 </div>
             </div>
