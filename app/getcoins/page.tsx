@@ -15,13 +15,17 @@ import { useSessionManagement } from '../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 import CustomButton from '../components/CustomButton';
 import FeaturedPackage from '../components/purchasecomponents/FeaturedPackage';
+import { Discount, Offer } from '../types/offer';
 
 const GetCoinsPage: React.FC = () => {
     const [selectedProduct, setSelectedProduct] = useState<CoinPackage | null>(null);
+    const [selectedDiscount, setSelectedDiscount] = useState<Discount | null>(null);
     const [purchasedProduct, setPurchasedProduct] = useState<CoinPackage | null>(null);
     const [coinPackages, setCoinPackages] = useState<CoinPackage[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [isPurchased, setIsPurchased] = useState(false);
+    const [offers, setOffers] = useState<Offer[]>([]);
+    const user = useUserStore((state) => state.user);
     const token = useAuthConfig();
     const router = useRouter();
     const { fetchCoins } = useUserStore();
@@ -42,12 +46,30 @@ const GetCoinsPage: React.FC = () => {
             }
         };
 
+        const fetchOffers = async (headers: AxiosRequestConfig) => {
+            if (!user) return;
+            try {
+                const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/offers/user/${user.userId}/type/package`;
+                const offers = await axios.get(url, headers);
+                if (offers) {
+                    const offerList: Offer[] = offers.data;
+                    if (offerList.length > 0) {
+                        console.log('Offers:', offerList);
+                        setOffers(offerList);
+                    }
+                }
+            } catch (error) {
+                console.error("Error fetching offers:", error);
+            }
+        }
+
         if (isLoading && token && token !== 'invalid token') {
             const headers = createAuthHeaders(token);
             fetchCoinPackages(headers);
+            fetchOffers(headers);
             setIsLoading(false);
         }
-    }, [isLoading, token, router]);
+    }, [isLoading, token, router, user]);
 
     const handlePaymentSuccess = () => {
         fetchCoins();
@@ -56,14 +78,21 @@ const GetCoinsPage: React.FC = () => {
         setIsPurchased(true);
     };
 
-    const handleProductSelect = (product: CoinPackage) => {
+    const handleProductSelect = (product: CoinPackage, discount?: Discount) => {
         checkTokenAndLogout();
-        setSelectedProduct(product);
+        setSelectedProduct( product );
+        setSelectedDiscount( discount || null );
     };
 
+    const handleClosePaymentForm = () => {
+        setSelectedProduct(null);
+        setSelectedDiscount(null);
+    }
+    
     const handleCancelPayment = () => {
         checkTokenAndLogout();
         setSelectedProduct(null);
+        setSelectedDiscount(null);
     };
 
     if (isLoading) {
@@ -78,22 +107,27 @@ const GetCoinsPage: React.FC = () => {
                 <h1>Purchase Cloud Coins</h1>
             </div>
             <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                {isPurchased && purchasedProduct? (
-                    <div className={styles.content}>
-                        <h1>Purchase successful!</h1>
-                        <FeaturedPackage product={purchasedProduct} />
-                    </div>
-                ) : (
-                    <ProductList products={coinPackages} onSelectProduct={handleProductSelect} />
-                )}
-                {selectedProduct && (
-                    <CoinPaymentForm 
-                        product={selectedProduct} 
-                        handlePaymentSuccess={handlePaymentSuccess} 
-                        handleCancelPurchase={handleCancelPayment}  
-                        onClose={() => setSelectedProduct(null)}
-                    />
-                )}
+                <div style={{ position: 'absolute', zIndex: 100 }}>
+                    {isPurchased && purchasedProduct? (
+                        <div className={styles.content}>
+                            <h1>Purchase successful!</h1>
+                            <FeaturedPackage product={purchasedProduct} />
+                        </div>
+                    ) : (
+                        <ProductList products={coinPackages} onSelectProduct={handleProductSelect} offers={offers}/>
+                    )}
+                </div>
+                <div style={{ position: 'relative', zIndex: 150 }}>
+                    {selectedProduct && (
+                        <CoinPaymentForm 
+                            product={selectedProduct} 
+                            discount={selectedDiscount}
+                            handlePaymentSuccess={handlePaymentSuccess} 
+                            handleCancelPurchase={handleCancelPayment}  
+                            onClose={() => handleClosePaymentForm}
+                        />
+                    )}
+                </div>
             </main>
             <CustomButton type='close' onClick={() => router.back()}>
                 Close

@@ -10,11 +10,12 @@ import { useRouter } from 'next/navigation';
 
 interface PayPalButtonProps {
   amount: string;
+  packageId: number;
   handlePaymentSuccess: () => void;
   handleCancelPurchase: () => void;
 }
 
-const CoinPayPalButtons: FC<PayPalButtonProps> = ({ amount, handlePaymentSuccess, handleCancelPurchase }) => {
+const CoinPayPalButtons: FC<PayPalButtonProps> = ({ amount, packageId, handlePaymentSuccess, handleCancelPurchase }) => {
   const token = useAuthConfig();
   const router = useRouter();
   const clientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID + ''; // 'AU-hzNCfGvlWeK0o3uekaxlZqVrIocZ6OQhvdLt8jKLCVDAncKYKPNMRj1q6s-Cl5sNbz5RDPd-gz_T_';
@@ -46,7 +47,8 @@ const CoinPayPalButtons: FC<PayPalButtonProps> = ({ amount, handlePaymentSuccess
         {
           payerId: data.payerID,
           paymentId: paymentId,
-          amount: amount
+          amount: amount,
+          packageId: packageId
         },
         headers
       );

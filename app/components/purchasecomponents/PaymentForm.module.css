@@ -3,6 +3,8 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    z-index: 100;
+    overflow: hidden;
 }
 
 .loadingMessage {
@@ -11,7 +13,7 @@
 
 .paymentForm {
     position: absolute;
-    top: 16vh;
+    top: 0vh;
     left: 50%;
     transform: translateX(-50%);
     width: 33.3333%; /* 1/3 */

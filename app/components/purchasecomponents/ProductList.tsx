@@ -1,32 +1,54 @@
+// app/components/purchasecomponents/ProductList.tsx
 import React from 'react';
 import CoinImages from './CoinImages';
 import { CoinPackage } from '../../types/coinpackage';
 import InfoBox from '../InfoBox';
 import styles from './ProductList.module.css';
-import CustomButton from '../CustomButton';
 import { useUserStore } from '@/app/store/userStore';
+import { Discount, Offer } from '@/app/types';
+import PackagePriceSection from './PackagePriceSection';
+
 interface ProductListProps {
     products: CoinPackage[];
-    onSelectProduct: (product: CoinPackage) => void;
+    onSelectProduct: (product: CoinPackage, discount?: Discount) => void;
+    offers: Offer[];
 }
 
-const ProductList: React.FC<ProductListProps> = ({ products, onSelectProduct }) => {
+const ProductList: React.FC<ProductListProps> = ({ products, onSelectProduct, offers }) => {
     const minCoinCount = Math.min(...products.map(product => product.coincount));
     const maxCoinCount = Math.max(...products.map(product => product.coincount));
     const user = useUserStore(state => state.user);
 
-    const calculateDiscount = (originalPrice: number, discountedPrice: number) => {
+    const calculateDiscountPercent = (originalPrice: number, discountedPrice: number) => {
         return Math.round((1 - (discountedPrice / originalPrice)) * 100);
     };
 
-    const customButtonStyle = {
-        color: '#043c71',
-        paddingLeft: '1rem',
-        paddingRight: '1rem',
-        backgroundColor: '#ffffff',
-        width: '12vw'
+    const calculateBestOffer = (productPrice: number, productDiscountedPrice: number) => {
+        let bestPrice = productDiscountedPrice;
+        let bestOfferDescription = '';
+        let bestOfferDiscount = undefined;
+
+        if (!offers) {
+            return { bestPrice, bestOfferDescription, bestOfferDiscount };
+        }
+
+        offers.forEach(offer => {
+            const offerPrice = offer.Discount.amount 
+                ? productPrice - offer.Discount.amount 
+                : productPrice * (1 - (offer.Discount.percent / 100));
+
+            if (offerPrice < bestPrice) {
+                bestPrice = offerPrice;
+                bestOfferDescription = `Your special offer: ${offer.Discount.description}`;
+                bestOfferDiscount = offer.Discount;
+            }
+        });
+
+        return { bestPrice, bestOfferDescription, bestOfferDiscount };
     };
- 
+
+    if (!user) return;
+
     return (
         <div className={styles.container}>
             <InfoBox>
@@ -40,36 +62,30 @@ const ProductList: React.FC<ProductListProps> = ({ products, onSelectProduct }) 
                 )}
             </InfoBox>
             <div className={styles.productGrid}>
-                {products.map(product => (
-                    <div key={product.coinpackageid} className={styles.productCard}>
-                        <div className={styles.relative}>
-                            <CoinImages coinCount={product.coincount} minCoinCount={minCoinCount} maxCoinCount={maxCoinCount} />
-                        </div>
-                        <h3 className={styles.productName}>{product.name}</h3>
-                        <div className={styles.priceSection}>
-                            {Number(product.price) !== Number(product.discountedprice) ? (
-                                <>
-                                    <p><span className={styles.originalPrice}>${Number(product.price).toFixed(2)}</span>
-                                    <span className={styles.discountedPrice}>${Number(product.discountedprice).toFixed(2)}</span>
-                                    <span className={styles.savePercentage}>(save {calculateDiscount(Number(product.price), Number(product.discountedprice))}%)</span>
-                                    </p>
-                                </>
-                            ) : (
-                                <p className={styles.discountedPrice}>${Number(product.price).toFixed(2)}</p>
-                            )}
-                        </div>
-                        <p className={styles.productDescription}>{product.description}</p>
-                        <p className={styles.productCoinCount}>{product.coincount} Coins</p>
-                        {user && Number(user.roleId) !== 6 && (
-                            <CustomButton 
-                                onClick={() => onSelectProduct(product)}
-                                buttonText = "Select"
-                                type = 'submit'
-                                overrideStyles = {customButtonStyle}
+                {products.map(product => {
+                    const { bestPrice, bestOfferDescription, bestOfferDiscount } = calculateBestOffer(Number(product.price), Number(product.discountedprice));
+                    const discountPercent = calculateDiscountPercent(product.price, bestPrice);
+                    return (
+                        <div key={product.coinpackageid} className={styles.productCard}>
+                            <div className={styles.relative}>
+                                <CoinImages coinCount={product.coincount} minCoinCount={minCoinCount} maxCoinCount={maxCoinCount} />
+                            </div>
+                            <h3 className={styles.productName}>{product.name}</h3>
+                            <PackagePriceSection
+                                product={product}
+                                bestPrice={bestPrice}
+                                bestOfferDescription={bestOfferDescription}
+                                bestOfferDiscount={bestOfferDiscount}
+                                calculateDiscountPercent={discountPercent}
+                                offers={offers}
+                                userRoleId={Number(user.roleId)}
+                                onSelectProduct={onSelectProduct}
                             />
-                        )}
-                    </div>
-                ))}
+                            <p className={styles.productDescription}>{product.description}</p>
+                            <p className={styles.productCoinCount}>{product.coincount} Coins</p>
+                        </div>
+                    );
+                })}
             </div>
         </div>
     );

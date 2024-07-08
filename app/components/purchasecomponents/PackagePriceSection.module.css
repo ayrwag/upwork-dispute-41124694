@@ -1,0 +1,39 @@
+/* PackagePriceSection.module.css */
+.priceSection {
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.originalPrice {
+    color: var(--primary-color);;
+    text-decoration: line-through;
+    font-size: 1rem;
+    margin-right: 1.2rem;
+}
+
+.discountedPrice {
+    color: var(--primary-color);;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-right: 0.3rem;
+}
+
+.savePercentage {
+    color: var(--primary-color);;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.offerDescription {
+    font-family: 'NotoSans', sans-serif;
+    color: var(--accent-color-green);
+    background: linear-gradient(180deg, var(--light-gradient-start), var(--light-gradient-end));
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}

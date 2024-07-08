@@ -11,3 +11,4 @@ export * from './collectiveCard';
 export * from './readinghistory';
 export * from './coinTransactionSummary';
 export * from './sharedReading';
+export * from './offer';
