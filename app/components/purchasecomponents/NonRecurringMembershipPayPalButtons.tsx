@@ -26,7 +26,7 @@ const NonRecurringMembershipPayPalButtons: FC<PayPalButtonProps> = ({ amount, me
       const headers = createAuthHeaders(token);
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/paypal/create-payment`,
-        { amount, membershipTypeId: membership.membershiptypeid, offerId },
+        { amount, description: `Atmospheric Arcana ${membership.name}` },
         headers
       );
       return {

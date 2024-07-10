@@ -25,7 +25,7 @@ const CoinPayPalButtons: FC<PayPalButtonProps> = ({ amount, packageId, handlePay
       const headers = createAuthHeaders(token);
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/paypal/create-payment`,
-        { amount },
+        { amount, description: 'Atmospheric Arcana Cloud Coins' },
         headers
       );
       return {
