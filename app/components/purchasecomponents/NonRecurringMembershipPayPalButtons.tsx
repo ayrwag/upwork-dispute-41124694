@@ -10,14 +10,14 @@ import { MembershipType } from '@/app/types';
 
 interface PayPalButtonProps {
   amount: number | undefined;
-  membership: MembershipType;
+  membershipType: MembershipType;
   offerId: number | null;
   name: string;
   handlePaymentSuccess: () => void;
   handleCancelPurchase: (message: string) => void;
 }
 
-const NonRecurringMembershipPayPalButtons: FC<PayPalButtonProps> = ({ amount, membership, offerId, name, handlePaymentSuccess, handleCancelPurchase }) => {
+const NonRecurringMembershipPayPalButtons: FC<PayPalButtonProps> = ({ amount, membershipType, offerId, name, handlePaymentSuccess, handleCancelPurchase }) => {
   const token = useAuthConfig();
   const clientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID + '';
 
@@ -26,7 +26,7 @@ const NonRecurringMembershipPayPalButtons: FC<PayPalButtonProps> = ({ amount, me
       const headers = createAuthHeaders(token);
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/paypal/create-payment`,
-        { amount, description: `Atmospheric Arcana ${membership.name}` },
+        { amount, description: `Atmospheric Arcana ${membershipType.name}` },
         headers
       );
       return {
@@ -49,7 +49,7 @@ const NonRecurringMembershipPayPalButtons: FC<PayPalButtonProps> = ({ amount, me
           payerId: data.payerID,
           paymentId: paymentId,
           amount: amount,
-          membershipId: membership.membershiptypeid,
+          membershipTypeId: membershipType.membershiptypeid,
           offerId
         },
         headers

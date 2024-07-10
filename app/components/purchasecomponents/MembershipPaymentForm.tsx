@@ -49,10 +49,10 @@ const MembershipPaymentForm: React.FC<PaymentFormProps> = ({
     return (
         <div className={styles.paymentFormContainer}>
             <div className={styles.paymentForm}>
-                <FeaturedMembership membership={membershipType} bestPrice={bestPrice} />
+                <FeaturedMembership membershipType={membershipType} bestPrice={bestPrice} />
                 <NonRecurringMembershipPayPalButtons 
                     amount={bestPrice}
-                    membership={membershipType}
+                    membershipType={membershipType}
                     offerId={bestOfferId}
                     name={membershipType.name}
                     handlePaymentSuccess={handlePaymentSuccess}

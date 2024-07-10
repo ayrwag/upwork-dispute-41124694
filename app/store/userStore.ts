@@ -164,16 +164,16 @@ export const useUserStore = create<StoreState>()(
                 set({
                     currentMembership,
                     memberships: Memberships.map((m: Membership) => ({
-                        membershipId: m.membershipid,
-                        typeName: m.MembershipType.name,
-                        startDate: m.startdateutc,
-                        endDate: m.enddateutc,
+                        membershipid: m.membershipid,
+                        startdateutc: m.startdateutc,
+                        enddateutc: m.enddateutc,
                         status: m.status,
-                        pricePaid: m.pricepaid,
-                        nextMembershipId: m.nextmembershipid,
-                        createdAt: m.createdat,
-                        updatedAt: m.updatedat,
-                        duration: m.MembershipType.duration
+                        pricepaid: m.pricepaid,
+                        nextmembershipid: m.nextmembershipid,
+                        createdat: m.createdat,
+                        updatedat: m.updatedat,
+                        duration: m.MembershipType.duration,
+                        MembershipType: m.MembershipType
                     })),
                     user: user ? {
                         ...user,
