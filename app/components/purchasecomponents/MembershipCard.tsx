@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import styles from './Membership.module.css';
 import { MembershipType } from '../../types';
 import { Offer } from '@/app/types';
+import Image from 'next/image';
 
 interface MembershipCardProps {
   membershipType: MembershipType;
@@ -21,6 +22,25 @@ interface BestOffer {
   description: string;
   offerId: number | null;
 }
+
+const formatDuration = (duration: string): string => {
+  if (duration === 'unlimited') {
+    return 'UNLIMITED';
+  }
+
+  const value = duration.slice(0, -1);
+  const unit = duration.slice(-1);
+
+  if (unit === 'm') {
+    return `${value} MONTH${value === '1' ? '' : 'S'}`;
+  }
+
+  if (unit === 'y') {
+    return `${value} YEAR${value === '1' ? '' : 'S'}`;
+  }
+
+  return duration.toUpperCase();
+};
 
 const MembershipCard: React.FC<MembershipCardProps> = ({
   membershipType,
@@ -73,7 +93,7 @@ const MembershipCard: React.FC<MembershipCardProps> = ({
 
   return (
     <div className={styles.membershipCard}>
-      <h2 className={styles.centered}>{membershipType.duration}</h2>
+      <h2 className={styles.centered}>{formatDuration(membershipType.duration)}</h2>
       <h3 className={styles.centered}>{membershipType.name}</h3>
       <div className={styles.priceSection}>
         {bestPrice < Number(membershipType.price) && isSelectable ? (
@@ -89,7 +109,9 @@ const MembershipCard: React.FC<MembershipCardProps> = ({
         )}
       </div>
       {membershipType.imageurl ? (
-        <img src={membershipType.imageurl} alt={membershipType.imagealttext || 'Membership image'} className={styles.membershipImage} />
+        <div className={styles.membershipImage}>
+          <Image src={membershipType.imageurl} width={90} height={90} alt={membershipType.imagealttext || 'Membership image'} />
+        </div>
       ) : (
         <div className={styles.noImage}>Image not available</div>
       )}
