@@ -1,34 +1,58 @@
-import React, { useState } from 'react';
+// app/components/purchasecomponents/MembershipList.tsx
+import React, { useState, useEffect } from 'react';
 import MembershipCard from './MembershipCard';
 import MembershipComparison from './MembershipComparison';
-import { featureList, membershipTypeList } from './MembershipOptions';
-import { MembershipType } from '../../types/membershiptype';
+import { MembershipType } from '../../types/';
 import styles from './Membership.module.css';
 import MembershipPaymentForm from './MembershipPaymentForm';
 import { useUserStore } from '../../store/userStore';
 import { useAuthConfig } from '../../hooks/useAuthConfig';
+import axios, { AxiosRequestConfig } from 'axios';
+import { Offer } from '../../types/offer';
+import { createAuthHeaders } from '@/lib/utils';
 
-const getFeatures = (featureIds: string): string[] => {
-  return featureIds.split(',').map(id => {
-    const feature = featureList.find(f => f.ID.toString() === id);
-    return feature ? feature.Description : '';
-  });
-};
-
-const MembershipList: React.FC = () => {
+const MembershipList: React.FC<{ membershipTypes: MembershipType[] }> = ({ membershipTypes }) => {
   const [selectedMembership, setSelectedMembership] = useState<MembershipType | null>(null);
+  const [selectedOfferId, setSelectedOfferId] = useState<number | null>(null);
+  const [bestPrice, setBestPrice] = useState<number>();
   const [purchasedMembership, setPurchasedMembership] = useState<MembershipType | null>(null);
   const [isPurchased, setIsPurchased] = useState<boolean>(false);
   const [comparison, setComparison] = useState<string[]>([]);
   const [error, setError] = useState<string>('');
+  const [offers, setOffers] = useState<Offer[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const { fetchCoins, fetchMembership } = useUserStore();
   const user = useUserStore((state) => state.user);
   const token = useAuthConfig();
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+  const currentMembership = useUserStore((state) => state.currentMembership);
 
-  const handleSelect = (membershipType: MembershipType) => {
+  useEffect(() => {
+    const fetchOffers = async(headers: AxiosRequestConfig) => {
+      if (!user) return;
+      try {
+        const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/offers/user/${user.userId}/type/membership`;
+        console.log(url);
+        const offers = await axios.get(url, headers);
+        if (offers.data) {
+          setOffers(offers.data);
+        }
+      } catch (error) {
+        console.error('Error fetching offers:', error);
+      }
+    }
+    if (isLoading && token && token !== 'invalid token') {
+      const headers = createAuthHeaders(token);
+      fetchOffers(headers);
+      setIsLoading(false);
+    }
+  }, [isLoading, token, user]);
+
+  const handleSelect = (membershipType: MembershipType, bestOfferId: number | null, price: number) => {
     if (user) {
+      setSelectedOfferId(bestOfferId);
       setSelectedMembership(membershipType);
+      setBestPrice(price);
     }
   };
 
@@ -60,25 +84,20 @@ const MembershipList: React.FC = () => {
     }
   };
 
-  const buildSelectedOptions = () => {
-    return comparison.map(name => {
-        // Find the numeric key based on the name
-        const key = Object.keys(membershipTypeList).find(k => 
-            membershipTypeList[Number(k)].name === name
-        );
-  
-        if (!key) return null; // If no key is found, return null to avoid errors
-  
-        const membershipType = membershipTypeList[Number(key)];
-        return {
-            title: membershipType.name,
-            features: getFeatures(membershipType.featurekeys)
-        };
-    }).filter(option => option !== null); // Filter out null values to clean up the output
-  };
-  const selectedOptions = buildSelectedOptions().filter((option): option is { title: string; features: string[] } => option !== null);
-  const allFeatures = Array.from(new Set(selectedOptions.flatMap(option => option.features)));
-  
+  const selectedOptions = comparison.map((name) => {
+    const membershipType = membershipTypes.find((mt) => mt.name === name);
+    return membershipType
+      ? {
+          title: membershipType.name,
+          features: membershipType.features.map((f) => f.description),
+        }
+      : null;
+  }).filter((option): option is { title: string; features: string[] } => option !== null);
+
+  const allFeatures = Array.from(new Set(selectedOptions.flatMap((option) => option.features)));
+
+  const isSelectable = user ? (currentMembership?.nextmembershipid ? false : true) : false;
+
   return (
     <>
       {error && (
@@ -89,36 +108,38 @@ const MembershipList: React.FC = () => {
       )}
       {!isPurchased && (
         <div className={styles.membershipList}>
-          {Object.keys(membershipTypeList).map((key, index) => {
-            const membershipType = membershipTypeList[Number(key)] as MembershipType;
+          {membershipTypes.map((membershipType, index) => {
             const isComparing = comparison.includes(membershipType.name);
             return (
               <MembershipCard
                 key={index}
                 membershipType={membershipType}
-                highlights={getFeatures(membershipType.featurekeys).slice(0, 3)} // Show first 3 features as highlights
-                details={getFeatures(membershipType.featurekeys).slice(3)} // Rest as details
-                onSelect={() => handleSelect(membershipType)}
+                highlights={membershipType.features.slice(0, 3).map((f) => f.description)} // Show first 3 features as highlights
+                details={membershipType.features.slice(3).map((f) => f.description)} // Rest as details
+                offers={offers}
+                onSelect={(membershipType, bestOfferId, bestPrice) => handleSelect(membershipType, bestOfferId, bestPrice)}
                 onCompare={handleCompare}
                 isComparing={isComparing}
                 isDisabled={comparison.length === 2}
-                isSelectable={user !== null}
+                isSelectable={isSelectable}
               />
             );
           })}
         </div>
       )}
       {selectedMembership && (
-        <MembershipPaymentForm 
-          membershipType={selectedMembership} 
-          handlePaymentSuccess={handlePaymentSuccess} 
+        <MembershipPaymentForm
+          membershipType={selectedMembership}
+          bestPrice={bestPrice}
+          bestOfferId={selectedOfferId}
+          handlePaymentSuccess={handlePaymentSuccess}
           handleCancelPurchase={handleCancelPayment}
           onClose={() => setSelectedMembership(null)}
         />
       )}
       {!isPurchased && comparison.length === 2 && (
         <div className={styles.comparisonList}>
-          <MembershipComparison 
+          <MembershipComparison
             comparison={comparison}
             selectedOptions={selectedOptions}
             allFeatures={allFeatures}

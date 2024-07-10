@@ -6,25 +6,27 @@ import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import axios from 'axios';
 import { useAuthConfig } from '../../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../../lib/utils';
+import { MembershipType } from '@/app/types';
 
 interface PayPalButtonProps {
-  amount: string;
-  duration: string;
+  amount: number | undefined;
+  membership: MembershipType;
+  offerId: number | null;
   name: string;
   handlePaymentSuccess: () => void;
   handleCancelPurchase: (message: string) => void;
 }
 
-const NonRecurringMembershipPayPalButtons: FC<PayPalButtonProps> = ({ amount, handlePaymentSuccess, handleCancelPurchase }) => {
+const NonRecurringMembershipPayPalButtons: FC<PayPalButtonProps> = ({ amount, membership, offerId, name, handlePaymentSuccess, handleCancelPurchase }) => {
   const token = useAuthConfig();
   const clientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID + '';
 
-  const createPayPalOrder = async (amount: string, token: string) => {
+  const createPayPalOrder = async (amount: number | undefined, token: string) => {
     try {
       const headers = createAuthHeaders(token);
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/paypal/create-payment`,
-        { amount },
+        { amount, membershipTypeId: membership.membershiptypeid, offerId },
         headers
       );
       return {
@@ -41,12 +43,14 @@ const NonRecurringMembershipPayPalButtons: FC<PayPalButtonProps> = ({ amount, ha
   const executePayPalPayment = async (data: any, token: string, paymentId: string) => {
     try {
       const headers = createAuthHeaders(token);
-      const response = await axios.post(
+      await axios.post(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/paypal/buymembership`,
         {
           payerId: data.payerID,
           paymentId: paymentId,
-          amount: amount
+          amount: amount,
+          membershipId: membership.membershiptypeid,
+          offerId
         },
         headers
       );

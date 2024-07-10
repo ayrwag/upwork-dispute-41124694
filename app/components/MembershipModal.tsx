@@ -3,7 +3,7 @@ import { Fragment } from 'react';
 import { InformationCircleIcon } from '@heroicons/react/24/solid';
 import { format } from 'date-fns';
 import CustomButton from './CustomButton';
-import { Membership } from '../store/userStore';
+import { Membership } from '../types';
 
 const MembershipModal = ({ membership, closeModal }: { membership: Membership, closeModal: () => void }) => {
   return (

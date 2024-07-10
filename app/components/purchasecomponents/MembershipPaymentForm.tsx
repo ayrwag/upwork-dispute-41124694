@@ -1,12 +1,14 @@
 // app/components/purchasecomponents/MembershipPaymentForm.tsx
 import React, { useState, useEffect } from 'react';
-import { MembershipType } from '../../types/membershiptype';
+import { MembershipType } from '../../types/membershipType';
 import NonRecurringMembershipPayPalButtons from './NonRecurringMembershipPayPalButtons';
 import styles from './PaymentForm.module.css';
 import FeaturedMembership from './FeaturedMembership';
 
 interface PaymentFormProps {
     membershipType: MembershipType;
+    bestPrice: number | undefined;
+    bestOfferId: number | null;
     handlePaymentSuccess: () => void;
     handleCancelPurchase: (message: string) => void;
     onClose: () => void;
@@ -14,6 +16,8 @@ interface PaymentFormProps {
 
 const MembershipPaymentForm: React.FC<PaymentFormProps> = ({ 
     membershipType, 
+    bestPrice,
+    bestOfferId,
     handlePaymentSuccess, 
     handleCancelPurchase,
     onClose
@@ -45,11 +49,11 @@ const MembershipPaymentForm: React.FC<PaymentFormProps> = ({
     return (
         <div className={styles.paymentFormContainer}>
             <div className={styles.paymentForm}>
-                <FeaturedMembership membership={membershipType} />
+                <FeaturedMembership membership={membershipType} bestPrice={bestPrice} />
                 <NonRecurringMembershipPayPalButtons 
-                    key={membershipType.discountedprice.toString()}
-                    amount={membershipType.discountedprice.toString()}
-                    duration={membershipType.duration}
+                    amount={bestPrice}
+                    membership={membershipType}
+                    offerId={bestOfferId}
                     name={membershipType.name}
                     handlePaymentSuccess={handlePaymentSuccess}
                     handleCancelPurchase={handleCancelPurchase}

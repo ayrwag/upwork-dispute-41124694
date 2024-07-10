@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import axios from 'axios';
 import { jwtDecode } from 'jwt-decode';
+import { Membership, User } from '../types';
 
 interface LoginData {
   role: {
@@ -25,21 +26,6 @@ interface LoginData {
   memberships: Membership[];
 }
 
-interface User {
-    userId: number;
-    email: string;
-    token: string;
-    firstName: string;
-    roleId: number;
-    roleName: string;
-    referralCode: string;
-    referredAccountsCount: number;
-    isTestAccount: boolean;
-    lastLogin: string;
-    isEmailVerified: boolean;
-    createdAt: string;
-}
-
 interface Preferences {
     isSoundOn: boolean;
 }
@@ -48,18 +34,6 @@ export interface MembershipTypeDetails {
   membershiptypeid: number;
   name: string;
   duration: string;
-}
-
-export interface Membership {
-  membershipid: string;
-  startdateutc: string;
-  enddateutc: string;
-  status: string;
-  pricepaid: string;
-  nextmembershipid: number | null;
-  createdat: string;
-  updatedat: string;
-  MembershipType: MembershipTypeDetails;
 }
 
 interface StoreState {
@@ -94,11 +68,7 @@ function getCurrentMembership(Memberships: Membership[]): Membership | null {
         nextmembershipid: Memberships[i].nextmembershipid,
         createdat: Memberships[i].createdat,
         updatedat: Memberships[i].updatedat,
-        MembershipType: {
-          membershiptypeid: Memberships[i].MembershipType.membershiptypeid,
-          name: Memberships[i].MembershipType.name,
-          duration: Memberships[i].MembershipType.duration
-        }
+        MembershipType: Memberships[i].MembershipType
       };
     }
   }
@@ -144,11 +114,7 @@ export const useUserStore = create<StoreState>()(
               createdat: m.createdat,
               updatedat: m.updatedat,
               duration: m.MembershipType.duration,
-              MembershipType: {
-                membershiptypeid: m.MembershipType.membershiptypeid,
-                name: m.MembershipType.name,
-                duration: m.MembershipType.duration
-              }
+              MembershipType: m.MembershipType
             }))
           }
         );

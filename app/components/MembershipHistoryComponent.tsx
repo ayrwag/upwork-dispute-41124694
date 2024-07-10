@@ -1,11 +1,12 @@
 'use client';
 import React, { useState, useEffect, useCallback } from 'react';
-import { Membership, useUserStore } from '../store/userStore';
+import { useUserStore } from '../store/userStore';
 import styles from './Membership.module.css';
 import { useSessionManagement } from '../hooks/useSessionManagement';
 import { format, isWithinInterval, subDays } from 'date-fns';
 import { PlayIcon } from '@heroicons/react/24/solid';
 import MembershipModal from '../components/MembershipModal';
+import { Membership } from '../types';
 // TODO add accordion
 
 const formatDate = (dateString: string) => {

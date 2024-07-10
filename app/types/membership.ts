@@ -1,6 +1,13 @@
+import { MembershipType } from "./membershipType";
+
 export interface Membership {
+    membershipid: string;
+    startdateutc: string;
     enddateutc: string;
-    membershipTypeId: number; // Assuming this is needed for fetching membership types
-    // Add other properties as needed
-  }
-  
+    status: string;
+    pricepaid: string;
+    nextmembershipid: number | null;
+    createdat: string;
+    updatedat: string;
+    MembershipType: MembershipType;
+}

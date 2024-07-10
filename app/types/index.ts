@@ -1,6 +1,6 @@
 // src/types/index.ts
 export * from './membership';
-export * from './membershiptype';
+export * from './membershipType';
 export * from './mood';
 export * from './preferences';
 export * from './reading';
@@ -12,3 +12,4 @@ export * from './readinghistory';
 export * from './coinTransactionSummary';
 export * from './sharedReading';
 export * from './offer';
+export * from './user';

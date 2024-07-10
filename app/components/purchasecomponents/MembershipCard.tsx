@@ -1,25 +1,35 @@
+// app/components/purchasecomponents/MembershipCard.tsx
 import React, { useState } from 'react';
 import styles from './Membership.module.css';
-import { MembershipType } from '../../types/membershiptype';
+import { MembershipType } from '../../types';
+import { Offer } from '@/app/types';
 
 interface MembershipCardProps {
-  membershipType: MembershipType; // Gives me membershipType (name, description, duration, price, discountedprice, image, featurekeys)
+  membershipType: MembershipType;
   highlights: string[];
   details: string[];
-  onSelect: (membershipType: MembershipType) => void;
+  offers: Offer[];
+  onSelect: (membershipType: MembershipType, bestOfferId: number | null, bestPrice: number) => void;
   onCompare: (title: string) => void;
   isComparing: boolean;
   isDisabled: boolean;
   isSelectable: boolean;
 }
 
-const MembershipCard: React.FC<MembershipCardProps> = ({ 
-  membershipType, 
-  highlights, 
-  details, 
-  onSelect, 
-  onCompare, 
-  isComparing, 
+interface BestOffer {
+  price: number;
+  description: string;
+  offerId: number | null;
+}
+
+const MembershipCard: React.FC<MembershipCardProps> = ({
+  membershipType,
+  highlights,
+  details,
+  offers,
+  onSelect,
+  onCompare,
+  isComparing,
   isDisabled,
   isSelectable
 }) => {
@@ -36,11 +46,53 @@ const MembershipCard: React.FC<MembershipCardProps> = ({
   const firstColumnItems = displayedItems.slice(0, Math.ceil(displayedItems.length / 2));
   const secondColumnItems = displayedItems.slice(Math.ceil(displayedItems.length / 2));
 
+  const bestOffer = offers.length > 0
+    ? offers.reduce<BestOffer>((best, offer) => {
+        let discountedPrice;
+        if (offer.Discount.amount) {
+          discountedPrice = membershipType.price - offer.Discount.amount;
+        } else if (offer.Discount.percent) {
+          discountedPrice = parseFloat((membershipType.price * (1 - offer.Discount.percent / 100)).toFixed(2));
+        } else {
+          discountedPrice = membershipType.price;
+        }
+        if (discountedPrice < best.price) {
+          return {
+            price: discountedPrice,
+            description: offer.Discount.description,
+            offerId: offer.offerid
+          };
+        }
+        return best;
+      }, { price: membershipType.price, description: '', offerId: null })
+    : { price: membershipType.price, description: '', offerId: null };
+
+  const bestPrice = bestOffer.price;
+  const bestOfferDescription = bestOffer.description;
+  const bestOfferId = bestOffer.offerId;
+
   return (
     <div className={styles.membershipCard}>
       <h2 className={styles.centered}>{membershipType.duration}</h2>
       <h3 className={styles.centered}>{membershipType.name}</h3>
-      <p className={styles.centered}>{membershipType.price}</p>
+      <div className={styles.priceSection}>
+        {bestPrice < Number(membershipType.price) && isSelectable ? (
+          <>
+            <p>
+              <span className={styles.originalPrice}>${Number(membershipType.price).toFixed(2)}</span>
+              <span className={styles.discountedPrice}>${bestPrice.toFixed(2)}</span>
+            </p>
+            <p className={styles.offerDescription}>{bestOfferDescription}</p>
+          </>
+        ) : (
+          <p className={styles.centered}>{membershipType.price}</p>
+        )}
+      </div>
+      {membershipType.imageurl ? (
+        <img src={membershipType.imageurl} alt={membershipType.imagealttext || 'Membership image'} className={styles.membershipImage} />
+      ) : (
+        <div className={styles.noImage}>Image not available</div>
+      )}
       <div className={styles.cardContent}>
         <div className={styles.column}>
           <ul>
@@ -63,7 +115,7 @@ const MembershipCard: React.FC<MembershipCardProps> = ({
         </a>
         {isSelectable && (
           <button className={styles.selectButton} 
-            onClick={() => onSelect(membershipType)}>Select
+            onClick={() => onSelect(membershipType, bestOfferId, bestPrice)}>Select
           </button>
         )}
         <label 
