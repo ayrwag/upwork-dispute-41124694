@@ -13,6 +13,7 @@ import LoginOrSignup from '../components/LoginOrSignup';
 import CurrentMembership from '../components/CurrentMembership';
 import MembershipHistory from '../components/MembershipHistoryComponent';
 import { MembershipType } from '../types';
+import RedeemDiscountModal from '../components/purchasecomponents/RedeemDiscountModal';
 
 const MembershipPage = () => {
   const [membershipTypes, setMembershipTypes] = useState<MembershipType[]>([]);
@@ -77,6 +78,11 @@ const MembershipPage = () => {
               access. Compare the plans below to find the one that best aligns with your interests and goals. With Atmospheric Arcana, discover new
               perspectives and insights through the art of tarot.
             </p>
+            {user && (
+              <div className={styles.bottomSpace}>
+                <RedeemDiscountModal />
+              </div>
+            )}
             {loading ? (
               <p>Loading membership types...</p>
             ) : (
