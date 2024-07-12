@@ -1,7 +1,7 @@
 'use client';
 import './styles/landing.css';
 import Image from 'next/image';
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import ArrowRight from '../../public/icons/arrow_right.svg';
 import { useUserStore } from '../store/userStore';
@@ -12,8 +12,10 @@ import LoginOrSignup from './LoginOrSignup';
 import CloudBanner from './CloudBanner';
 import Sparkles from './Sparkles';
 import LandingLinks from './LandingLinks';
+import TourStartComponent from './TourStartComponent';
+import { landingPageTourSteps, tourKey } from './tours/LandingPageTour';
 
-const LandingPage = () => {
+const LandingPage: React.FC = () => {
   const user = useUserStore((state) => state.user);
   const showVerify = user ? !user.isEmailVerified : false;
 
@@ -67,6 +69,9 @@ const LandingPage = () => {
           </div>
         </Link>
       </div>
+      {user && (
+        <TourStartComponent tourSteps={landingPageTourSteps} tourKey={tourKey} />
+      )}
     </PubLayout>
   );
 };

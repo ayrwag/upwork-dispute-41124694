@@ -1,51 +1,54 @@
 // tours/LandingPageTour.ts
-import { Step } from 'react-joyride';
+import { TourStep } from '@/app/types';
 
-// Tour steps should include: 
-/*
-1. Logo: Welcome to Atmospheric Arcana Tarot
-2. Daily Outlook: Get your Daily Outlook here each day
-3. Collective: The collective forecast center updates each day with guidance for all
-4. Market: The Tarot Reading Market is where you can find a variety of spreads
-5. Journey: Lots of information at your fingertips
-6. Cloud Coins: your in-app currency, though many features are free!
-7. Menu: Access the menu for more options
-8: Header logo: Return here any time with this!
-*/
-
-const tourSteps: Step[] = [
+// Define tour steps for the landing page
+export const landingPageTourSteps: TourStep[] = [
   {
-    target: '.logo-center',
-    content: 'Welcome to Atmospheric Arcana Tarot!',
+    element: ".landing-title",
+    title: "Welcome",
+    description: "Welcome to Atmospheric Arcana Tarot!<br />Use the buttons or arrow keys to navigate the tour, or escape to exit.",
   },
   {
-    target: '.enter-btn-img',
-    content: 'Get your Daily Outlook here!',
+      element: ".landing-subtitle",
+      title: "New Path",
+      description: "Tarot insight today, and insights over time!",
   },
   {
-    target: '.community-link',
-    content: 'The collective forecast center updates each day with guidance for all!',
+      element: ".enter-btn-img",
+      title: "Daily Outlook",
+      description: "Start by getting your free Daily Outlook here!",
   },
   {
-    target: '.market-link',
-    content: 'Welcome to the Tarot Reading Market!',
+      element: ".community-link",
+      title: "Collective Forecast",
+      description: "A daily collective card interpretation to guide and inspire.",
   },
   {
-    target: '.journey-link',
-    content: 'Lots of information at your fingertips!',
+      element: ".fun-link",
+      title: "Fun",
+      description: "Quizzes and other Tarot- and weather-themed diversions!",
   },
   {
-    target: '.cloud-coins',
-    content: 'Your in-app currency, though many features are free!',
+      element: ".market-link",
+      title: "Marketplace",
+      description: "The Tarot Reading Market is where you can get a number of different spreads!",
   },
   {
-    target: '.menu',
-    content: 'Access the menu for more options!',
+      element: ".explore-link",
+      title: "Explore Tarot",
+      description: "Great introduction to Tarot, and what we offer on this site!",
   },
   {
-    target: '.header-logo',
-    content: 'Return here any time with this!',
+      element: ".journey-link",
+      title: "My Journey",
+      description: "Your readings, analytics, membership, and activity - lots of information at your fingertips!",
+  },
+  {
+      element: ".TopStatusBar",
+      title: "The status bar",
+      description: "At the top of each page, the status bar, will help you navigate the site and make the most out of every visit!",
   },
 ];
 
-export default tourSteps;
+// Key for local storage to manage tour visibility
+export const tourKey = 'landingPageTour';

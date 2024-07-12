@@ -1,0 +1,92 @@
+.iconContainer {
+  position: absolute;
+  z-index: 101;
+  top: 50%;
+  right: 2%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.iconContainer :hover {
+  cursor: pointer;
+  opacity: 1;
+}
+
+  .cloudIcon, .boltIcon, .fadedCloudIcon, .fadedBoltIcon {
+    display: block;
+    width: 40px;
+    height: 40px;
+  }
+
+  .boltIcon, .fadedBoltIcon {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .cloudIcon, .fadedCloudIcon {
+    z-index: 120;
+  }
+
+  .boltIcon, .fadedBoltIcon {
+    z-index: 110;
+  }
+
+  .fadedBoltIcon, .fadedCloudIcon {
+    opacity: 0.5;
+  }
+  
+  .cloudIcon {
+    opacity: 0.5;
+    animation: fadeCycle 8s;
+  }
+  
+  .boltIcon {
+    opacity: 0.5;
+    animation: flashCycle 8s;
+  }
+  
+  .tourText {
+    position: absolute;
+    top: 80%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem;
+    color: var(--white);
+  }
+
+  .hideIcon {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    transform: translateX(333%) translateY(-180%);
+  }
+
+  .hideIcon :hover {
+    cursor: pointer;
+    color: var(--white);
+    opacity: 1;
+  }
+  
+  @keyframes fadeCycle {
+      0.0% { opacity: 0.5; }
+      1.5% { opacity: 1; }
+      3.5% { opacity: 0.5; }
+      5.0% { opacity: 1; }
+      6.5% { opacity: 0.5; }
+     50.0% { opacity: 0.5; }
+     51.5% { opacity: 1; }
+     53.5% { opacity: 0.5; }
+     55.0% { opacity: 1; }
+     56.5% { opacity: 0.5; }
+    100.0% { opacity: 0.5; }
+  }
+  
+  @keyframes flashCycle {
+    0%, 3.5%, 6.5%, 50%, 53.5%, 56.5%, 100% {
+      opacity: 0;
+    }
+    1.5%, 5%, 51.5%, 55% {
+      opacity: 1;
+    }
+  }
