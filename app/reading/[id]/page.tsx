@@ -15,6 +15,8 @@ import { useSessionManagement } from '../../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../../components/BreadcrumbComponent';
 import CustomButton from '@/app/components/CustomButton';
 import ShareComponent from '../../components/ShareComponent';
+import { driver } from 'driver.js';
+import "driver.js/dist/driver.css";
 
 interface PageProps {
     id: string;
@@ -32,10 +34,18 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
     const [layout, setLayout] = useState<Layout | null>(null);
     const [sharedReading, setSharedReading] = useState<SharedReading | null>(null);
     const [isLoading, setIsLoading] = useState(true);
+    const [isJustShared, setIsJustShared] = useState(false);
     const router = useRouter();
     const token = useAuthConfig();
     const [cardCount, setCardCount] = useState(0);
     const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+
+    const driverObj = driver({
+        popoverClass: 'driverjs-theme',
+        stagePadding: 4,
+        doneBtnText: "Ok",
+        overlayColor: 'rgba(0, 0, 0, 0)',
+    });
 
     useSessionManagement(checkTokenAndLogout);
 
@@ -109,11 +119,23 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
             "isshared": true
           }, headers);
         setSharedReading(response.data);
+        setIsJustShared(true);
       } catch (error) {
         console.error('Error sharing reading:', error);
         router.push('/error');
       }
     };
+
+    if (isJustShared) {
+        driverObj.highlight ({
+            element: '.share-component',
+            popover: {
+                side: 'right',
+                title: 'Share Reading',
+                description: 'Click this icon to see all the ways you can share your reading.'
+            }
+        });
+    }
 
     return (
       <AALayout>
@@ -144,10 +166,12 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
                       {sharedReading && sharedReading.isshared && (
                           <div className="flex flex-col items-center my-4">
                               <p className="text-center mb-4">
+                                  <div className='share-component'>
                                   <ShareComponent 
                                       targetUrl={`${window.location.origin}/share/${sharedReading.sharedreadingkey}`} 
                                       firstCardImage={`/decks/${reading.folder}/${reading.readingstages[0].cardDetails[0].cardImageLink}`}
                                   />
+                                  </div>
                                   This reading has been shared. Share link: 
                                   <a 
                                     href={`/share/${sharedReading.sharedreadingkey}`} 
