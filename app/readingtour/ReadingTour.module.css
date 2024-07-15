@@ -1,0 +1,119 @@
+.contentContainer {
+    height: 90vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .content {
+    position: relative;
+    z-index: 10;
+    max-width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    margin-top: 5vh;
+    text-align: justify;
+  }
+  
+  .statusbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-sizing: border-box;
+    z-index: 10;
+    background: linear-gradient(
+      61deg,
+      rgba(125, 176, 247, 0.8) 0%,
+      rgba(62, 120, 228, 0.8) 100%
+    );
+  }
+  
+  .content h1 {
+    font-family: 'Caudex', sans-serif;
+    color: inherit;
+    text-shadow: inherit;
+    font-size: 3.7rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  
+  .content h3 {
+    font-family: 'Caudex', sans-serif;
+    color: inherit;
+    text-shadow: inherit;
+    font-size: 2.3rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  
+  .content p {
+    color: inherit;
+    text-shadow: inherit;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  
+  @media (max-width: 768px) {
+    .contentContainer, .content {
+      max-width: 100%;
+      padding: 0 10px;
+    }
+  
+    .content h1, .content p {
+      font-size: 1.5rem;
+      line-height: 1.5;
+    }
+  
+    .statusbar {
+      height: 60px;
+    }
+  }
+
+  .gridContainer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) 2fr;
+    grid-template-rows: auto 1fr;
+    gap: 20px; /* Adjust gap for better spacing */
+    align-items: start;
+  }
+  
+  .card, .interpretation {
+    position: relative; /* For absolute positioning of tour overlays */
+  }
+  
+  .tour-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    border: 2px solid transparent; /* For visibility during development, can be removed */
+  }
+
+  .button {
+    grid-row: 1;
+  }
+  
+  .card {
+    transform: scale(0.6);
+    width: 300px;
+    height: 500px;
+  }
+  
+  .interpretation {
+    grid-column: 4 / 6;
+    grid-row: 2 / 4;
+  }
+  

@@ -150,8 +150,10 @@ const NewReading: React.FC = () => {
       <div className={styles.contentContainer}>
         <div className={styles.content}>
           <h1>Reading Marketplace</h1>
-          <p>Your purchased spread is below. To interact, you can revealing cards using the &quot;Show&quot; button(s). When it is available, you may request an 
-            interpretation by clicking the &quot;Interpret&quot; button. Please note: requesting an interpretation will conclude your reading. Enjoy your insights!</p>
+          {currentPhase === Phase.DISPLAY && reading && (
+            <p>Your purchased spread is below. To interact, you can revealing cards using the &quot;Show&quot; button(s). When it is available, you may request an 
+              interpretation by clicking the &quot;Interpret&quot; button. Please note: requesting an interpretation will conclude your reading. Enjoy your insights!</p>
+          )}
           <main className="flex-grow px-4 sm:px-6 lg:px-8 py-12">
             {currentPhase === Phase.COLLECT_DATA && (
                 <NewReadingForm onFormSubmit={handleNewReadingFormSubmit} />

@@ -1,10 +1,11 @@
 // app/components/TourStartComponent.tsx
+'use client';
 import React, { useState, useEffect } from "react";
 import Image from 'next/image';
 import { driver } from "driver.js";
 import "driver.js/dist/driver.css";
 import styles from './TourStartComponent.module.css';
-import { TourStep } from '@/app/types'; // Ensure this type matches your step definition
+import { TourStep } from '@/app/types';
 import CloudIcon from '../../public/icons/cloud.svg';
 import BoltIcon from '../../public/icons/bolt.svg';
 
@@ -22,6 +23,7 @@ const TourStartComponent: React.FC<TourStartComponentProps> = ({ tourSteps, tour
     }
     const driverObj = driver({
       showProgress: true,
+      overlayColor: 'rgba(0, 0, 0, 0.2)',
       onDestroyStarted: () => {
         setIsTourStarted(false);
         localStorage.setItem(`${tourKey}Done`, 'true');
@@ -41,8 +43,8 @@ const TourStartComponent: React.FC<TourStartComponentProps> = ({ tourSteps, tour
   }, [tourSteps, tourKey]);
 
   const handleIconClick = () => {
-    localStorage.removeItem(`${tourKey}Done`); // Resets the tour completion status
-    window.location.reload(); // Reload the page to restart the tour
+    localStorage.removeItem(`${tourKey}Done`);
+    window.location.reload();
   };
 
   const hideTourIcon = () => {

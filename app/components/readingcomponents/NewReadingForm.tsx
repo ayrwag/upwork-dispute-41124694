@@ -11,6 +11,7 @@ import { useRouter } from 'next/navigation';
 import InsufficientCoinsAlert from '../purchasecomponents/InsufficientCoinsAlert';
 import CustomButton from '../CustomButton';
 import styles from './NewReadingForm.module.css';
+import Link from 'next/link';
 
 interface FormComponentProps {
     onFormSubmit: (data: Reading) => void;
@@ -70,6 +71,7 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit }) => {
                         your current situation as you would the weather, and choose a layout that suits your needs as a coat suits the climate.<br />
                         For a forecast to prepare for what&apos;s ahead or for understanding the current storm, the right layout is here to guide you.
                     </p>
+                    <p>Before you get started, <Link href="/readingtour">click here to take a tour of the reading interface</Link>.</p>
                     <div className={styles.buttonContainer}>
                         <CustomButton
                             onClick={() => router.push('/reading')}
