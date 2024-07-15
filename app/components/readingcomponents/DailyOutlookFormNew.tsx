@@ -11,6 +11,7 @@ import styles from './DailyOutlookForm.module.css';
 import DeckBack from '../../../public/decks/riderwaite/cardback.png';
 import Image from 'next/image';
 import CustomButton from '../CustomButton';
+import Link from 'next/link';
 
 interface FormComponentProps {
     onFormSubmit: (data: Reading) => void;
@@ -116,6 +117,7 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit, layout, rea
                     Let the Daily Outlook be your personal guide through the mysteries and marvels 
                     that each new day brings.
                     </p>
+                    <p>Before you get started, <Link href="/readingtour">click here to take a tour of the reading interface</Link>.</p>                    
                     {isMember ? (
                         <p className="text-gray-600">
                         As a valued member, you receive <strong className="font-semibold">1 free card and its interpretation daily</strong>. 
