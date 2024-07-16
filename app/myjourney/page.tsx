@@ -72,7 +72,7 @@ const MyJourneyPage: React.FC = () => {
             >
               <p>Email address: {user.email}</p>
               <p>{formattedDate}</p>
-              <p>Referral code: {user.referralCode}.</p>
+              <p>Referral code: {user.referralCode}</p>
             </Section>
           )}
         </div>
