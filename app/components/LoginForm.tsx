@@ -47,7 +47,11 @@ const LoginForm = (props: IProps) => {
       }, 1300);
     } catch (error) {
       console.error('Login failed:', error);
-      setErrorMessage('Login failed. Please try again.');
+      if (axios.isAxiosError(error)) {
+        setErrorMessage(error.response?.data?.message || 'Login failed. Please try again.');
+      } else {
+        setErrorMessage('Login failed. Please try again.');
+      }
       setIsSubmitting(false);
     }
   };

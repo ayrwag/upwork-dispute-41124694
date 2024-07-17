@@ -41,9 +41,12 @@ const ForgotPw = (props: IProps) => {
       );
       router.push('/resetlinksent');
     } catch (error) {
-      console.error('Password reset failed:', error);
       setInfoMessage('');
-      setErrorMessage('Password reset failed. Please reach out to support@atmostarot.com if you continue to experience issues.');
+      if (axios.isAxiosError(error)) {
+        setErrorMessage(error.response?.data?.message || 'Password reset failed. Please reach out to support@atmostarot.com if you continue to experience issues.');
+      } else {
+        setErrorMessage('Login failed. Please try again.');
+      }
     }
   };
 
