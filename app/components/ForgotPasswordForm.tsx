@@ -4,7 +4,7 @@ import styles from './styles/login.module.css';
 import React, { useState, useEffect, Dispatch, SetStateAction } from 'react';
 import Image from 'next/image';
 import axios from 'axios';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import ArrowLogin from '../../public/icons/arrow-login.svg';
 
@@ -19,6 +19,7 @@ const ForgotPw = (props: IProps) => {
   const [confirmEmail, setConfirmEmail] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [infoMessage, setInfoMessage] = useState('');
+  const pathName = usePathname();
 
   const handleForgotPw = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -39,7 +40,11 @@ const ForgotPw = (props: IProps) => {
           email
         }
       );
-      router.push('/resetlinksent');
+      if (pathName !== '/resetlinksent') {
+        router.push('/resetlinksent');
+      } else {
+        window.location.reload();
+      }
     } catch (error) {
       setInfoMessage('');
       if (axios.isAxiosError(error)) {
