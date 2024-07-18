@@ -45,3 +45,10 @@
   .cardBack {
   transform: rotateY(180deg); /* Initial rotation for the back face */
   }
+
+  .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }

@@ -1,0 +1,14 @@
+export default interface AnimationStep {
+    time: number; // The duration of the animation step in milliseconds.
+    delay: number; // The delay before starting the animation step in milliseconds.
+    appearance: Appearance;
+}
+
+export interface Appearance {
+    position: { x: number, y: number, z: number };
+    rotation: number;
+    scale: number;
+    borderRadius: string;
+    opacity: number;
+    isFaceUp: boolean;
+}
