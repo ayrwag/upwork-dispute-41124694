@@ -2,7 +2,7 @@ import React, { useEffect, useState, ComponentType } from 'react';
 import { useUserStore } from '../store/userStore';
 import useServerLogout from '../hooks/useServerLogout';
 
-const withAuth = <P extends object>(WrappedComponent: ComponentType<P>) => {
+const withAuth = <P extends object>(WrappedComponent: ComponentType<P>): React.FC<P> => {
   const ComponentWithAuth: React.FC<P> = (props) => {
     const isTokenExpired = useUserStore((state) => state.isTokenExpired);
     const logout = useUserStore((state) => state.logout);

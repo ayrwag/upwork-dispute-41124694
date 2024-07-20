@@ -5,6 +5,8 @@ import './globals.css';
 import '@radix-ui/themes/styles.css';
 import { Theme } from '@radix-ui/themes';
 import { NextThemeProvider } from './components/ThemeProvider';
+import { ScreenSizeProvider } from './hooks/ScreenSizeProvider';
+import { AuthProvider } from './hooks/useAuthContext';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -19,7 +21,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: 'Atmospheric Arcana™',
-  description:
+  description: 
     'Brave explorers find their way through any weather with Atmospheric Arcana™!',
 };
 
@@ -35,7 +37,13 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable}`}>
         <NextThemeProvider>
-          <Theme panelBackground="translucent">{children}</Theme>
+          <Theme panelBackground="translucent">
+            <AuthProvider>
+              <ScreenSizeProvider>
+                {children}
+              </ScreenSizeProvider>
+            </AuthProvider>
+          </Theme>
         </NextThemeProvider>
       </body>
     </html>
