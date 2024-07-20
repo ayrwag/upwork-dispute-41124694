@@ -38,7 +38,6 @@ export function parseAnimationParagraph(paragraph: string): { startingAppearance
     const parts = sentence.split(',').map(part => part.trim());
     parts.forEach(part => {
       const [key, value] = part.split(':').map(str => str.trim());
-      console.log('Key:', key, 'Value:', value);
 
       switch (key) {
         case 'd':
@@ -69,10 +68,9 @@ export function parseAnimationParagraph(paragraph: string): { startingAppearance
           break;
         case 'f':
             f = value === "'front'";
-            console.log('Face:', f, 'value:', value);
           break;
         default:
-          console.log(`Unknown key: ${key} with value: ${value}`);
+          console.error(`Unknown key: ${key} with value: ${value}`);
           break;
       }
     });
@@ -109,4 +107,61 @@ export function parseAnimationParagraph(paragraph: string): { startingAppearance
   }
 
   return { startingAppearance, animationSteps };
+}
+
+/**
+ * Scales and repositions the animation data based on the canvas size.
+ * @param {Appearance} startingAppearance - The starting appearance of the animation.
+ * @param {AnimationStep[]} animationSteps - The steps of the animation.
+ * @param {number} canvasWidth - The width of the canvas.
+ * @param {number} canvasHeight - The height of the canvas.
+ * @returns {Object} An object containing scaled and repositioned startingAppearance and animationSteps.
+ */
+export function scaleAndPosition(
+  startingAppearance: Appearance,
+  animationSteps: AnimationStep[],
+  canvasWidth: number,
+  canvasHeight: number
+): { startingAppearance: Appearance, animationSteps: AnimationStep[] } {
+  const originalWidth = 1920;  // Original design width (1080p)
+  const originalHeight = 1080; // Original design height (1080p)
+
+  // Calculate scale factors
+  const scaleX = canvasWidth / originalWidth;
+  const scaleY = canvasHeight / originalHeight;
+  const scale = Math.min(scaleX, scaleY); // Use uniform scaling
+
+  // Function to adjust an individual Appearance
+  const adjustAppearance = (appearance: Appearance): Appearance => {
+    const adjustedPosition = {
+      x: (appearance.position.x + originalWidth / 2) * scale - canvasWidth / 2,
+      y: (appearance.position.y + originalHeight / 2) * scale - canvasHeight / 2,
+      z: appearance.position.z
+    };
+
+    console.log(`Adjusting appearance: original x=${appearance.position.x}, y=${appearance.position.y}, adjusted x=${adjustedPosition.x}, y=${adjustedPosition.y}, scale=${appearance.scale}`);
+
+    return {
+      position: adjustedPosition,
+      rotation: appearance.rotation,
+      scale: appearance.scale * scale,
+      borderRadius: appearance.borderRadius,
+      opacity: appearance.opacity,
+      isFaceUp: appearance.isFaceUp
+    };
+  };
+
+  // Adjust the startingAppearance
+  const adjustedStartingAppearance = adjustAppearance(startingAppearance);
+
+  // Adjust each step in animationSteps
+  const adjustedAnimationSteps = animationSteps.map(step => ({
+    ...step,
+    appearance: adjustAppearance(step.appearance)
+  }));
+
+  return {
+    startingAppearance: adjustedStartingAppearance,
+    animationSteps: adjustedAnimationSteps
+  };
 }
