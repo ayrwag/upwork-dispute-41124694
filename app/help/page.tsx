@@ -1,29 +1,90 @@
 'use client';
-import PlaceholderPage from '../components/PlaceholderPage';
-import { useUserStore } from '../store/userStore';
-import { useSessionManagement } from '../hooks/useSessionManagement';
+import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import axios from 'axios';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
-import AALayout from '../components/AALayout';
+import { useUserStore } from '../store/userStore';
+import TopStatusBar from '../components/TopStatusBar';
+import PubLayout from '../components/PubLayout';
+import LogoComponent from '../components/statusbar/LogoComponent';
+import LoginOrSignup from '../components/LoginOrSignup';
+import { ValidateCtaToast } from '../components/ValidateCtaToast';
+import CustomButton from '../components/CustomButton';
+import FaqAccordion from './FaqAccordion';
 import styles from '../components/AALayout.module.css';
+import { Article } from '../types/article';
 
-const HelpPage = () => {
-    const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+const HelpPage: React.FC = () => {
+  const router = useRouter();
+  const user = useUserStore((state) => state.user);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState<Article[]>([]);
+  const [loading, setLoading] = useState(false);
 
-    useSessionManagement(checkTokenAndLogout);
+  const handleSearch = async () => {
+    if (!searchQuery.trim()) return;
+    setLoading(true);
+    try {
+      const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/articles/search?query=${encodeURIComponent(searchQuery)}`);
+      setSearchResults(response.data);
+      setLoading(false);
+    } catch (error) {
+      console.error("Error fetching search results:", error);
+      setLoading(false);
+    }
+  };
 
-    return ( 
-        <AALayout>
-            <div>
-                <BreadcrumbComponent location="Help" />
-                <div className={styles.contentContainer}>
-                    <div className={styles.content}>
-                        <h1>Atmospheric Arcana Help</h1>
-                    </div>
-                    <PlaceholderPage />
-                </div>
-            </div>
-        </AALayout>
-    );
-}
+  return (
+    <PubLayout>
+      <BreadcrumbComponent location="Help & Support" />
+      {user ? (
+        <TopStatusBar />
+      ) : (
+        <>
+          <div className={styles.statusbar}>
+            <LogoComponent />
+          </div>
+          <div className={styles.loginSignup}>
+            <LoginOrSignup />
+          </div>
+        </>
+      )}
+      <div className={styles.contentContainer}>
+        <div className={styles.content}>
+          <h1>Help & Support</h1>
+        </div>
+        <div className={styles.helpContent}>
+          <div className={styles.searchBox}>
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className={styles.searchInput}
+              placeholder="Search help articles..."
+            />
+            <CustomButton type='action' onClick={handleSearch}>
+              Search
+            </CustomButton>
+          </div>
+          <div className={styles.searchResults}>
+            {loading && <p>Loading...</p>}
+            {searchResults.length === 0 && !loading && <p>No results found.</p>}
+            {searchResults.map((article) => (
+              <div key={article.articleid} className={styles.searchResultItem}>
+                <a href={`/help/${article.articleid}`}>
+                  <h3>{article.title}</h3>
+                  <p>{article.subtitle}</p>
+                </a>
+              </div>
+            ))}
+          </div>
+          <FaqAccordion />
+        </div>
+      </div>
+      <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
+      <CustomButton type='close' onClick={() => router.push('/')}>Close</CustomButton>
+    </PubLayout>
+  );
+};
 
 export default HelpPage;

@@ -1,0 +1,25 @@
+.faqAccordion {
+    width: 800px;
+    max-width: 100%;
+  }
+  
+  .faqquestion {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 0;
+    margin-top: 0.5rem;
+    margin-bottom: 0.25rem;
+    padding: 0;
+  }
+  
+  .faqanswer {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--primary-color);
+    margin-top: 0.25rem;
+    margin-bottom: 1rem;
+    padding: 0;
+    width: 800px;
+  }
+  

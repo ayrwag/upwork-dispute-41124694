@@ -332,3 +332,87 @@
 .inputField {
   margin-bottom: 0.6rem;
 }
+
+.helpContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 5vh;
+  text-align: justify;
+}
+
+.searchBox {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.searchInput {
+  flex-grow: 1;
+  padding-right: 7vw;
+  margin-right: 2vw;
+  max-width: 800px;
+}
+
+.searchResults {
+  margin-top: 20px;
+}
+
+.searchResultItem {
+  padding: 10px;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+.searchResultItem a {
+  text-decoration: none;
+  color: var(--primary-color);
+}
+
+.searchResultItem h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.searchResultItem p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--dark-gray);
+}
+
+.articleBody {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--primary-color);
+}
+
+.articleTitle {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.articleSubtitle {
+  font-size: 1.5rem;
+  font-weight: normal;
+  color: var(--dark-gray);
+  margin-bottom: 1rem;
+}
+
+.articleAuthor {
+  font-size: 1rem;
+  font-weight: normal;
+  color: var(--light-gray);
+  margin-bottom: 2rem;
+}
+
+.content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}

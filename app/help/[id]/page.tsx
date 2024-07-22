@@ -1,0 +1,75 @@
+'use client';
+import React, { useEffect, useState } from 'react';
+import { useRouter, useParams } from 'next/navigation';
+import axios from 'axios';
+import { BreadcrumbComponent } from '../../components/BreadcrumbComponent';
+import { useUserStore } from '../../store/userStore';
+import TopStatusBar from '../../components/TopStatusBar';
+import PubLayout from '../../components/PubLayout';
+import LogoComponent from '../../components/statusbar/LogoComponent';
+import LoginOrSignup from '../../components/LoginOrSignup';
+import { ValidateCtaToast } from '../../components/ValidateCtaToast';
+import CustomButton from '../../components/CustomButton';
+import styles from '../../components/AALayout.module.css';
+import { Article } from '../../types/article';
+
+const ArticlePage: React.FC = () => {
+  const router = useRouter();
+  const { id } = useParams();
+  const user = useUserStore((state) => state.user);
+  const [article, setArticle] = useState<Article | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchArticle = async () => {
+      try {
+        const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/articles/${id}`);
+        setArticle(response.data);
+        setLoading(false);
+      } catch (error) {
+        console.error("Error fetching article:", error);
+        setLoading(false);
+        router.push('/error');
+      }
+    };
+    fetchArticle();
+  }, [id, router]);
+
+  if (loading) {
+    return <p>Loading...</p>;
+  }
+
+  if (!article) {
+    return <p>Article not found.</p>;
+  }
+
+  return (
+    <PubLayout>
+      <BreadcrumbComponent location={'Help & Support'} />
+      {user ? (
+        <TopStatusBar />
+      ) : (
+        <>
+          <div className={styles.statusbar}>
+            <LogoComponent />
+          </div>
+          <div className={styles.loginSignup}>
+            <LoginOrSignup />
+          </div>
+        </>
+      )}
+      <div className={styles.contentContainer}>
+        <div className={styles.content}>
+          <h1 className={styles.articleTitle}>{article.title}</h1>
+          <h2 className={styles.articleSubtitle}>{article.subtitle}</h2>
+          <p className={styles.articleAuthor}>By {article.author}</p>
+          <div className={styles.articleBody} dangerouslySetInnerHTML={{ __html: article.body }} />
+        </div>
+      </div>
+      <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
+      <CustomButton type='close' onClick={() => router.push('/help')}>Close</CustomButton>
+    </PubLayout>
+  );
+};
+
+export default ArticlePage;
