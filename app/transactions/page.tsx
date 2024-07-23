@@ -36,8 +36,10 @@ const TransactionHistoryPage: React.FC = () => {
   useSessionManagement(checkTokenAndLogout);
 
   useEffect(() => {
-    const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/cointransactions/user/${user!.userId}`;
-    callApi(url, 'get');
+    if (user) {
+      const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/cointransactions/user/${user.userId}`;
+      callApi(url, 'get');
+    }
     setDomLoaded(true);
   }, [user, callApi]);
 
