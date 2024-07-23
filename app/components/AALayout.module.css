@@ -417,3 +417,30 @@
   margin: 0 auto;
   padding: 20px;
 }
+
+.marketContent {
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.mainContent {
+  flex-grow: 1;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+@media (min-width: 640px) {
+  .mainContent {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mainContent {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}

@@ -70,34 +70,40 @@ return (
         {isLoading || !domLoaded ? (
           <div>Loading...</div>
         ) : (
-          <table className="min-w-full leading-normal bg-opacity-20">
-            <thead>
-              <tr className="text-left">
-                <th>Spread</th>
-                <th>Date</th>
-                <th># Cards</th>
-                <th>Deck</th>
-                <th>Keywords</th>
-              </tr>
-            </thead>
-            <tbody>
-              {history.map((item, index) => (
-                <tr key={item.readingid} 
-                    className={`cursor-pointer bg-opacity-60 hover:bg-purple-200 ${index % 6 < 3 ? 'bg-white' : 'bg-gray-100'}`}
-                    onClick={() => handleRowClick(item.readingid)}>
-                  <td>
-                    <PlayIcon className="inline-block h-5 w-5 text-blue-500" /> {item.layoutname}
-                  </td>
-                  <td title={format(new Date(item.timestamputc), 'MM-dd-yyyy hh:mm a')}>
-                    {formatDate(item.timestamputc)}
-                  </td>
-                  <td>{item.cardcount}</td>
-                  <td>{item.deckname}</td>
-                  <td>{item.keywords}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <>
+            {history.length === 0 ? (
+              <div>You have no reading history at this time. After you finish a reading, it will appear here.</div>
+            ) : (
+              <table className="min-w-full leading-normal bg-opacity-20">
+                <thead>
+                  <tr className="text-left">
+                    <th>Spread</th>
+                    <th>Date</th>
+                    <th># Cards</th>
+                    <th>Deck</th>
+                    <th>Keywords</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {history.map((item, index) => (
+                    <tr key={item.readingid} 
+                        className={`cursor-pointer bg-opacity-60 hover:bg-purple-200 ${index % 6 < 3 ? 'bg-white' : 'bg-gray-100'}`}
+                        onClick={() => handleRowClick(item.readingid)}>
+                      <td>
+                        <PlayIcon className="inline-block h-5 w-5 text-blue-500" /> {item.layoutname}
+                      </td>
+                      <td title={format(new Date(item.timestamputc), 'MM-dd-yyyy hh:mm a')}>
+                        {formatDate(item.timestamputc)}
+                      </td>
+                      <td>{item.cardcount}</td>
+                      <td>{item.deckname}</td>
+                      <td>{item.keywords}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </>
         )}
       </main>
       <CustomButton type='close' onClick={() => router.back()}>

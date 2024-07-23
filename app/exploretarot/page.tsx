@@ -12,6 +12,7 @@ import Section from '../components/SectionComponent';
 import ThreeColumnSection from '../components/ThreeColumnSectionComponent';
 import CustomButton from '../components/CustomButton';
 import { ValidateCtaToast } from '../components/ValidateCtaToast';
+import Link from 'next/link';
 
 const ExploreTarotPage: React.FC = () => {
     const router = useRouter();
@@ -50,10 +51,11 @@ const ExploreTarotPage: React.FC = () => {
                         spacingBelow="none"
                         roundedCorners="both"
                     >
-                        <p>Welcome to Explore Tarot at Atmospheric Arcana, where the timeless tradition of Tarot meets innovative interpretation through our custom,
-                        rebalanced deck. This section of our site is dedicated to introducing you to the world of Tarot, providing a foundational understanding of its
-                        history, symbolism, and uses, while also highlighting how Atmospheric Arcana reinterprets this mystical tool with a unique twist that integrates
-                        weather phenomena into the fabric of each reading.</p>
+                        <p>Welcome to Explore Tarot at Atmospheric Arcana, where the timeless tradition of Tarot meets innovative interpretation. This section
+                        of our site is dedicated to introducing you to the world of Tarot, providing a foundational understanding of its history, symbolism,
+                        and uses, while also highlighting how Atmospheric Arcana reinterprets this mystical tool with a unique twist that integrates weather
+                        phenomena into the fabric of each reading.</p>
+                        <p><br />If you have a specific question or need more in-depth information, try our <Link href='/help'>Help section</Link>.</p>
                     </Section>
                     <Section title="History of Tarot" imgSrc="/explore/tradtarotcards2.png" imgSize='small' imgAlt="History of Tarot" imgPosition="center" backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="both" backgroundOpacity={0.2}>
                         <p>Tarot has been used for centuries by spiritualists seeking guidance through life&apos;s journey. Created as a card playing game by Duke Filippo Maria Visconti of Milan who, in 1425, commissioned an allegorical card game
