@@ -17,19 +17,19 @@ t:0, d:0, x:5, y:95, z:500, s:0.5, f:'back'; t:2000, d:2400, x:95, y:95, f:'fron
 */
 
 // This paragraph is for the Atmospheric Arcana spread
-const DEFAULT_PARAGRAPH = `t:0, d:0, x:7, y:16, z:50, s:0.8, f:'front'
-t:0, d:0, x:7, y:45, z:50, s:0.8, f:'front'
-t:0, d:0, x:7, y:75, z:50, s:0.8, f:'front'
-t:0, d:0, x:22, y:85, z:50, s:0.8, f:'front'
-t:0, d:0, x:35, y:25, z:50, s:1.3, f:'front'
-t:0, d:0, x:35, y:75, z:50, s:0.8, f:'front'
-t:0, d:0, x:50, y:85, z:50, s:0.8, f:'front'
-t:0, d:0, x:65, y:25, z:50, s:1.3, f:'front'
-t:0, d:0, x:65, y:75, z:50, s:0.8, f:'front'
-t:0, d:0, x:78, y:85, z:50, s:0.8, f:'front'
-t:0, d:0, x:94, y:16, z:50, s:0.8, f:'front'
-t:0, d:0, x:94, y:45, z:50, s:0.8, f:'front'
-t:0, d:0, x:94, y:75, z:50, s:0.8, f:'front'
+const DEFAULT_PARAGRAPH = `t:0, d:0, x:-6, y: 50; t:500, x:7, y:16, z:50, s:0.8, f:'front'; d:8000, f: 'back'
+t:0, d:0, x:-6, y: 50; t:500, d:600, x:7, y:45, z:50, s:0.8, f:'front'; d:8050, f: 'back'
+t:0, d:0, x:-6, y: 50; t:500, d:1200, x:7, y:75, z:50, s:0.8, f:'front'; d:8100, f: 'back'
+t:0, d:0, x:-6, y: 50; t:500, d:1800, x:22, y:85, z:50, s:0.8, f:'front'; d:8150, f: 'back'
+t:0, d:0, x:-6, y: 50; t:500, d:2400, x:35, y:25, z:50, s:1.3, f:'front'; d:8200, f: 'back'
+t:0, d:0, x:-6, y: 50; t:500, d:3000, x:35, y:75, z:50, s:0.8, f:'front'; d:8250, f: 'back'
+t:0, d:0, x:-6, y: 50; t:500, d:3600, x:50, y:85, z:50, s:0.8, f:'front'; d:8300, f: 'back'
+t:0, d:0, x:-6, y: 50; t:500, d:4200, x:65, y:25, z:50, s:1.3, f:'front'; d:8350, f: 'back'
+t:0, d:0, x:-6, y: 50; t:500, d:4800, x:65, y:75, z:50, s:0.8, f:'front'; d:8400, f: 'back'
+t:0, d:0, x:-6, y: 50; t:500, d:5400, x:78, y:85, z:50, s:0.8, f:'front'; d:8450, f: 'back'
+t:0, d:0, x:-6, y: 50; t:500, d:6000, x:94, y:16, z:50, s:0.8, f:'front'; d:8500, f: 'back'
+t:0, d:0, x:-6, y: 50; t:500, d:6600, x:94, y:45, z:50, s:0.8, f:'front'; d:8550, f: 'back'
+t:0, d:0, x:-6, y: 50; t:500, d:7200, x:94, y:75, z:50, s:0.8, f:'front'; d:8600, f: 'back'
 `;
 
 const paragraphs = DEFAULT_PARAGRAPH.split('\n').filter(Boolean);
