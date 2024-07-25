@@ -1,6 +1,6 @@
 import { type ClassValue, clsx } from "clsx"
 import { twMerge } from "tailwind-merge"
-import AnimationStep, { Appearance } from '../app/components/readingcomponents/animationStep';
+import { Appearance, AnimationStep, CardAnimation } from '../app/components/readingcomponents/animationStep';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -14,25 +14,26 @@ export const createAuthHeaders = (token: string) => {
   };
 };
 
-export function parseAnimationParagraph(paragraph: string): { startingAppearance: Appearance, animationSteps: AnimationStep[] } {
-  console.log("Input Paragraph:", paragraph);
+export function parseAnimationParagraph(paragraph: string): CardAnimation {
+  const cardAnimation: CardAnimation = {
+    startingAppearance: {
+      position: { x: 0, y: 0, z: 0 },
+      rotation: 0,
+      scale: 0,
+      borderRadius: '0',
+      opacity: 0,
+      isFaceUp: false,
+    },
+    animationSteps: []
+  };
 
   const sentences = paragraph.split(';').map(sentence => sentence.trim()).filter(Boolean);
 
-  const animationSteps: AnimationStep[] = [];
-  let startingAppearance: Appearance = {
-    position: { x: 0, y: 0, z: 0 },
-    rotation: 0,
-    scale: 0,
-    borderRadius: '0',
-    opacity: 0,
-    isFaceUp: false,
-  };
   let initialAppearanceSet = false;
-  let x: number, y: number, z: number, r: number, d: number, t: number = 0;
-  let s: number, o: number = 1;
+  let x: number = 0, y: number = 0, z: number = 0, r: number = 0, d: number = 0, t: number = 0;
+  let s: number = 1, o: number = 1;
   let b: string = '0';
-  let f: boolean;
+  let f: boolean = false;
 
   sentences.forEach((sentence, index) => {
     const parts = sentence.split(',').map(part => part.trim());
@@ -54,6 +55,7 @@ export function parseAnimationParagraph(paragraph: string): { startingAppearance
           break;
         case 'z':
           z = parseFloat(value) || 0;
+          break;
         case 'r':
           r = parseFloat(value) || 0;
           break;
@@ -76,14 +78,14 @@ export function parseAnimationParagraph(paragraph: string): { startingAppearance
     });
 
     if (!initialAppearanceSet) {
-      startingAppearance = { 
+      cardAnimation.startingAppearance = { 
         position: { x, y, z },
         rotation: r,
         scale: s,
         borderRadius: b,
         opacity: o,
         isFaceUp: f
-       };
+      };
       initialAppearanceSet = true;
     } else {
       const step: AnimationStep = {
@@ -98,7 +100,7 @@ export function parseAnimationParagraph(paragraph: string): { startingAppearance
           isFaceUp: f
         },
       };
-      animationSteps.push(step);
+      cardAnimation.animationSteps.push(step);
     }
   });
 
@@ -106,7 +108,7 @@ export function parseAnimationParagraph(paragraph: string): { startingAppearance
     throw new Error('No starting appearance found');
   }
 
-  return { startingAppearance, animationSteps };
+  return cardAnimation;
 }
 
 /**

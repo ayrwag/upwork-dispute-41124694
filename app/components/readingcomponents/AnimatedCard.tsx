@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import styles from './AnimatedCard.module.css';
-import AnimationStep, { Appearance } from './animationStep';
+import { CardAnimation } from './animationStep';
 
 interface CardProps {
   cardId: string;
@@ -10,19 +10,18 @@ interface CardProps {
   backSource: string;
   alt: string;
   title?: string;
-  startingAppearance: Appearance;
-  animationSteps: AnimationStep[];
+  cardAnimation: CardAnimation;
   animationComplete: () => void;
 }
 
-const AnimatedCard: React.FC<CardProps> = ({ cardId, frontSource, backSource, alt, title, startingAppearance, animationSteps, animationComplete }) => {
-  const [isFaceUp, setIsFaceUp] = useState(startingAppearance.isFaceUp);
+const AnimatedCard: React.FC<CardProps> = ({ cardId, frontSource, backSource, alt, title, cardAnimation, animationComplete }) => {
+  const [isFaceUp, setIsFaceUp] = useState(cardAnimation.startingAppearance.isFaceUp);
   const [animationIndex, setAnimationIndex] = useState(0);
 
   useEffect(() => {
     const runAnimations = async () => {
-      for (let i = 0; i < animationSteps.length; i++) {
-        const step = animationSteps[i];
+      for (let i = 0; i < cardAnimation.animationSteps.length; i++) {
+        const step = cardAnimation.animationSteps[i];
         await new Promise(resolve => setTimeout(resolve, step.delay));
         setIsFaceUp(step.appearance.isFaceUp);
         setAnimationIndex(i);
@@ -32,26 +31,26 @@ const AnimatedCard: React.FC<CardProps> = ({ cardId, frontSource, backSource, al
     };
 
     runAnimations();
-  }, [animationSteps, animationComplete]);
+  }, [cardAnimation.animationSteps, animationComplete]);
 
-  const currentStep = animationSteps[animationIndex]?.appearance || startingAppearance;
+  const currentStep = cardAnimation.animationSteps[animationIndex]?.appearance || cardAnimation.startingAppearance;
 
   // Adjust the position to keep the upper-left corner fixed
-  const adjustedX = currentStep.position.x - (startingAppearance.scale * 150); // Adjust based on half of card width (300px)
-  const adjustedY = currentStep.position.y - (startingAppearance.scale * 250); // Adjust based on half of card height (500px)
+  const adjustedX = currentStep.position.x - (cardAnimation.startingAppearance.scale * 150); // Adjust based on half of card width (300px)
+  const adjustedY = currentStep.position.y - (cardAnimation.startingAppearance.scale * 250); // Adjust based on half of card height (500px)
 
   return (
-    <div style={{ position: 'absolute', width: `${startingAppearance.scale * 300}px`, height: `${startingAppearance.scale * 500}px`, top: `${adjustedY}px`, left: `${adjustedX}px` }} id={cardId}>
+    <div style={{ position: 'absolute', width: `${cardAnimation.startingAppearance.scale * 300}px`, height: `${cardAnimation.startingAppearance.scale * 500}px`, top: `${adjustedY}px`, left: `${adjustedX}px` }} id={cardId}>
       <motion.div
         className={styles.cardContainer}
         initial={{
-          scale: startingAppearance.scale,
-          rotate: startingAppearance.rotation,
+          scale: cardAnimation.startingAppearance.scale,
+          rotate: cardAnimation.startingAppearance.rotation,
           x: 0,
           y: 0,
-          zIndex: startingAppearance.position.z,
-          borderRadius: `${startingAppearance.borderRadius}`,
-          opacity: startingAppearance.opacity,
+          zIndex: cardAnimation.startingAppearance.position.z,
+          borderRadius: `${cardAnimation.startingAppearance.borderRadius}`,
+          opacity: cardAnimation.startingAppearance.opacity,
         }}
         animate={{
           scale: currentStep.scale,
@@ -76,7 +75,7 @@ const AnimatedCard: React.FC<CardProps> = ({ cardId, frontSource, backSource, al
           animate={{ rotateY: isFaceUp ? 180 : 0 }}
           transition={{ duration: 0.8 }}
         >
-          <Image src={frontSource} alt={alt} width={startingAppearance.scale * 300} height={startingAppearance.scale * 500} style={{ width: 'auto', height: 'auto' }} />
+          <Image src={frontSource} alt={alt} width={cardAnimation.startingAppearance.scale * 300} height={cardAnimation.startingAppearance.scale * 500} style={{ width: 'auto', height: 'auto' }} />
         </motion.div>
         <motion.div
           className={`${styles.cardFace} ${styles.cardBack}`}
@@ -91,7 +90,7 @@ const AnimatedCard: React.FC<CardProps> = ({ cardId, frontSource, backSource, al
           animate={{ rotateY: isFaceUp ? 0 : -180 }}
           transition={{ duration: 0.8 }}
         >
-          <Image src={backSource} alt={alt} width={startingAppearance.scale * 300} height={startingAppearance.scale * 500} style={{ width: 'auto', height: 'auto' }} />
+          <Image src={backSource} alt={alt} width={cardAnimation.startingAppearance.scale * 300} height={cardAnimation.startingAppearance.scale * 500} style={{ width: 'auto', height: 'auto' }} />
         </motion.div>
       </motion.div>
       {title && <div className={styles.readingcardtitle}>{title}</div>}

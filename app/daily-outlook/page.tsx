@@ -1,109 +1,78 @@
 'use client';
 
-import React, { useState, ChangeEvent, useLayoutEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import AALayout from '../components/AALayout';
-import AnimatedCanvas from './AnimatedCanvas';
-import { parseAnimationParagraph, scaleAndPosition } from '../../lib/utils';
-import AnimationStep, { Appearance } from '../components/readingcomponents/animationStep';
-import styles from './daily-outlook.module.css';
+import MainContent from './MainContent';
+import ScalingComponent from '../components/ScalingComponent';
+import { parseAnimationParagraph } from '../../lib/utils';
+import { CardAnimation } from '../components/readingcomponents/animationStep';
 
-const defaultText = `x:100, y:200, z: 100, r: 45, s:0.6, b:1, o:1, f:'back'; d:1000, t: 500, x:1100, o:1, y:100, f:'front'
-x:200, y:150, z: 50, r: 0, s:0.5, b:2, o:1, f:'back'; d:1400, x:250, t:1500; x:100, y:50, f:'front'`;
+const DEFAULT_PARAGRAPH = `x:5, y:5, z: 100, r: 0, s:1, b:1, o:1, f:'back'
+x:15, y:15, z: 50, r: 0, s:0.875, b:2, o:1, f:'front'
+x:25, y:25, z: 100, r: 0, s:0.75, b:1, o:1, f:'back'
+x:35, y:35, z: 50, r: 0, s:0.625, b:2, o:1, f:'front'
+x:45, y:45, z: 100, r: 0, s:0.5, b:1, o:1, f:'back'
+x:55, y:55, z: 50, r: 0, s:0.5, b:2, o:1, f:'front'
+x:65, y:65, z: 100, r: 0, s:0.625, b:1, o:1, f:'back'
+x:75, y:75, z: 50, r: 0, s:0.75, b:2, o:1, f:'front'
+x:85, y:85, z: 100, r: 0, s:0.875, b:1, o:1, f:'back'
+x:95, y:95, z: 50, r: 0, s:1, b:2, o:1, f:'front'`;
 
 const Page: React.FC = () => {
-  const [inputText, setInputText] = useState<string>(defaultText);
-  const [animationData, setAnimationData] = useState<{ startingAppearance: Appearance, animationSteps: AnimationStep[] }[]>([]);
-  const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 });
-  const [scale, setScale] = useState(1);
+  const [inputText, setInputText] = useState(DEFAULT_PARAGRAPH);
+  const [animationData, setAnimationData] = useState<CardAnimation[]>([]);
+  const [canvasSize, setCanvasSize] = useState({ width: 1920, height: 1080 });
 
-  const aspectRatio = 1920 / 1080;
+  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    setInputText(e.target.value);
+  };
 
-  useLayoutEffect(() => {
-    function updateSize() {
-      const vh = window.innerHeight;
-      const vw = window.innerWidth;
-      const headerHeight = 70;
-      const footerHeight = 200;
-      const availableHeight = vh - headerHeight - footerHeight;
-      const availableWidth = vw;
+  const handleAnimate = () => {
+    const parsedData: CardAnimation[] = inputText.split('\n').map((line) => parseAnimationParagraph(line));
+    setAnimationData(parsedData);
+  };
 
-      let canvasHeight, canvasWidth;
+  const handleReset = (defaultParagraph: string) => {
+    setInputText(defaultParagraph);
+    const parsedData: CardAnimation[] = inputText.split('\n').map((line) => parseAnimationParagraph(line));
+    setAnimationData(parsedData);
+  };
 
-      if (availableWidth / availableHeight > aspectRatio) {
-        canvasHeight = availableHeight;
-        canvasWidth = canvasHeight * aspectRatio;
+  useEffect(() => {
+    const updateCanvasSize = () => {
+      const availableWidth = window.innerWidth;
+      const availableHeight = window.innerHeight - 70; // accounting for header height
+      const aspectRatio = 16 / 9;
+      let width = availableWidth;
+      let height = availableHeight;
+
+      if (width / height > aspectRatio) {
+        width = height * aspectRatio;
       } else {
-        canvasWidth = availableWidth;
-        canvasHeight = canvasWidth / aspectRatio;
+        height = width / aspectRatio;
       }
 
-      const scale = Math.min(canvasWidth / 1920, canvasHeight / 1080);
+      setCanvasSize({ width, height });
+    };
 
-      setCanvasSize({
-        width: canvasWidth,
-        height: canvasHeight
-      });
-
-      setScale(scale);
-
-      console.log(`Canvas size - width: ${canvasWidth}, height: ${canvasHeight}`);
-      console.log(`Scale factor: ${scale}`);
-    }
-
-    window.addEventListener('resize', updateSize);
-    updateSize();
-    return () => window.removeEventListener('resize', updateSize);
-  }, [aspectRatio]);
-
-  const parseInput = (text: string): void => {
-    const lines = text.split('\n').map(line => line.trim()).filter(line => line);
-    const parsedData = lines.map(line => parseAnimationParagraph(line));
-    const scaledData = parsedData.map(data => {
-      const adjustedData = scaleAndPosition(data.startingAppearance, data.animationSteps, canvasSize.width, canvasSize.height);
-      console.log("Starting appearance:", data.startingAppearance, "adjusted to:", adjustedData.startingAppearance);
-      console.log("Starting animationSteps:", data.animationSteps, "adjusted to:", adjustedData.animationSteps);
-      return adjustedData;
-    });
-    setAnimationData(scaledData);
-  };
-
-  const handleInputChange = (event: ChangeEvent<HTMLTextAreaElement>): void => {
-    setInputText(event.target.value);
-  };
-
-  const handleAnimate = (): void => {
-    localStorage.setItem('animationText', inputText);
-    parseInput(inputText);
-  };
-
-  const handleReset = (): void => {
-    const animationText = localStorage.getItem('animationText') || defaultText;
-    setInputText(animationText);
-    parseInput(animationText);
-  };
+    updateCanvasSize();
+    window.addEventListener('resize', updateCanvasSize);
+    return () => window.removeEventListener('resize', updateCanvasSize);
+  }, []);
 
   return (
     <AALayout>
-      <div className={styles.container}>
-        <div id="scaled-ui-wrapper" style={{ transform: `translate(-50%, -50%) scale(${scale})`, transformOrigin: 'top left', width: '1920px', height: `calc(100vh - 70px)`, position: 'absolute', top: 'calc(50% + 35px)', left: '50%' }}>
-          <AnimatedCanvas
-            animationData={animationData}
-            canvasSize={canvasSize}
-          />
-          <div className={styles.controlPanel}>
-            <textarea
-              className={styles.textarea}
-              value={inputText}
-              onChange={handleInputChange}
-              rows={4}
-            />
-            <div className={styles.buttonGroup}>
-              <button onClick={handleAnimate} className={styles.primaryButton}>Save and Start Animation</button>
-              <button onClick={handleReset} className={styles.secondaryButton}>Reset</button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <ScalingComponent>
+        <MainContent
+          inputText={inputText}
+          handleInputChange={handleInputChange}
+          handleAnimate={handleAnimate}
+          handleReset={() => handleReset(DEFAULT_PARAGRAPH)}
+          animationData={animationData}
+          canvasSize={canvasSize}
+          defaultParagraph={DEFAULT_PARAGRAPH}
+        />
+      </ScalingComponent>
     </AALayout>
   );
 };

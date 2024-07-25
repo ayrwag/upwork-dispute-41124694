@@ -1,4 +1,4 @@
-export default interface AnimationStep {
+export interface AnimationStep {
     time: number; // The duration of the animation step in milliseconds.
     delay: number; // The delay before starting the animation step in milliseconds.
     appearance: Appearance;
@@ -11,4 +11,9 @@ export interface Appearance {
     borderRadius: string;
     opacity: number;
     isFaceUp: boolean;
+}
+
+export interface CardAnimation {
+    startingAppearance: Appearance;
+    animationSteps: AnimationStep[];
 }
