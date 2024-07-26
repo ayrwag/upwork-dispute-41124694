@@ -33,10 +33,24 @@ t:0, d:0, x:-6, y: 50; t:500, d:6600, x:94, y:45, z:50, h:8.96, v:26.66, f:'fron
 t:0, d:0, x:-6, y: 50; t:500, d:7200, x:94, y:75, z:50, h:8.96, v:26.66, f:'front'; d:8600, f: 'back'
 `;
 
+const SECOND_PARAGRAPH = `t:50, x:7, y:16, z:50, h:8.96, v:26.66, r:45, f: 'front'
+t:50, x:7, y:45, z:50, h:8.96, v:26.66, r:45, f: 'front'
+t:50, x:7, y:75, z:50, h:8.96, v:26.66, r:45, f: 'front'
+t:50, x:22, y:85, z:50, h:8.96, v:26.66, r:45, f: 'front'
+t:50, x:35, y:25, z:50, h:16.5, v:48.9, r:45, f: 'front'
+t:50, x:35, y:75, z:50, h:8.96, v:26.66, r:45, f: 'front'
+t:50, x:50, y:85, z:50, h:8.96, v:26.66, r:45, f: 'front'
+t:50, x:65, y:25, z:50, h:16.5, v:48.9, r:45, f: 'front'
+t:50, x:65, y:75, z:50, h:8.96, v:26.66, r:45, f: 'front'
+t:50, x:78, y:85, z:50, h:8.96, v:26.66, r:45, f: 'front'
+t:50, x:94, y:16, z:50, h:8.96, v:26.66, r:45, f: 'front'
+t:50, x:94, y:45, z:50, h:8.96, v:26.66, r:45, f: 'front'
+t:50, x:94, y:75, z:50, h:8.96, v:26.66, r:45, f: 'front'`;
+
 const paragraphs = DEFAULT_PARAGRAPH.split('\n').filter(Boolean);
+const secondParagraphs = SECOND_PARAGRAPH.split('\n').filter(Boolean);
 
 const cardAnimations: CardAnimation[] = paragraphs.map(paragraph => parseAnimationParagraph(paragraph));
+const cardAnimations2: CardAnimation[] = secondParagraphs.map(paragraph => parseAnimationParagraph(paragraph));
 
-console.log('Parsed card animations:', cardAnimations);
-
-export { cardAnimations };
+export { cardAnimations, cardAnimations2 };
