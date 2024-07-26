@@ -13,7 +13,11 @@ interface MyContentProps {
 const MyContent: React.FC<MyContentProps> = ({ animations, headerHeight, footerHeight }) => {
   const contentRef = useRef<HTMLDivElement>(null);
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
-  const [scaleFactor, setScaleFactor] = useState(1);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    setIsLoading(false);
+  }, []);
 
   useEffect(() => {
     const handleResize = () => {
@@ -23,7 +27,6 @@ const MyContent: React.FC<MyContentProps> = ({ animations, headerHeight, footerH
       const scaleFactor = Math.min(window.innerWidth / baseWidth, availableHeight / baseHeight);
       const canvasWidth = baseWidth * scaleFactor;
       const canvasHeight = baseHeight * scaleFactor;
-      setScaleFactor(scaleFactor);
       setDimensions({ width: canvasWidth, height: canvasHeight });
     };
 
@@ -35,10 +38,14 @@ const MyContent: React.FC<MyContentProps> = ({ animations, headerHeight, footerH
     };
   }, [headerHeight, footerHeight]);
 
+  if (isLoading) {
+    return null;
+  }
+
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}>
       <div ref={contentRef} style={{ position: 'absolute', top: headerHeight, left: '50%', transform: 'translate(-50%, 0)', width: `${dimensions.width}px`, height: `${dimensions.height}px`, overflow: 'hidden', backgroundColor: 'rgba(0, 0, 0, 0.1)' }}>
-        <AnimatedCanvas animationData={animations} dimensions={dimensions} scaleFactor={scaleFactor} />
+        <AnimatedCanvas animationData={animations} dimensions={dimensions} />
       </div>
     </div>
   );

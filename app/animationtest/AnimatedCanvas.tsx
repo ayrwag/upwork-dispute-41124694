@@ -6,10 +6,9 @@ import GridOverlay from './GridOverlay';
 interface AnimatedCanvasProps {
   animationData: CardAnimation[];
   dimensions: { width: number, height: number };
-  scaleFactor: number;
 }
 
-const AnimatedCanvas: React.FC<AnimatedCanvasProps> = ({ animationData, dimensions, scaleFactor }) => {
+const AnimatedCanvas: React.FC<AnimatedCanvasProps> = ({ animationData, dimensions }) => {
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
       {animationData.map((animation, index) => (
@@ -22,7 +21,6 @@ const AnimatedCanvas: React.FC<AnimatedCanvasProps> = ({ animationData, dimensio
           title=''
           animation={animation} 
           dimensions={dimensions} 
-          scaleFactor={scaleFactor} 
           animationComplete={() => {}}
         />
       ))}

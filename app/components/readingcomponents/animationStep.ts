@@ -7,7 +7,8 @@ export interface AnimationStep {
 export interface Appearance {
     position: { x: number, y: number, z: number };
     rotation: number;
-    scale: number;
+    horizontalScale: number;
+    verticalScale: number;
     borderRadius: string;
     opacity: number;
     isFaceUp: boolean;

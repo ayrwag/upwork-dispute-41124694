@@ -19,9 +19,10 @@ export function parseAnimationParagraph(paragraph: string): CardAnimation {
     startingAppearance: {
       position: { x: 0, y: 0, z: 0 },
       rotation: 0,
-      scale: 0,
+      horizontalScale: 2,
+      verticalScale: 2,
       borderRadius: '0',
-      opacity: 0,
+      opacity: 0.25,
       isFaceUp: false,
     },
     animationSteps: []
@@ -31,8 +32,9 @@ export function parseAnimationParagraph(paragraph: string): CardAnimation {
 
   let initialAppearanceSet = false;
   let x: number = 0, y: number = 0, z: number = 0, r: number = 0, d: number = 0, t: number = 0;
-  let s: number = 1, o: number = 1;
+  let h: number = 1, v: number = 1;
   let b: string = '0';
+  let o: number = 1;
   let f: boolean = false;
 
   sentences.forEach((sentence, index) => {
@@ -59,8 +61,11 @@ export function parseAnimationParagraph(paragraph: string): CardAnimation {
         case 'r':
           r = parseFloat(value) || 0;
           break;
-        case 's':
-          s = parseFloat(value) || 0;
+        case 'h': // Horizontal scale
+          h = parseFloat(value) || 2;
+          break;
+        case 'v': // Vertical scale
+          v = parseFloat(value) || 2;
           break;
         case 'b':
           b = value || '0';
@@ -69,7 +74,7 @@ export function parseAnimationParagraph(paragraph: string): CardAnimation {
           o = parseFloat(value) || 0.25;
           break;
         case 'f':
-            f = value === "'front'";
+          f = value === "'front'";
           break;
         default:
           console.error(`Unknown key: ${key} with value: ${value}`);
@@ -81,7 +86,8 @@ export function parseAnimationParagraph(paragraph: string): CardAnimation {
       cardAnimation.startingAppearance = { 
         position: { x, y, z },
         rotation: r,
-        scale: s,
+        horizontalScale: h,
+        verticalScale: v,
         borderRadius: b,
         opacity: o,
         isFaceUp: f
@@ -94,7 +100,8 @@ export function parseAnimationParagraph(paragraph: string): CardAnimation {
         appearance: { 
           position: { x, y, z },
           rotation: r,
-          scale: s,
+          horizontalScale: h,
+          verticalScale: v,
           borderRadius: b,
           opacity: o,
           isFaceUp: f
@@ -141,12 +148,11 @@ export function scaleAndPosition(
       z: appearance.position.z
     };
 
-    console.log(`Adjusting appearance: original x=${appearance.position.x}, y=${appearance.position.y}, adjusted x=${adjustedPosition.x}, y=${adjustedPosition.y}, scale=${appearance.scale}`);
-
     return {
       position: adjustedPosition,
       rotation: appearance.rotation,
-      scale: appearance.scale * scale,
+      horizontalScale: appearance.horizontalScale * scale,
+      verticalScale: appearance.verticalScale * scale,
       borderRadius: appearance.borderRadius,
       opacity: appearance.opacity,
       isFaceUp: appearance.isFaceUp
