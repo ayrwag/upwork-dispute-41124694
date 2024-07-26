@@ -18,7 +18,7 @@ t:0, d:0, x:5, y:95, z:500, s:0.5, f:'back'; t:2000, d:2400, x:95, y:95, f:'fron
 
 // This paragraph is for the Atmospheric Arcana spread
 const DEFAULT_PARAGRAPH = `
-t:0, d:0, x:-6, y: 50; t:500, x:7, y:16, z:50, h:8.96, v:26.66, f:'front'; d:8000, f: 'back'
+t:0, d:0, x:-6, y: 50; t:500, x:7, y:16, z:50, h:8.96, v:26.66, f:'front'; d:8000, f: 'back', r:45
 t:0, d:0, x:-6, y: 50; t:500, d:600, x:7, y:45, z:50, h:8.96, v:26.66, f:'front'; d:8050, f: 'back'
 t:0, d:0, x:-6, y: 50; t:500, d:1200, x:7, y:75, z:50, h:8.96, v:26.66, f:'front'; d:8100, f: 'back'
 t:0, d:0, x:-6, y: 50; t:500, d:1800, x:22, y:85, z:50, h:8.96, v:26.66, f:'front'; d:8150, f: 'back'
@@ -33,19 +33,19 @@ t:0, d:0, x:-6, y: 50; t:500, d:6600, x:94, y:45, z:50, h:8.96, v:26.66, f:'fron
 t:0, d:0, x:-6, y: 50; t:500, d:7200, x:94, y:75, z:50, h:8.96, v:26.66, f:'front'; d:8600, f: 'back'
 `;
 
-const SECOND_PARAGRAPH = `t:50, x:7, y:16, z:50, h:8.96, v:26.66, r:45, f: 'front'
-t:50, x:7, y:45, z:50, h:8.96, v:26.66, r:45, f: 'front'
-t:50, x:7, y:75, z:50, h:8.96, v:26.66, r:45, f: 'front'
-t:50, x:22, y:85, z:50, h:8.96, v:26.66, r:45, f: 'front'
-t:50, x:35, y:25, z:50, h:16.5, v:48.9, r:45, f: 'front'
-t:50, x:35, y:75, z:50, h:8.96, v:26.66, r:45, f: 'front'
-t:50, x:50, y:85, z:50, h:8.96, v:26.66, r:45, f: 'front'
-t:50, x:65, y:25, z:50, h:16.5, v:48.9, r:45, f: 'front'
-t:50, x:65, y:75, z:50, h:8.96, v:26.66, r:45, f: 'front'
-t:50, x:78, y:85, z:50, h:8.96, v:26.66, r:45, f: 'front'
-t:50, x:94, y:16, z:50, h:8.96, v:26.66, r:45, f: 'front'
-t:50, x:94, y:45, z:50, h:8.96, v:26.66, r:45, f: 'front'
-t:50, x:94, y:75, z:50, h:8.96, v:26.66, r:45, f: 'front'`;
+const SECOND_PARAGRAPH = `x:9, y:17, z:50, h:8.96, v:26.66; t:50, r:45, f: 'front'
+x:9, y:46, z:50, h:8.96, v:26.66; d:50, t:50, r:45, f: 'front'
+x:9, y:76, z:50, h:8.96, v:26.66; d:100, t:50, r:45, f: 'front'
+x:24, y:86, z:50, h:8.96, v:26.66; d:150, t:50, r:45, f: 'front'
+x:37, y:26, z:50, h:16.5, v:48.9; d:200, t:50, r:45, f: 'front'
+x:37, y:76, z:50, h:8.96, v:26.66; d:250, t:50, r:45, f: 'front'
+x:52, y:86, z:50, h:8.96, v:26.66; d:250, t:50, r:45, f: 'front'
+x:67, y:26, z:50, h:16.5, v:48.9; d:200, t:50, r:45, f: 'front'
+x:67, y:76, z:50, h:8.96, v:26.66; d:300, t:50, r:45, f: 'front'
+x:80, y:86, z:50, h:8.96, v:26.66; d:350, t:50, r:45, f: 'front'
+x:96, y:17, z:50, h:8.96, v:26.66; d:400, t:50, r:45, f: 'front'
+x:96, y:46, z:50, h:8.96, v:26.66; d:400, t:50, r:45, f: 'front'
+x:96, y:76, z:50, h:8.96, v:26.66; d:400, t:50, r:45, f: 'front'`;
 
 const paragraphs = DEFAULT_PARAGRAPH.split('\n').filter(Boolean);
 const secondParagraphs = SECOND_PARAGRAPH.split('\n').filter(Boolean);

@@ -8,9 +8,10 @@ interface MyContentProps {
   animations: CardAnimation[];
   headerHeight: number;
   footerHeight: number;
+  onAnimationsComplete: () => void;
 }
 
-const MyContent: React.FC<MyContentProps> = ({ animations, headerHeight, footerHeight }) => {
+const MyContent: React.FC<MyContentProps> = ({ animations, headerHeight, footerHeight, onAnimationsComplete }) => {
   const contentRef = useRef<HTMLDivElement>(null);
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
   const [isLoading, setIsLoading] = useState(true);
@@ -45,7 +46,7 @@ const MyContent: React.FC<MyContentProps> = ({ animations, headerHeight, footerH
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}>
       <div ref={contentRef} style={{ position: 'absolute', top: headerHeight, left: '50%', transform: 'translate(-50%, 0)', width: `${dimensions.width}px`, height: `${dimensions.height}px`, overflow: 'hidden', backgroundColor: 'rgba(0, 0, 0, 0.1)' }}>
-        <AnimatedCanvas animationData={animations} dimensions={dimensions} />
+        <AnimatedCanvas animationData={animations} dimensions={dimensions} onAllAnimationsComplete={onAnimationsComplete} />
       </div>
     </div>
   );

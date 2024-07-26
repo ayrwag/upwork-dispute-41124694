@@ -6,9 +6,10 @@ import GridOverlay from './GridOverlay';
 interface AnimatedCanvasProps {
   animationData: CardAnimation[];
   dimensions: { width: number, height: number };
+  onAllAnimationsComplete: () => void;
 }
 
-const AnimatedCanvas: React.FC<AnimatedCanvasProps> = ({ animationData, dimensions }) => {
+const AnimatedCanvas: React.FC<AnimatedCanvasProps> = ({ animationData, dimensions, onAllAnimationsComplete }) => {
   const [animationStatus, setAnimationStatus] = useState<boolean[]>(new Array(animationData.length).fill(false));
 
   const handleAnimationComplete = (index: number) => {
@@ -22,10 +23,10 @@ const AnimatedCanvas: React.FC<AnimatedCanvasProps> = ({ animationData, dimensio
 
   useEffect(() => {
     if (animationStatus.every(status => status)) {
-      // Notify parent component or trigger any action
       console.log('All animations complete!');
+      onAllAnimationsComplete();
     }
-  }, [animationStatus]);
+  }, [animationStatus, onAllAnimationsComplete]);
 
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
