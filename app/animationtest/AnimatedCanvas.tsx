@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { CardAnimation } from '../components/readingcomponents/animationStep';
 import MovingCard from './MovingCard';
 import GridOverlay from './GridOverlay';
@@ -9,6 +9,24 @@ interface AnimatedCanvasProps {
 }
 
 const AnimatedCanvas: React.FC<AnimatedCanvasProps> = ({ animationData, dimensions }) => {
+  const [animationStatus, setAnimationStatus] = useState<boolean[]>(new Array(animationData.length).fill(false));
+
+  const handleAnimationComplete = (index: number) => {
+    console.log(`Animation complete for card ${index}`);
+    setAnimationStatus(prevStatus => {
+      const newStatus = [...prevStatus];
+      newStatus[index] = true;
+      return newStatus;
+    });
+  };
+
+  useEffect(() => {
+    if (animationStatus.every(status => status)) {
+      // Notify parent component or trigger any action
+      console.log('All animations complete!');
+    }
+  }, [animationStatus]);
+
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
       {animationData.map((animation, index) => (
@@ -21,7 +39,7 @@ const AnimatedCanvas: React.FC<AnimatedCanvasProps> = ({ animationData, dimensio
           title=''
           animation={animation} 
           dimensions={dimensions} 
-          animationComplete={() => {}}
+          animationComplete={() => handleAnimationComplete(index)}
         />
       ))}
       <GridOverlay dimensions={dimensions} />

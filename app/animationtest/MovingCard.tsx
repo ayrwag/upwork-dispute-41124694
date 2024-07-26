@@ -106,57 +106,59 @@ const MovingCard: React.FC<MovingCardProps> = ({ cardId, frontSource, backSource
   const backRotateY: number[] = motionProperties.animate.rotateY.map(value => value === 0 ? 180 : (value === 180 ? 360 : value));
 
   return (
-    <motion.div
-      style={{
-        position: 'absolute',
-        width: `${motionProperties.initial.width}px`,
-        height: `${motionProperties.initial.height}px`,
-        perspective: '1000px', // Ensure proper 3D effect
-      }}
-      {...motionProperties}
-    >
-      <motion.div
-        style={{
-          position: 'absolute',
-          width: '100%',
-          height: '100%',
-          backfaceVisibility: 'hidden',
-          transformStyle: 'preserve-3d', // Ensure proper 3D effect
-        }}
-        initial={{ rotateY: motionProperties.initial.rotateY }}
-        animate={{ rotateY: frontRotateY }}
-        transition={motionProperties.transition}
-      >
-        <Image
-          src={frontSource}
-          alt={alt}
-          width={300}
-          height={500}
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-        />
-      </motion.div>
-      <motion.div
-        style={{
-          position: 'absolute',
-          width: '100%',
-          height: '100%',
-          backfaceVisibility: 'hidden',
-          transformStyle: 'preserve-3d',
-          transform: 'rotateY(180deg)', // Ensure back face is initially rotated
-        }}
-        initial={{ rotateY: motionProperties.initial.rotateY - 180 }}
-        animate={{ rotateY: backRotateY }}
-        transition={motionProperties.transition}
-      >
-        <Image
-          src={backSource}
-          alt={alt}
-          width={300}
-          height={500}
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-        />
-      </motion.div>
-    </motion.div>
+<motion.div
+  style={{
+    position: 'absolute',
+    width: `${motionProperties.initial.width}px`,
+    height: `${motionProperties.initial.height}px`,
+    perspective: '1000px', // Ensure proper 3D effect
+  }}
+  {...motionProperties}
+>
+  <motion.div
+    style={{
+      position: 'absolute',
+      width: '100%',
+      height: '100%',
+      backfaceVisibility: 'hidden',
+      transformStyle: 'preserve-3d', // Ensure proper 3D effect
+    }}
+    initial={{ rotateY: motionProperties.initial.rotateY }}
+    animate={{ rotateY: frontRotateY }}
+    transition={motionProperties.transition}
+    onAnimationComplete={animationComplete}
+  >
+    <Image
+      src={frontSource}
+      alt={alt}
+      width={300}
+      height={500}
+      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+    />
+  </motion.div>
+  <motion.div
+    style={{
+      position: 'absolute',
+      width: '100%',
+      height: '100%',
+      backfaceVisibility: 'hidden',
+      transformStyle: 'preserve-3d',
+      transform: 'rotateY(180deg)', // Ensure back face is initially rotated
+    }}
+    initial={{ rotateY: motionProperties.initial.rotateY - 180 }}
+    animate={{ rotateY: backRotateY }}
+    transition={motionProperties.transition}
+    onAnimationComplete={animationComplete}
+  >
+    <Image
+      src={backSource}
+      alt={alt}
+      width={300}
+      height={500}
+      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+    />
+  </motion.div>
+</motion.div>
   );
 };
 
