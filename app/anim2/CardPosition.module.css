@@ -1,0 +1,10 @@
+.cardContainer {
+    z-index: 1000;
+    position: absolute;
+  }
+  
+  .cardInnerContainer {
+    z-index: 1000;
+    position: absolute;
+  }
+  

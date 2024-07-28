@@ -18,7 +18,7 @@ export function parseAnimationParagraph(paragraph: string): CardAnimation {
   const cardAnimation: CardAnimation = {
     startingAppearance: {
       position: { x: 0, y: 0, z: 0 },
-      rotation: 0,
+      rotation: '0deg',
       horizontalScale: 2,
       verticalScale: 2,
       borderRadius: '0',
@@ -85,7 +85,7 @@ export function parseAnimationParagraph(paragraph: string): CardAnimation {
     if (!initialAppearanceSet) {
       cardAnimation.startingAppearance = { 
         position: { x, y, z },
-        rotation: r,
+        rotation: `${r}deg`,
         horizontalScale: h,
         verticalScale: v,
         borderRadius: b,
@@ -99,7 +99,7 @@ export function parseAnimationParagraph(paragraph: string): CardAnimation {
         delay: d,
         appearance: { 
           position: { x, y, z },
-          rotation: r,
+          rotation: `${r}deg`,
           horizontalScale: h,
           verticalScale: v,
           borderRadius: b,

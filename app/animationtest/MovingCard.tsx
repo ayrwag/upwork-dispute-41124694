@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { CardAnimation } from '../components/readingcomponents/animationStep';
+import RotatingCard from './RotatingCard';
 
 interface MovingCardProps {
   cardId: string;
@@ -35,7 +36,7 @@ const getMotionProperties = (animation: CardAnimation, dimensions: { width: numb
   const widths: number[] = [initialWidth];
   const heights: number[] = [initialHeight];
   const rotateYs: number[] = [animation.startingAppearance.isFaceUp ? 0 : 180];
-  const rotateZs: number[] = [animation.startingAppearance.rotation || 0];
+  const rotateZs: string[] = [animation.startingAppearance.rotation || '0deg'];
   const times: number[] = [0];
   let cumulativeTime = 0;
   const totalDuration = animation.animationSteps.reduce((acc, step) => acc + step.delay + step.time, 0);
@@ -60,7 +61,7 @@ const getMotionProperties = (animation: CardAnimation, dimensions: { width: numb
     widths.push(width);
     heights.push(height);
     rotateYs.push(step.appearance.isFaceUp ? 0 : 180);
-    rotateZs.push(step.appearance.rotation || 0);
+    rotateZs.push(step.appearance.rotation || '0deg');
     times.push(parseFloat((cumulativeTime / totalDuration).toFixed(2)));
   }
 
@@ -70,6 +71,10 @@ const getMotionProperties = (animation: CardAnimation, dimensions: { width: numb
   console.log('Motion Properties:', {
     initialWidth,
     initialHeight,
+    positionsX,
+    positionsY,
+    widths,
+    heights,
     rotateYs,
     rotateZs,
     times
@@ -82,17 +87,17 @@ const getMotionProperties = (animation: CardAnimation, dimensions: { width: numb
       width: widths,
       height: heights,
       rotateY: rotateYs,
-      rotateZ: rotateZs,
+      rotate: rotateZs,
     },
     transition: {
-      duration: totalDuration / 1000, // Convert ms to seconds
+      duration: totalDuration / 1000,
       times: times,
     },
     initial: {
       width: initialWidth,
       height: initialHeight,
       rotateY: animation.startingAppearance.isFaceUp ? 0 : 180,
-      rotateZ: animation.startingAppearance.rotation || 0,
+      rotateZ: animation.startingAppearance.rotation,
       x: calculatePosition(animation.startingAppearance.position.x, initialWidth, dimensions.width),
       y: calculatePosition(animation.startingAppearance.position.y, initialHeight, dimensions.height),
       zIndex: animation.startingAppearance.position.z,
@@ -138,17 +143,10 @@ const MovingCard: React.FC<MovingCardProps> = ({ cardId, frontSource, backSource
           transformStyle: 'preserve-3d', // Ensure proper 3D effect
         }}
         initial={{ rotateY: motionProperties.initial.rotateY, rotateZ: motionProperties.initial.rotateZ }}
-        animate={{ rotateY: frontRotateY, rotateZ: motionProperties.animate.rotateZ }}
+        animate={{ rotateY: frontRotateY, rotateZ: motionProperties.animate.rotate }}
         transition={motionProperties.transition}
         onAnimationComplete={animationComplete}
       >
-        <Image
-          src={frontSource}
-          alt={alt}
-          width={300}
-          height={500}
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-        />
       </motion.div>
       <motion.div
         style={{
@@ -160,16 +158,16 @@ const MovingCard: React.FC<MovingCardProps> = ({ cardId, frontSource, backSource
           transform: 'rotateY(180deg)', // Ensure back face is initially rotated
         }}
         initial={{ rotateY: motionProperties.initial.rotateY - 180, rotateZ: motionProperties.initial.rotateZ }}
-        animate={{ rotateY: backRotateY, rotateZ: motionProperties.animate.rotateZ }}
+        animate={{ rotateY: backRotateY, rotateZ: motionProperties.animate.rotate }}
         transition={motionProperties.transition}
         onAnimationComplete={animationComplete}
       >
-        <Image
-          src={backSource}
+        <RotatingCard
+          frontSource={frontSource}
+          backSource={backSource}
           alt={alt}
-          width={300}
-          height={500}
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          isFront={animation.startingAppearance.isFaceUp}
+          borderRadius={animation.startingAppearance.borderRadius}
         />
       </motion.div>
     </motion.div>
