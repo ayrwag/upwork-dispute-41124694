@@ -26,37 +26,29 @@ const FlippableCard: React.FC<FlippableCardProps> = ({
   width,
   height,
 }) => {
-  const variants = {
-    rotate: {
-      rotateY: rotateY,
-      transition: {
-        duration: duration / 1000, // Convert to seconds
-        times: times,
-        ease: "linear"
-      }
-    }
-  };
 
   return (
     <div className={styles.cardWrapper} style={{ width, height }}>
       <motion.div
         className={styles.card}
-        variants={variants}
-        animate="rotate"
+        style={{ width: `${width}px`, height: `${height}px` }}
+        initial={{ rotateY: rotateY[0] }}
+        animate={{ rotateY }}
+        transition={{ duration, times }}
       >
-        <div className={`${styles.card__face} ${styles.card__face__front}`}>
+        <div className={`${styles.cardBack}`}>
           <Image
-            src={faceImage}
-            alt={faceAlt}
+            src={backImage}
+            alt={backAlt}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             style={{ objectFit: 'cover' }}
           />
         </div>
-        <div className={`${styles.card__face} ${styles.card__face__back}`}>
+        <div className={`${styles.cardFace}`}>
           <Image
-            src={backImage}
-            alt={backAlt}
+            src={faceImage}
+            alt={faceAlt}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             style={{ objectFit: 'cover' }}

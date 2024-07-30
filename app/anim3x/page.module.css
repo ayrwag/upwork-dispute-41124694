@@ -1,0 +1,14 @@
+.fullHeightFlex {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.relativeFlex {
+  flex: 1;
+  position: relative;
+}
+
+.card-container {
+  position: absolute;
+}
