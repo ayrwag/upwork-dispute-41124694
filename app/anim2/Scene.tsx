@@ -1,13 +1,13 @@
+// app/anim2/Scene.tsx
 'use client';
 
 import React, { useRef, useEffect, useState } from 'react';
 import CardPosition from './CardPosition';
-import { CardAnimation } from '../components/readingcomponents/animationStep';
-import GridOverlay from '../animationtest/GridOverlay';
 import styles from './Scene.module.css';
+import { AnimationData } from './AnimationData';
 
 interface SceneProps {
-  animations: CardAnimation[];
+  animations: AnimationData[];
   headerHeight: number;
   footerHeight: number;
   onAnimationsComplete: () => void;
@@ -20,7 +20,6 @@ const Scene: React.FC<SceneProps> = ({ animations, headerHeight, footerHeight, o
   const [animationStatus, setAnimationStatus] = useState<boolean[]>(new Array(animations.length).fill(false));
 
   useEffect(() => {
-    console.log('Setting isLoading to false');
     setIsLoading(false);
   }, []);
 
@@ -33,7 +32,6 @@ const Scene: React.FC<SceneProps> = ({ animations, headerHeight, footerHeight, o
       const canvasWidth = baseWidth * scaleFactor;
       const canvasHeight = baseHeight * scaleFactor;
       setDimensions({ width: canvasWidth, height: canvasHeight });
-      console.log('Resized dimensions:', { width: canvasWidth, height: canvasHeight });
     };
 
     handleResize();
@@ -54,19 +52,13 @@ const Scene: React.FC<SceneProps> = ({ animations, headerHeight, footerHeight, o
   };
 
   useEffect(() => {
-    const onAllAnimationsComplete = () => {
+    if (animationStatus.every((status) => status)) {
       console.log('All animations complete!');
       onAnimationsComplete();
-    };
-
-    if (animationStatus.every(status => status)) {
-      console.log('All animations complete!');
-      onAllAnimationsComplete();
     }
   }, [animationStatus, onAnimationsComplete]);
 
   if (isLoading) {
-    console.log('Loading...');
     return null;
   }
 
@@ -84,7 +76,6 @@ const Scene: React.FC<SceneProps> = ({ animations, headerHeight, footerHeight, o
         {animations.map((animation, index) => (
           <CardPosition 
             key={index}
-            cardId={'c' + index}
             frontSource='/test/image1.jpg'
             backSource='/test/image2.png'
             frontAlt=''
@@ -96,7 +87,6 @@ const Scene: React.FC<SceneProps> = ({ animations, headerHeight, footerHeight, o
           />
         ))}
       </div>
-      <GridOverlay dimensions={dimensions} />
     </div>
   );
 };

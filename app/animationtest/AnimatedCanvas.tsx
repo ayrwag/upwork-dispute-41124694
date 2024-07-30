@@ -2,8 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { CardAnimation } from '../components/readingcomponents/animationStep';
 import MovingCard from './MovingCard';
 import GridOverlay from './GridOverlay';
-import RotatingImage from './RotatingImage'; // Import the new component
-import TestCard from './TestCard';
 
 interface AnimatedCanvasProps {
   animationData: CardAnimation[];

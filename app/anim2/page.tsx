@@ -1,9 +1,10 @@
+// app/anim2/page.tsx
 'use client';
 
 import React, { useState } from 'react';
 import Scene from './Scene';
 import AALayout from '../components/AALayout';
-import { cardAnimations, cardAnimations2 } from '../animationtest/animationData';
+import { cardAnimations, cardAnimations2 } from './animationTestData';
 import styles from './page.module.css';
 
 const HEADER_HEIGHT = 92;
