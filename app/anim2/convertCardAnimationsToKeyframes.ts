@@ -29,7 +29,7 @@ const convertCardAnimationToKeyframes = (
   containerWidth: number,
   containerHeight: number
 ) => {
-  const { initial, duration, animation } = cardAnimation;
+  const { initial, duration, animation, flipStates, flipTimer } = cardAnimation;
 
   const length = animation.t.length;
 
@@ -71,7 +71,7 @@ const convertCardAnimationToKeyframes = (
     times: normalizeTimes(animation.t, duration),
   };
 
-  return { initialProps, animationProps, transitionProps };
+  return { initialProps, animationProps, transitionProps, flipStates, flipTimer };
 };
 
 export default convertCardAnimationToKeyframes;

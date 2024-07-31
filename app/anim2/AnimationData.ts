@@ -24,4 +24,6 @@ export interface AnimationData {
     b?: number[];
     o?: number[];
   };
+  flipStates: boolean[];
+  flipTimer: number[];
 }
