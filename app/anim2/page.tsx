@@ -15,9 +15,7 @@ const App: React.FC = () => {
   const [isComplete, setIsComplete] = useState(false);
 
   const handleAllAnimationsComplete = () => {
-    console.log('All animations are complete at the page level!');
     if (!isComplete) {
-      console.log('Switching to second set of animations');
       setIsComplete(true);
       setAnimations(cardAnimations2);
     }

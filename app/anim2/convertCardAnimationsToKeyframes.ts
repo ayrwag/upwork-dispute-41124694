@@ -40,7 +40,6 @@ const convertCardAnimationToKeyframes = (
     height: `${((initial.h / 100) * containerHeight).toFixed(2)}px`,
     zIndex: initial.z || 50,
     rotateZ: `${initial.r || 0}deg`,
-    borderRadius: `${initial.b || 0}%`,
     opacity: initial.o || 1,
     rotateY: initial.f === 0 ? 0 : 180,
   };
@@ -52,7 +51,6 @@ const convertCardAnimationToKeyframes = (
   const w = ensureArrayLength(Array.isArray(animation.w) ? animation.w : [animation.w || initial.w], length, initial.w);
   const h = ensureArrayLength(Array.isArray(animation.h) ? animation.h : [animation.h || initial.h], length, initial.h);
   const f = ensureArrayLength(animation.f, length, initial.f === 0 ? 0 : 180);
-  const b = ensureArrayLength(animation.b, length, initial.b || 0);
   const o = ensureArrayLength(animation.o, length, initial.o || 1);
 
   const animationProps = {
@@ -62,7 +60,6 @@ const convertCardAnimationToKeyframes = (
     width: w.map((value: number) => `${((value / 100) * containerWidth).toFixed(2)}px`),
     height: h.map((value: number) => `${((value / 100) * containerHeight).toFixed(2)}px`),
     rotateY: f,
-    borderRadius: b.map((value: number) => `${value}%`),
     opacity: o,
   };
 

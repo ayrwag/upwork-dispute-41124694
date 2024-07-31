@@ -70,10 +70,6 @@ const CardPosition: React.FC<CardPositionProps> = ({
     };
   }, [flipStates, flipTimer, name]);
 
-//   useEffect(() => {
-    // console.log(new Date().toISOString(), name, 'isFlipped changed:', isFlipped);
-//   }, [isFlipped, name]);
-
   if (isLoading) {
     return null;
   }
@@ -108,7 +104,6 @@ const CardPosition: React.FC<CardPositionProps> = ({
         opacity: animationProps.opacity  
       }}
       onAnimationComplete={() => {
-        console.log(new Date().toISOString(), name, 'Animation complete.');
         onAnimationComplete();
       }}
     >

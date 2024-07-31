@@ -52,12 +52,7 @@ const Scene: React.FC<SceneProps> = ({ animations, headerHeight, footerHeight, o
   };
 
   useEffect(() => {
-    console.log('Animations changed.');
-  }, [animations]);
-  
-  useEffect(() => {
     if (animationStatus.every((status) => status)) {
-      console.log('All animations complete!');
       onAnimationsComplete();
     }
   }, [animationStatus, onAnimationsComplete]);

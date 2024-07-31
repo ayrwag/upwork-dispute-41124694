@@ -1,4 +1,4 @@
-// app/animationtest/animationTestData.ts
+// app/anim2/animationTestData.ts
 import { AnimationData } from "./AnimationData";
 
 const DEFAULT_PROPS: AnimationData[] = [

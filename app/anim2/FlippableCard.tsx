@@ -27,10 +27,6 @@ const FlippableCard: React.FC<FlippableCardProps> = ({
   const numericWidth = parseInt(width);
   const numericHeight = parseInt(height);
 
-  useEffect(() => {
-    // console.log(new Date().toISOString(), name, !isFlipped ? 'FACE' : 'BACK');
-  }, [isFlipped, name]);
-
   return (
     <div className={styles.flipCard}>
       <div className={`${styles.flipCardInner} ${isFlipped ? styles.flipped : ''}`}>

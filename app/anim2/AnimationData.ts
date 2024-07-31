@@ -8,7 +8,6 @@ export interface AnimationData {
     h: number;
     w: number;
     f?: number;
-    b?: number;
     o?: number;
   };
   duration: number;
@@ -21,7 +20,6 @@ export interface AnimationData {
     h?: number | number[];
     w?: number | number[];
     f?: number[];
-    b?: number[];
     o?: number[];
   };
   flipStates: boolean[];
