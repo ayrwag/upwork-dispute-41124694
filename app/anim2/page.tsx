@@ -12,12 +12,18 @@ const FOOTER_HEIGHT = 25;
 
 const App: React.FC = () => {
   const [animations, setAnimations] = useState(cardAnimations);
+  const [isComplete, setIsComplete] = useState(false);
 
   const handleAllAnimationsComplete = () => {
-    setAnimations(cardAnimations2);
+    console.log('All animations are complete at the page level!');
+    if (!isComplete) {
+      console.log('Switching to second set of animations');
+      setIsComplete(true);
+      setAnimations(cardAnimations2);
+    }
   };
 
-return (
+  return (
     <AALayout>
       <div className={styles.fullHeightFlex}>
         <main className={styles.relativeFlex}>

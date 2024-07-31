@@ -44,13 +44,17 @@ const Scene: React.FC<SceneProps> = ({ animations, headerHeight, footerHeight, o
 
   const handleAnimationComplete = (index: number) => {
     console.log(`Animation complete for card ${index}`);
-    setAnimationStatus(prevStatus => {
+    setAnimationStatus((prevStatus) => {
       const newStatus = [...prevStatus];
       newStatus[index] = true;
       return newStatus;
     });
   };
 
+  useEffect(() => {
+    console.log('Animations changed.');
+  }, [animations]);
+  
   useEffect(() => {
     if (animationStatus.every((status) => status)) {
       console.log('All animations complete!');
@@ -69,13 +73,14 @@ const Scene: React.FC<SceneProps> = ({ animations, headerHeight, footerHeight, o
       style={{
         top: headerHeight,
         width: `${dimensions.width}px`,
-        height: `${dimensions.height}px`
+        height: `${dimensions.height}px`,
       }}
     >
       <div className={styles.testAnimation}>
         {animations.map((animation, index) => (
           <CardPosition 
             key={index}
+            name={`Card ${index}`}
             frontSource='/test/image1.jpg'
             backSource='/test/image2.png'
             frontAlt=''

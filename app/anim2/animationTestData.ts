@@ -4,50 +4,51 @@ import { AnimationData } from "./AnimationData";
 const DEFAULT_PROPS: AnimationData[] = [
   {
     initial: { x: -26, y: 50, w: 8.96, h: 26.66, z: 50, r: 0, b: 0, o: 1 },
-    duration: 9900,
+    duration: 5900,
     animation: {
-      t: [0,500,8400,8900,9400,9900], x: [-26,2.5], y:[50,2.8], 
+      t: [0,500,4400,4900,5400,5900], x: [26,2.5], y:[50,2.8], 
       r: [0,0,0,45,45,-45], 
     },
-    flipStates: [false, true],
-    flipTimer: [9.4]
+    flipStates: [true, false],
+    flipTimer: [5.4]
   },
   {
     initial: { x: -26, y: 50, w: 8.96, h: 26.66, z: 50, r: 0, b: 0, o: 1 },
-    duration: 10150,
+    duration: 6150,
     animation: {
-      t: [0, 1100,1600,9650,10150], x: [-26,-26,2.5], y:[50,50,31.8], 
+      t: [0, 1100,1600,5650,6150], x: [-26,-26,2.5], y:[50,50,31.8], 
     },
     flipStates: [false, true],
-    flipTimer: [9.65]
+    flipTimer: [5.65]
   },
   {
     initial: { x: -26, y: 50, w: 8.96, h: 26.66, z: 50, r: 0, b: 0, o: 1 },
-    duration: 10400,
+    duration: 6400,
     animation: {
-      t: [0, 1700,2200,9900,10400], x: [-26,-26,2.5], y:[50,50,61.8], 
+      t: [0, 1700,2200,5900,6400], x: [-26,-26,2.5], y:[50,50,61.8], 
     },
-    flipStates: [false, true],
-    flipTimer: [9.9]
+    flipStates: [true, false],
+    flipTimer: [5.9]
   },
   {
     initial: { x: -26, y: 50, w: 8.96, h: 26.66, z: 50, r: 0, b: 0, o: 1 },
-    duration: 10650,
+    duration: 6650,
     animation: {
-      t: [0,2300,2800,10150,10650], x: [-26,-26,17.5], y:[50,50,71.8], 
+      t: [0,2300,2800,6150,6650], x: [-26,-26,17.5], y:[50,50,71.8], 
     },
     flipStates: [false, true],
-    flipTimer: [10.15]
+    flipTimer: [6.15]
   },
   {
     initial: { x: -26, y: 50, w: 16.5, h: 48.9, z: 50, r: 0, b: 0, o: 1 },
-    duration: 10900,
+    duration: 6900,
     animation: {
-      t: [0,2900,3400,10400,10900], x: [-26,-26,26.7], y:[50,50,0.8], 
+      t: [0,2900,3400,6400,6900], x: [-26,-26,26.7], y:[50,50,0.8], 
     },
-    flipStates: [false, true],
-    flipTimer: [10.4]
+    flipStates: [true, false],
+    flipTimer: [6.4]
   },
+  /*
   {
     initial: { x: -26, y: 50, w: 8.96, h: 26.66, z: 50, r: 0, b: 0, o: 1 },
     duration: 11150,
@@ -120,59 +121,61 @@ const DEFAULT_PROPS: AnimationData[] = [
     flipStates: [false, true],
     flipTimer: [12.4]
   },
+  */
 ];
 
 const SECOND_PROPS: AnimationData[] = [
   {
-    initial: { x: 9, y: 17, w: 8.96, h: 26.66, z: 50, r: 0, b: 0, o: 1, f: 180 },
-    duration: 0.1,
+    initial: { x: 2.5, y: 2.8, w: 8.96, h: 26.66, z: 50, r: 0, b: 0, o: 1, f: 180 },
+    duration: 4.7,
     animation: {
-      t: [0, 1], x: [9, 9], y: [17, 17], r: [0, 45], 
+      t: [0, 1], x: [2.5, 9], y: [2.8, 17], r: [0, 45], 
       w: 8.96, h: 26.66, 
     },
-    flipStates: [true, false],
-    flipTimer: [1]
+    flipStates: [false, true, false, true],
+    flipTimer: [1.5, 1.5, 1.5]
   },
   {
     initial: { x: 9, y: 46, w: 8.96, h: 26.66, z: 50, r: 0, b: 0, o: 1, f: 180 },
-    duration: 0.1,
+    duration: 3,
     animation: {
       t: [0, 1], x: [9, 9], y: [46, 46], r: [0, 45], 
       w: 8.96, h: 26.66, 
     },
-    flipStates: [true, false],
-    flipTimer: [1]
+    flipStates: [true, false, true, false],
+    flipTimer: [1.5, 1.5, 1.5]
   },
   {
     initial: { x: 9, y: 76, w: 8.96, h: 26.66, z: 50, r: 0, b: 0, o: 1, f: 180 },
-    duration: 0.1,
+    duration: 3,
     animation: {
       t: [0, 1], x: [9, 9], y: [76, 76], r: [0, 45], 
       w: 8.96, h: 26.66, 
     },
-    flipStates: [true, false],
-    flipTimer: [1]
+    flipStates: [false, true, false, true],
+    flipTimer: [1.5, 1.5, 1.5]
   },
   {
     initial: { x: 24, y: 86, w: 8.96, h: 26.66, z: 50, r: 0, b: 0, o: 1, f: 180 },
-    duration: 0.1,
+    duration: 3,
     animation: {
       t: [0, 1], x: [24, 24], y: [86, 86], r: [0, 45], 
       w: 8.96, h: 26.66, 
     },
-    flipStates: [true, false],
-    flipTimer: [1]
+    flipStates: [true, false, true, false],
+    flipTimer: [1.5, 1.5, 1.5]
   },
   {
     initial: { x: 37, y: 26, w: 16.5, h: 48.9, z: 50, r: 0, b: 0, o: 1, f: 180 },
-    duration: 0.1,
+    duration: 3,
     animation: {
       t: [0, 1], x: [37, 37], y: [26, 26], r: [0, 45], 
       w: 16.5, h: 48.9, 
     },
-    flipStates: [true, false],
-    flipTimer: [1]
+    flipStates: [false, true, false, true],
+    flipTimer: [1.5, 1.5, 1.5]
   },
+  /*
   {
     initial: { x: 37, y: 76, w: 8.96, h: 26.66, z: 50, r: 0, b: 0, o: 1, f: 180 },
     duration: 0.1,
@@ -253,6 +256,7 @@ const SECOND_PROPS: AnimationData[] = [
     flipStates: [true, false],
     flipTimer: [1]
   },
+  */
 ];
 
 const cardAnimations: AnimationData[] = DEFAULT_PROPS;

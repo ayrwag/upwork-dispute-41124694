@@ -1,3 +1,4 @@
+// app/anim2/CardPosition.tsx
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -8,6 +9,7 @@ import { AnimationData } from './AnimationData';
 import convertCardAnimationToKeyframes from './convertCardAnimationsToKeyframes';
 
 interface CardPositionProps {
+  name: string;
   frontSource: string;
   backSource: string;
   frontAlt: string;
@@ -19,6 +21,7 @@ interface CardPositionProps {
 }
 
 const CardPosition: React.FC<CardPositionProps> = ({
+  name,
   frontSource,
   backSource,
   animation,
@@ -28,17 +31,13 @@ const CardPosition: React.FC<CardPositionProps> = ({
   const [isLoading, setIsLoading] = useState(true);
   const { initialProps, animationProps, transitionProps, flipStates, flipTimer } =
     convertCardAnimationToKeyframes(animation, dimensions.width, dimensions.height);
-  const [isFaceUp, setIsFaceUp] = useState(flipStates[0]);
-  const [windowSize, setWindowSize] = useState({ width: 0, height: 0 });
+  const [isFlipped, setIsFlipped] = useState(flipStates[0]);
+  const [windowSize, setWindowSize] = useState(dimensions);
   const flipTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
     setIsLoading(false);
   }, []);
-
-  useEffect(() => {
-    console.log(new Date().toLocaleString(), 'isFaceUp changed:', isFaceUp);
-  }, [isFaceUp]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -53,64 +52,58 @@ const CardPosition: React.FC<CardPositionProps> = ({
   }, []);
 
   useEffect(() => {
-    console.log('Starting flip timer processing with flipStates:', flipStates, 'and flipTimer:', flipTimer);
-
-    const processFlipTimers = (index: number) => {
-      if (index < flipTimer.length) {
-        console.log(`${new Date().toLocaleString()} Setting isFaceUp to ${flipStates[index + 1]} after ${flipTimer[index]} seconds.`);
-        setIsFaceUp(flipStates[index + 1]);
-        flipTimeoutRef.current = window.setTimeout(() => {
-          processFlipTimers(index + 1);
+    const flipTimeouts: number[] = [];
+    const scheduleFlip = (index: number) => {
+      if (index < flipStates.length - 1) {
+        const timeout = window.setTimeout(() => {
+          setIsFlipped(flipStates[index + 1]);
+          scheduleFlip(index + 1);
         }, flipTimer[index] * 1000);
-      } else {
-        if (flipTimeoutRef.current) {
-          console.log('All flip timers processed. Clearing timeout.');
-          window.clearTimeout(flipTimeoutRef.current);
-        }
+
+        flipTimeouts.push(timeout);
       }
     };
 
-    processFlipTimers(0);
-
+    scheduleFlip(0);
     return () => {
-      if (flipTimeoutRef.current) {
-        window.clearTimeout(flipTimeoutRef.current);
-      }
+      flipTimeouts.forEach(window.clearTimeout);
     };
-  }, [flipStates, flipTimer]);
+  }, [flipStates, flipTimer, name]);
+
+//   useEffect(() => {
+    // console.log(new Date().toISOString(), name, 'isFlipped changed:', isFlipped);
+//   }, [isFlipped, name]);
 
   if (isLoading) {
     return null;
   }
 
   console.log(
-    'Rendering CardPosition with initialProps:',
-    initialProps,
-    'animationProps:',
-    animationProps,
-    'transitionProps:',
-    transitionProps,
-    'isFaceUp:',
-    isFaceUp
+    new Date().toISOString(), 
+    `${name} props:`, 
+    initialProps, 
+    animationProps, 
+    transitionProps
   );
 
   return (
     <motion.div
       className={styles.cardContainer}
-      initial={initialProps}
+      initial={{ x: initialProps.x, y: initialProps.y, width: 200, height: 300 }}
       transition={transitionProps}
-      animate={animationProps}
+      animate={{ x: animationProps.x, y: animationProps.y, width: 200, height: 300 }}
       onAnimationComplete={() => {
-        console.log('Animation complete.');
+        console.log(new Date().toISOString(), name, 'Animation complete.');
         onAnimationComplete();
       }}
     >
       <FlippableCard
+        name={name}
         faceImage={frontSource}
         backImage={backSource}
         faceAlt="Front"
         backAlt="Back"
-        isFaceUp={isFaceUp}
+        isFlipped={isFlipped}
         width={initialProps.width.toString()}
         height={initialProps.height.toString()}
       />
