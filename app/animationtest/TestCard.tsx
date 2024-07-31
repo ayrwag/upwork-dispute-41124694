@@ -113,7 +113,6 @@ const TestCard: React.FC<CardProps> = ({
         backSource={backSource}
         alt={alt}
         isFront={isFront}
-        borderRadius={animation.startingAppearance.borderRadius}
       />
       {title && (
         <div style={{

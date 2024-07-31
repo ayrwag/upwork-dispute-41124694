@@ -9,7 +9,6 @@ export interface Appearance {
     rotation: string;
     horizontalScale: number;
     verticalScale: number;
-    borderRadius: string;
     opacity: number;
     isFaceUp: boolean;
 }

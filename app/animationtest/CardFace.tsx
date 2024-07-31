@@ -6,10 +6,9 @@ interface CardFaceProps {
   imageUrl: string;
   alt: string;
   rotateY: number;
-  borderRadius: string;
 }
 
-const CardFace: FC<CardFaceProps> = ({ imageUrl, alt, rotateY, borderRadius }) => {
+const CardFace: FC<CardFaceProps> = ({ imageUrl, alt, rotateY }) => {
   return (
     <motion.div
       style={{
@@ -17,7 +16,6 @@ const CardFace: FC<CardFaceProps> = ({ imageUrl, alt, rotateY, borderRadius }) =
         height: '100%',
         backfaceVisibility: 'hidden',
         position: 'absolute',
-        borderRadius,
         transform: `rotateY(${rotateY}deg)`,
       }}
     >

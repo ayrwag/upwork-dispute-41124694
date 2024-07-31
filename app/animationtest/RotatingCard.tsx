@@ -7,10 +7,9 @@ interface RotatingCardProps {
   backSource: string;
   alt: string;
   isFront: boolean;
-  borderRadius: string;
 }
 
-const RotatingCard: FC<RotatingCardProps> = ({ frontSource, backSource, alt, isFront, borderRadius }) => {
+const RotatingCard: FC<RotatingCardProps> = ({ frontSource, backSource, alt, isFront }) => {
   return (
     <motion.div
       initial={{ rotateY: 0 }}
@@ -23,8 +22,8 @@ const RotatingCard: FC<RotatingCardProps> = ({ frontSource, backSource, alt, isF
         transformStyle: 'preserve-3d',
       }}
     >
-      <CardFace imageUrl={frontSource} alt={alt} rotateY={0} borderRadius={borderRadius} />
-      <CardFace imageUrl={backSource} alt={alt} rotateY={180} borderRadius={borderRadius} />
+      <CardFace imageUrl={frontSource} alt={alt} rotateY={0} />
+      <CardFace imageUrl={backSource} alt={alt} rotateY={180} />
     </motion.div>
   );
 };

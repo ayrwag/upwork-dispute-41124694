@@ -89,9 +89,24 @@ const CardPosition: React.FC<CardPositionProps> = ({
   return (
     <motion.div
       className={styles.cardContainer}
-      initial={{ x: initialProps.x, y: initialProps.y, width: 200, height: 300 }}
+      initial={{ 
+        x: initialProps.x, 
+        y: initialProps.y, 
+        width: initialProps.width, 
+        height: initialProps.height, 
+        zIndex: initialProps.zIndex, 
+        rotate: initialProps.rotateZ, 
+        opacity: initialProps.opacity
+      }}
       transition={transitionProps}
-      animate={{ x: animationProps.x, y: animationProps.y, width: 200, height: 300 }}
+      animate={{ 
+        x: animationProps.x, 
+        y: animationProps.y, 
+        width: animationProps.width, 
+        height: animationProps.height,
+        rotate: animationProps.rotateZ,
+        opacity: animationProps.opacity  
+      }}
       onAnimationComplete={() => {
         console.log(new Date().toISOString(), name, 'Animation complete.');
         onAnimationComplete();

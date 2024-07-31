@@ -21,7 +21,6 @@ const convertCardAnimationToKeyframes = (
     rotateZ: [parseFloat(startingAppearance.rotation)],
     width: [`${(startingAppearance.horizontalScale / 100) * containerWidth}px`],
     height: [`${(startingAppearance.verticalScale / 100) * containerHeight}px`],
-    borderRadius: [startingAppearance.borderRadius],
     opacity: [startingAppearance.opacity],
     transition: {
       duration: totalDuration / 1000,
@@ -48,7 +47,6 @@ const convertCardAnimationToKeyframes = (
     positionKeyframes.rotateZ.push(positionKeyframes.rotateZ[positionKeyframes.rotateZ.length - 1]);
     positionKeyframes.width.push(positionKeyframes.width[positionKeyframes.width.length - 1]);
     positionKeyframes.height.push(positionKeyframes.height[positionKeyframes.height.length - 1]);
-    positionKeyframes.borderRadius.push(positionKeyframes.borderRadius[positionKeyframes.borderRadius.length - 1]);
     positionKeyframes.opacity.push(positionKeyframes.opacity[positionKeyframes.opacity.length - 1]);
     cardKeyframes.rotateY.push(cardKeyframes.rotateY[cardKeyframes.rotateY.length - 1]);
 
@@ -61,7 +59,6 @@ const convertCardAnimationToKeyframes = (
     positionKeyframes.rotateZ.push(parseFloat(appearance.rotation));
     positionKeyframes.width.push(`${(appearance.horizontalScale / 100) * containerWidth}px`);
     positionKeyframes.height.push(`${(appearance.verticalScale / 100) * containerHeight}px`);
-    positionKeyframes.borderRadius.push(appearance.borderRadius);
     positionKeyframes.opacity.push(appearance.opacity);
     cardKeyframes.rotateY.push(appearance.isFaceUp ? 0 : 180);
   });

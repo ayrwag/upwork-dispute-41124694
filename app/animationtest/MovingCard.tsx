@@ -101,7 +101,6 @@ const getMotionProperties = (animation: CardAnimation, dimensions: { width: numb
       x: calculatePosition(animation.startingAppearance.position.x, initialWidth, dimensions.width),
       y: calculatePosition(animation.startingAppearance.position.y, initialHeight, dimensions.height),
       zIndex: animation.startingAppearance.position.z,
-      borderRadius: `${animation.startingAppearance.borderRadius}`,
       opacity: animation.startingAppearance.opacity,
     },
   };
@@ -167,7 +166,6 @@ const MovingCard: React.FC<MovingCardProps> = ({ cardId, frontSource, backSource
           backSource={backSource}
           alt={alt}
           isFront={animation.startingAppearance.isFaceUp}
-          borderRadius={animation.startingAppearance.borderRadius}
         />
       </motion.div>
     </motion.div>

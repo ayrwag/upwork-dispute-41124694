@@ -21,7 +21,6 @@ export function parseAnimationParagraph(paragraph: string): CardAnimation {
       rotation: '0deg',
       horizontalScale: 2,
       verticalScale: 2,
-      borderRadius: '0',
       opacity: 0.25,
       isFaceUp: false,
     },
@@ -33,7 +32,6 @@ export function parseAnimationParagraph(paragraph: string): CardAnimation {
   let initialAppearanceSet = false;
   let x: number = 0, y: number = 0, z: number = 0, r: number = 0, d: number = 0, t: number = 0;
   let h: number = 1, v: number = 1;
-  let b: string = '0';
   let o: number = 1;
   let f: boolean = false;
 
@@ -67,9 +65,6 @@ export function parseAnimationParagraph(paragraph: string): CardAnimation {
         case 'v': // Vertical scale
           v = parseFloat(value) || 2;
           break;
-        case 'b':
-          b = value || '0';
-          break;
         case 'o':
           o = parseFloat(value) || 0.25;
           break;
@@ -88,7 +83,6 @@ export function parseAnimationParagraph(paragraph: string): CardAnimation {
         rotation: `${r}deg`,
         horizontalScale: h,
         verticalScale: v,
-        borderRadius: b,
         opacity: o,
         isFaceUp: f
       };
@@ -102,7 +96,6 @@ export function parseAnimationParagraph(paragraph: string): CardAnimation {
           rotation: `${r}deg`,
           horizontalScale: h,
           verticalScale: v,
-          borderRadius: b,
           opacity: o,
           isFaceUp: f
         },
@@ -153,7 +146,6 @@ export function scaleAndPosition(
       rotation: appearance.rotation,
       horizontalScale: appearance.horizontalScale * scale,
       verticalScale: appearance.verticalScale * scale,
-      borderRadius: appearance.borderRadius,
       opacity: appearance.opacity,
       isFaceUp: appearance.isFaceUp
     };
