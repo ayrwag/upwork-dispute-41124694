@@ -4,7 +4,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import CardPosition from './CardPosition';
 import styles from './Scene.module.css';
-import { AnimationData } from './AnimationData';
+import { AnimationData } from '../../types/animationData';
 
 interface SceneProps {
   animations: AnimationData[];

@@ -1,5 +1,5 @@
 // app/anim2/convertCardAnimationsToKeyframes.ts
-import { AnimationData } from "./AnimationData";
+import { AnimationData } from "../app/types/animationData";
 
 const extendArrayToMatchLength = (array: number[], length: number) => {
   const newArray = [...array];

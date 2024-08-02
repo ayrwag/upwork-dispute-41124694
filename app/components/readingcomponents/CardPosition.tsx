@@ -5,8 +5,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import FlippableCard from './FlippableCard';
 import styles from './CardPosition.module.css';
-import { AnimationData } from './AnimationData';
-import convertCardAnimationToKeyframes from './convertCardAnimationsToKeyframes';
+import { AnimationData } from '../../types/animationData';
+import convertCardAnimationToKeyframes from '../../../lib/convertCardAnimationsToKeyframes';
 
 interface CardPositionProps {
   name: string;

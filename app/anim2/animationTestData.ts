@@ -1,5 +1,5 @@
 // app/anim2/animationTestData.ts
-import { AnimationData } from "./AnimationData";
+import { AnimationData } from "../types/animationData";
 
 const DEFAULT_PROPS: AnimationData[] = [
   {

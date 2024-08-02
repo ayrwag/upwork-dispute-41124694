@@ -2,7 +2,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Scene from './Scene';
+import Scene from '../components/readingcomponents/Scene';
 import AALayout from '../components/AALayout';
 import { cardAnimations, cardAnimations2 } from './animationTestData';
 import styles from './page.module.css';
