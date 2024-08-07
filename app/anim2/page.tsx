@@ -26,12 +26,7 @@ const App: React.FC = () => {
       <div className={styles.fullHeightFlex}>
         <main className={styles.relativeFlex}>
           <div className="App">
-            <Scene 
-              animations={animations}
-              headerHeight={HEADER_HEIGHT}
-              footerHeight={FOOTER_HEIGHT}
-              onAnimationsComplete={handleAllAnimationsComplete}
-            />
+
           </div>
         </main>
       </div>
@@ -40,3 +35,11 @@ const App: React.FC = () => {
 };
 
 export default App;
+/*
+<Scene 
+  animations={animations}
+  headerHeight={HEADER_HEIGHT}
+  footerHeight={FOOTER_HEIGHT}
+  onAnimationsComplete={handleAllAnimationsComplete}
+/>
+*/

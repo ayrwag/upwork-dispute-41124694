@@ -31,10 +31,10 @@ const FlippableCard: React.FC<FlippableCardProps> = ({
     <div className={styles.flipCard}>
       <div className={`${styles.flipCardInner} ${isFlipped ? styles.flipped : ''}`}>
         <div className={styles.flipCardFront}>
-          <Image src={faceImage} alt={faceAlt} width={numericWidth} height={numericHeight} />
+          <Image src={faceImage} alt={faceAlt} width={300} height={500} style={{width:'100%', height:'100%'}} />
         </div>
         <div className={styles.flipCardBack}>
-          <Image src={backImage} alt={backAlt} width={numericWidth} height={numericHeight} />
+          <Image src={backImage} alt={backAlt} width={300} height={500} style={{width:'100%', height:'100%'}} />
         </div>
       </div>
     </div>

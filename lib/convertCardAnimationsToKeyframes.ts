@@ -10,7 +10,7 @@ const extendArrayToMatchLength = (array: number[], length: number) => {
   return newArray;
 };
 
-const ensureArrayLength = (array: number[] | undefined, length: number, fillValue: number) => {
+const ensureArrayLength = (array: number[] | undefined | null, length: number, fillValue: number) => {
   if (!array) {
     return new Array(length).fill(fillValue);
   }
@@ -47,19 +47,22 @@ const convertCardAnimationToKeyframes = (
   // Ensure all animation properties are arrays with the correct length
   const x = ensureArrayLength(animation.x, length, initial.x);
   const y = ensureArrayLength(animation.y, length, initial.y);
+  const z = ensureArrayLength(animation.z, length, initial.z || 50);
   const r = ensureArrayLength(animation.r, length, initial.r || 0);
-  const w = ensureArrayLength(Array.isArray(animation.w) ? animation.w : [animation.w || initial.w], length, initial.w);
+  const w = ensureArrayLength(animation.w, length, initial.w);
   const h = ensureArrayLength(Array.isArray(animation.h) ? animation.h : [animation.h || initial.h], length, initial.h);
   const o = ensureArrayLength(animation.o, length, initial.o || 1);
 
   const animationProps = {
     x: x.map((value: number) => `${((value / 100) * containerWidth).toFixed(2)}px`),
     y: y.map((value: number) => `${((value / 100) * containerHeight).toFixed(2)}px`),
+    z: z,
     rotateZ: r.map((value: number) => `${value}deg`),
     width: w.map((value: number) => `${((value / 100) * containerWidth).toFixed(2)}px`),
     height: h.map((value: number) => `${((value / 100) * containerHeight).toFixed(2)}px`),
     opacity: o,
   };
+  console.log('BRETT HELLO', w, containerWidth, animationProps.width);
 
   const transitionProps = {
     duration: duration / 1000,

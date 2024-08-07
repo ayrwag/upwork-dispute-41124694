@@ -130,7 +130,7 @@ const SECOND_PROPS: AnimationData[] = [
     duration: 2000,
     animation: {
       t: [0, 1], x: [2.5, 9], y: [2.8, 17], r: [0, 45], 
-      w: 8.96, h: 26.66, 
+      w: [8.96], h: [26.66], 
     },
     flipStates: [false, true, false, true],
     flipTimer: [1.5, 1.5, 1.5]
@@ -140,7 +140,7 @@ const SECOND_PROPS: AnimationData[] = [
     duration: 2000,
     animation: {
       t: [0, 1], x: [2.5, 9], y: [31.8, 46], r: [0, 45], 
-      w: 8.96, h: 26.66, 
+      w: [8.96], h: [26.66], 
     },
     flipStates: [true, false, true, false],
     flipTimer: [2, 2, 2]
@@ -150,7 +150,7 @@ const SECOND_PROPS: AnimationData[] = [
     duration: 2000,
     animation: {
       t: [0, 1], x: [2.5, 9], y: [61.8, 76], r: [0, 45], 
-      w: 8.96, h: 26.66, 
+      w: [8.96], h: [26.66], 
     },
     flipStates: [false, true, false, true],
     flipTimer: [2.5, 2.5, 2.5]
@@ -160,7 +160,7 @@ const SECOND_PROPS: AnimationData[] = [
     duration: 2000,
     animation: {
       t: [0, 1], x: [17.5, 24], y: [71.8, 86], r: [0, 45], 
-      w: 8.96, h: 26.66, 
+      w: [8.96], h: [26.66], 
     },
     flipStates: [true, false, true, false],
     flipTimer: [3, 3, 3]
@@ -170,7 +170,7 @@ const SECOND_PROPS: AnimationData[] = [
     duration: 2000,
     animation: {
       t: [0, 1], x: [26.7, 37], y: [0.8, 26], r: [0, 45], 
-      w: 16.5, h: 48.9, 
+      w: [16.5], h: [48.9], 
     },
     flipStates: [false, true, false, true],
     flipTimer: [1.5, 1.5, 1.5]

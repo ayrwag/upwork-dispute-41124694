@@ -1,3 +1,5 @@
+import { AnimationData } from "./animationData";
+
 export type Layout = {
     layoutid: number;
     name: string;
@@ -78,6 +80,7 @@ export type StageCard = {
     animationduration: number;
     isdeleted: boolean;
     Tarot?: Tarot;
+    Animation?: StageCardAnimation;
   };
 
 export type Tarot = {
@@ -85,4 +88,25 @@ export type Tarot = {
     name: string;
     arcana: 'Major' | 'Minor';
   };
-  
+
+export type StageCardAnimation = {
+  animationid: number;
+  duration: number;
+  initialx: number;
+  initialy: number;
+  initialz: number;
+  initialr: number;
+  initialheight: number;
+  initialwidth: number;
+  initialopacity: number;
+  animationtimes: number[];
+  animationxpositions: number[];
+  animationypositions: number[];
+  animationzpositions: number[] | null;
+  animationrotations: number[] | null;
+  animationheights: number[] | null;
+  animationwidths: number[] | null;
+  animationopacities: number[] | null;
+  flipstates: boolean[];
+  fliptimer: number[];
+}

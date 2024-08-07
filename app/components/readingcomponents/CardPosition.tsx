@@ -74,14 +74,6 @@ const CardPosition: React.FC<CardPositionProps> = ({
     return null;
   }
 
-  console.log(
-    new Date().toISOString(), 
-    `${name} props:`, 
-    initialProps, 
-    animationProps, 
-    transitionProps
-  );
-
   return (
     <motion.div
       className={styles.cardContainer}

@@ -1,25 +1,35 @@
+import { CardDetail } from "./reading";
+
 // app/anim2/AnimationData.ts
 export interface AnimationData {
   initial: {
     x: number;  // x position
     y: number;  // y position
-    z?: number; // z position
-    r?: number; // rotation
+    z?: number | null; // z position
+    r?: number | null; // rotation
     h: number;  // height
     w: number;  // width
-    o?: number; // opacity
+    o?: number | null; // opacity
   };
   duration: number;
   animation: {
     t: number[];  // animation times
     x: number[];  // x positions
     y: number[];  // y positions
-    z?: number[]; // z positions
-    r?: number[]; // rotations
-    h?: number | number[]; // heights
-    w?: number | number[]; // widths
-    o?: number[]; // opacities
+    z?: number[] | null; // z positions
+    r?: number[] | null; // rotations
+    h?: number[] | null; // heights
+    w?: number[] | null; // widths
+    o?: number[] | null; // opacities
   };
   flipStates: boolean[]; // flip states
   flipTimer: number[];   // flip timer
 }
+
+export interface CardExtension {
+  source: string;
+  key: string;
+  flag: boolean;
+}
+
+export type NewCardDetail = CardDetail & CardExtension & AnimationData;

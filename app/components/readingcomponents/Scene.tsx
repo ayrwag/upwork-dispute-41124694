@@ -4,24 +4,33 @@
 import React, { useRef, useEffect, useState } from 'react';
 import CardPosition from './CardPosition';
 import styles from './Scene.module.css';
-import { AnimationData } from '../../types/animationData';
+import { NewCardDetail } from '@/app/types/animationData';
 
 interface SceneProps {
-  animations: AnimationData[];
+  cardAnimations: NewCardDetail[];
   headerHeight: number;
   footerHeight: number;
+  backSrc: string;
   onAnimationsComplete: () => void;
 }
 
-const Scene: React.FC<SceneProps> = ({ animations, headerHeight, footerHeight, onAnimationsComplete }) => {
+const Scene: React.FC<SceneProps> = ({ cardAnimations, headerHeight, footerHeight, backSrc, onAnimationsComplete }) => {
   const contentRef = useRef<HTMLDivElement>(null);
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
   const [isLoading, setIsLoading] = useState(true);
-  const [animationStatus, setAnimationStatus] = useState<boolean[]>(new Array(animations.length).fill(false));
+  const [animationStatus, setAnimationStatus] = useState<boolean[]>([]);
+  const [animations, setAnimations] = useState<NewCardDetail[] | null>(null);
 
   useEffect(() => {
     setIsLoading(false);
   }, []);
+
+  useEffect(() => {
+    if (cardAnimations) {
+      setAnimations(cardAnimations);
+      setAnimationStatus(cardAnimations.map(animation => !animation.flag));
+    }
+  }, [cardAnimations]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -53,11 +62,12 @@ const Scene: React.FC<SceneProps> = ({ animations, headerHeight, footerHeight, o
 
   useEffect(() => {
     if (animationStatus.every((status) => status)) {
+      console.log('Scene reports all animations complete.');
       onAnimationsComplete();
     }
   }, [animationStatus, onAnimationsComplete]);
 
-  if (isLoading) {
+  if (isLoading || !animations) {
     return null;
   }
 
@@ -76,8 +86,8 @@ const Scene: React.FC<SceneProps> = ({ animations, headerHeight, footerHeight, o
           <CardPosition 
             key={index}
             name={`Card ${index}`}
-            frontSource='/test/image1.jpg'
-            backSource='/test/image2.png'
+            frontSource={animation.source}
+            backSource={backSrc}
             frontAlt=''
             backAlt=''
             title=''
