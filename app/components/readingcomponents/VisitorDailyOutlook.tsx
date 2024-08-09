@@ -18,10 +18,6 @@ const VisitorDailyOutlook: React.FC<VisitorReading> = ({ cardId, imageUrl, title
     const scaledWidth = width * 0.6;
     const scaledHeight = height * 0.6;
 
-    const handleCreateAccount = () => {
-        router.push('/signup');
-    };
-
     return (
         <div className="bg-white bg-opacity-80 shadow-md rounded-lg p-6 max-w-md mx-auto">
             <h2 className="text-2xl font-bold text-center mb-4">Your Card for Today</h2>
