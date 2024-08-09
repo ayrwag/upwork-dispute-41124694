@@ -26,6 +26,7 @@ export type Placeholder = {
     labelstyle: JSON;
     width: number;
     height: number;
+    Animation?: PlaceholderAnimation;
   };
 
 export type StagePlaceholder = {
@@ -40,6 +41,7 @@ export type StagePlaceholder = {
     labelstyle: JSON;
     width: number;
     height: number;
+    Animation?: PlaceholderAnimation;
   };
 
 export type StageCost = {
@@ -109,4 +111,15 @@ export type StageCardAnimation = {
   animationopacities: number[] | null;
   flipstates: boolean[];
   fliptimer: number[];
+}
+
+export type PlaceholderAnimation = {
+  animationid: number;
+  initialx: number;
+  initialy: number;
+  initialz: number;
+  initialr: number;
+  initialheight: number;
+  initialwidth: number;
+  initialopacity: number;
 }

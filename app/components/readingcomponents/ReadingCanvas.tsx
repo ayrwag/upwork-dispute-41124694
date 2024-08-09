@@ -1,20 +1,12 @@
 // ReadingCanvas.tsx
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { ReadingCanvasProps } from '../../types/ReadingCanvasProps';
-import { AnimateGroup } from "react-simple-animate";
 import ReadingInterpretationComponent from './ReadingInterpretationComponent';
 import ReadingActionsComponent from './ReadingActionsComponent';
-import { CardDetail } from '../../types/reading';
-import PlaceholdersRendererComponent from './PlaceholdersRendererComponent';
-import CardDetailExtension from '../../types/cardDetailExtension';
-import AnimatedCardsComponent from './AnimatedCardsComponent';
-import StaticCardsComponent from './StaticCardsComponent';
 import ErrorComponent from '../ErrorComponent';
 import styles from '../ReadingLayout.module.css';
 import Scene from './Scene';
 import { NewCardDetail } from '@/app/types/animationData';
-
-type cardDetail = CardDetail & CardDetailExtension;
 
 const ReadingCanvas: React.FC<ReadingCanvasProps> = ({ 
   reading, 
@@ -24,10 +16,8 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
   onCloseReading,
   error=undefined
 }) => {
-  const [isAnimating, setIsAnimating] = useState<boolean>(false);
   const [isNewAnimating, setIsNewAnimating] = useState<boolean>(false);
   const [isPolling, setIsPolling] = useState<boolean>(false);
-  const [uiCardDetails, setUiCardDetails] = useState<cardDetail[]>([]);
   const [newUiCardDetails, setNewUiCardDetails] = useState<NewCardDetail[]>([]);
   const previousLengthRef = useRef(0);
   const [lengthChanged, setLengthChanged] = useState<boolean>(false);
@@ -48,43 +38,6 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
   useMemo(() => {
     if (!lengthChanged || !reading || !reading.readingstages || !layout || !layout.Stages) return [];
     const latestStageIndex = reading.readingstages.length - 1;
-
-    // Old animation system
-    const initialUiCardDetails = reading.readingstages
-      .sort((a, b) => a.position - b.position)
-      .reduce<cardDetail[]>((acc, currentStage) => {
-        const extendedCardDetails = currentStage.cardDetails.map(cardDetail => ({
-          ...cardDetail,
-          key: `${Math.abs(cardDetail.cardId)}-${currentStage.position}`,
-          source: `/decks/${reading.folder}/${cardDetail.cardImageLink}`,
-          isAnimated: false,
-          stylestart: {},
-          styleend: {},
-          animationDuration: 0,
-          sequence: 0
-        }));
-        return [...acc, ...extendedCardDetails];
-      }, []);
-
-    const updatedUiCardDetails = initialUiCardDetails.map((cardDetail, index) => {
-      layout.Stages.forEach((stage, stageIndex) => {
-        if (stageIndex <= latestStageIndex) {
-          stage.StageCards.forEach(stageCard => {
-            if (index === stageCard.uiid) {
-              cardDetail.styleend = stageCard.styleend as React.CSSProperties;
-              if (stageIndex === latestStageIndex) {
-                cardDetail.stylestart = stageCard.stylestart as React.CSSProperties;
-                cardDetail.animationDuration = stageCard.animationduration;
-                cardDetail.isAnimated = true;
-                cardDetail.sequence = stageCard.sequence;
-              }
-            }
-          });
-        }
-      });
-      return cardDetail;
-    });
-    setUiCardDetails(updatedUiCardDetails);
 
     // New animation system
     const newInitialUiCardDetails = reading.readingstages
@@ -148,15 +101,24 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
       
               // Helper function to create an array filled with a value
               const createFilledArray = (value: number, length: number): number[] => Array(length).fill(value);
-      
+              const checkArrayLength = (array: number[], length: number): number[] => {
+                if (array.length < length) {
+                  const diff = length - array.length;
+                  return [...array, ...Array(diff).fill(array[array.length - 1])];
+                }
+                return array;
+              }
+                    
               // For each property, if it's empty, fill it with the initial value
               (['x', 'y', 'z', 'r', 'h', 'w', 'o'] as AnimationProp[]).forEach(prop => {
                 const animationProp = cardDetail.animation[prop];
-                if (Array.isArray(animationProp) && animationProp.length === 0) {
-                  cardDetail.animation[prop] = createFilledArray(cardDetail.initial[prop] ? cardDetail.initial[prop] : 0, animationLength);
+                if (animationProp) {
+                  cardDetail.animation[prop] = checkArrayLength(animationProp, animationLength);
+                } else {
+                  const value = cardDetail.initial[prop] ?? 0;
+                  cardDetail.animation[prop] = createFilledArray(value, animationLength);
                 }
               });
-      
               cardDetail.flipStates = stageCard.Animation.flipstates ?? [];
               cardDetail.flipTimer = stageCard.Animation.fliptimer ?? [];
               cardDetail.flag = stageIndex === latestStageIndex;
@@ -176,16 +138,6 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
   }, [lengthChanged, reading, layout]);
 
   useEffect(() => {
-    if (uiCardDetails.length === 0) return;
-    setLengthChanged(false);
-    if (uiCardDetails.some(card => card.isAnimated)) {
-      setIsAnimating(true);
-    } else {
-      setIsAnimating(false);
-    }
-  }, [uiCardDetails]);
-
-  useEffect(() => {
     if (!reading || !reading.readingstages || !layout || !layout.Stages) return;
     const latestStageIndex = reading.readingstages.length - 1;
     const currentInterpretation = reading.readingstages[latestStageIndex].interpretation;
@@ -195,10 +147,6 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
       setIsPolling(false);
     }
   }, [reading, layout]);
-
-  const handleAnimationComplete = React.useCallback(() => {
-    setIsAnimating(false);
-  }, []);
 
   const handleNewAnimationComplete = React.useCallback(() => {
     setIsNewAnimating(false);
@@ -226,7 +174,6 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
   };
 
   const handleNavigate = (stageId: number) => {
-    setIsAnimating(true);
     setIsNewAnimating(true);
     onNavigate(stageId);
   };
@@ -240,7 +187,7 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
         <ReadingActionsComponent
           layout={layout}
           reading={reading}
-          isAnimating={isAnimating || isNewAnimating}
+          isAnimating={isNewAnimating}
           isPolling={isPolling}
           onNavigate={handleNavigate}
           onRequestInterpretation={onRequestInterpretation}
@@ -254,29 +201,14 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
         <div className={styles.canvasContent}>
           {layout?.Stages[reading.readingstages.length - 1] && (
             <Scene
+              layout={layout}
               cardAnimations={newUiCardDetails}
               headerHeight={0}
               footerHeight={0}
               backSrc={`/decks/${reading.folder}/${reading.deckBackImage}`}
+              stageIndex={reading.readingstages.length - 1}
               onAnimationsComplete={handleNewAnimationComplete}
             />
-          )}
-            
-          <PlaceholdersRendererComponent reading={reading} layout={layout} />
-          {reading && reading.readingstages && (
-            <AnimateGroup play={true}>
-              <StaticCardsComponent
-                cards={uiCardDetails.filter(item => !item.isAnimated)}
-                cardHeight={reading.cardheight}
-                cardWidth={reading.cardwidth}
-              />
-              <AnimatedCardsComponent
-                cards={uiCardDetails.filter(item => item.isAnimated)}
-                cardHeight={reading.cardheight}
-                cardWidth={reading.cardwidth}
-                onComplete={handleAnimationComplete}
-              />
-            </AnimateGroup>
           )}
           {error && (
             <div className={styles.readingerror}>

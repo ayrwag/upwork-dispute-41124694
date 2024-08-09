@@ -44,6 +44,8 @@ const convertCardAnimationToKeyframes = (
     rotateY: flipStates[0] ? 0 : 180,
   };
 
+  console.log('BRETT', initial, containerWidth, containerHeight);
+
   // Ensure all animation properties are arrays with the correct length
   const x = ensureArrayLength(animation.x, length, initial.x);
   const y = ensureArrayLength(animation.y, length, initial.y);

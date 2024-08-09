@@ -1,6 +1,6 @@
+// app/types/animationsData.ts
 import { CardDetail } from "./reading";
 
-// app/anim2/AnimationData.ts
 export interface AnimationData {
   initial: {
     x: number;  // x position
@@ -32,4 +32,17 @@ export interface CardExtension {
   flag: boolean;
 }
 
+export interface NonAnimatedData {
+  initial: {
+    x: number;  // x position
+    y: number;  // y position
+    z?: number | null; // z position
+    r?: number | null; // rotation
+    h: number;  // height
+    w: number;  // width
+    o?: number | null; // opacity
+  };
+}
+
 export type NewCardDetail = CardDetail & CardExtension & AnimationData;
+export type PlaceholderDetail = CardDetail & CardExtension & NonAnimatedData;

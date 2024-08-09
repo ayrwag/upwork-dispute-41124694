@@ -5,16 +5,20 @@ import React, { useRef, useEffect, useState } from 'react';
 import CardPosition from './CardPosition';
 import styles from './Scene.module.css';
 import { NewCardDetail } from '@/app/types/animationData';
+import PlaceholdersRendererComponent from './PlaceholdersRendererComponent';
+import { Layout } from '@/app/types';
 
 interface SceneProps {
+  layout: Layout;
   cardAnimations: NewCardDetail[];
   headerHeight: number;
   footerHeight: number;
   backSrc: string;
+  stageIndex: number;
   onAnimationsComplete: () => void;
 }
 
-const Scene: React.FC<SceneProps> = ({ cardAnimations, headerHeight, footerHeight, backSrc, onAnimationsComplete }) => {
+const Scene: React.FC<SceneProps> = ({ layout, cardAnimations, headerHeight, footerHeight, backSrc, stageIndex, onAnimationsComplete }) => {
   const contentRef = useRef<HTMLDivElement>(null);
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
   const [isLoading, setIsLoading] = useState(true);
@@ -97,6 +101,12 @@ const Scene: React.FC<SceneProps> = ({ cardAnimations, headerHeight, footerHeigh
           />
         ))}
       </div>
+      <PlaceholdersRendererComponent 
+        placeholders={layout.Placeholders}
+        stagePlaceholders={layout.Stages[stageIndex]?.StagePlaceholders}
+        width={dimensions.width} 
+        height={dimensions.height} 
+        deckBackImage={backSrc} />
     </div>
   );
 };
