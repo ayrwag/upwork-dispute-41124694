@@ -1,0 +1,80 @@
+.container {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "headerarea"
+      "contentarea"
+      "footerarea";
+    height: 100vh;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    padding-top: 0;
+    padding-bottom: 0;
+    background: linear-gradient(
+      61deg,
+      rgba(123, 184, 255, 0.8) 0%,
+      rgba(10, 82, 220, 0.8) 100%
+    );
+  }
+
+  .constrained-content {
+    overflow-y: hidden;
+  }
+
+  .scrollable-content {
+    overflow-y: auto;
+  }
+
+  .headerarea {
+    grid-area: header;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+  }
+  
+  .contentarea {
+    grid-area: content;
+    padding: 10px;
+    overflow-x: hidden;
+  }
+  
+  .footerarea {
+    grid-area: footer;
+    padding: 10px;
+  }
+
+  .mobile {
+    /* Styles specific to mobile devices */
+    color: chartreuse;
+  }
+  
+  .tablet {
+    /* Styles specific to tablet devices */
+    color: aquamarine;
+  }
+  
+  .desktop {
+    /* Styles specific to desktop devices */
+    color: magenta;
+  }
+
+  @media (max-width: 768px) {
+    .container.mobile {
+      color: blue;
+    }
+  }
+  
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .container.tablet {
+      color: green;
+    }
+  }
+  
+  @media (min-width: 1025px) {
+    .container.desktop {
+      color: black;
+    }
+  }

@@ -1,0 +1,63 @@
+.cardImg {
+    width: 100%;
+}
+
+.cardText {
+    position: absolute;
+    font-family: 'NotoSans-Regular', sans-serif;
+    text-align: center;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.3vw;
+    letter-spacing: 1px;
+    color: var(--primary-color);
+  }
+
+  .marketLink {
+    left: 22%;
+    top: 16%;
+    position: absolute;
+    z-Index: 100;
+    width: 12%;
+  }
+
+  .funLink {
+    left: 70%;
+    top: 16%;
+    position: absolute;
+    z-Index: 100;
+    width: 12%;
+  }
+
+  .exploreLink {
+    left: 15%;
+    top: 45%;
+    position: absolute;
+    z-Index: 100;
+    width: 12%;
+  }
+
+  .communityLink {
+    left: 75%;
+    top: 45%;
+    position: absolute;
+    z-Index: 100;
+    width: 12%;
+  }
+
+  .journeyLink {
+    left: 22%;
+    top: 70%;
+    position: absolute;
+    z-Index: 100;
+    width: 12%;
+  }
+
+  .validateLink {
+    left: 70%;
+    top: 70%;
+    position: absolute;
+    z-Index: 100;
+    width: 12%;
+  }

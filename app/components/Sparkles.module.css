@@ -1,0 +1,72 @@
+.sparkle1 {
+    animation: sparkle 9.3s ease-in-out infinite;
+    position: absolute;
+  }
+  
+  .sparkle2 {
+    animation: sparkle 6.8s ease-in-out infinite;
+    animation-delay: 1s;
+    position: absolute;
+    top: 6.3%;
+    left: 29.7%;
+    width: 8.4vw;
+    height: 8.4vw;
+    opacity: 0;
+  }
+  
+  .sparkle3 {
+    animation: sparkle 9s ease-in-out infinite;
+    animation-delay: 2s;
+    position: absolute;
+    top: 76.2%;
+    left: 74%;
+    width: 10vw;
+    height: 10vw;
+    rotate: 45deg;
+    opacity: 0;
+  }
+  
+  .sparkle4 {
+    animation: sparkle 8s ease-in-out infinite;
+    animation-delay: 2s;
+    position: absolute;
+    top: 3%;
+    left: 81.5%;
+    width: 10vw;
+    height: 10vw;
+    rotate: 30deg;
+    opacity: 0;
+  }
+
+  .sunFlares {
+    position: absolute;
+    top: 4.3%;
+    left: 29%;
+    width: 22vw;
+    height: 22vw;
+    opacity: 0.85;
+    z-index: 200;
+    rotate: -7deg;
+  }
+  
+  .sparklebig {
+    animation: sparkle 10s ease-in-out infinite;
+    animation-delay: 2s;
+    position: absolute;
+    top: -15%;
+    left: 20.5%;
+    width: 16vw;
+    height: 16vw;
+    rotate: -17deg;
+    z-index: 200;
+    opacity: 0;
+  }
+  
+  @keyframes sparkle {
+    0%, 100% {
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+  }

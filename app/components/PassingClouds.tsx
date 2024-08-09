@@ -1,3 +1,4 @@
+// app/components/PassingClouds.tsx
 'use client';
 
 import React, { useEffect } from 'react';
@@ -7,9 +8,9 @@ import Cloud2 from '../../public/clouds/cloud2.png';
 import Cloud3 from '../../public/clouds/cloud3.png';
 import Cloud4 from '../../public/clouds/cloud4.png';
 import Cloud5 from '../../public/clouds/cloud5.png';
-import styles from './CloudBanner.module.css';
+import styles from './PassingClouds.module.css';
 
-const CloudBanner: React.FC = () => {
+const PassingClouds: React.FC = () => {
   useEffect(() => {
     const clouds = document.querySelectorAll<HTMLImageElement>('.cloud');
     clouds.forEach(cloud => {
@@ -29,4 +30,4 @@ const CloudBanner: React.FC = () => {
   );
 };
 
-export default CloudBanner;
+export default PassingClouds;

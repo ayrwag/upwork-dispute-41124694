@@ -1,0 +1,106 @@
+.landingBox {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 1;
+  }
+  
+  .logoCenter {
+    width: 23vw;
+    margin-bottom: -3vh;
+    margin-right: 3.5vw;
+  }
+  
+  .landingTitleContainer {
+    display: flex;
+  }
+  
+  .landingTitle {
+    font-family: MakBold;
+    line-height: 1.1;
+    font-size: 4vw;
+    color: var(--primary-color);
+    text-align: center;
+    letter-spacing: 3px;
+  }
+  
+  .tm {
+    font-size: small;
+    position: absolute;
+    top: auto;
+    padding-top: 24px;
+  }
+  
+  .landingSubtitle {
+    font-family: 'NotoSans-Regular', sans-serif;
+    font-size: 1.5vw;
+    text-align: center;
+    color: var(--primary-color);
+    margin-top: 2.6vw;
+    margin-bottom: 2.6vw;
+    letter-spacing: 2px;
+  }
+  
+  .enterBtnImg {
+    border-radius: 9.5vw;
+    width: 19.1vw;
+    background-image: url('/layouts/enter-btn.svg');
+    background-repeat: no-repeat;
+    background-size: contain;
+    height: 6.35vw;
+    margin-top: 1vw;
+    box-shadow: 0 8px 8px 0px rgba(0, 0, 0, 0.25);
+    display: inline-block;
+  }
+
+  .enterBtnImg:hover {
+    cursor: pointer;
+  }
+  
+  .enterBtnContent {
+    display: flex;
+    justify-content: space-around;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    height: 100%;
+  }
+  
+  .enterBtnSubText {
+    font-family: 'NotoSans-Regular', sans-serif;
+    font-size: 1.1vw;
+    color: var(--white);
+    letter-spacing: 1px;
+    position: absolute;
+    margin-right: 2vw;
+    margin-top: 0.6vw;
+  }
+  
+  .enterBtnTextContainer {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    justify-content: center;
+  }
+  
+  .enterBtnText {
+    font-family: 'NotoSans-Regular';
+    font-size: 1.6vw;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-top: 0.4vw;
+    margin-left: 1.6vw;
+  }
+  
+  .inlineFlex {
+    display: inline-flex;
+    align-items: center;
+  }
+  
+  .arrowIcon {
+    height: 5vh;
+  }
+  

@@ -1,5 +1,6 @@
+// app/components/PubLayout.tsx
 import { ReactNode } from 'react';
-import './styles/landing.css';
+import styles from './PubLayout.module.css';
 import Footer from './Footer';
 
 interface IProps {
@@ -7,8 +8,8 @@ interface IProps {
 }
 const PubLayout = (props: IProps) => {
   return (
-    <div className="bg-img">
-      <div className="outer">
+    <div className={styles.bgimg}>
+      <div className={styles.outer}>
         <div>{props.children}</div>
       </div>
       <Footer />

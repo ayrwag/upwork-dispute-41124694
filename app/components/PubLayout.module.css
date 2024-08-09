@@ -1,0 +1,26 @@
+.bgimg {
+    background-image: url('/defaultback.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: 0.9;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+  
+  .outer {
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: linear-gradient(
+      61deg,
+      rgba(123, 184, 255, 0.8) 0%,
+      rgba(10, 82, 220, 0.8) 100%
+    );
+    position: relative;
+    z-index: 0;
+  }
+  
