@@ -6,8 +6,6 @@
       "headerarea"
       "contentarea"
       "footerarea";
-    height: 100vh;
-    min-height: 100vh;
     overflow-x: hidden;
     position: relative;
     padding-top: 0;
@@ -19,11 +17,15 @@
     );
   }
 
-  .constrained-content {
+  .constrainedContent {
+    overflow-x: hidden;
     overflow-y: hidden;
+    overflow: hidden;
+    height: 100%;
+    width: 100%;
   }
 
-  .scrollable-content {
+  .scrollableContent {
     overflow-y: auto;
   }
 

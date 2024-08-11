@@ -15,14 +15,15 @@ const Mobile = dynamic(() => import('./ResponsiveComponents').then(mod => mod.Mo
 
 interface UnifiedLayoutProps {
   children: ReactNode;
+  constrainContent?: boolean;
 }
 
-const UnifiedLayout: React.FC<UnifiedLayoutProps> = ({ children }) => {
+const UnifiedLayout: React.FC<UnifiedLayoutProps> = ({ children, constrainContent }) => {
   const deviceType = useDeviceType();
   const user = useUserStore((state) => state.user);
 
   return (
-    <div className={`${styles.container} ${styles[deviceType]}`}>
+    <div className={`${styles.container} ${styles[deviceType]} ${constrainContent ? styles.constrainedContent : ''}`} >
       <div className={styles.headerarea}>
         {user ? (
           <TopStatusBar />

@@ -11,7 +11,7 @@ export default function Home() {
   const deviceType = useDeviceType();
 
   return (
-    <UnifiedLayout>
+    <UnifiedLayout constrainContent={true}>
       <PassingClouds />
       <div className={styles.constrainedContent}>
         {(deviceType === 'desktop' || deviceType === 'tablet' || deviceType === 'mobile') && (

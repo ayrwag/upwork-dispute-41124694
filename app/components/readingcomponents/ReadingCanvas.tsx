@@ -31,10 +31,6 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
     }
   }, [reading.readingstages]);
 
-  useEffect(() => {
-    console.log('Temp log says:', temp);
-  }, [temp]);
-
   useMemo(() => {
     if (!lengthChanged || !reading || !reading.readingstages || !layout || !layout.Stages) return [];
     const latestStageIndex = reading.readingstages.length - 1;
@@ -198,13 +194,11 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
         <ReadingInterpretationComponent output={interpretationOutput} />
       </div>
       <div className={styles.leftSection}>
-        <div className={styles.canvasContent}>
+        <div id='canvasContent' className={styles.canvasContent}>
           {layout?.Stages[reading.readingstages.length - 1] && (
             <Scene
               layout={layout}
               cardAnimations={newUiCardDetails}
-              headerHeight={0}
-              footerHeight={0}
               backSrc={`/decks/${reading.folder}/${reading.deckBackImage}`}
               stageIndex={reading.readingstages.length - 1}
               onAnimationsComplete={handleNewAnimationComplete}

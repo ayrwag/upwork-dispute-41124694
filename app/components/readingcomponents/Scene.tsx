@@ -8,18 +8,18 @@ import { NewCardDetail } from '@/app/types/animationData';
 import PlaceholdersRendererComponent from './PlaceholdersRendererComponent';
 import { Layout } from '@/app/types';
 
+const PARENT_ELEMENT_NAME = 'canvasContent';
+
 interface SceneProps {
   layout: Layout;
   cardAnimations: NewCardDetail[];
-  headerHeight: number;
-  footerHeight: number;
   backSrc: string;
   stageIndex: number;
   onAnimationsComplete: () => void;
 }
 
-const Scene: React.FC<SceneProps> = ({ layout, cardAnimations, headerHeight, footerHeight, backSrc, stageIndex, onAnimationsComplete }) => {
-  const contentRef = useRef<HTMLDivElement>(null);
+const Scene: React.FC<SceneProps> = ({ layout, cardAnimations, backSrc, stageIndex, onAnimationsComplete }) => {
+  const sceneRef = useRef<HTMLDivElement>(null);
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
   const [isLoading, setIsLoading] = useState(true);
   const [animationStatus, setAnimationStatus] = useState<boolean[]>([]);
@@ -36,24 +36,49 @@ const Scene: React.FC<SceneProps> = ({ layout, cardAnimations, headerHeight, foo
     }
   }, [cardAnimations]);
 
-  useEffect(() => {
-    const handleResize = () => {
+  const updateSceneDimensions = () => {
+    const parentElement = document.getElementById(PARENT_ELEMENT_NAME);    
+    if (parentElement) {
+      const rect = parentElement.getBoundingClientRect();
       const baseWidth = 1920;
       const baseHeight = 1080;
-      const availableHeight = window.innerHeight - headerHeight - footerHeight;
-      const scaleFactor = Math.min(window.innerWidth / baseWidth, availableHeight / baseHeight);
-      const canvasWidth = baseWidth * scaleFactor;
-      const canvasHeight = baseHeight * scaleFactor;
-      setDimensions({ width: canvasWidth, height: canvasHeight });
-    };
+      const aspectHeight = (baseHeight / baseWidth) * rect.width;
+      if (aspectHeight <= rect.height) {
+        setDimensions({width: rect.width, height: aspectHeight});
+      } else {
+        const scaleFactor = rect.height / baseHeight;
+        setDimensions({width: baseWidth * scaleFactor, height: rect.height});
+      }
+    }
+  };
 
-    handleResize();
-    window.addEventListener('resize', handleResize);
+  const debouncedUpdate = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const parentElement = document.getElementById(PARENT_ELEMENT_NAME);
+    const resizeObserver = new ResizeObserver(() => {
+      if (debouncedUpdate.current) {
+        clearTimeout(debouncedUpdate.current);
+      }
+
+      debouncedUpdate.current = setTimeout(() => {
+        updateSceneDimensions();
+      }, 500); // 500ms delay
+    });
+
+    if (parentElement) {
+      resizeObserver.observe(parentElement);
+    }
 
     return () => {
-      window.removeEventListener('resize', handleResize);
+      if (parentElement) {
+        resizeObserver.unobserve(parentElement);
+      }
+      if (debouncedUpdate.current) {
+        clearTimeout(debouncedUpdate.current);
+      }
     };
-  }, [headerHeight, footerHeight]);
+  }, []);
 
   const handleAnimationComplete = (index: number) => {
     console.log(`Animation complete for card ${index}`);
@@ -77,10 +102,10 @@ const Scene: React.FC<SceneProps> = ({ layout, cardAnimations, headerHeight, foo
 
   return (
     <div
-      ref={contentRef}
+      ref={sceneRef}
       className={styles.contentContainer}
       style={{
-        top: headerHeight,
+        top: 0,
         width: `${dimensions.width}px`,
         height: `${dimensions.height}px`,
       }}
