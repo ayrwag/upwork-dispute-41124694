@@ -1,10 +1,21 @@
 // ReadingInterpretationBox.tsx
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Skeleton } from "@/components/ui/skeleton"
 import styles from '../ReadingLayout.module.css';
 import '../styles/accordion.css';
 
 const ReadingInterpretationComponent = ({ output }: { output: string }) => {
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    setIsLoading(false);
+  }
+  , []);
+
+  if (isLoading) {
+    return null;
+  }
+
   return (
     <>
       {output && (
