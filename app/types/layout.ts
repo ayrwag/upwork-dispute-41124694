@@ -26,7 +26,7 @@ export type Placeholder = {
     labelstyle: JSON;
     width: number;
     height: number;
-    Animation?: PlaceholderAnimation;
+    Animation: AnimationData;
   };
 
 export type StagePlaceholder = {
@@ -41,7 +41,7 @@ export type StagePlaceholder = {
     labelstyle: JSON;
     width: number;
     height: number;
-    Animation?: PlaceholderAnimation;
+    Animation: AnimationData;
   };
 
 export type StageCost = {
@@ -82,7 +82,7 @@ export type StageCard = {
     animationduration: number;
     isdeleted: boolean;
     Tarot?: Tarot;
-    Animation?: StageCardAnimation;
+    Animation?: AnimationData;
   };
 
 export type Tarot = {
@@ -90,36 +90,3 @@ export type Tarot = {
     name: string;
     arcana: 'Major' | 'Minor';
   };
-
-export type StageCardAnimation = {
-  animationid: number;
-  duration: number;
-  initialx: number;
-  initialy: number;
-  initialz: number;
-  initialr: number;
-  initialheight: number;
-  initialwidth: number;
-  initialopacity: number;
-  animationtimes: number[];
-  animationxpositions: number[];
-  animationypositions: number[];
-  animationzpositions: number[] | null;
-  animationrotations: number[] | null;
-  animationheights: number[] | null;
-  animationwidths: number[] | null;
-  animationopacities: number[] | null;
-  flipstates: boolean[];
-  fliptimer: number[];
-}
-
-export type PlaceholderAnimation = {
-  animationid: number;
-  initialx: number;
-  initialy: number;
-  initialz: number;
-  initialr: number;
-  initialheight: number;
-  initialwidth: number;
-  initialopacity: number;
-}

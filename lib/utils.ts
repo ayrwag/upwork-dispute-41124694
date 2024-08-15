@@ -1,6 +1,9 @@
+// lib/utils.ts
 import { type ClassValue, clsx } from "clsx"
 import { twMerge } from "tailwind-merge"
 import { Appearance, AnimationStep, CardAnimation } from '../app/components/readingcomponents/animationStep';
+import { Layout, Reading } from '@/app/types';
+import { GraphicsData } from '@/app/types/animationData';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -14,154 +17,174 @@ export const createAuthHeaders = (token: string) => {
   };
 };
 
-export function parseAnimationParagraph(paragraph: string): CardAnimation {
-  const cardAnimation: CardAnimation = {
-    startingAppearance: {
-      position: { x: 0, y: 0, z: 0 },
-      rotation: '0deg',
-      horizontalScale: 2,
-      verticalScale: 2,
-      opacity: 0.25,
-      isFaceUp: false,
-    },
-    animationSteps: []
-  };
-
-  const sentences = paragraph.split(';').map(sentence => sentence.trim()).filter(Boolean);
-
-  let initialAppearanceSet = false;
-  let x: number = 0, y: number = 0, z: number = 0, r: number = 0, d: number = 0, t: number = 0;
-  let h: number = 1, v: number = 1;
-  let o: number = 1;
-  let f: boolean = false;
-
-  sentences.forEach((sentence, index) => {
-    const parts = sentence.split(',').map(part => part.trim());
-    parts.forEach(part => {
-      const [key, value] = part.split(':').map(str => str.trim());
-
-      switch (key) {
-        case 'd':
-          d = parseInt(value, 10) || 0;
-          break;
-        case 't':
-          t = parseInt(value, 10) || 0;
-          break;
-        case 'x':
-          x = parseFloat(value) || 0;
-          break;
-        case 'y':
-          y = parseFloat(value) || 0;
-          break;
-        case 'z':
-          z = parseFloat(value) || 0;
-          break;
-        case 'r':
-          r = parseFloat(value) || 0;
-          break;
-        case 'h': // Horizontal scale
-          h = parseFloat(value) || 2;
-          break;
-        case 'v': // Vertical scale
-          v = parseFloat(value) || 2;
-          break;
-        case 'o':
-          o = parseFloat(value) || 0.25;
-          break;
-        case 'f':
-          f = value === "'front'";
-          break;
-        default:
-          console.error(`Unknown key: ${key} with value: ${value}`);
-          break;
-      }
-    });
-
-    if (!initialAppearanceSet) {
-      cardAnimation.startingAppearance = { 
-        position: { x, y, z },
-        rotation: `${r}deg`,
-        horizontalScale: h,
-        verticalScale: v,
-        opacity: o,
-        isFaceUp: f
-      };
-      initialAppearanceSet = true;
-    } else {
-      const step: AnimationStep = {
-        time: t,
-        delay: d,
-        appearance: { 
-          position: { x, y, z },
-          rotation: `${r}deg`,
-          horizontalScale: h,
-          verticalScale: v,
-          opacity: o,
-          isFaceUp: f
-        },
-      };
-      cardAnimation.animationSteps.push(step);
-    }
-  });
-
-  if (!initialAppearanceSet) {
-    throw new Error('No starting appearance found');
+// Helper function to create an array filled with a value
+const createFilledArray = (value: number, length: number): number[] => Array(length).fill(value);
+const checkArrayLength = (array: number[] | null, length: number): number[] => {
+  if (!array) {
+    return createFilledArray(0, length);
   }
-
-  return cardAnimation;
+  if (array.length < length) {
+    const diff = length - array.length;
+    return [...array, ...Array(diff).fill(array[array.length - 1])];
+  }
+  return array;
 }
 
-/**
- * Scales and repositions the animation data based on the canvas size.
- * @param {Appearance} startingAppearance - The starting appearance of the animation.
- * @param {AnimationStep[]} animationSteps - The steps of the animation.
- * @param {number} canvasWidth - The width of the canvas.
- * @param {number} canvasHeight - The height of the canvas.
- * @returns {Object} An object containing scaled and repositioned startingAppearance and animationSteps.
- */
-export function scaleAndPosition(
-  startingAppearance: Appearance,
-  animationSteps: AnimationStep[],
-  canvasWidth: number,
-  canvasHeight: number
-): { startingAppearance: Appearance, animationSteps: AnimationStep[] } {
-  const originalWidth = 1920;  // Original design width (1080p)
-  const originalHeight = 1080; // Original design height (1080p)
-
-  // Calculate scale factors
-  const scaleX = canvasWidth / originalWidth;
-  const scaleY = canvasHeight / originalHeight;
-  const scale = Math.min(scaleX, scaleY); // Use uniform scaling
-
-  // Function to adjust an individual Appearance
-  const adjustAppearance = (appearance: Appearance): Appearance => {
-    const adjustedPosition = {
-      x: (appearance.position.x + originalWidth / 2) * scale - canvasWidth / 2,
-      y: (appearance.position.y + originalHeight / 2) * scale - canvasHeight / 2,
-      z: appearance.position.z
-    };
-
+export const createRenderablePlaceholders = (layout: Layout, reading: Reading): GraphicsData[] => {
+  const placeholdersData = layout.Placeholders.map(placeholder => {
+    // console.log('Processing placeholder:', placeholder);
     return {
-      position: adjustedPosition,
-      rotation: appearance.rotation,
-      horizontalScale: appearance.horizontalScale * scale,
-      verticalScale: appearance.verticalScale * scale,
-      opacity: appearance.opacity,
-      isFaceUp: appearance.isFaceUp
-    };
-  };
+      id: placeholder.placeholderid,
+      frontImage: placeholder.imagetype === 'deckback' ? `/decks/${reading.folder}/${reading.deckBackImage}` : `/decks/${reading.folder}/${placeholder.imageurl}`,
+      backImage: placeholder.imagetype === 'deckback' ? `/decks/${reading.folder}/${reading.deckBackImage}` : `/decks/${reading.folder}/${placeholder.imageurl}`,
+      title: placeholder.labeltext,
+      uiid: -1,
+      duration: 0,
+      initial: {
+        x: placeholder.Animation.initial?.x ?? 0,
+        y: placeholder.Animation.initial?.y ?? 0,
+        z: placeholder.Animation.initial?.z ?? 0,
+        r: placeholder.Animation.initial?.r ?? 0,
+        height: placeholder.Animation.initial?.height ?? 100,
+        width: placeholder.Animation.initial?.width ?? 100,
+        opacity: placeholder.Animation.initial?.opacity ?? 1
+      },
+      animation: {
+        times: [1],
+        x: [placeholder.Animation.initial?.x ?? 0],
+        y: [placeholder.Animation.initial?.y ?? 0],
+        z: [placeholder.Animation.initial?.z ?? 25],
+        r: [placeholder.Animation.initial?.r ?? 0],
+        height: [placeholder.Animation.initial?.height ?? 100],
+        width: [placeholder.Animation.initial?.width ?? 100],
+        opacity: [placeholder.Animation.initial?.opacity ?? 1]
+      },
+      flipStates: [],
+      flipTimer: [],
+      animationid: 0,
+      description: ''
+    } as GraphicsData;
+  });
 
-  // Adjust the startingAppearance
-  const adjustedStartingAppearance = adjustAppearance(startingAppearance);
+  return placeholdersData;
+}
 
-  // Adjust each step in animationSteps
-  const adjustedAnimationSteps = animationSteps.map(step => ({
-    ...step,
-    appearance: adjustAppearance(step.appearance)
-  }));
+export const createRenderableStagePlaceholders = (layout: Layout, reading: Reading): GraphicsData[] => {
+  const stagePlaceholdersData = layout.Stages.reduce<GraphicsData[]>((acc, stage) => {
+    const stagePlaceholderGraphics = stage.StagePlaceholders.map(stagePlaceholder => {
+      return {
+        id: stagePlaceholder.stageplaceholderid,
+        frontImage: stagePlaceholder.imagetype === 'deckback' ? `/decks/${reading.folder}/${reading.deckBackImage}` : `/decks/${reading.folder}/${stagePlaceholder.imageurl}`,
+        backImage: '',
+        title: stagePlaceholder.labeltext,
+        uiid: -1,
+        duration: 0,
+        initial: {
+          x: stagePlaceholder.Animation.initial?.x ?? 0,
+          y: stagePlaceholder.Animation.initial?.y ?? 0,
+          z: stagePlaceholder.Animation.initial?.z ?? 0,
+          r: stagePlaceholder.Animation.initial?.r ?? 0,
+          height: stagePlaceholder.Animation.initial?.height ?? 100,
+          width: stagePlaceholder.Animation.initial?.width ?? 100,
+          opacity: stagePlaceholder.Animation.initial?.opacity ?? 1
+        },
+        animation: {
+          times: [1],
+          x: [stagePlaceholder.Animation.initial?.x ?? 0],
+          y: [stagePlaceholder.Animation.initial?.y ?? 0],
+          z: [stagePlaceholder.Animation.initial?.z ?? 25],
+          r: [stagePlaceholder.Animation.initial?.r ?? 0],
+          height: [stagePlaceholder.Animation.initial?.height ?? 100],
+          width: [stagePlaceholder.Animation.initial?.width ?? 100],
+          opacity: [stagePlaceholder.Animation.initial?.opacity ?? 1]
+        },
+        flipStates: [],
+        flipTimer: [],
+        animationid: 0,
+        description: ''
+      } as GraphicsData;
+    });
+    return [...acc, ...stagePlaceholderGraphics];
+  }, []);
 
-  return {
-    startingAppearance: adjustedStartingAppearance,
-    animationSteps: adjustedAnimationSteps
-  };
+  return stagePlaceholdersData;
+}
+
+export const createRenderableCards = (layout: Layout, reading: Reading): GraphicsData[] => {
+  const latestStageIndex = reading.readingstages.length - 1;
+
+  const initialGraphicsData = reading.readingstages
+    .sort((a, b) => a.position - b.position)
+    .reduce<GraphicsData[]>((acc, currentStage) => {
+      const convertedGraphicsData = currentStage.cardDetails.map(cardDetail => {
+        return {
+          id: cardDetail.cardId,
+          frontImage: `/decks/${reading.folder}/${cardDetail.cardImageLink}`,
+          backImage: `/decks/${reading.folder}/${reading.deckBackImage}`,
+          title: cardDetail.cardName,
+          uiid: -1,
+          duration: 0,
+          initial: { x: 0, y: 0, z:0, r: 0, height: 0, width: 0, opacity: 0 },
+          animation: { times: [], x: [], y: [], z: [], r: [], opacity: [], height: [], width: [] },
+          flipStates: [],
+          flipTimer: [],
+          animationid: 0,
+          description: ''
+        } as GraphicsData;
+      });
+      return [...acc, ...convertedGraphicsData];
+    }, []
+  );
+
+  const updatedGraphicsData = initialGraphicsData.map((graphicsData, index) => {
+    layout.Stages.forEach((stage, stageIndex) => {
+      // console.log('Processing stage:', stageIndex);
+      if (stageIndex <= latestStageIndex) {
+        // console.log('This is a current stage. Comparing stage.StageCards.uiid with index:', stage.StageCards, index);
+        const stageCard = stage.StageCards.find(card => card.uiid === index);
+        if (stageCard && stageCard.Animation) {
+          console.log('Stage card:', stageCard);
+          graphicsData.initial = {
+            x: stageCard.Animation.initial.x ?? 0,
+            y: stageCard.Animation.initial.y ?? 0,
+            z: stageCard.Animation.initial.z ?? 0,
+            r: stageCard.Animation.initial.r ?? 0,
+            height: stageCard.Animation.initial.height ?? 0,
+            width: stageCard.Animation.initial.width ?? 0,
+            opacity: stageCard.Animation.initial.opacity ?? 1
+          };
+          graphicsData.duration = stageCard.Animation.duration ?? 0;
+
+          graphicsData.animation = {
+            times: stageCard?.Animation?.animation?.times ?? [1],
+            x: stageCard?.Animation?.animation?.x ?? [],
+            y: stageCard?.Animation?.animation?.y ?? [],
+            z: stageCard?.Animation?.animation?.z ?? [stageCard?.Animation?.initial?.z ?? 45],
+            r: stageCard?.Animation?.animation?.r ?? [],
+            height: stageCard?.Animation?.animation?.height ?? [],
+            width: stageCard?.Animation?.animation?.width ?? [],
+            opacity: stageCard?.Animation?.animation?.opacity ?? []
+          };
+          graphicsData.flipstates = stageCard.Animation.flipstates;
+          graphicsData.fliptimer = stageCard.Animation.fliptimer;
+          graphicsData.duration = stageCard.Animation.duration;
+    
+          // Get the length of the time array
+          const animationLength = graphicsData.animation.times.length;
+  
+          graphicsData.animation.x = checkArrayLength(graphicsData.animation.x, animationLength);
+          graphicsData.animation.y = checkArrayLength(graphicsData.animation.y, animationLength);
+          graphicsData.animation.z = checkArrayLength(graphicsData.animation.z, animationLength);
+          graphicsData.animation.r = checkArrayLength(graphicsData.animation.r, animationLength);
+          graphicsData.animation.height = checkArrayLength(graphicsData.animation.height, animationLength);
+          graphicsData.animation.width = checkArrayLength(graphicsData.animation.width, animationLength);
+          graphicsData.animation.opacity = checkArrayLength(graphicsData.animation.opacity, animationLength);
+          graphicsData.flipstates = stageCard.Animation.flipstates ?? [];
+          graphicsData.fliptimer = stageCard.Animation.fliptimer ?? [];
+        }
+      }
+    });
+    return graphicsData;
+  });
+  return updatedGraphicsData;
 }

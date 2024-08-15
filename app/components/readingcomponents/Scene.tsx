@@ -2,39 +2,47 @@
 'use client';
 
 import React, { useRef, useEffect, useState } from 'react';
-import CardPosition from './CardPosition';
+import RenderableComponent from './RenderableComponent';
 import styles from './Scene.module.css';
-import { NewCardDetail } from '@/app/types/animationData';
-import PlaceholdersRendererComponent from './PlaceholdersRendererComponent';
-import { Layout } from '@/app/types';
+import { GraphicsData } from '@/app/types/animationData';
 
 const PARENT_ELEMENT_NAME = 'canvasContent';
 
 interface SceneProps {
-  layout: Layout;
-  cardAnimations: NewCardDetail[];
-  backSrc: string;
-  stageIndex: number;
+  renderList: GraphicsData[];
   onAnimationsComplete: () => void;
 }
 
-const Scene: React.FC<SceneProps> = ({ layout, cardAnimations, backSrc, stageIndex, onAnimationsComplete }) => {
+const Scene: React.FC<SceneProps> = ({ renderList, onAnimationsComplete }) => {
   const sceneRef = useRef<HTMLDivElement>(null);
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
   const [isLoading, setIsLoading] = useState(true);
   const [animationStatus, setAnimationStatus] = useState<boolean[]>([]);
-  const [animations, setAnimations] = useState<NewCardDetail[] | null>(null);
 
   useEffect(() => {
+    const maxDuration = renderList.reduce((max, component) => {
+      return component.duration > max ? component.duration : max;
+    }, 0);
+
+    const timeoutDuration = maxDuration + 50;
+    const timeoutId = setTimeout(() => {
+      if (!animationStatus.every((status) => status)) {
+        console.log("animation timed out.");
+        onAnimationsComplete();
+      }
+    }, timeoutDuration);
+
+    // Clean up the timeout if the component unmounts or the renderList changes
+    return () => {
+      clearTimeout(timeoutId);
+    };
+  }, [renderList, animationStatus, onAnimationsComplete]);
+
+  useEffect(() => {
+    const initialStatus = renderList.map(component => component.frontImage === component.backImage);
+    setAnimationStatus(initialStatus);
     setIsLoading(false);
-  }, []);
-
-  useEffect(() => {
-    if (cardAnimations) {
-      setAnimations(cardAnimations);
-      setAnimationStatus(cardAnimations.map(animation => !animation.flag));
-    }
-  }, [cardAnimations]);
+  }, [renderList]);
 
   const updateSceneDimensions = () => {
     const parentElement = document.getElementById(PARENT_ELEMENT_NAME);    
@@ -81,7 +89,6 @@ const Scene: React.FC<SceneProps> = ({ layout, cardAnimations, backSrc, stageInd
   }, []);
 
   const handleAnimationComplete = (index: number) => {
-    console.log(`Animation complete for card ${index}`);
     setAnimationStatus((prevStatus) => {
       const newStatus = [...prevStatus];
       newStatus[index] = true;
@@ -96,42 +103,31 @@ const Scene: React.FC<SceneProps> = ({ layout, cardAnimations, backSrc, stageInd
     }
   }, [animationStatus, onAnimationsComplete]);
 
-  if (isLoading || !animations) {
+  if (isLoading) {
     return null;
   }
 
   return (
-    <div
-      ref={sceneRef}
-      className={styles.contentContainer}
+    <div 
+      ref={sceneRef} 
+      className={styles.contentContainer} 
       style={{
         top: 0,
         width: `${dimensions.width}px`,
         height: `${dimensions.height}px`,
       }}
     >
-      <div className={styles.testAnimation}>
-        {animations.map((animation, index) => (
-          <CardPosition 
+      <div className={styles.ratioedContent}>
+        {renderList.map((component, index) => (
+          <RenderableComponent
             key={index}
-            name={`Card ${index}`}
-            frontSource={animation.source}
-            backSource={backSrc}
-            frontAlt=''
-            backAlt=''
-            title=''
-            animation={animation}
-            dimensions={dimensions}
+            graphicsData={component}
+            sceneHeight={dimensions.height}
+            sceneWidth={dimensions.width}
             onAnimationComplete={() => handleAnimationComplete(index)}
           />
         ))}
       </div>
-      <PlaceholdersRendererComponent 
-        placeholders={layout.Placeholders}
-        stagePlaceholders={layout.Stages[stageIndex]?.StagePlaceholders}
-        width={dimensions.width} 
-        height={dimensions.height} 
-        deckBackImage={backSrc} />
     </div>
   );
 };

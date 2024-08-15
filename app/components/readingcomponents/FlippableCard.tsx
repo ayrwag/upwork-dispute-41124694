@@ -4,28 +4,20 @@ import Image from 'next/image';
 import styles from './FlippableCard.module.css';
 
 interface FlippableCardProps {
-  name: string;
   faceImage: string;
   backImage: string;
   faceAlt: string;
   backAlt: string;
   isFlipped: boolean;
-  width: string;
-  height: string;
 }
 
 const FlippableCard: React.FC<FlippableCardProps> = ({
-  name,
   faceImage,
   backImage,
   faceAlt,
   backAlt,
-  isFlipped,
-  width,
-  height,
+  isFlipped
 }) => {
-  const numericWidth = parseInt(width);
-  const numericHeight = parseInt(height);
 
   return (
     <div className={styles.flipCard}>
