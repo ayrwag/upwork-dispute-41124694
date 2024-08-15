@@ -59,8 +59,8 @@ export const createRenderablePlaceholders = (layout: Layout, reading: Reading): 
         width: [placeholder.Animation.initial?.width ?? 100],
         opacity: [placeholder.Animation.initial?.opacity ?? 1]
       },
-      flipStates: [],
-      flipTimer: [],
+      flipstates: [],
+      fliptimer: [],
       animationid: 0,
       description: ''
     } as GraphicsData;
@@ -98,8 +98,8 @@ export const createRenderableStagePlaceholders = (layout: Layout, reading: Readi
           width: [stagePlaceholder.Animation.initial?.width ?? 100],
           opacity: [stagePlaceholder.Animation.initial?.opacity ?? 1]
         },
-        flipStates: [],
-        flipTimer: [],
+        flipstates: [],
+        fliptimer: [],
         animationid: 0,
         description: ''
       } as GraphicsData;
@@ -113,7 +113,7 @@ export const createRenderableStagePlaceholders = (layout: Layout, reading: Readi
 export const createRenderableCards = (layout: Layout, reading: Reading): GraphicsData[] => {
   const latestStageIndex = reading.readingstages.length - 1;
 
-  const initialGraphicsData = reading.readingstages
+  const initialGraphicsData: GraphicsData[] = reading.readingstages
     .sort((a, b) => a.position - b.position)
     .reduce<GraphicsData[]>((acc, currentStage) => {
       const convertedGraphicsData = currentStage.cardDetails.map(cardDetail => {
@@ -126,8 +126,8 @@ export const createRenderableCards = (layout: Layout, reading: Reading): Graphic
           duration: 0,
           initial: { x: 0, y: 0, z:0, r: 0, height: 0, width: 0, opacity: 0 },
           animation: { times: [], x: [], y: [], z: [], r: [], opacity: [], height: [], width: [] },
-          flipStates: [],
-          flipTimer: [],
+          flipstates: [],
+          fliptimer: [],
           animationid: 0,
           description: ''
         } as GraphicsData;
@@ -136,14 +136,13 @@ export const createRenderableCards = (layout: Layout, reading: Reading): Graphic
     }, []
   );
 
-  const updatedGraphicsData = initialGraphicsData.map((graphicsData, index) => {
+  const updatedGraphicsData = initialGraphicsData.map((graphicsData: GraphicsData, index) => {
     layout.Stages.forEach((stage, stageIndex) => {
       // console.log('Processing stage:', stageIndex);
       if (stageIndex <= latestStageIndex) {
         // console.log('This is a current stage. Comparing stage.StageCards.uiid with index:', stage.StageCards, index);
         const stageCard = stage.StageCards.find(card => card.uiid === index);
         if (stageCard && stageCard.Animation) {
-          console.log('Stage card:', stageCard);
           graphicsData.initial = {
             x: stageCard.Animation.initial.x ?? 0,
             y: stageCard.Animation.initial.y ?? 0,

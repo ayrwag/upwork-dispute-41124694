@@ -37,14 +37,14 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
     if (!lengthChanged || !reading || !reading.readingstages || !layout || !layout.Stages) return [];
     const convertedCards = createRenderableCards(layout, reading);
     setRenderableCards(convertedCards);
-  }, [lengthChanged, reading, layout]);
+    const stagePlaceholders = createRenderableStagePlaceholders(layout, reading);
+    setRenderableStagePlaceholders(stagePlaceholders);
+}, [lengthChanged, reading, layout]);
 
   useEffect(() => {
     if (reading && layout) {
       const placeholders = createRenderablePlaceholders(layout, reading);
       setRenderablePlaceholders(placeholders);
-      const stagePlaceholders = createRenderableStagePlaceholders(layout, reading);
-      setRenderableStagePlaceholders(stagePlaceholders);
       const latestStageIndex = reading.readingstages.length - 1;
       const currentInterpretation = reading.readingstages[latestStageIndex].interpretation;
       if (currentInterpretation.interpretationid && currentInterpretation.status.trim().toLowerCase() !== 'complete') {

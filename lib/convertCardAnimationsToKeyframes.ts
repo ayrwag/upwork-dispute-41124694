@@ -10,11 +10,13 @@ const extendArrayToMatchLength = (array: number[], length: number) => {
   return newArray;
 };
 
-const ensureArrayLength = (array: number[] | undefined | null, length: number, fillValue: number) => {
+const ensureArrayLength = (array: number[], length: number, fillValue: number) => {
   if (!array) {
     return new Array(length).fill(fillValue);
+  } else {
+    array = array.map((value) => value === undefined ? fillValue : value);
   }
-  return extendArrayToMatchLength(array, length);
+  return extendArrayToMatchLength(array.length > 0 ? array : [fillValue], length);
 };
 
 const normalizeTimes = (times: number[], duration: number) => {
@@ -45,13 +47,13 @@ const convertCardAnimationToKeyframes = (
   };
 
   // Ensure all animation properties are arrays with the correct length
-  const x = animation ? ensureArrayLength(animation.x, length, initial.x) : [initial.x];
-  const y = animation ? ensureArrayLength(animation.y, length, initial.y) : [initial.y];
-  const z = animation ? ensureArrayLength(animation.z, length, initial.z || 50) : [initial.z || 50];
-  const r = animation ? ensureArrayLength(animation.r, length, initial.r || 0) : [initial.r];
-  const w = animation ? ensureArrayLength(animation.width, length, initial.width) : [initial.width];
-  const h = animation ? ensureArrayLength(animation.height, length, initial.height) : [initial.height];
-  const o = animation ? ensureArrayLength(animation.opacity, length, initial.opacity || 1) : [initial.opacity || 1];
+  const x = ensureArrayLength(animation?.x ?? [initial.x], length, initial.x);
+  const y = ensureArrayLength(animation?.y ?? [initial.y], length, initial.y);
+  const z = ensureArrayLength(animation?.z ?? [initial.z ?? 50], length, initial.z ?? 50);
+  const r = ensureArrayLength(animation?.r ?? [initial.r ?? 0], length, initial.r ?? 0);
+  const w = ensureArrayLength(animation?.width ?? [initial.width], length, initial.width);
+  const h = ensureArrayLength(animation?.height ?? [initial.height], length, initial.height);
+  const o = ensureArrayLength(animation?.opacity ?? [initial.opacity ?? 1], length, initial.opacity ?? 1);
 
   const animationProps = {
     x: x.map((value: number) => `${((value / 100) * containerWidth).toFixed(2)}px`),
@@ -75,8 +77,8 @@ const convertCardAnimationToKeyframes = (
     initialProps, 
     animationProps, 
     transitionProps, 
-    flipStates: newFlipStates, 
-    flipTimer: newFlipTimer, 
+    flipstates: newFlipStates, 
+    fliptimer: newFlipTimer, 
     frontImage: graphicsData.frontImage, 
     backImage: graphicsData.backImage, 
     title: graphicsData.title 

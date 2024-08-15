@@ -18,7 +18,7 @@ interface RenderableComponentProps {
 const RenderableComponent: React.FC<RenderableComponentProps> = ({ graphicsData, sceneHeight, sceneWidth, onAnimationComplete }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [isFlipped, setIsFlipped] = useState(graphicsData?.flipstates ? graphicsData.flipstates.length > 0 ? graphicsData.flipstates[0] : false : false);
-  const { initialProps, animationProps, transitionProps, flipStates, flipTimer, frontImage, backImage, title } =
+  const { initialProps, animationProps, transitionProps, flipstates, fliptimer, frontImage, backImage, title } =
     convertCardAnimationToKeyframes(graphicsData, sceneWidth, sceneHeight);
 
   useEffect(() => {
@@ -26,16 +26,14 @@ const RenderableComponent: React.FC<RenderableComponentProps> = ({ graphicsData,
   }, []);
 
   useEffect(() => {
-    console.log('Flip effect is running', flipStates, flipTimer);
     const flipTimeouts: number[] = [];
-    if (flipStates && flipTimer) {
+    if (flipstates && fliptimer) {
       const scheduleFlip = (index: number) => {
-        if (index < flipStates.length - 1) {
+        if (index < flipstates.length - 1) {
           const timeout = window.setTimeout(() => {
-            console.log('running the flip');
-            setIsFlipped(flipStates[index + 1]);
+            setIsFlipped(flipstates[index + 1]);
             scheduleFlip(index + 1);
-          }, flipTimer[index] * 1000);
+          }, fliptimer[index] * 1000);
           flipTimeouts.push(timeout);
         }
       }
@@ -44,7 +42,7 @@ const RenderableComponent: React.FC<RenderableComponentProps> = ({ graphicsData,
         flipTimeouts.forEach(window.clearTimeout);
       };
     }
-  }, [flipStates, flipTimer]);
+  }, [flipstates, fliptimer]);
   
   if (isLoading) {
     return null;

@@ -27,7 +27,6 @@ const Scene: React.FC<SceneProps> = ({ renderList, onAnimationsComplete }) => {
     const timeoutDuration = maxDuration + 50;
     const timeoutId = setTimeout(() => {
       if (!animationStatus.every((status) => status)) {
-        console.log("animation timed out.");
         onAnimationsComplete();
       }
     }, timeoutDuration);
@@ -98,7 +97,6 @@ const Scene: React.FC<SceneProps> = ({ renderList, onAnimationsComplete }) => {
 
   useEffect(() => {
     if (animationStatus.every((status) => status)) {
-      console.log('Scene reports all animations complete.');
       onAnimationsComplete();
     }
   }, [animationStatus, onAnimationsComplete]);
