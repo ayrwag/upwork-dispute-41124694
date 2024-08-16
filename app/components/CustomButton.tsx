@@ -1,10 +1,11 @@
-import React from 'react';
+// app/components/CustomButton.tsx
+import React, { useState } from 'react';
 import Image from 'next/image';
 import styles from './CustomButton.module.css';
 import CostBadgeComponent from './readingcomponents/CostBadgeComponent';
 
 interface CustomButtonProps {
-  onClick?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
+  onClick?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => Promise<void> | void;
   iconSrc?: string;
   iconAlt?: string;
   buttonText?: string;
@@ -14,6 +15,7 @@ interface CustomButtonProps {
   children?: React.ReactNode;
   type?: 'action' | 'submit' | 'step' | 'close';
   overrideStyles?: React.CSSProperties;
+  loadingMessage?: string;
 }
 
 const CustomButton: React.FC<CustomButtonProps> = ({
@@ -27,7 +29,24 @@ const CustomButton: React.FC<CustomButtonProps> = ({
   children,
   type = 'action',
   overrideStyles,
+  loadingMessage = 'Loading...',
 }) => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleClick = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+    if (isLoading) return;
+    setIsLoading(true);
+
+    if (onClick) {
+      try {
+        await onClick(event);
+      } finally {
+        setIsLoading(false);
+      }
+    } else {
+      setIsLoading(false);
+    }
+  };
 
   let buttonStyle = styles.actionButton;
   switch (type) {
@@ -41,26 +60,28 @@ const CustomButton: React.FC<CustomButtonProps> = ({
       buttonStyle = styles.submitButton;
       break;
   }
+
   return (
     <button 
       className={buttonStyle} 
-      onClick={onClick} 
+      onClick={handleClick} 
       type={type === 'submit' ? 'submit' : 'button'} 
-      style={overrideStyles}>
-      {iconSrc && (
+      style={overrideStyles}
+      disabled={isLoading}>
+      {iconSrc && !isLoading && (
         <Image
           src={iconSrc}
           alt={iconAlt ?? ''}
           className={styles.startIcon}
         />
       )}
-      {buttonText}
+      {isLoading ? loadingMessage : buttonText}
       <div className='col-span-1'>
-        {showCostBadge && (
+        {showCostBadge && !isLoading && (
           <CostBadgeComponent cost={cost} coins={userCoins} />
         )}
       </div>
-      {children}
+      {!isLoading && children}
     </button>
   );
 };

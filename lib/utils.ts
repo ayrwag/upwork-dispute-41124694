@@ -1,7 +1,6 @@
 // lib/utils.ts
 import { type ClassValue, clsx } from "clsx"
 import { twMerge } from "tailwind-merge"
-import { Appearance, AnimationStep, CardAnimation } from '../app/components/readingcomponents/animationStep';
 import { Layout, Reading } from '@/app/types';
 import { GraphicsData } from '@/app/types/animationData';
 
@@ -30,15 +29,34 @@ const checkArrayLength = (array: number[] | null, length: number): number[] => {
   return array;
 }
 
+function getImageUrl(imagetype: string, imageurl: string | undefined, folder: string, deckBackImage: string): string {
+  if (imagetype === 'anchor') {
+      return '';
+  }
+  if (imagetype === 'deckback') {
+      return `/decks/${folder}/${deckBackImage}`;
+  }
+  if (imagetype === 'imageurl') {
+      if (imageurl && imageurl.startsWith('/')) {
+          return imageurl;
+      }
+      if (imageurl) {
+          return `/decks/${folder}/${imageurl}`;
+      }
+  }
+  return `/dot.png`;
+}
+
 export const createRenderablePlaceholders = (layout: Layout, reading: Reading): GraphicsData[] => {
   const placeholdersData = layout.Placeholders.map(placeholder => {
     // console.log('Processing placeholder:', placeholder);
     return {
       id: placeholder.placeholderid,
-      frontImage: placeholder.imagetype === 'deckback' ? `/decks/${reading.folder}/${reading.deckBackImage}` : `/decks/${reading.folder}/${placeholder.imageurl}`,
-      backImage: placeholder.imagetype === 'deckback' ? `/decks/${reading.folder}/${reading.deckBackImage}` : `/decks/${reading.folder}/${placeholder.imageurl}`,
+      frontImage: getImageUrl(placeholder.imagetype, placeholder.imageurl, reading.folder, reading.deckBackImage),
+      backImage: getImageUrl(placeholder.imagetype, placeholder.imageurl, reading.folder, reading.deckBackImage),
       title: placeholder.labeltext,
       uiid: -1,
+      type: placeholder.imagetype === 'anchor' ? 'anchor' : 'placeholder',
       duration: 0,
       initial: {
         x: placeholder.Animation.initial?.x ?? 0,
@@ -74,10 +92,11 @@ export const createRenderableStagePlaceholders = (layout: Layout, reading: Readi
     const stagePlaceholderGraphics = stage.StagePlaceholders.map(stagePlaceholder => {
       return {
         id: stagePlaceholder.stageplaceholderid,
-        frontImage: stagePlaceholder.imagetype === 'deckback' ? `/decks/${reading.folder}/${reading.deckBackImage}` : `/decks/${reading.folder}/${stagePlaceholder.imageurl}`,
-        backImage: '',
+        frontImage: getImageUrl(stagePlaceholder.imagetype, stagePlaceholder.imageurl, reading.folder, reading.deckBackImage),
+        backImage: getImageUrl(stagePlaceholder.imagetype, stagePlaceholder.imageurl, reading.folder, reading.deckBackImage),
         title: stagePlaceholder.labeltext,
         uiid: -1,
+        type: stagePlaceholder.imagetype === 'anchor' ? 'anchor' : 'placeholder',
         duration: 0,
         initial: {
           x: stagePlaceholder.Animation.initial?.x ?? 0,
@@ -123,6 +142,7 @@ export const createRenderableCards = (layout: Layout, reading: Reading): Graphic
           backImage: `/decks/${reading.folder}/${reading.deckBackImage}`,
           title: cardDetail.cardName,
           uiid: -1,
+          type: 'card',
           duration: 0,
           initial: { x: 0, y: 0, z:0, r: 0, height: 0, width: 0, opacity: 0 },
           animation: { times: [], x: [], y: [], z: [], r: [], opacity: [], height: [], width: [] },

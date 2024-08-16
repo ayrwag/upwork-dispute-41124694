@@ -24,7 +24,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
   reading,
   isAnimating,
   isPolling,
- onNavigate,
+  onNavigate,
   onRequestInterpretation,
   onCloseReading,
 }) => {
@@ -65,6 +65,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
           showCostBadge={Boolean(getCostForAction('Advance'))}
           cost={getCostForAction('Advance')?.cost ?? 0}
           userCoins={coins}
+          loadingMessage='Loading next card(s)'
         />
       );
     }
@@ -84,6 +85,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
             showCostBadge={true}
             cost={actionCost.cost}
             userCoins={coins}
+            loadingMessage='Loading...'
           />
         );
       }
@@ -101,6 +103,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
           cost={getCostForAction('Interpret')?.cost ?? 0}
           userCoins={coins}
           overrideStyles={{ width: '13vw', height: '5.4vh' }}
+          loadingMessage='Requesting interpretation...'
         >
           <Image
             src={ArrowDownIcon}

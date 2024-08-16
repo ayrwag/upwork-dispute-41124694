@@ -60,7 +60,12 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, onSt
         )}
         <h3 className={styles.layoutTitle}>{layout.name}</h3>
         <p className={styles.layoutDescription}>{layout.description}</p>
-        <CustomButton onClick={onStartReading} type='action' overrideStyles={{position: 'absolute', bottom: '2vh', transform: 'translatex(-4.25vw)'}}>
+        <CustomButton 
+          onClick={onStartReading} 
+          type='action' 
+          overrideStyles={{position: 'absolute', bottom: '2vh', transform: 'translatex(-4.25vw)'}}
+          loadingMessage='Creating your reading...'
+        >
           Start Reading
         </CustomButton>
       </div>

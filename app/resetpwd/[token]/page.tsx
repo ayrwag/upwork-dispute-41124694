@@ -138,7 +138,7 @@ const ResetPassword: React.FC<{ params: { token: string } }> = ({ params }) => {
           </Section>
         </div>
       </div>
-      <CustomButton type='close' onClick={() => window.location.href = '/'}>Close</CustomButton>
+      <CustomButton type='close' onClick={() => { window.location.href = '/'; }}>Close</CustomButton>
     </PubLayout>
   );
 };

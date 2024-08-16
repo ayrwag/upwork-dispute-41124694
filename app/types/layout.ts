@@ -18,7 +18,7 @@ export type Placeholder = {
     placeholderid: number;
     layoutid: number;
     style: JSON;
-    imagetype: 'imageurl' | 'cardid' | 'deckback';
+    imagetype: 'imageurl' | 'cardid' | 'deckback' | 'anchor';
     imageurl?: string;
     cardid?: number;
     tooltip?: string;
@@ -33,7 +33,7 @@ export type StagePlaceholder = {
     stageplaceholderid: number;
     stageid: number;
     style: JSON;
-    imagetype: 'imageurl' | 'cardid' | 'deckback';
+    imagetype: 'imageurl' | 'cardid' | 'deckback' | 'anchor';
     imageurl?: string;
     cardid?: number;
     tooltip?: string;

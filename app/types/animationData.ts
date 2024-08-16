@@ -32,4 +32,5 @@ export interface GraphicsData extends AnimationData {
   backImage: string;
   title?: string;
   uiid?: number;
+  type?: string;
 }

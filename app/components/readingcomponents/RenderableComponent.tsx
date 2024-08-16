@@ -1,7 +1,7 @@
 // app/components/readingcomponents/RenderableComponent.tsx
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import FlippableCard from './FlippableCard';
 import styles from './RenderableComponent.module.css';
@@ -43,21 +43,10 @@ const RenderableComponent: React.FC<RenderableComponentProps> = ({ graphicsData,
       };
     }
   }, [flipstates, fliptimer]);
-  
+
   if (isLoading) {
     return null;
   }
-
-  /*
-  if (graphicsData.frontImage === graphicsData.backImage) {
-    console.log('RenderableComponent Placeholder', graphicsData.animation?.z);
-    console.log(initialProps, transitionProps, animationProps);
-  } else {
-    console.log(`RenderableComponent Card`, graphicsData.animation?.z);
-    console.log(initialProps, transitionProps, animationProps);
-  }
-  */
-
 
   return (
     <motion.div
@@ -86,17 +75,21 @@ const RenderableComponent: React.FC<RenderableComponentProps> = ({ graphicsData,
         onAnimationComplete();
       }}
     >
-      <FlippableCard
-        faceImage={frontImage || ''}
-        backImage={backImage || ''}
-        faceAlt=''
-        backAlt=''
-        isFlipped={isFlipped}
-      />
-      {title && (
-        <div className={styles.title}>
+      {graphicsData.type === 'anchor' ? (
+        <div 
+          className={styles.anchorText}
+          style={{ fontSize: `${initialProps.height}` }}
+        >
           {title}
         </div>
+      ) : (
+        <FlippableCard
+          faceImage={frontImage || ''}
+          backImage={backImage || ''}
+          faceAlt=''
+          backAlt=''
+          isFlipped={isFlipped}
+        />
       )}
     </motion.div>
   );
