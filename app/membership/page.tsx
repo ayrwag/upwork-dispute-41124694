@@ -14,10 +14,13 @@ import CurrentMembership from '../components/CurrentMembership';
 import MembershipHistory from '../components/MembershipHistoryComponent';
 import { MembershipType } from '../types';
 import RedeemDiscountModal from '../components/purchasecomponents/RedeemDiscountModal';
+import CustomButton from '../components/CustomButton';
+import { useRouter } from 'next/navigation';
 
 const MembershipPage = () => {
   const [membershipTypes, setMembershipTypes] = useState<MembershipType[]>([]);
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
   const user = useUserStore((state) => state.user);
@@ -91,6 +94,11 @@ const MembershipPage = () => {
             {user && !currentMembership?.nextmembershipid && (
               <MembershipHistory />
             )}
+            <CustomButton 
+              onClick={() => router.push('/')}
+              buttonText = "Close"
+              type = 'close'
+            />
           </div>
         </div>
       </div>

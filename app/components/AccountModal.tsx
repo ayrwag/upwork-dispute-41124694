@@ -37,6 +37,12 @@ const AccountModal: React.FC<AccountModalProps> = (
     const router = useRouter();
     const { login, fetchCoins } = useUserStore();
 
+    const handleFirstNameChange = (value: string) => {
+        // Remove any quotes or stylized quotes
+        const sanitizedValue = value.replace(/['"“”‘’]/g, '');
+        setFirstName(sanitizedValue);
+    };
+
     useEffect(() => {
         setError(undefined);
     }, [email, password, verifyPassword,firstName, birthdate, acceptTerms]);
@@ -131,7 +137,7 @@ return (
                         verifyPassword={verifyPassword}
                         setVerifyPassword={setVerifyPassword}
                         firstName={firstName}
-                        setFirstName={setFirstName}
+                        setFirstName={handleFirstNameChange}
                         birthdate={birthdate}
                         setBirthdate={setBirthdate}
                         referralCode={referralCode}
