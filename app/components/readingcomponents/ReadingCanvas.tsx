@@ -24,6 +24,7 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
   const [renderableCards, setRenderableCards] = useState<GraphicsData[]>([]);
   const [renderablePlaceholders, setRenderablePlaceholders] = useState<GraphicsData[]>([]);
   const [renderableStagePlaceholders, setRenderableStagePlaceholders] = useState<GraphicsData[]>([]);
+  const [isFetching, setIsFetching] = useState<boolean>(true);
 
   useEffect(() => {
     const currentLength = reading.readingstages.length;
@@ -43,6 +44,7 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
 
   useEffect(() => {
     if (reading && layout) {
+      setIsFetching(false);
       const placeholders = createRenderablePlaceholders(layout, reading);
       setRenderablePlaceholders(placeholders);
       const latestStageIndex = reading.readingstages.length - 1;
@@ -82,6 +84,7 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
 
   const handleNavigate = (stageId: number) => {
     setIsAnimating(true);
+    setIsFetching(true);
     onNavigate(stageId);
   };
 
@@ -98,6 +101,7 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
           reading={reading}
           isAnimating={isAnimating}
           isPolling={isPolling}
+          isFetching={isFetching}
           onNavigate={handleNavigate}
           onRequestInterpretation={onRequestInterpretation}
           onCloseReading={onCloseReading}
@@ -109,11 +113,11 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
       <div className={styles.leftSection}>
         <div id='canvasContent' className={styles.canvasContent}>
           {layout?.Stages[reading.readingstages.length - 1] && (
-          <Scene
-            renderList={renderList}
-            onAnimationsComplete={handleAnimationComplete}
-          />
-        )}
+            <Scene
+              renderList={renderList}
+              onAnimationsComplete={handleAnimationComplete}
+            />
+          )}
           {error && (
             <div className={styles.readingerror}>
               <ErrorComponent

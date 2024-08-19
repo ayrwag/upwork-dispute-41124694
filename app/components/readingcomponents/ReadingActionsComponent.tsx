@@ -14,6 +14,7 @@ interface ReadingActionsComponentProps {
   reading: Reading | null | undefined;
   isAnimating: boolean;
   isPolling: boolean;
+  isFetching: boolean;
   onNavigate: (stageId: number) => void;
   onRequestInterpretation: () => void;
   onCloseReading: () => void;
@@ -24,6 +25,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
   reading,
   isAnimating,
   isPolling,
+  isFetching,
   onNavigate,
   onRequestInterpretation,
   onCloseReading,
@@ -39,7 +41,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
 
   const handleButtonClick = (action: () => void) => {
     return (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-      if (!isAnimating && !isPolling) {
+      if (!isAnimating && !isPolling && !isFetching) {
         e.preventDefault();
         action();
       }
