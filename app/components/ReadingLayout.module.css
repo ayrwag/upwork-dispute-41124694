@@ -265,3 +265,37 @@
     width: 20vw;
   }
 }
+
+.loaderContainer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 6%;
+  height: 6%;
+  padding-right: 1rem;
+}
+
+.loader {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 3px;
+  background: 
+    radial-gradient(farthest-side, #EFDA8D 95%, #0000) 50% 0/12px 12px no-repeat,
+    radial-gradient(farthest-side, #0000 calc(100% - 5px), #EFDA8D calc(100% - 4px)) content-box;
+  animation: l6 2s infinite;
+}
+
+@keyframes l6 {
+  to { transform: rotate(1turn); }
+}
+
+.loaderText {
+  font-family: NotoSans, sans-serif;
+  position: absolute;
+  text-align: center;
+  font-size: 60%;
+  color: #000;
+  pointer-events: none; /* Prevents the text from interfering with clicks on the loader */
+}

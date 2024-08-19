@@ -176,7 +176,7 @@ const DailyOutlookReading: React.FC = () => {
                     deepen your insights by adding more cards, up to a total of 7. (Some actions require Cloud Coins.) At any point, you may request an expanded 
                     interpretation for a more detailed understanding. Requesting an interpretation will conclude the reading for today.</p>
             </div>
-            <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8">
+            <main className={styles.mainContainer}>
                 {isLoading &&
                     <div>Loading...</div>
                 }

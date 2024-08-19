@@ -376,12 +376,6 @@
   margin-bottom: 2rem;
 }
 
-.content {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
 .marketContent {
   margin: 0 auto;
   padding: 20px;
@@ -421,5 +415,30 @@
   .mainContent {
     padding-left: 2rem;
     padding-right: 2rem;
+  }
+}
+
+/* In AALayout.module.css or a new CSS file */
+.mainContainer {
+  flex-grow: 1;
+  max-width: 100%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Add responsive padding for different screen sizes */
+@media (min-width: 640px) {
+  .mainContainer {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mainContainer {
+      padding-left: 2rem;
+      padding-right: 2rem;
   }
 }

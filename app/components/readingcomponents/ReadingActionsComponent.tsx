@@ -119,6 +119,18 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
 
   return (
     <div className={styles.topRightActions}>
+      {isFetching && (
+        <div className={styles.loaderContainer}>
+          <div className={styles.loader}></div>
+          <div className={styles.loaderText}>Fetching cards...</div>
+        </div>
+      )}
+      {isPolling && (
+        <div className={styles.loaderContainer}>
+          <div className={styles.loader}></div>
+          <div className={styles.loaderText}>Interpreting...</div>
+        </div>
+      )}
       {actionButtons}
       <CustomButton
         type='submit'
