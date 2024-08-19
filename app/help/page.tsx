@@ -20,10 +20,12 @@ const HelpPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<Article[]>([]);
   const [loading, setLoading] = useState(false);
+  const [isSearched, setIsSearched] = useState(false);
 
   const handleSearch = async () => {
     if (!searchQuery.trim()) return;
     setLoading(true);
+    setIsSearched(true);
     try {
       const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/articles/search?query=${encodeURIComponent(searchQuery)}`);
       setSearchResults(response.data);
@@ -31,6 +33,13 @@ const HelpPage: React.FC = () => {
     } catch (error) {
       console.error("Error fetching search results:", error);
       setLoading(false);
+    }
+  };
+
+  const handleSearchQueryChange = (value: string) => {
+    setSearchQuery(value);
+    if (value.trim() === '') {
+      setIsSearched(false);
     }
   };
 
@@ -58,7 +67,7 @@ const HelpPage: React.FC = () => {
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => handleSearchQueryChange(e.target.value)}
               className={styles.searchInput}
               placeholder="Search help articles..."
             />
@@ -68,7 +77,7 @@ const HelpPage: React.FC = () => {
           </div>
           <div className={styles.searchResults}>
             {loading && <p>Loading...</p>}
-            {searchResults.length === 0 && !loading && <p>No results found.</p>}
+            {searchResults.length === 0 && !loading && searchQuery && isSearched && <p>No results found.</p>}
             {searchResults.map((article) => (
               <div key={article.articleid} className={styles.searchResultItem}>
                 <a href={`/help/${article.articleid}`}>

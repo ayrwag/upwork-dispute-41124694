@@ -97,7 +97,11 @@ const ExploreTarotPage: React.FC = () => {
                     <Section title="Fun! And Quizzes!" imgSrc="/explore/fire.png" imgAlt="Fun! And Quizzes!" imgPosition="right" backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="both" backgroundOpacity={0.2}>
                         <p>Fun! And Quizzes! Is under construction and we can&apos;t wait to reveal the fun Tarot adjacent activities and resources available to our users and members.</p>
                     </Section>
-                    <Section title="About Us" imgSrc="/explore/forestscene.png" imgAlt="About us" imgPosition="center" backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="both" backgroundOpacity={0.3}>
+                    <Section title="Help" imgSrc="/explore/help.png" imgAlt="Help" imgPosition="center" imgSize='smaller' backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="both" backgroundOpacity={0.3}>
+                        <p>If you have any questions, have a look at our extensive help section!</p>
+                        <CustomButton onClick={() => router.push('/help')}>Help</CustomButton>
+                    </Section>
+                    <Section title="About Us" imgSrc="/explore/forestscene.png" imgAlt="About us" imgPosition="center" backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="both" backgroundOpacity={0.2}>
                         <p>At the intersection of technology and intuition, you find us!</p>
                     </Section>
                 </div>
