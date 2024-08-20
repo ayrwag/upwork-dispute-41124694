@@ -15,6 +15,7 @@ interface ReadingActionsComponentProps {
   isAnimating: boolean;
   isPolling: boolean;
   isFetching: boolean;
+  isOld: boolean;
   onNavigate: (stageId: number) => void;
   onRequestInterpretation: () => void;
   onCloseReading: () => void;
@@ -26,6 +27,7 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
   isAnimating,
   isPolling,
   isFetching,
+  isOld,
   onNavigate,
   onRequestInterpretation,
   onCloseReading,
@@ -131,7 +133,13 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
           <div className={styles.loaderText}>Interpreting...</div>
         </div>
       )}
-      {actionButtons}
+      {isOld ? (
+        <div className={styles.oldReadingMessage}>
+          <p>From the Archives!</p>
+        </div>
+      ) : (
+        actionButtons
+      )}
       <CustomButton
         type='submit'
         onClick={handleButtonClick(onCloseReading)}

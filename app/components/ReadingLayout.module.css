@@ -299,3 +299,11 @@
   color: #000;
   pointer-events: none; /* Prevents the text from interfering with clicks on the loader */
 }
+
+.oldReadingMessage {
+  font-family: 'Caudex', sans-serif;
+  font-size: 1.2rem;
+  color: var(--accent-color-red);
+  margin: 0;
+  padding: 1rem;
+}

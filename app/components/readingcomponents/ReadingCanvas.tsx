@@ -11,7 +11,8 @@ import { GraphicsData } from '@/app/types/animationData';
 
 const ReadingCanvas: React.FC<ReadingCanvasProps> = ({ 
   reading, 
-  layout, 
+  layout,
+  isOld = false,
   onRequestInterpretation,
   onNavigate, 
   onCloseReading,
@@ -102,6 +103,7 @@ const ReadingCanvas: React.FC<ReadingCanvasProps> = ({
           isAnimating={isAnimating}
           isPolling={isPolling}
           isFetching={isFetching}
+          isOld={isOld}
           onNavigate={handleNavigate}
           onRequestInterpretation={onRequestInterpretation}
           onCloseReading={onCloseReading}
