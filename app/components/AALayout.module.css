@@ -106,8 +106,8 @@
 
 .breadcrumb {
   position: relative;
-  top: 105px;
-  left: 1.25rem;
+  margin-top: 8.3rem;
+  margin-left: 1.25rem;
   z-index: 25;
 }
 
@@ -228,28 +228,27 @@
 }
 
 .logoContainer {
-  position: absolute;
-  left: 20px;
-  top: 50%;
-  transform: translateY(-25%);
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  margin-left: 1.25rem;
+  margin-top: 0.5rem;
+  z-index: 20;
 }
 
 .logoLink {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   text-decoration: none;
 }
 
 .logoText {
-  margin-left: 10px;
+  margin-left: 0.625rem;
   font-family: 'MakBold', sans-serif;
   color: var(--white);
   font-size: 1.5rem;
   font-weight: bold;
   line-height: 1;
-  transform: translateY(-75%);
+  transform: translateY(-50%);
 }
 
 .sidebar {
