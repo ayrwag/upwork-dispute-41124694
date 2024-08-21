@@ -12,7 +12,7 @@ const LandingLinks: React.FC<LandingLinksProps> = ({ isEmailVerified }) => {
 
     return (
         <div>
-          <Link href='/newreading' className={styles.marketLink}>
+          <Link href='/market' className={styles.marketLink}>
             <div style={{width: '93%'}}>
               <Image src={cardImg} alt='Tarot Reading Market' className={styles.cardImg} />
             </div>

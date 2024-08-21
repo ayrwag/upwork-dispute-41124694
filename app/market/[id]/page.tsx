@@ -203,7 +203,7 @@ const MarketDisplay: React.FC<PageProps> = ({ params }) => {
                 isOld={isOld}
                 onRequestInterpretation={handleRequestInterpretation}
                 onNavigate={handleNavigation}
-                onCloseReading={() => router.push('/market')}
+                onCloseReading={() => router.back()}
                 error={error}
               />
             )}
