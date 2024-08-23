@@ -15,9 +15,7 @@ interface LayoutSelectionProps {
 
 const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, onStartReading }) => {
   const { user, coins } = useUserStore(state => ({ user: state.user, coins: state.coins }));
-  if (!user) return null;
-
-  const cost = Number(user.roleId) === 2 ? layout.membercost : layout.usercost;
+  const cost = Number(user?.roleId || 0) === 2 ? layout.membercost : layout.usercost;
   
   return (
     <div

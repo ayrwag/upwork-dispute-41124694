@@ -114,3 +114,15 @@
     flex-direction: column;
     align-items: center;
 }
+
+.tourLink {
+    color: var(--primary-color);
+    text-decoration: underline;
+    font-weight: bold;
+}
+  
+.tourLink:hover {
+    color: var(--primary-color-hover);
+    text-decoration: none;
+}
+

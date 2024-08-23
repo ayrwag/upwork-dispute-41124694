@@ -7,6 +7,7 @@ import { useAuthConfig } from '../../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../../lib/utils';
 import { useRouter } from 'next/navigation';
 import styles from './layoutselectioncomponent.module.css';
+import { useUserStore } from '../../store/userStore';
 
 interface LayoutSelectorProps {
     onStartReading: (layoutId: number) => void;
@@ -16,9 +17,9 @@ const LayoutSelectorComponent: React.FC<LayoutSelectorProps> = ({ onStartReading
   const [layouts, setLayouts] = useState<Layout[]>([]);
   const token = useAuthConfig();
   const router = useRouter();
+  const user = useUserStore((state) => state.user);
 
   useEffect(() => {
-    if (!token || token === 'invalid token') return;
     const fetchLayouts = async () => {
       try {
         const headers = createAuthHeaders(token);
@@ -30,8 +31,22 @@ const LayoutSelectorComponent: React.FC<LayoutSelectorProps> = ({ onStartReading
         router.push('/error');
       }
     };
-    fetchLayouts();
-  }, [token, router]);
+    const fetchSampleLayouts = async () => {
+      try {
+        const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/layouts/sample`);
+        const data: Layout[] = response.data;
+        setLayouts(data);
+      } catch (error) {
+        console.error('Failed to fetch sample layouts', error);
+      }
+    }
+    if (user) {
+      if (!token || token === 'invalid token') return;
+      fetchLayouts();
+    } else {
+      fetchSampleLayouts();
+    }
+  }, [token, router, user]);
 
   return (
     <div className={styles.layoutSelector}>

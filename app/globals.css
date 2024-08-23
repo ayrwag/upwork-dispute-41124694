@@ -35,6 +35,7 @@
     --radius: 0.5rem;
 
     --primary-color: #043c71;        /* Primary */
+    --primary-color-hover: #4f81af;  /* Primary hover */
     --primary-dark: #193147;         /* Darker shade of primary */
     --secondary-color: #101111;      /* Secondary */
     --accent-color-red: #800000;     /* Accent */
@@ -86,6 +87,7 @@
     --ring: 0 0% 83.1%;
 
     --primary-color: #043c71;       /* Primary (same as light theme) */
+    --primary-color-hover: #154d82; /* Primary hover */
     --primary-dark: #071649;        /* Darker shade of primary (same as light theme) */
     --secondary-color: #1a1b1e;     /* Secondary (slightly lighter for better contrast) */
     --accent-color-red: #b30000;    /* Accent (brighter red) */

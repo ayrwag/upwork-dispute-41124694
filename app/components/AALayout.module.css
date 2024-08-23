@@ -441,3 +441,15 @@
       padding-right: 2rem;
   }
 }
+
+.description {
+  color: var(--primary-color);
+  font-size: 1.2rem;
+  line-height: 1.8;
+  text-align: center;
+  margin-bottom: 1rem;
+  font-family: 'NotoSans', sans-serif;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}

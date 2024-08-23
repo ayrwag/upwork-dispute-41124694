@@ -14,7 +14,7 @@ import styles from './NewReadingForm.module.css';
 import Link from 'next/link';
 
 interface FormComponentProps {
-    onFormSubmit: (data: Reading) => void;
+    onFormSubmit: (data: Reading | null) => void;
 };
 
 const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit }) => {
@@ -27,7 +27,10 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit }) => {
     const router = useRouter();
 
     const handleStartReading = async (layoutId: number) => {
-        if (!user) return;
+        if (!user) {
+            onFormSubmit(null);
+            return;
+        }
         try {
             const headers = createAuthHeaders(token);
             const response = await axios.post(
@@ -64,22 +67,27 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit }) => {
         <div className={styles.container}>
             {!newReading && (
                 <>
-                    <h2 className={styles.title}>Choose a spread from the Tarot Reading Marketplace</h2>
-                    <p className={styles.subtitle}>
-                        Select a layout and let the natural flow of insights shape your reading like the landscape is shaped by the elements.<br /> 
-                        Each layout brings a different perspective, like viewing the world through the lens of the changing seasons. Consider<br />
-                        your current situation as you would the weather, and choose a layout that suits your needs as a coat suits the climate.<br />
-                        For a forecast to prepare for what&apos;s ahead or for understanding the current storm, the right layout is here to guide you.
-                    </p>
-                    <p>Before you get started, <Link href="/readingtour">click here to take a tour of the reading interface</Link>.</p>
-                    <div className={styles.buttonContainer}>
-                        <CustomButton
-                            onClick={() => router.push('/reading')}
-                            buttonText="View Reading History"
-                            type="action"
-                        />
-                    </div>
-
+                    {user && (
+                        <>
+                            <h2 className={styles.title}>Choose a spread from the Tarot Reading Marketplace</h2>
+                                <p className={styles.subtitle}>
+                                Select a layout and let the natural flow of insights shape your reading like the landscape is shaped by the elements.<br /> 
+                                Each layout brings a different perspective, like viewing the world through the lens of the changing seasons. Consider<br />
+                                your current situation as you would the weather, and choose a layout that suits your needs as a coat suits the climate.<br />
+                                For a forecast to prepare for what&apos;s ahead or for understanding the current storm, the right layout is here to guide you.
+                            </p>
+                        </>
+                    )}
+                    <p>Before you get started, <Link className={styles.tourLink} href="/readingtour">click here to take a tour of the reading interface</Link>.</p>                    
+                    {user && (
+                        <div className={styles.buttonContainer}>
+                            <CustomButton
+                                onClick={() => router.push('/reading')}
+                                buttonText="View Reading History"
+                                type="action"
+                            />
+                        </div>
+                    )}
                     <LayoutSelectorComponent onStartReading={handleStartReading} />
                     {error && <div className={styles.error}>{error}</div>}
 

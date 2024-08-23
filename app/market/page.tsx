@@ -1,7 +1,6 @@
 // app/market/page.tsx
 'use client';
 import React, { useState } from 'react';
-import withAuth from '../hooks/withAuth';
 import NewReadingForm from '../components/readingcomponents/NewReadingForm';
 import { Reading } from '../types';
 import { useRouter } from 'next/navigation';
@@ -11,18 +10,24 @@ import { useUserStore } from '../store/userStore';
 import { useSessionManagement } from '../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 import { ValidateCtaToast } from '../components/ValidateCtaToast';
+import MarketSample from '../components/readingcomponents/MarketSample';
+import CreateAccountButton from '../components/CreateAccountButton';
 
 const MarketPage: React.FC = () => {
   const [error, setError] = useState<string | undefined>(undefined);
   const router = useRouter();
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
   const { user } = useUserStore();
+  const createAccountButtonRef = React.useRef<HTMLButtonElement | null>(null);
 
   useSessionManagement(checkTokenAndLogout);
 
-  const handleNewReadingFormSubmit = async (newReading: Reading) => {
+  const handleNewReadingFormSubmit = async (newReading: Reading | null) => {
+    if (!user || !newReading) {
+      createAccountButtonRef.current?.click();
+      return;
+    }
     checkTokenAndLogout();
-    if (!newReading) return;
 
     try {
       const readingId = newReading.readingid;
@@ -41,15 +46,23 @@ const MarketPage: React.FC = () => {
           <h1>Create a New Reading</h1>
           {error && <p style={{ color: 'red' }}>{error}</p>}
           <main className={styles.mainContent}>
+            {!user && (
+              <>
+                  <MarketSample />
+                  <CreateAccountButton ref={createAccountButtonRef} />
+              </>
+            )}
             <NewReadingForm onFormSubmit={handleNewReadingFormSubmit} />
           </main>
         </div>
       </div>
-      <div>
-        <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
-      </div>
+      {user && (
+        <div>
+          <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
+        </div>
+      )}
     </AALayout>
   );
 };
 
-export default withAuth(MarketPage);
+export default MarketPage;
