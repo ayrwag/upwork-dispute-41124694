@@ -82,26 +82,8 @@ const config: Config = {
     },
   },
   plugins: [
-    require("daisyui"),
     require("tailwindcss-animate"),
   ],
-  daisyui: {
-    themes: [
-      {
-        mytheme: {
-          "primary": "#c084fc",
-          "secondary": "#d8b4fe",
-          "accent": "#38bdf8",
-          "neutral": "#9E6DCE",
-          "base-100": "#ffffff",
-          "info": "#0000ff",
-          "success": "#00ff00",
-          "warning": "#fde047",
-          "error": "#e11d48",
-        },
-      },
-    ],
-  },
 };
 
 export default config;

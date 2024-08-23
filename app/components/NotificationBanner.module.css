@@ -1,0 +1,75 @@
+@keyframes slideIn {
+    0% {
+      transform: translateX(-50%) translateY(-100%);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  .banner {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100%);
+    max-width: 80%;
+    width: fit-content;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 0.125rem solid var(--primary-color);
+    border-radius: 0 0 0.3125rem 0.3125rem;
+    padding: 0.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    animation: slideIn 500ms ease-in-out forwards 500ms;
+  }
+  
+  .icon {
+    margin-right: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--primary-color); /* Or a color of your choice */
+    color: white; /* Or a color of your choice */
+  }
+  
+  .message {
+    flex-grow: 1;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+  }
+  
+  .closeButton {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    margin-left: 1rem;
+    cursor: pointer;
+    color: var(--primary-color);
+  }
+
+  .banner.hidden {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-0.625rem);
+  }
+
+  .criticalIcon, .infoIcon, .featureIcon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .iconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--bright-border);
+    border-radius: 50%;
+    margin-right: 1rem;
+  }
