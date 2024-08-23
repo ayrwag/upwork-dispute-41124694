@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import NewReadingForm from '../components/readingcomponents/NewReadingForm';
 import { Reading } from '../types';
 import { useRouter } from 'next/navigation';
-import AALayout from '../components/AALayout';
+import PubLayout from '../components/PubLayout';
 import styles from '../components/AALayout.module.css';
 import { useUserStore } from '../store/userStore';
 import { useSessionManagement } from '../hooks/useSessionManagement';
@@ -12,6 +12,9 @@ import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 import { ValidateCtaToast } from '../components/ValidateCtaToast';
 import MarketSample from '../components/readingcomponents/MarketSample';
 import CreateAccountButton from '../components/CreateAccountButton';
+import TopStatusBar from '../components/TopStatusBar';
+import LogoComponent from '../components/statusbar/LogoComponent';
+import LoginOrSignup from '../components/LoginOrSignup';
 
 const MarketPage: React.FC = () => {
   const [error, setError] = useState<string | undefined>(undefined);
@@ -39,8 +42,23 @@ const MarketPage: React.FC = () => {
   };
 
   return (
-    <AALayout>
+    <PubLayout>
       <BreadcrumbComponent location="Marketplace" />
+      {user ? (
+          <TopStatusBar />
+      ) : (
+          <>
+              <div className={styles.statusbar}>
+                  <LogoComponent />
+              </div>
+              <div 
+                  className="flex fixed text-white items-center" 
+                  style={{ right: 35, top: 24, zIndex: 20 }}
+                  >
+                  <LoginOrSignup />
+              </div>
+          </>
+      )}
       <div className={styles.contentContainer}>
         <div className={styles.marketContent}>
           <h1>Create a New Reading</h1>
@@ -61,7 +79,7 @@ const MarketPage: React.FC = () => {
           <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
         </div>
       )}
-    </AALayout>
+    </PubLayout>
   );
 };
 
