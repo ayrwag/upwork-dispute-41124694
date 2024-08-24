@@ -43,6 +43,12 @@ const HelpPage: React.FC = () => {
     }
   };
 
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Enter') {
+      handleSearch();
+    }
+  };
+
   return (
     <PubLayout>
       <BreadcrumbComponent location="Help & Support" />
@@ -68,6 +74,7 @@ const HelpPage: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => handleSearchQueryChange(e.target.value)}
+              onKeyDown={handleKeyDown}
               className={styles.searchInput}
               placeholder="Search help articles..."
             />
