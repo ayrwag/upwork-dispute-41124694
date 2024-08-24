@@ -49,7 +49,6 @@ function getImageUrl(imagetype: string, imageurl: string | undefined, folder: st
 
 export const createRenderablePlaceholders = (layout: Layout, reading: Reading): GraphicsData[] => {
   const placeholdersData = layout.Placeholders.map(placeholder => {
-    // console.log('Processing placeholder:', placeholder);
     return {
       id: placeholder.placeholderid,
       frontImage: getImageUrl(placeholder.imagetype, placeholder.imageurl, reading.folder, reading.deckBackImage),
@@ -158,9 +157,7 @@ export const createRenderableCards = (layout: Layout, reading: Reading): Graphic
 
   const updatedGraphicsData = initialGraphicsData.map((graphicsData: GraphicsData, index) => {
     layout.Stages.forEach((stage, stageIndex) => {
-      // console.log('Processing stage:', stageIndex);
       if (stageIndex <= latestStageIndex) {
-        // console.log('This is a current stage. Comparing stage.StageCards.uiid with index:', stage.StageCards, index);
         const stageCard = stage.StageCards.find(card => card.uiid === index);
         if (stageCard && stageCard.Animation) {
           graphicsData.initial = {

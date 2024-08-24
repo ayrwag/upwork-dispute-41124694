@@ -54,7 +54,6 @@ const GetCoinsPage: React.FC = () => {
                 if (offers) {
                     const offerList: Offer[] = offers.data;
                     if (offerList.length > 0) {
-                        console.log('Offers:', offerList);
                         setOffers(offerList);
                     }
                 }

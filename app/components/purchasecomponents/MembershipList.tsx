@@ -32,7 +32,6 @@ const MembershipList: React.FC<{ membershipTypes: MembershipType[] }> = ({ membe
       if (!user) return;
       try {
         const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/offers/user/${user.userId}/type/membership`;
-        console.log(url);
         const offers = await axios.get(url, headers);
         if (offers.data) {
           setOffers(offers.data);

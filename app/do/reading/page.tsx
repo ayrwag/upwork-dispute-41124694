@@ -117,8 +117,6 @@ const DailyOutlookReading: React.FC = () => {
                     clearInterval(intervalId);
                     setInterpretationId(0);
                     setDing(true);
-                } else {
-                    console.log('Waiting for the interpretation...');
                 }
             } catch (error) {
                 console.error('Error fetching record:', error);
