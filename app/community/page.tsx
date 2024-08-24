@@ -63,8 +63,13 @@ function CardDisplay({ card }: { card: CollectiveCard }) {
 
 const CommunityPage: React.FC = () => {
     const [collectiveCard, setCollectiveCard] = useState<CollectiveCard | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
     const router = useRouter();
     const user = useUserStore((state) => state.user);
+
+    useEffect(() => {
+        setIsLoading(false);
+    }, []);
 
     useEffect(() => {
         const fetchCollectiveCard = async () => {
@@ -115,10 +120,10 @@ const CommunityPage: React.FC = () => {
                     </div>
                     <div className={cardstyles.columnCenter}>
                         <h1 className={cardstyles.columnheader}>Today&apos;s Collective Card</h1>
-                        {collectiveCard ? (
+                        {!isLoading && collectiveCard ? (
                             <CardDisplay card={collectiveCard} />
                         ) : (
-                            <LoadingPage />
+                            <div className={styles.defaultLoader} />
                         )}
                     </div>
                     <div className={cardstyles.columnRight}>
