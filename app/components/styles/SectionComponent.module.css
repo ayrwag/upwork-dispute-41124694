@@ -3,7 +3,7 @@
     align-items: center;
     justify-content: center;
     position: relative;
-    padding: 2rem;
+    padding: 0.3rem;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -40,6 +40,8 @@
 .imageContainer {
     flex: 1;
     position: relative;
+    padding-left: 6rem;
+    padding-right: 6rem;
 }
 
 .sectionImage {
@@ -56,15 +58,15 @@
 }
 
 .content h2 {
-    font-size: 2rem;
+    font-size: 2.2rem;
     margin-bottom: 1rem;
 }
 
 .content h3 {
-    font-size: 1.4rem;
+    font-size: 1.6rem;
     margin-bottom: 1rem;
 }
 
 .content p {
-    font-size: 1rem;
+    font-size: 1.2rem;
 }

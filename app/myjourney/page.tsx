@@ -61,7 +61,7 @@ const MyJourneyPage: React.FC = () => {
             url="/transactions"
           />
           <JourneyItem
-            imageSrc="/icons/journey-membership.svg"
+            imageSrc="/icons/membership.png"
             title="Membership"
             description="Update your membership history and purchase options."
             url="/membership"

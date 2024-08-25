@@ -78,7 +78,7 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit }) => {
                             </p>
                         </>
                     )}
-                    <p>Before you get started, <Link className={styles.tourLink} href="/readingtour">click here to take a tour of the reading interface</Link>.</p>                    
+                    <p className={styles.tourLinkText}>Before you get started, <Link className={styles.tourLink} href="/readingtour">click here to take a tour of the reading interface.</Link></p>                    
                     {user && (
                         <div className={styles.buttonContainer}>
                             <CustomButton

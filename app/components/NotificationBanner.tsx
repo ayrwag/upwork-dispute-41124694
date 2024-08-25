@@ -87,9 +87,18 @@ const NotificationBanner: React.FC = () => {
         </button>
       )}
       <div className={styles.animTextFlow}>
-        <span>W</span><span>e</span><span>l</span><span>c</span><span>o</span><span>m</span><span>e</span><span> </span><span>F</span><span>r</span><span>i</span><span>e</span><span>n</span><span>d</span><span>s</span><span> </span><span>&</span><span> </span><span>F</span><span>a</span><span>m</span><span>i</span><span>l</span><span>y</span><br />
-        <span>t</span><span>o</span><span> </span><span>t</span><span>h</span><span>e</span><span> </span><span>e</span><span>x</span><span>c</span><span>l</span><span>u</span><span>s</span><span>i</span><span>v</span><span>e</span><span> </span><span>p</span><span>r</span><span>e</span><span>v</span><span>i</span><span>e</span><span>w</span><span> </span><span>l</span><span>a</span><span>u</span><span>n</span><span>c</span><span>h</span><span> </span><span>o</span><span>f</span><br />
-        <span>A</span><span>t</span><span>m</span><span>o</span><span>s</span><span>p</span><span>h</span><span>e</span><span>r</span><span>i</span><span>c</span><span> </span><span>A</span><span>r</span><span>c</span><span>a</span><span>n</span><span>a</span><span>!</span>
+        <span>W</span><span>e</span><span>l</span><span>c</span><span>o</span><span>m</span><span>e</span><span> </span>
+        <span>F</span><span>r</span><span>i</span><span>e</span><span>n</span><span>d</span><span>s</span><span> </span>
+        <span>&</span><span> </span>
+        <span>F</span><span>a</span><span>m</span><span>i</span><span>l</span><span>y</span><span> </span>
+        <span>t</span><span>o</span><span> </span>
+        <span>t</span><span>h</span><span>e</span><span> </span>
+        <span>e</span><span>x</span><span>c</span><span>l</span><span>u</span><span>s</span><span>i</span><span>v</span><span>e</span><span> </span>
+        <span>p</span><span>r</span><span>e</span><span>v</span><span>i</span><span>e</span><span>w</span><span> </span>
+        <span>l</span><span>a</span><span>u</span><span>n</span><span>c</span><span>h</span><span> </span>
+        <span>o</span><span>f</span><span> </span>
+        <span>A</span><span>t</span><span>m</span><span>o</span><span>s</span><span>p</span><span>h</span><span>e</span><span>r</span><span>i</span><span>c</span><span> </span>
+        <span>A</span><span>r</span><span>c</span><span>a</span><span>n</span><span>a</span><span>!</span>
       </div>
     </div>
   );

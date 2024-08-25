@@ -58,13 +58,15 @@ const MarketPage: React.FC = () => {
       )}
       <div className={styles.contentContainer}>
         <div className={styles.marketContent}>
-          <h1>Create a New Reading</h1>
+          <h1>Reading Marketplace</h1>
           {error && <p style={{ color: 'red' }}>{error}</p>}
           <main className={styles.mainContent}>
             {!user && (
               <>
                   <MarketSample />
-                  <CreateAccountButton ref={createAccountButtonRef} />
+                  <div className={styles.centerMe}>
+                    <CreateAccountButton ref={createAccountButtonRef} />
+                  </div>
               </>
             )}
             <NewReadingForm onFormSubmit={handleNewReadingFormSubmit} />

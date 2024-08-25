@@ -3,6 +3,7 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import CustomButton from '../CustomButton';
 import CreateAccountButton from '../CreateAccountButton';
+import styles from './VisitorDailyOutlook.module.css';
 
 export type VisitorReading = {
     cardId: number;
@@ -19,7 +20,7 @@ const VisitorDailyOutlook: React.FC<VisitorReading> = ({ cardId, imageUrl, title
     const scaledHeight = height * 0.6;
 
     return (
-        <div className="bg-white bg-opacity-80 shadow-md rounded-lg p-6 max-w-md mx-auto">
+        <div className={styles.layout}>
             <h2 className="text-2xl font-bold text-center mb-4">Your Card for Today</h2>
             <div className="flex justify-center mb-4">
                 <Image 
@@ -32,7 +33,7 @@ const VisitorDailyOutlook: React.FC<VisitorReading> = ({ cardId, imageUrl, title
                 />
             </div>
             <h3 className="text-xl font-semibold text-center mb-2">{title}</h3>
-            <p className="text-gray-700 text-center mb-4">{interpretation}</p>
+            <p className={styles.interpretation}>{interpretation}</p>
             <div className="text-center mb-4">
                 <p className="text-gray-800 font-medium">
                     Sign up for an account to get detailed insights, additional features, and personalized daily readings!

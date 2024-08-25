@@ -55,6 +55,7 @@
     --mid-gradient-start: #d6d9e0;   /* Mid gradient start */
     --mid-gradient-end: #e5e8f0;     /* Mid gradient end */
     --menu-blue: #3f79e5;            /* Menu blue */
+    --link-hover: #110ddb;
   }
 
   .dark {
@@ -97,6 +98,17 @@
     --black: #000000;               /* Neutral (same as light theme) */
     --dark-gray: #333;              /* Neutral (slightly lighter for better contrast) */
     --white: #f5f5f5;               /* Neutral (brighter white for text) */
+    --bright-border: #b6d4f3;        /* Border */
+    --line-hover: #a772db;           /* Hover color for lines */
+    --light-line-hover: #e0f0ff;     /* Hover color for lines */
+    --alternating-even: #abcbfc;     /* Even row color in a table */
+    --alternating-odd: #bcd5fa;      /* Odd row color in a table */
+    --light-gradient-start: #e0eaff; /* Light gradient start */
+    --light-gradient-end: #a3c1ff;   /* Light gradient end */
+    --mid-gradient-start: #d6d9e0;   /* Mid gradient start */
+    --mid-gradient-end: #e5e8f0;     /* Mid gradient end */
+    --menu-blue: #3f79e5;            /* Menu blue */
+    --link-hover: #110ddb;
     
     --background-color: #101111;    /* Background */
     --text-color: #e4dfdf;          /* Text */

@@ -443,8 +443,8 @@
 }
 
 .description {
-  color: var(--primary-color);
-  font-size: 1.2rem;
+  color: var(--primary-dark);
+  font-size: 1.3rem;
   line-height: 1.8;
   text-align: center;
   margin-bottom: 1rem;
@@ -490,3 +490,27 @@
   top: 1.5rem;
   z-index: 20;
 }
+
+.centerMe {
+  display: flex;
+  justify-content: center;
+}
+
+.linkText {
+  font-family: NotoSans, sans-serif;
+  font-size: 1.2rem;
+  color: var(--primary-dark);
+  font-weight: normal;
+}
+
+.link {
+  color: var(--primary-dark);
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+.link:hover {
+  color: var(--link-hover);
+  text-decoration: none;
+}
+

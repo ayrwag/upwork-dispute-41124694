@@ -98,40 +98,45 @@ const CommunityPage: React.FC = () => {
                     </div>
                 </>
             )}
-            <div className={cardstyles.pageContainer}>
-                <div className={cardstyles.contentWrapper}>
-                    <div className={cardstyles.columnLeft}>
-                        <Image src="/landing/semisun.png" alt='' width={320} height={140} style={{ width: '50%', height: 'auto' }} />
-                        <h2 className={cardstyles.columnheader}>Welcome to our Collective Daily Draw!</h2>
-                        <p className={cardstyles.columntext}>Each day, we unveil a new Tarot card, providing a collective interpretation to guide and inspire 
-                            you. Whether you are a first-time visitor or a returning enthusiast, this page invites you to reflect on the card&apos;s message as it 
-                            relates to both the personal and the universal. Explore, connect with others, and find new perspectives or reaffirm your path. Curious? 
-                            Sign in or join us to delve deeper into the mysteries of Tarot.</p>
-                        <Image src="/landing/semisun.png" alt='' width={320} height={140} style={{ width: '50%', height: 'auto', transform: 'rotate(180deg)'}} />
-                        {!user && (
-                            <div className={cardstyles.createAccountButtonContainer}>
-                                <CreateAccountButton />
-                            </div>
-                        )}
-                    </div>
-                    <div className={cardstyles.columnCenter}>
-                        <h1 className={cardstyles.columnheader}>Today&apos;s Collective Card</h1>
-                        {!isLoading && collectiveCard ? (
-                            <CardDisplay card={collectiveCard} />
-                        ) : (
-                            <div className={styles.defaultLoader} />
-                        )}
-                    </div>
-                    <div className={cardstyles.columnRight}>
-                        {collectiveCard && (
-                            <>
-                                <h2 className={cardstyles.columnsubheader}>Interpretation</h2>
-                                <h2 className={cardstyles.cardtitle}>{collectiveCard.title} ({collectiveCard.arcana} arcana)</h2>
-                                <p>{collectiveCard.interpretation}</p>
-                            </>
-                        )}
-                    </div>
+            <div className={cardstyles.contentContainer}>
+                <div className={styles.content}>
+                    <h1>Today&apos;s Collective Card</h1>
                 </div>
+                <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                    <div className={cardstyles.contentWrapper}>
+                        <div className={cardstyles.columnLeft}>
+                            <Image src="/landing/semisun.png" alt='' width={320} height={140} style={{ width: '50%', height: 'auto' }} />
+                            <h2 className={cardstyles.columnheader}>Welcome to our Collective Daily Draw!</h2>
+                            <p className={cardstyles.columntext}>Each day, we unveil a new Tarot card, providing a collective interpretation to guide and inspire 
+                                you. Whether you are a first-time visitor or a returning enthusiast, this page invites you to reflect on the card&apos;s message as it 
+                                relates to both the personal and the universal. Explore, connect with others, and find new perspectives or reaffirm your path. Curious? 
+                                Sign in or join us to delve deeper into the mysteries of Tarot.</p>
+                            <Image src="/landing/semisun.png" alt='' width={320} height={140} style={{ width: '50%', height: 'auto', transform: 'rotate(180deg)'}} />
+                            {!user && (
+                                <div className={cardstyles.createAccountButtonContainer}>
+                                    <CreateAccountButton />
+                                </div>
+                            )}
+                        </div>
+                        <div className={cardstyles.columnCenter}>
+                            <h1 className={cardstyles.columnheader}>Today&apos;s Collective Card</h1>
+                            {!isLoading && collectiveCard ? (
+                                <CardDisplay card={collectiveCard} />
+                            ) : (
+                                <div className={styles.defaultLoader} />
+                            )}
+                        </div>
+                        <div className={cardstyles.columnRight}>
+                            {collectiveCard && (
+                                <>
+                                    <h2 className={cardstyles.columnsubheader}>Interpretation</h2>
+                                    <h2 className={cardstyles.cardtitle}>{collectiveCard.title} ({collectiveCard.arcana} arcana)</h2>
+                                    <p>{collectiveCard.interpretation}</p>
+                                </>
+                            )}
+                        </div>
+                    </div>
+                </main>
             </div>
             <div>
                 <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />

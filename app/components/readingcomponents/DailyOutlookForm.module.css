@@ -112,6 +112,13 @@
     color: var(--primary-dark);
   }
   
+  .tourLinkText {
+    font-family: NotoSans, sans-serif;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    font-weight: normal;
+  }
+
   .tourLink {
     color: var(--primary-color) !important;
     text-decoration: underline !important;
@@ -120,7 +127,7 @@
   }
   
   .tourLink:hover {
-    color: var(--primary-color-hover) !important;
+    color: var(--link-hover) !important;
     text-decoration: none !important;
   }
 

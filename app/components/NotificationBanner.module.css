@@ -2,6 +2,7 @@
   position: absolute;
   top: 110;
   left: 50%;
+  transform: translateX(-50%);
   max-width: 80%;
   width: fit-content;
   background-color: rgba(0, 0, 0, 0);
@@ -11,20 +12,20 @@
   justify-content: center;
   z-index: 1000;
   font-family: NotoSans, sans-serif;
-  font-size: 1.2rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 
 .animTextFlow span {
   animation-name: animTextFlowKeys;
-  animation-duration: 50s;
+  animation-duration: 12s;
   animation-iteration-count: infinite;
   animation-direction: alternate;
   animation-fill-mode: forwards;
 }
 
 @keyframes animTextFlowKeys {
-  0% { color: hsla(0, 60%, 60%, 1); }
+  0% { color: hsla(0, 80%, 80%, 1); }
   5% { color: hsla(18, 60%, 60%, 1); }
   10% { color: hsla(36, 60%, 60%, 1); }
   15% { color: hsla(54, 60%, 60%, 1); }
@@ -43,8 +44,8 @@
   80% { color: hsla(288, 60%, 60%, 1); }
   85% { color: hsla(306, 60%, 60%, 1); }
   90% { color: hsla(324, 60%, 60%, 1); }
-  95% { color: hsla(342, 60%, 60%, 1); }
-  100% { color: hsla(360, 60%, 60%, 1); }
+  95% { color: hsla(342, 80%, 80%, 1); }
+  100% { color: hsla(360, 80%, 80%, 1); }
 }
 
 .animTextFlow span:nth-of-type(1) { animation-delay: -19.8s; }

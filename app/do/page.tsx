@@ -97,7 +97,7 @@ const DOPage: React.FC = () => {
             )}
             <div className={styles.contentContainer}>
                 <div className={styles.content}>
-                <h1>Daily Outlook</h1>
+                    <h1>Daily Outlook</h1>
                 </div>
                 <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
                     {!domLoaded && <div>Loading...</div>}
