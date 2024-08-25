@@ -52,10 +52,7 @@ const MembershipPage = () => {
           <div className={styles.statusbar}>
             <LogoComponent />
           </div>
-          <div 
-            className="flex fixed text-white items-center" 
-            style={{ right: 35, top: 24, zIndex: 20 }}
-          >
+          <div className={styles.loginSignup}>
             <LoginOrSignup />
           </div>
         </>

@@ -1,7 +1,6 @@
 // app/community/page.tsx
 'use client';
 import React, { useState, useEffect } from 'react';
-import LoadingPage from '../components/LoadingPage';
 import { CollectiveCard } from '../types';
 import axios from 'axios';
 import { useRouter } from 'next/navigation';
@@ -94,10 +93,7 @@ const CommunityPage: React.FC = () => {
                     <div className={styles.statusbar}>
                         <LogoComponent />
                     </div>
-                    <div
-                        className="flex fixed text-white items-center"
-                        style={{ right: '35px', top: '24px', zIndex: 20 }}
-                    >
+                    <div className={styles.loginSignup}>
                         <LoginOrSignup />
                     </div>
                 </>

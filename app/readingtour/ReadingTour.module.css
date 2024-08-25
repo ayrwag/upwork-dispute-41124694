@@ -84,12 +84,12 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr) 2fr;
     grid-template-rows: auto 1fr;
-    gap: 20px; /* Adjust gap for better spacing */
+    gap: 20px;
     align-items: start;
   }
   
   .card, .interpretation {
-    position: relative; /* For absolute positioning of tour overlays */
+    position: relative;
   }
   
   .tour-overlay {
@@ -99,7 +99,6 @@
     right: 0;
     bottom: 0;
     pointer-events: none;
-    border: 2px solid transparent; /* For visibility during development, can be removed */
   }
 
   .button {
@@ -115,5 +114,15 @@
   .interpretation {
     grid-column: 4 / 6;
     grid-row: 2 / 4;
+  }
+  
+  .loginSignup {
+    display: flex;
+    position: fixed;
+    color: white;
+    align-items: center;
+    right: 2.1875rem;
+    top: 1.5rem;
+    z-index: 20;
   }
   

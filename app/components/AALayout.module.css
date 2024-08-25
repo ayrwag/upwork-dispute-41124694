@@ -480,3 +480,13 @@
 @keyframes l7 {
   to {transform:scale(1.8);opacity:0}
 }
+
+.loginSignup {
+  display: flex;
+  position: fixed;
+  color: white;
+  align-items: center;
+  right: 2.1875rem;
+  top: 1.5rem;
+  z-index: 20;
+}
