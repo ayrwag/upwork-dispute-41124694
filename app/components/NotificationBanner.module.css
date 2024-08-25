@@ -1,75 +1,153 @@
-@keyframes slideIn {
-    0% {
-      transform: translateX(-50%) translateY(-100%);
-      opacity: 0;
-    }
-    100% {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-  }
-  
-  .banner {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%) translateY(-100%);
-    max-width: 80%;
-    width: fit-content;
-    background-color: rgba(255, 255, 255, 0.9);
-    border: 0.125rem solid var(--primary-color);
-    border-radius: 0 0 0.3125rem 0.3125rem;
-    padding: 0.5rem 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.2);
-    z-index: 1000;
-    animation: slideIn 500ms ease-in-out forwards 500ms;
-  }
-  
-  .icon {
-    margin-right: 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background-color: var(--primary-color); /* Or a color of your choice */
-    color: white; /* Or a color of your choice */
-  }
-  
-  .message {
-    flex-grow: 1;
-    font-size: 1.2rem;
-    color: var(--primary-color);
-  }
-  
-  .closeButton {
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    margin-left: 1rem;
-    cursor: pointer;
-    color: var(--primary-color);
-  }
+.banner {
+  position: absolute;
+  top: 110;
+  left: 50%;
+  max-width: 80%;
+  width: fit-content;
+  background-color: rgba(0, 0, 0, 0);
+  padding: 0.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  font-family: NotoSans, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
 
-  .banner.hidden {
-    opacity: 0;
-    transform: translateX(-50%) translateY(-0.625rem);
-  }
+.animTextFlow span {
+  animation-name: animTextFlowKeys;
+  animation-duration: 50s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-fill-mode: forwards;
+}
 
-  .criticalIcon, .infoIcon, .featureIcon {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
+@keyframes animTextFlowKeys {
+  0% { color: hsla(0, 60%, 60%, 1); }
+  5% { color: hsla(18, 60%, 60%, 1); }
+  10% { color: hsla(36, 60%, 60%, 1); }
+  15% { color: hsla(54, 60%, 60%, 1); }
+  20% { color: hsla(72, 60%, 60%, 1); }
+  25% { color: hsla(90, 60%, 60%, 1); }
+  30% { color: hsla(108, 60%, 60%, 1); }
+  35% { color: hsla(126, 60%, 60%, 1); }
+  40% { color: hsla(144, 60%, 60%, 1); }
+  45% { color: hsla(162, 80%, 80%, 1); }
+  50% { color: hsla(180, 80%, 80%, 1); }
+  55% { color: hsla(198, 80%, 80%, 1); }
+  60% { color: hsla(216, 80%, 80%, 1); }
+  65% { color: hsla(234, 60%, 60%, 1); }
+  70% { color: hsla(252, 60%, 60%, 1); }
+  75% { color: hsla(270, 60%, 60%, 1); }
+  80% { color: hsla(288, 60%, 60%, 1); }
+  85% { color: hsla(306, 60%, 60%, 1); }
+  90% { color: hsla(324, 60%, 60%, 1); }
+  95% { color: hsla(342, 60%, 60%, 1); }
+  100% { color: hsla(360, 60%, 60%, 1); }
+}
 
-  .iconWrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    background-color: var(--bright-border);
-    border-radius: 50%;
-    margin-right: 1rem;
-  }
+.animTextFlow span:nth-of-type(1) { animation-delay: -19.8s; }
+.animTextFlow span:nth-of-type(2) { animation-delay: -19.6s; }
+.animTextFlow span:nth-of-type(3) { animation-delay: -19.4s; }
+.animTextFlow span:nth-of-type(4) { animation-delay: -19.2s; }
+.animTextFlow span:nth-of-type(5) { animation-delay: -19.0s; }
+.animTextFlow span:nth-of-type(6) { animation-delay: -18.8s; }
+.animTextFlow span:nth-of-type(7) { animation-delay: -18.6s; }
+.animTextFlow span:nth-of-type(8) { animation-delay: -18.4s; }
+.animTextFlow span:nth-of-type(9) { animation-delay: -18.2s; }
+.animTextFlow span:nth-of-type(10) { animation-delay: -18.0s; }
+.animTextFlow span:nth-of-type(11) { animation-delay: -17.8s; }
+.animTextFlow span:nth-of-type(12) { animation-delay: -17.6s; }
+.animTextFlow span:nth-of-type(13) { animation-delay: -17.4s; }
+.animTextFlow span:nth-of-type(14) { animation-delay: -17.2s; }
+.animTextFlow span:nth-of-type(15) { animation-delay: -17.0s; }
+.animTextFlow span:nth-of-type(16) { animation-delay: -16.8s; }
+.animTextFlow span:nth-of-type(17) { animation-delay: -16.6s; }
+.animTextFlow span:nth-of-type(18) { animation-delay: -16.4s; }
+.animTextFlow span:nth-of-type(19) { animation-delay: -16.2s; }
+.animTextFlow span:nth-of-type(20) { animation-delay: -16.0s; }
+
+.animTextFlow span:nth-of-type(21) { animation-delay: -15.8s; }
+.animTextFlow span:nth-of-type(22) { animation-delay: -15.6s; }
+.animTextFlow span:nth-of-type(23) { animation-delay: -15.4s; }
+.animTextFlow span:nth-of-type(24) { animation-delay: -15.2s; }
+.animTextFlow span:nth-of-type(25) { animation-delay: -15.0s; }
+.animTextFlow span:nth-of-type(26) { animation-delay: -14.8s; }
+.animTextFlow span:nth-of-type(27) { animation-delay: -14.6s; }
+.animTextFlow span:nth-of-type(28) { animation-delay: -14.4s; }
+.animTextFlow span:nth-of-type(29) { animation-delay: -14.2s; }
+.animTextFlow span:nth-of-type(30) { animation-delay: -14.0s; }
+.animTextFlow span:nth-of-type(31) { animation-delay: -13.8s; }
+.animTextFlow span:nth-of-type(32) { animation-delay: -13.6s; }
+.animTextFlow span:nth-of-type(33) { animation-delay: -13.4s; }
+.animTextFlow span:nth-of-type(34) { animation-delay: -13.2s; }
+.animTextFlow span:nth-of-type(35) { animation-delay: -13.0s; }
+.animTextFlow span:nth-of-type(36) { animation-delay: -12.8s; }
+.animTextFlow span:nth-of-type(37) { animation-delay: -12.6s; }
+.animTextFlow span:nth-of-type(38) { animation-delay: -12.4s; }
+.animTextFlow span:nth-of-type(39) { animation-delay: -12.2s; }
+.animTextFlow span:nth-of-type(40) { animation-delay: -12.0s; }
+
+.animTextFlow span:nth-of-type(41) { animation-delay: -11.8s; }
+.animTextFlow span:nth-of-type(42) { animation-delay: -11.6s; }
+.animTextFlow span:nth-of-type(43) { animation-delay: -11.4s; }
+.animTextFlow span:nth-of-type(44) { animation-delay: -11.2s; }
+.animTextFlow span:nth-of-type(45) { animation-delay: -11.0s; }
+.animTextFlow span:nth-of-type(46) { animation-delay: -10.8s; }
+.animTextFlow span:nth-of-type(47) { animation-delay: -10.6s; }
+.animTextFlow span:nth-of-type(48) { animation-delay: -10.4s; }
+.animTextFlow span:nth-of-type(49) { animation-delay: -10.2s; }
+.animTextFlow span:nth-of-type(50) { animation-delay: -10.0s; }
+.animTextFlow span:nth-of-type(51) { animation-delay: -9.8s; }
+.animTextFlow span:nth-of-type(52) { animation-delay: -9.6s; }
+.animTextFlow span:nth-of-type(53) { animation-delay: -9.4s; }
+.animTextFlow span:nth-of-type(54) { animation-delay: -9.2s; }
+.animTextFlow span:nth-of-type(55) { animation-delay: -9.0s; }
+.animTextFlow span:nth-of-type(56) { animation-delay: -8.8s; }
+.animTextFlow span:nth-of-type(57) { animation-delay: -8.6s; }
+.animTextFlow span:nth-of-type(58) { animation-delay: -8.4s; }
+.animTextFlow span:nth-of-type(59) { animation-delay: -8.2s; }
+.animTextFlow span:nth-of-type(60) { animation-delay: -8.0s; }
+
+.animTextFlow span:nth-of-type(61) { animation-delay: -7.8s; }
+.animTextFlow span:nth-of-type(62) { animation-delay: -7.6s; }
+.animTextFlow span:nth-of-type(63) { animation-delay: -7.4s; }
+.animTextFlow span:nth-of-type(64) { animation-delay: -7.2s; }
+.animTextFlow span:nth-of-type(65) { animation-delay: -7.0s; }
+.animTextFlow span:nth-of-type(66) { animation-delay: -6.8s; }
+.animTextFlow span:nth-of-type(67) { animation-delay: -6.6s; }
+.animTextFlow span:nth-of-type(68) { animation-delay: -6.4s; }
+.animTextFlow span:nth-of-type(69) { animation-delay: -6.2s; }
+.animTextFlow span:nth-of-type(70) { animation-delay: -6.0s; }
+.animTextFlow span:nth-of-type(71) { animation-delay: -5.8s; }
+.animTextFlow span:nth-of-type(72) { animation-delay: -5.6s; }
+.animTextFlow span:nth-of-type(73) { animation-delay: -5.4s; }
+.animTextFlow span:nth-of-type(74) { animation-delay: -5.2s; }
+.animTextFlow span:nth-of-type(75) { animation-delay: -5.0s; }
+.animTextFlow span:nth-of-type(76) { animation-delay: -4.8s; }
+.animTextFlow span:nth-of-type(77) { animation-delay: -4.6s; }
+.animTextFlow span:nth-of-type(78) { animation-delay: -4.4s; }
+.animTextFlow span:nth-of-type(79) { animation-delay: -4.2s; }
+.animTextFlow span:nth-of-type(80) { animation-delay: -4.0s; }
+
+.animTextFlow span:nth-of-type(81) { animation-delay: -3.8s; }
+.animTextFlow span:nth-of-type(82) { animation-delay: -3.6s; }
+.animTextFlow span:nth-of-type(83) { animation-delay: -3.4s; }
+.animTextFlow span:nth-of-type(84) { animation-delay: -3.2s; }
+.animTextFlow span:nth-of-type(85) { animation-delay: -3.0s; }
+.animTextFlow span:nth-of-type(86) { animation-delay: -2.8s; }
+.animTextFlow span:nth-of-type(87) { animation-delay: -2.6s; }
+.animTextFlow span:nth-of-type(88) { animation-delay: -2.4s; }
+.animTextFlow span:nth-of-type(89) { animation-delay: -2.2s; }
+.animTextFlow span:nth-of-type(90) { animation-delay: -2.0s; }
+.animTextFlow span:nth-of-type(91) { animation-delay: -1.8s; }
+.animTextFlow span:nth-of-type(92) { animation-delay: -1.6s; }
+.animTextFlow span:nth-of-type(93) { animation-delay: -1.4s; }
+.animTextFlow span:nth-of-type(94) { animation-delay: -1.2s; }
+.animTextFlow span:nth-of-type(95) { animation-delay: -1.0s; }
+.animTextFlow span:nth-of-type(96) { animation-delay: -0.8s; }
+.animTextFlow span:nth-of-type(97) { animation-delay: -0.6s; }
+.animTextFlow span:nth-of-type(98) { animation-delay: -0.4s; }
+.animTextFlow span:nth-of-type(99) { animation-delay: -0.2s; }
+.animTextFlow span:nth-of-type(100) { animation-delay: 0s; }

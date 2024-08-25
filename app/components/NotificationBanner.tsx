@@ -19,6 +19,8 @@ const NotificationBanner: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [notification, setNotification] = useState<Notification | null>(null);
   const [visible, setVisible] = useState(true);
+  const [showIcon, setShowIcon] = useState(false);
+  const [showCloseButton, setShowCloseButton] = useState(false);
   const [icon, setIcon] = useState<React.ReactNode | null>(null);
   const user = useUserStore((state) => state.user);
   const token = useAuthConfig();
@@ -42,7 +44,6 @@ const NotificationBanner: React.FC = () => {
 
   useEffect(() => {
     if (isLoading) return;
-    return; // Temporarily disable the notification banner
     const fetchNotification = async () => {
       try {
         const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/notifications${user ? '/user' : ''}`;
@@ -52,7 +53,7 @@ const NotificationBanner: React.FC = () => {
         const notification = {
               id: 1,
               criticality: 'feature',
-              text: 'This is a test notification, but what if I were to have a notification that ran long?<br />What would this look like then?',
+              text: `Welcome Friends & Family<br />to the exclusive preview launch of<br />Atmospheric Arcana!"`
         } as Notification;
         setNotification(notification);
       } catch (error) {
@@ -74,16 +75,23 @@ const NotificationBanner: React.FC = () => {
   };
 
   return (
-    <div className={`${styles.banner} ${!visible ? styles.hidden : ''}`}>
-      <div className={styles.iconWrapper}>
-        {icon}
+    <div className={styles.banner}>
+      {showIcon && (
+        <div className={styles.iconWrapper}>
+          {icon}
+        </div>
+      )}
+      {showCloseButton && (
+        <button className={styles.closeButton} onClick={handleHide}>
+          &times;
+        </button>
+      )}
+      <div className={styles.animTextFlow}>
+        <span>W</span><span>e</span><span>l</span><span>c</span><span>o</span><span>m</span><span>e</span><span> </span><span>F</span><span>r</span><span>i</span><span>e</span><span>n</span><span>d</span><span>s</span><span> </span><span>&</span><span> </span><span>F</span><span>a</span><span>m</span><span>i</span><span>l</span><span>y</span><br />
+        <span>t</span><span>o</span><span> </span><span>t</span><span>h</span><span>e</span><span> </span><span>e</span><span>x</span><span>c</span><span>l</span><span>u</span><span>s</span><span>i</span><span>v</span><span>e</span><span> </span><span>p</span><span>r</span><span>e</span><span>v</span><span>i</span><span>e</span><span>w</span><span> </span><span>l</span><span>a</span><span>u</span><span>n</span><span>c</span><span>h</span><span> </span><span>o</span><span>f</span><br />
+        <span>A</span><span>t</span><span>m</span><span>o</span><span>s</span><span>p</span><span>h</span><span>e</span><span>r</span><span>i</span><span>c</span><span> </span><span>A</span><span>r</span><span>c</span><span>a</span><span>n</span><span>a</span><span>!</span>
       </div>
-      <div className={styles.message} dangerouslySetInnerHTML={{ __html: notification.text }} />
-      <button className={styles.closeButton} onClick={handleHide}>
-        &times;
-      </button>
     </div>
-  
   );
 };
 
