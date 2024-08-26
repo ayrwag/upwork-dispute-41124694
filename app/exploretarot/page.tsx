@@ -55,8 +55,9 @@ const ExploreTarotPage: React.FC = () => {
                         <p className={styles.linkText}><br />If you have a specific question regarding our site or need more in-depth information, try our <Link className={styles.link} href='/help'>Help section.</Link></p>
                     </Section>
                     <Section title="History of Tarot" imgSrc="/explore/tradtarotcards2.png" imgSize='small' imgAlt="History of Tarot" imgPosition="center" backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="both" backgroundOpacity={0.28}>
-                        <p>Tarot has been used for centuries by spiritualists seeking guidance through life&apos;s journey. Created as a card playing game by Duke Filippo Maria Visconti of Milan who, in 1425, commissioned an allegorical card game
-                        based on virtues and temptations, Tarot has become something entirely different leaving an imprint on cultures around the globe (and the common bicycle deck!).</p>
+                        <p>Tarot has been used for centuries by spiritualists seeking guidance through life&apos;s journey. At the beginning (1425), Duke Filippo Maria Visconti of Milan commissioned an allegorical card game
+                            based on virtues and temptations. Since then, Tarot has become a spiritual beacon, leaving an imprint on cultures around the globe and the common bicycle deck!
+                        </p>
                     </Section>
                     <Section title="Our Unique Approach" imgSrc="/explore/cloudshadow5.png" imgAlt="Our Unique Approach" imgPosition="center" backgroundImage='/explore/rainblue1.png' backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="top" backgroundOpacity={0.6}>
                         <p>At Atmospheric Arcana we honor the tradition of Tarot-driven guidance with our own twist- bringing Tarot to the earth and sky. Weather often behaves and looks like how we feel. Drawing comparisons with weather and using 
