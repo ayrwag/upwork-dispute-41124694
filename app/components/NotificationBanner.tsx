@@ -44,6 +44,7 @@ const NotificationBanner: React.FC = () => {
 
   useEffect(() => {
     if (isLoading) return;
+    if (!user) return;
     const fetchNotification = async () => {
       try {
         const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/notifications${user ? '/user' : ''}`;
