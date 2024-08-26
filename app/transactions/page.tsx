@@ -30,6 +30,7 @@ const TransactionHistoryPage: React.FC = () => {
   const router = useRouter();
   const [domLoaded, setDomLoaded] = useState(false);
   const user = useUserStore((state) => state.user);
+  const coins = useUserStore((state) => state.coins);
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
   const { response, callApi } = useApi<CoinTransactionSummary[]>();
 
@@ -55,6 +56,8 @@ const TransactionHistoryPage: React.FC = () => {
 
   if (!user) return;
 
+  let acc = coins; // Initialize the accumulator with the current balance
+
   return (
     <AALayout>
     <BreadcrumbComponent location="Transaction History" />
@@ -62,7 +65,7 @@ const TransactionHistoryPage: React.FC = () => {
       <div className={styles.content}>
         <h1>Cloud Coin Transactions</h1>
       </div>
-      <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <main className={styles.newmain}>
         {!domLoaded && (
           <div>Loading...</div>
         )}
@@ -80,9 +83,9 @@ const TransactionHistoryPage: React.FC = () => {
             </div>
           )}
           {domLoaded && response.data && (
-            <table className="min-w-full leading-normal bg-opacity-20">
+            <table className={styles.customTable}>
               <thead>
-                <tr className="text-left">
+                <tr className={styles.textLeft}>
                   <th>Description</th>
                   <th>Date</th>
                   <th>Amount</th>
@@ -90,20 +93,26 @@ const TransactionHistoryPage: React.FC = () => {
                 </tr>
               </thead>
               <tbody>
-                {response.data.map((item, index) => (
-                  <tr key={`${item.id}-${index}`}
-                    className={`cursor-pointer bg-opacity-60 hover:bg-purple-200 ${index % 6 < 3 ? 'bg-white' : 'bg-gray-100'}`}
-                    onClick={() => handleRowClick(item)}>
-                    <td>
-                      <PlayIcon className="inline-block h-5 w-5 text-blue-500" /> {item.description}
-                    </td>
-                    <td title={format(new Date(item.timestamp), 'MM-dd-yyyy hh:mm a')}>
-                      {formatDate(item.timestamp)}
-                    </td>
-                    <td>{item.amount}</td>
-                    <td>{response.data ? response.data.slice(0, index + 1).reduce((acc, t) => acc + Number(t.amount), 0) : 0}</td>
-                  </tr>
-                ))}
+                {response.data.map((item, index) => {
+                  const currentTotal = acc;
+                  acc -= Number(item.amount);
+
+                  return (
+                    <tr key={`${item.id}-${index}`}
+                      className={`${styles.customRow} ${index % 6 < 3 ? styles.bgWhite : styles.bgGray100}`}
+                      onClick={() => handleRowClick(item)}
+                    >
+                      <td>
+                        <PlayIcon className={styles.customIcon} /> {item.description}
+                      </td>
+                      <td title={format(new Date(item.timestamp), 'MM-dd-yyyy hh:mm a')}>
+                        {formatDate(item.timestamp)}
+                      </td>
+                      <td className={styles.textRight}>{item.amount}</td>
+                      <td className={styles.textRight}>{currentTotal}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           )}

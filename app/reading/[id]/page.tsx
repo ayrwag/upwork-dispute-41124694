@@ -148,7 +148,7 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
                   <div>Loading...</div>
               )}
               {reading && layout && (
-                  <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                  <main className={styles.newmain}>
                       <section className="text-lg leading-loose">
                           <h2 className="text-2xl font-bold">{layout.name}</h2>
                           <p>{layout.description}</p>

@@ -514,3 +514,105 @@
   text-decoration: none;
 }
 
+.newmain {
+  flex-grow: 1;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .newmain {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  .newmain {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .newmain {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .newmain {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .newmain {
+    max-width: 1536px;
+  }
+}
+
+.customTable {
+  min-width: 100%;
+  line-height: 1.5;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-collapse: collapse;
+}
+
+.customTable th,
+.customTable td {
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+  padding-top: 0rem;
+  padding-bottom: 0rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  text-align: left;
+}
+
+.customTable th {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.textRight {
+  text-align: right !important;
+}
+
+.customRow {
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.bgWhite {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.bgGray100 {
+  background-color: #f1f8f9;
+}
+
+.customRow:hover {
+  background-color: #d6bcfa;
+}
+
+.customIcon {
+  height: 20px;
+  width: 20px;
+  color: #3b82f6;
+  display: inline-block;
+}
+
+.textLeft {
+  text-align: left;
+}
