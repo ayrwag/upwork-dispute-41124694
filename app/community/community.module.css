@@ -8,13 +8,34 @@
     padding: 1rem;
 }
 
-.contentWrapper {
+.contentContainer {
     display: flex;
     flex-direction: column;
-    max-width: 1400px;
-    width: 100%;
-    background: rgba(255, 255, 255, 0);
+    align-items: center;
     padding: 2rem;
+}
+
+.content {
+    position: relative;
+    z-index: 10;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    margin-top: 5vh;
+    text-align: justify;
+}
+
+.content h1 {
+    font-family: 'Caudex', sans-serif;
+    color: inherit;
+    text-shadow: inherit;
+    font-size: 3.7rem;
+    text-align: center;
+    margin-top: 0.3rem;
+    margin-bottom: 1rem;
 }
 
 .columnLeft, .columnCenter, .columnRight {
@@ -119,4 +140,131 @@
     .columnCenter {
         margin: 0 3rem;
     }
+}
+
+.flexContent {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 2rem;
+    max-width: 80rem;
+}
+
+.flexContent h2 {
+    font-family: NotoSans, sans-serif;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-align: center;
+    margin-top: 0.3rem;
+    margin-bottom: 1rem;
+}
+  
+.flexBlock {
+    flex: 1 1 18rem;
+    max-width: 25rem;
+    min-width: 15rem;
+    border-radius: 0.625rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+}
+
+
+.flexBlock:nth-child(2) {
+    background-color: transparent;
+}
+
+div.columnLeft, div.columnRight {
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 1rem;
+    border: 0.2rem solid rgba(72, 234, 255, 0.6);
+}
+
+div.columnCenter {
+    background-color: transparent;
+    border: none;
+}
+
+.sunImage {
+    width: 50%;
+    height: auto;
+}
+  
+.rotated {
+    transform: rotate(180deg);
+}
+  
+.tarotCardContainer {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    padding-bottom: 135%;
+    background-image: url('/collectiveback.png');
+    mask-image: radial-gradient(circle, transparent, transparent 70%, black 100%);
+    mask-composite: intersect;
+    mask-image: 
+        linear-gradient(to right, transparent, blue 60%, blue 70%, transparent),
+        linear-gradient(to bottom, transparent, blue 60%, blue 70%, transparent),
+        linear-gradient(to left, transparent, blue 60%, blue 70%, transparent),
+        linear-gradient(to top, transparent, blue 60%, blue 70%, transparent);
+    mask-composite: source-over;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.tarotCardBackground {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.cardBack {
+    position: absolute;
+    width: 80%;
+    height: auto;
+    opacity: 1;
+}
+
+.tarotCardMain {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    height: auto;
+    z-index: 10;
+}
+  
+.columnsubheader, .cardtitle {
+    margin-bottom: 1rem;
+}
+  
+@media (max-width: 48rem) {
+    .flexContent {
+      flex-direction: column;
+      align-items: center;
+    }
+}
+  
+.flexBlock {
+      width: 100%;
+      max-width: none;
+}
+
+.tarotCardBackground .cardBack {
+    position: absolute;
+    width: 30%;
+    height: auto;
+    opacity: 0.6;
 }
