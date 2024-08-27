@@ -35,7 +35,6 @@
     --radius: 0.5rem;
 
     --primary-color: #043c71;        /* Primary */
-    --primary-color-hover: #4f81af;  /* Primary hover */
     --primary-dark: #193147;         /* Darker shade of primary */
     --secondary-color: #101111;      /* Secondary */
     --accent-color-red: #800000;     /* Accent */
@@ -55,7 +54,7 @@
     --mid-gradient-start: #d6d9e0;   /* Mid gradient start */
     --mid-gradient-end: #e5e8f0;     /* Mid gradient end */
     --menu-blue: #3f79e5;            /* Menu blue */
-    --link-hover: #110ddb;
+    --link-hover: #110ddb;           /* Link hover */
   }
 
   .dark {
@@ -87,17 +86,16 @@
     --input: 0 0% 14.9%;
     --ring: 0 0% 83.1%;
 
-    --primary-color: #043c71;       /* Primary (same as light theme) */
-    --primary-color-hover: #154d82; /* Primary hover */
-    --primary-dark: #071649;        /* Darker shade of primary (same as light theme) */
-    --secondary-color: #1a1b1e;     /* Secondary (slightly lighter for better contrast) */
-    --accent-color-red: #b30000;    /* Accent (brighter red) */
-    --accent-color-blue: #3a8ef7;   /* Accent (brighter blue) */
-    --accent-color-green: #00cc00;  /* Accent (brighter green) */
-    --light-gray: #6b7280;          /* Accent/Neutral (lighter gray) */
-    --black: #000000;               /* Neutral (same as light theme) */
-    --dark-gray: #333;              /* Neutral (slightly lighter for better contrast) */
-    --white: #f5f5f5;               /* Neutral (brighter white for text) */
+    --primary-color: #043c71;        /* Primary (same as light theme) */
+    --primary-dark: #071649;         /* Darker shade of primary (same as light theme) */
+    --secondary-color: #1a1b1e;      /* Secondary (slightly lighter for better contrast) */
+    --accent-color-red: #b30000;     /* Accent (brighter red) */
+    --accent-color-blue: #3a8ef7;    /* Accent (brighter blue) */
+    --accent-color-green: #00cc00;   /* Accent (brighter green) */
+    --light-gray: #6b7280;           /* Accent/Neutral (lighter gray) */
+    --black: #000000;                /* Neutral (same as light theme) */
+    --dark-gray: #333;               /* Neutral (slightly lighter for better contrast) */
+    --white: #f5f5f5;                /* Neutral (brighter white for text) */
     --bright-border: #b6d4f3;        /* Border */
     --line-hover: #a772db;           /* Hover color for lines */
     --light-line-hover: #e0f0ff;     /* Hover color for lines */
@@ -108,7 +106,7 @@
     --mid-gradient-start: #d6d9e0;   /* Mid gradient start */
     --mid-gradient-end: #e5e8f0;     /* Mid gradient end */
     --menu-blue: #3f79e5;            /* Menu blue */
-    --link-hover: #110ddb;
+    --link-hover: #110ddb;           /* Link hover */
     
     --background-color: #101111;    /* Background */
     --text-color: #e4dfdf;          /* Text */

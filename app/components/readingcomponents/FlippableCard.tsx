@@ -1,4 +1,4 @@
-// app/anim2/FlippableCard.tsx
+// app/components/readingcomponents/FlippableCard.tsx
 import React, { useEffect } from 'react';
 import Image from 'next/image';
 import styles from './FlippableCard.module.css';
@@ -18,11 +18,12 @@ const FlippableCard: React.FC<FlippableCardProps> = ({
   backAlt,
   isFlipped
 }) => {
+  const isHoverable = faceImage != backImage && !isFlipped;
 
   return (
     <div className={styles.flipCard}>
       <div className={`${styles.flipCardInner} ${isFlipped ? styles.flipped : ''}`}>
-        <div className={styles.flipCardFront}>
+        <div className={`${styles.flipCardFront} ${isHoverable ? styles.hoverable : ''}`}>
           <Image src={faceImage} alt={faceAlt} width={300} height={500} style={{width:'100%', height:'100%'}} />
         </div>
         <div className={styles.flipCardBack}>

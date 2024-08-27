@@ -9,7 +9,7 @@ const TopStatusBar: React.FC = () => {
   const coins = useUserStore(state => state.coins);
 
   return (
-    <div className={styles.statusbar}>
+    <div className={styles.statusbar} id='headerarea'>
       <LogoComponent />
       <div className={styles.rightItems}>
         <CloudCoinBalance coins={coins} />

@@ -100,7 +100,7 @@
     font-weight: 600;
     margin-bottom: 1vh;
     text-align: center;
-    color: var(--primary-dark);
+    color: var(--black);
 }
 
 .subtitle {
@@ -118,7 +118,7 @@
 .tourLinkText {
     font-family: NotoSans, sans-serif;
     font-size: 1.2rem;
-    color: var(--primary-color);
+    color: var(--black);
     font-weight: normal;
 }
 

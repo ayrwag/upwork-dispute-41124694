@@ -23,17 +23,17 @@ const LandingPage: React.FC = () => {
       <div className={styles.landingBox}>
         <Image src={AtmosLogo} alt="Atmos logo" className={styles.logoCenter} />
         <div className={styles.landingTitleContainer}>
-          <div className={styles.landingTitle}>
+          <div className={styles.landingTitle} id='landingtitle'>
             Atmospheric {<br />} Arcana
             <span className={styles.tm}>TM</span>
           </div>
         </div>
 
-        <p className={styles.landingSubtitle}>
+        <p className={styles.landingSubtitle} id='landingsubtitle'>
           A new path to tarot insight
         </p>
         <Link href="/do" style={{ zIndex: 200 }}>
-          <div className={styles.enterBtnImg}>
+          <div className={styles.enterBtnImg} id='dailyoutlookbutton'>
             <div className={styles.enterBtnContent}>
               <div className={styles.enterBtnSubText}>get your</div>
               <div className={styles.enterBtnTextContainer}>

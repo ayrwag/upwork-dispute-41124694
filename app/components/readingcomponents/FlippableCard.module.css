@@ -33,3 +33,15 @@
 .flipCardBack {
   transform: rotateY(180deg);
 }
+
+.hoverable:hover {
+  transform: scale(1.7) rotateZ(0deg);
+  position: fixed;
+  z-index: 250;
+  transition: transform 0.5s;
+  overflow: visible;
+}
+
+.hoverable:not(:hover) {
+  transition: transform 0.5s;
+}

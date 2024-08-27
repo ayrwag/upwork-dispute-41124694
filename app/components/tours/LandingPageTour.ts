@@ -4,48 +4,49 @@ import { TourStep } from '@/app/types';
 // Define tour steps for the landing page
 export const landingPageTourSteps: TourStep[] = [
   {
-    element: ".landing-title",
+    element: "#landingtitle",
     title: "Welcome",
     description: "Welcome to Atmospheric Arcana Tarot!<br />Use the buttons or arrow keys to navigate the tour, or escape to exit.",
   },
   {
-      element: ".landing-subtitle",
+      element: "#landingsubtitle",
       title: "New Path",
       description: "Tarot insight today, and insights over time!",
   },
   {
-      element: ".enter-btn-img",
+      element: "#dailyoutlookbutton",
       title: "Daily Outlook",
       description: "Start by getting your free Daily Outlook here!",
   },
   {
-      element: ".community-link",
+      element: "#tocommunity",
       title: "Collective Forecast",
       description: "A daily collective card interpretation to guide and inspire.",
   },
   {
-      element: ".fun-link",
+      element: "#tofun",
       title: "Fun",
       description: "Quizzes and other Tarot- and weather-themed diversions!",
   },
   {
-      element: ".market-link",
+      element: "#tomarket",
       title: "Marketplace",
       description: "The Tarot Reading Market is where you can get a number of different spreads!",
   },
   {
-      element: ".explore-link",
+      element: "#toexplore",
       title: "Explore Tarot",
       description: "Great introduction to Tarot, and what we offer on this site!",
   },
   {
-      element: ".journey-link",
+      element: "#tojourney",
       title: "My Journey",
       description: "Your readings, analytics, membership, and activity - lots of information at your fingertips!",
   },
   {
-      element: ".TopStatusBar",
+      element: "#headerarea",
       title: "The status bar",
+      side: 'bottom',
       description: "At the top of each page, the status bar, will help you navigate the site and make the most out of every visit!",
   },
 ];
