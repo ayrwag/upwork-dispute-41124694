@@ -2,7 +2,6 @@
 import React from 'react';
 import CoinImages from './CoinImages';
 import { CoinPackage } from '../../types/coinpackage';
-import InfoBox from '../InfoBox';
 import styles from './ProductList.module.css';
 import { useUserStore } from '@/app/store/userStore';
 import { Discount, Offer } from '@/app/types';
@@ -51,16 +50,17 @@ const ProductList: React.FC<ProductListProps> = ({ products, onSelectProduct, of
 
     return (
         <div className={styles.container}>
-            <InfoBox>
+            <div className={styles.infoBox}>
                 <p className={styles.infoBoxText}>
-                    Cloud coins are used for purchasing additional readings and activities on our site. While members enjoy up to 3 card interpretations in their daily outlook as part of their membership, these coins provide more opportunities for deeper exploration and engagement.
+                    Cloud coins are used for purchasing additional readings and activities on our site. While members enjoy up to 3 card interpretations in their 
+                    daily outlook as part of their membership, these coins provide more opportunities for deeper exploration and engagement.
                 </p>
                 {user && Number(user.roleId) === 6 && (
                     <p className={styles.infoBoxText}>
                         Coin purchase is not available to you just yet as you are on the waiting list. Please try again once we&apos;re live!
                     </p>
                 )}
-            </InfoBox>
+            </div>
             <div className={styles.productGrid}>
                 {products.map(product => {
                     const { bestPrice, bestOfferDescription, bestOfferDiscount } = calculateBestOffer(Number(product.price), Number(product.discountedprice));

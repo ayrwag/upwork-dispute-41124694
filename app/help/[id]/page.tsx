@@ -12,6 +12,7 @@ import { ValidateCtaToast } from '../../components/ValidateCtaToast';
 import CustomButton from '../../components/CustomButton';
 import styles from '../../components/AALayout.module.css';
 import { Article } from '../../types/article';
+import Image from 'next/image';
 
 const ArticlePage: React.FC = () => {
   const router = useRouter();
@@ -29,19 +30,10 @@ const ArticlePage: React.FC = () => {
       } catch (error) {
         console.error("Error fetching article:", error);
         setLoading(false);
-        router.push('/error');
       }
     };
     fetchArticle();
   }, [id, router]);
-
-  if (loading) {
-    return <p>Loading...</p>;
-  }
-
-  if (!article) {
-    return <p>Article not found.</p>;
-  }
 
   return (
     <PubLayout>
@@ -58,14 +50,36 @@ const ArticlePage: React.FC = () => {
           </div>
         </>
       )}
-      <div className={styles.contentContainer}>
-        <div className={styles.content}>
-          <h1 className={styles.articleTitle}>{article.title}</h1>
-          <h2 className={styles.articleSubtitle}>{article.subtitle}</h2>
-          <p className={styles.articleAuthor}>By {article.author}</p>
-          <div className={styles.articleBody} dangerouslySetInnerHTML={{ __html: article.body }} />
+      {loading? (
+        <p>Loading...</p>
+      ) : (
+        <div className={styles.contentContainer}>
+          <div className={styles.content}>
+            <div className={styles.infoBox}>
+              {article? (
+                <>
+                  <h1 className={styles.articleTitle}>{article.title}</h1>
+                  <h2 className={styles.articleSubtitle}>{article.subtitle}</h2>
+                  <p className={styles.articleAuthor}>By {article.author}</p>
+                  <div className={styles.articleBody} dangerouslySetInnerHTML={{ __html: article.body }} />
+                </>
+            ) : (
+              <>
+                <h1>Article Not Found</h1>
+                  <div className={`${styles.centerMe} ${styles.marquee}`} style={{'width': 999, 'height': 333}}>
+                    <Image alt='' src='/helpmissing.png' width={999} height={333} />
+                  </div>
+                  <div className={styles.description}>
+                  <p>That help article was not found. Please try again.</p>
+                  <CustomButton type='action' onClick={() => router.push('/help')}>Back to Help</CustomButton>
+                </div>
+              </>
+            )}
+              <p>&nbsp;</p>
+            </div>
+          </div>
         </div>
-      </div>
+      )}
       <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
       <CustomButton type='close' onClick={() => router.push('/help')}>Close</CustomButton>
     </PubLayout>

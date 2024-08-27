@@ -102,22 +102,24 @@ const GetCoinsPage: React.FC = () => {
         <AALayout>
         <BreadcrumbComponent location="Get Coins" />
         <div className={styles.contentContainer}>
-          <div className={styles.content}>
+            <div className={styles.content}>
                 <h1>Purchase Cloud Coins</h1>
             </div>
-            <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <div style={{ position: 'absolute', zIndex: 100 }}>
-                    {isPurchased && purchasedProduct? (
+            <main className={styles.newmain}>
+                {isPurchased && purchasedProduct? (
+                    <div style={{ position: 'absolute', zIndex: 100 }}>
                         <div className={styles.content}>
                             <h1>Purchase successful!</h1>
                             <FeaturedPackage product={purchasedProduct} />
                         </div>
-                    ) : (
+                    </div>
+                ) : (
+                    <div style={{ zIndex: 100 }}>
                         <ProductList products={coinPackages} onSelectProduct={handleProductSelect} offers={offers}/>
-                    )}
-                </div>
-                <div style={{ position: 'relative', zIndex: 150 }}>
-                    {selectedProduct && (
+                    </div>
+                )}
+                {selectedProduct && (
+                    <div style={{ position: 'relative', zIndex: 150 }}>
                         <CoinPaymentForm 
                             product={selectedProduct} 
                             discount={selectedDiscount}
@@ -125,8 +127,8 @@ const GetCoinsPage: React.FC = () => {
                             handleCancelPurchase={handleCancelPayment}  
                             onClose={() => handleClosePaymentForm}
                         />
-                    )}
-                </div>
+                    </div>
+                )}
             </main>
             <CustomButton type='close' onClick={() => router.back()}>
                 Close

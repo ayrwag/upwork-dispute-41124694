@@ -1,0 +1,117 @@
+/* ReadingDisplayPage.module.css */
+.contentContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.title {
+  font-family: 'Caudex', serif;
+  font-size: 2.5rem;
+  color: #333;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.main {
+  background-color: rgba(240, 244, 248, 0.4);
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow: auto;
+}
+
+.header {
+  margin-bottom: 2rem;
+}
+
+.layoutName {
+  font-family: 'Caudex', serif;
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+}
+
+.layoutDescription, .readingDate {
+  font-family: 'Noto Sans', sans-serif;
+  color: #34495e;
+  line-height: 1.6;
+}
+
+.shareButtonContainer {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.sharedReadingInfo {
+  background-color: #e3f2fd;
+  border-radius: 5px;
+  padding: 1rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.shareLink {
+  color: #1e88e5;
+  text-decoration: underline;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.cardContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: visible;
+}
+
+.cardContainer:hover .cardImage {
+  transform: scale(2);
+  z-index: 1;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.cardName {
+  font-family: 'Noto Sans', sans-serif;
+  margin-top: 0.5rem;
+  text-align: center;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.interpretation {
+  background-color: #fff;
+  border-radius: 5px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.interpretationTitle {
+  font-family: 'Caudex', serif;
+  font-size: 1.5rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+.keywords {
+  margin-top: 1rem;
+  font-style: italic;
+  color: #34495e;
+}
+
+.loading {
+  text-align: center;
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 1.2rem;
+  color: #34495e;
+  margin-top: 2rem;
+}
