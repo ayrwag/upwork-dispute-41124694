@@ -2,12 +2,14 @@
 import React, { ReactNode } from 'react';
 import Image from 'next/image';
 import styles from './styles/ThreeColumnSectionComponent.module.css';
+import CustomButton from './CustomButton';
 
 interface Column {
     type: 'text' | 'image' | 'children';
     content?: string;
     header?: string;
     alt?: string;
+    button? : { text: string, onClick: () => void };
 }
 
 interface ThreeColumnSectionProps {
@@ -41,7 +43,7 @@ const ThreeColumnSection: React.FC<ThreeColumnSectionProps> = ({ columns, backgr
                 className={styles.column} 
                 style={{ paddingBottom: extraPadding ? extraPadding : undefined }}
               >
-                    {column.type === 'text' ? (
+                     {column.type === 'text' ? (
                         <>
                             {column.header && <h3>{column.header}</h3>}
                             <p>{column.content}</p>
@@ -53,6 +55,11 @@ const ThreeColumnSection: React.FC<ThreeColumnSectionProps> = ({ columns, backgr
                         </>
                     ) : (
                         <Image src={column.content!} alt={column.alt || ''} className={styles.sectionImage} width={imageWidth} height={imageHeight} />
+                    )}
+                    {column.button && (
+                        <CustomButton type='action' onClick={column.button.onClick}>
+                            {column.button.text}
+                        </CustomButton>
                     )}
                 </div>
             ))}

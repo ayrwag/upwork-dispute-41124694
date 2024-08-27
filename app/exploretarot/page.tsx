@@ -68,7 +68,8 @@ const ExploreTarotPage: React.FC = () => {
                             { 
                                 type: 'text', 
                                 header: 'Daily Outlook',
-                                content: 'Daily Outlook is the place to go for daily guidance and enrichment to your self-care practice for new personal insights. Memberships receive a daily free 3-card forecast.'
+                                content: 'Daily Outlook is the place to go for daily guidance and enrichment to your self-care practice for new personal insights. Memberships receive a daily free 3-card forecast.',
+                                button: { text: 'Daily Outlook', onClick: () => router.push('/do') }
                             },
                             { 
                                 type: 'image', 
@@ -78,22 +79,27 @@ const ExploreTarotPage: React.FC = () => {
                             { 
                                 type: 'text', 
                                 header: 'Collective Forecast',
-                                content: 'Collective Forecast reveals the daily “collective” card to foster deeper connections within ourselves, our communities, and all of Atmospheric Arcana&apos;s users around the world.'
+                                content: 'Collective Forecast reveals the daily “collective” card to foster deeper connections within ourselves, our communities, and all of Atmospheric Arcana&apos;s users around the world.',
+                                button: { text: 'Collective', onClick: () => router.push('/community') }
                             }
                         ]}
                         backgroundColor="#f0f0f0"
                         backgroundOpacity={0.6}
                         spacingBelow="none"
                         roundedCorners="bottom"
+                        extraPadding={20}
                     />
                     <Section title="Tarot Marketplace" imgSrc="/explore/Sparklehands.png" imgSize='small' imgAlt="Tarot Marketplace" imgPosition="center" backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="top" backgroundOpacity={0.28}>
                         <p>Tarot Marketplace allows you to choose among traditional and dynamic Tarot spreads for more in-depth readings with specificity on relationships, the future, the past, and the present.</p>
+                        <CustomButton type='action' onClick={() => router.push('/market')}>Tarot Marketplace</CustomButton>
                     </Section>
                     <Section title="My Tarot Journey" imgSrc="/explore/pathstone.png" imgAlt="My Tarot Journey" imgPosition="left" backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="both" backgroundOpacity={0.6}>
                         <p>My Tarot Journey archives your readings for enhanced intro and retrospection. Cloud Coins are available for purchase on this page.</p>
+                        <CustomButton type='action' onClick={() => router.push('/myjourney')}>My Tarot Journey</CustomButton>
                     </Section>
                     <Section title="Fun! And Quizzes!" imgSrc="/explore/fire.png" imgAlt="Fun! And Quizzes!" imgPosition="right" backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="both" backgroundOpacity={0.28}>
                         <p>Fun! And Quizzes! Is under construction and we can&apos;t wait to reveal the fun Tarot adjacent activities and resources available to our users and members.</p>
+                        <CustomButton type='action' onClick={() => router.push('/fun')}>Fun! And Quizzes!</CustomButton>
                     </Section>
 
 
