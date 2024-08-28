@@ -7,6 +7,7 @@ import { FiInfo } from 'react-icons/fi';
 import CostBadgeComponent from './CostBadgeComponent';
 import { useUserStore } from '../../store/userStore';
 import CustomButton from '../CustomButton';
+import Tooltip from '../Tooltip';
 
 interface LayoutSelectionProps {
   layout: Layout;
@@ -45,9 +46,11 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, onSt
           />
         </div>
         {layout.introduction && (
-          <span className={styles.infoIcon} title={layout.introduction}>
-            <FiInfo size="1.7em" />
-          </span>
+          <div className={styles.infoIcon}>
+            <Tooltip text={layout.introduction}>
+              <FiInfo size="1.7em" />
+            </Tooltip>
+          </div>
         )}
       </div>
       <div className={styles.layoutInfo}>
