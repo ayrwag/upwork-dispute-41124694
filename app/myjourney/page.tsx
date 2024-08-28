@@ -1,3 +1,4 @@
+// app/myjourney/page.tsx
 'use client';
 
 import React from 'react';
@@ -66,14 +67,18 @@ const MyJourneyPage: React.FC = () => {
             description="Update your membership history and purchase options."
             url="/membership"
           />
+        </div>
+        <div className={pageStyles.mainContainer}>
           {user && (
-            <Section
-              title="My Account"
-            >
-              <p>Email address: {user.email}</p>
-              <p>{formattedDate}</p>
-              <p>Referral code: {user.referralCode}</p>
-            </Section>
+            <div className={pageStyles.accountInfoContainer}>
+              <h3>My Account</h3>
+              <p><strong>Email address:</strong><br />{user.email}<br />
+              {formattedDate && (
+                <span>{formattedDate}<br /></span>
+              )}
+              <strong>Referral code:</strong><br />
+              {user.referralCode}</p>
+            </div>
           )}
         </div>
         <CustomButton 
