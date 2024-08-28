@@ -69,17 +69,17 @@ const MembershipPage = () => {
             {user && currentMembership?.nextmembershipid && (
               <MembershipHistory />
             )}
-            <p className={styles.mediumwidth}>
+            <p className={styles.description}>
               Explore our range of membership tiers, each designed to enhance your tarot journey. Whether you&apos;re new to tarot
               or an experienced practitioner, we have a plan to suit your needs.
             </p>
-            <p className={styles.mediumwidth}>
+            <p className={styles.description}>
               Each tier offers an increasing array of features, from daily card draws to comprehensive readings and exclusive deck
               access. Compare the plans below to find the one that best aligns with your interests and goals. With Atmospheric Arcana, discover new
               perspectives and insights through the art of tarot.
             </p>
             {user && (
-              <div className={styles.bottomSpace}>
+              <div className={`${styles.bottomSpace} ${styles.centerMe}`}>
                 <RedeemDiscountModal />
               </div>
             )}

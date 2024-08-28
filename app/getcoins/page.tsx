@@ -114,7 +114,7 @@ const GetCoinsPage: React.FC = () => {
                         </div>
                     </div>
                 ) : (
-                    <div style={{ zIndex: 100 }}>
+                    <div className={styles.centerMe} style={{ zIndex: 100 }}>
                         <ProductList products={coinPackages} onSelectProduct={handleProductSelect} offers={offers}/>
                     </div>
                 )}

@@ -27,6 +27,7 @@ const ValidatePage: React.FC = () => {
 
     const handleCodeChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setCode(event.target.value);
+        setError(undefined);
     };
 
     const handleSubmit = async (event: React.FormEvent) => {
@@ -101,7 +102,11 @@ const ValidatePage: React.FC = () => {
                                 </label>
                                 <CustomButton type="submit">Validate</CustomButton>
                             </span>
-                            {error && <p>{error}</p>}
+                            {error && (
+                                <div className={styles.errortext}>
+                                  <p className={styles.errortext}>{error}</p>
+                                </div>
+                            )}
                         </form>
                         {successMessage && (
                         <div className="landing-text-xs pl-1vw" style={{ color: "darkgreen" }}>{successMessage}</div>
