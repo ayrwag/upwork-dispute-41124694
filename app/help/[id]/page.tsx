@@ -66,11 +66,13 @@ const ArticlePage: React.FC = () => {
             ) : (
               <>
                 <h1>Article Not Found</h1>
-                  <div className={`${styles.centerMe} ${styles.marquee}`} style={{'width': 999, 'height': 333}}>
-                    <Image alt='' src='/helpmissing.png' width={999} height={333} />
-                  </div>
-                  <div className={styles.description}>
+                <div className={`${styles.description} ${styles.marquee}`} style={{'width': 999, 'height': 333}}>
+                  <Image alt='' src='/helpmissing.png' width={999} height={333} />
+                </div>
+                <div className={styles.centerMe}>
                   <p>That help article was not found. Please try again.</p>
+                </div>
+                <div className={styles.centerMe}>
                   <CustomButton type='action' onClick={() => router.push('/help')}>Back to Help</CustomButton>
                 </div>
               </>
