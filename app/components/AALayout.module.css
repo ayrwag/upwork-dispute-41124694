@@ -446,7 +446,7 @@
   color: var(--primary-dark);
   font-size: 1.3rem;
   line-height: 1.8;
-  text-align: center;
+  text-align: justify;
   margin-bottom: 1rem;
   font-family: 'NotoSans', sans-serif;
   max-width: 600px;

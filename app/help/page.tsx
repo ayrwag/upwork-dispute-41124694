@@ -67,6 +67,8 @@ const HelpPage: React.FC = () => {
       <div className={styles.contentContainer}>
         <div className={styles.content}>
           <h1>Help & Support</h1>
+          <p className={styles.description}>Welcome to the Help & Support section! Here you can find answers to common questions and learn more about using Atmospheric Arcana, from daily 
+            readings to exploring the Tarot Marketplace. Start by searching or browsing the topics below to get the guidance you need.</p>
         </div>
         <div className={styles.helpContent}>
           <div className={styles.searchBox}>

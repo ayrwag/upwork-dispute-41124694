@@ -49,10 +49,6 @@ const ResetPassword: React.FC<{ params: { token: string } }> = ({ params }) => {
     setErrorMessage('');
   }, [password, confirmPassword]);
 
-  if (isLoading) {
-    return <div>Loading...</div>;
-  }
-
   return (
     <PubLayout>
       <BreadcrumbComponent location="Reset Password" />
@@ -64,60 +60,66 @@ const ResetPassword: React.FC<{ params: { token: string } }> = ({ params }) => {
       </div>
       <div className={styles.contentContainer}>
         <div className={styles.content}>
-          <h1>Reset Password</h1>
-          <form onSubmit={handleResetPassword}>
-            <Section
-                title={infoMessage ? "Success!" : "Enter your new password"}
-                imgSrc="/explore/aalogowithclouds.png"
-                imgAlt="logo"
-                backgroundColor="#f0f0f0"
-                backgroundOpacity={0.3}
-                spacingBelow="none"
-                roundedCorners="both"
+          {isLoading ? (
+            <div>Loading...</div>
+          ) : (
+            <>
+              <h1>Reset Password</h1>
+              <form onSubmit={handleResetPassword}>
+                <Section
+                  title={infoMessage ? "Success!" : "Enter your new password"}
+                  imgSrc="/explore/aalogowithclouds.png"
+                  imgAlt="logo"
+                  backgroundColor="#f0f0f0"
+                  backgroundOpacity={0.3}
+                  spacingBelow="none"
+                  roundedCorners="both"
                 >
-              {!infoMessage && (
-                <>
-                    <div className={styles.inputField}>
+                  {!infoMessage && (
+                    <>
+                      <div className={styles.inputField}>
                         <label htmlFor="password">New Password:</label>
                         <input
-                        type="password"
-                        id="password"
-                        value={password}
-                        autoComplete="new-password"
-                        minLength={6}
-                        onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
-                        required
+                          type="password"
+                          id="password"
+                          value={password}
+                          autoComplete="new-password"
+                          minLength={6}
+                          onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
+                          required
                         />
-                    </div>
-                    <div className={styles.inputField}>
+                      </div>
+                      <div className={styles.inputField}>
                         <label htmlFor="confirmPassword">Confirm Password:</label>
                         <input
-                        type="password"
-                        id="confirmPassword"
-                        value={confirmPassword}
-                        autoComplete="new-password"
-                        minLength={6}
-                        onChange={(e: ChangeEvent<HTMLInputElement>) => setConfirmPassword(e.target.value)}
-                        required
+                          type="password"
+                          id="confirmPassword"
+                          value={confirmPassword}
+                          autoComplete="new-password"
+                          minLength={6}
+                          onChange={(e: ChangeEvent<HTMLInputElement>) => setConfirmPassword(e.target.value)}
+                          required
                         />
-                    </div>
-                    {errorMessage && (
+                      </div>
+                      {errorMessage && (
                         <div className={styles.errortext}>
-                            <p>{errorMessage}</p>
+                          <p>{errorMessage}</p>
                         </div>
-                    )}
-                </>
-              )}
-              {infoMessage && <p className={styles.infotext}>{infoMessage}</p>}
-              {infoMessage ? (
-                <div className={styles.loginButtonContainer}>
-                  <CustomButton type='action' onClick={() => router.push('/')} >Return home</CustomButton>
-                </div>
-              ) : (
-                <CustomButton type="submit">Reset Password</CustomButton>
-              )}
-            </Section>
-          </form>
+                      )}
+                    </>
+                  )}
+                  {infoMessage && <p className={styles.infotext}>{infoMessage}</p>}
+                  {infoMessage ? (
+                    <div className={styles.loginButtonContainer}>
+                      <CustomButton type='action' onClick={() => router.push('/')} >Return home</CustomButton>
+                    </div>
+                  ) : (
+                    <CustomButton type="submit">Reset Password</CustomButton>
+                  )}
+                </Section>
+              </form>
+            </>
+          )}
           <Section
             title="Need Help?"
             imgSrc="/landing/support.png"

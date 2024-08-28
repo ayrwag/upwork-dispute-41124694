@@ -92,7 +92,7 @@ const MembershipPage = () => {
               <MembershipHistory />
             )}
             <CustomButton 
-              onClick={() => router.push('/')}
+              onClick={() => router.back()}
               buttonText = "Close"
               type = 'close'
             />
