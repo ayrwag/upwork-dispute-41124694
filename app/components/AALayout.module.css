@@ -667,3 +667,17 @@
   mask-composite: source-over;
   opacity: 0.5;
 }
+
+.lostimage {
+  color: var(--primary-dark);
+  font-size: 1.3rem;
+  line-height: 1.8;
+  text-align: center;
+  margin-bottom: 1rem;
+  font-family: 'NotoSans', sans-serif;
+  width: 100%;
+  height: auto;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}

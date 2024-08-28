@@ -66,8 +66,8 @@ const ArticlePage: React.FC = () => {
             ) : (
               <>
                 <h1>Article Not Found</h1>
-                <div className={`${styles.description} ${styles.marquee}`} style={{'width': 999, 'height': 333}}>
-                  <Image alt='' src='/helpmissing.png' width={999} height={333} />
+                <div className={`${styles.lostimage} ${styles.marquee}`}>
+                  <Image alt='' src='/helpmissing.png' width={9999} height={3333} />
                 </div>
                 <div className={styles.centerMe}>
                   <p>That help article was not found. Please try again.</p>
