@@ -191,6 +191,7 @@ const MarketDisplay: React.FC<PageProps> = ({ params }) => {
       <div className={styles.contentContainer}>
         <div className={styles.marketContent}>
           <h1>{layout?.name || 'Reading Display'}</h1>
+          <p className={styles.description}>{layout?.introduction}</p>
           <main className={styles.mainContent}>
             {error ? (
               <p style={{ color: 'red' }}>{error}</p>
