@@ -94,7 +94,9 @@ const ExploreTarotPage: React.FC = () => {
                         <CustomButton type='action' onClick={() => router.push('/market')}>Tarot Marketplace</CustomButton>
                     </Section>
                     <Section title="My Tarot Journey" imgSrc="/explore/pathstone.png" imgAlt="My Tarot Journey" imgPosition="left" backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="both" backgroundOpacity={0.6}>
-                        <p>My Tarot Journey archives your readings for enhanced intro and retrospection. Cloud Coins are available for purchase on this page.</p>
+                        <p>Lots to do at My Tarot Journey! This section archives your readings for enhanced intro- and retrospection. You can find your account details, 
+                        analytics, and visual graphs around your personal reading history and Tarot journey on this site. Membership options and Cloud Coins are available 
+                        for purchase on this page.</p>
                         <CustomButton type='action' onClick={() => router.push('/myjourney')}>My Tarot Journey</CustomButton>
                     </Section>
                     <Section title="Fun! And Quizzes!" imgSrc="/explore/fire.png" imgAlt="Fun! And Quizzes!" imgPosition="right" backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="both" backgroundOpacity={0.28}>

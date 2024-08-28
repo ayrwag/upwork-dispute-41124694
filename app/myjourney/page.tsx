@@ -51,9 +51,8 @@ const MyJourneyPage: React.FC = () => {
           <h1 className={pageStyles.title}>My Atmospheric Journey</h1>
         </div>
         <div className={styles.description}>
-          <p>Lots to do at My Tarot Journey! This section archives your readings for enhanced intro- and retrospection. You can find your account details, 
-            analytics, and visual graphs around your personal reading history and Tarot journey on this site.  Membership options and Cloud Coins are available 
-            for purchase on this page.</p>
+          <p>Explore your Tarot journey in depth—review past readings, analyze your insights with dynamic charts, purchase additional Cloud Coins, or manage your 
+            transactions and membership. Everything you need is right here!</p>
         </div>
         {!user && (
           <div className={styles.description}>
