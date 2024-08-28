@@ -2,9 +2,7 @@
 'use client';
 
 import React from 'react';
-import withAuth from '../hooks/withAuth';
 import { useRouter } from 'next/navigation';
-import AALayout from '../components/AALayout';
 import styles from '../components/AALayout.module.css';
 import { useUserStore } from '../store/userStore';
 import { useSessionManagement } from '../hooks/useSessionManagement';
@@ -14,7 +12,11 @@ import pageStyles from './MyJourneyPage.module.css';
 import CustomButton from '../components/CustomButton';
 import { ValidateCtaToast } from '../components/ValidateCtaToast';
 import { format } from 'date-fns';
-import Section from '../components/SectionComponent';
+import CreateAccountButton from '../components/CreateAccountButton';
+import PubLayout from '../components/PubLayout';
+import TopStatusBar from '../components/TopStatusBar';
+import LogoComponent from '../components/statusbar/LogoComponent';
+import LoginOrSignup from '../components/LoginOrSignup';
 
 const MyJourneyPage: React.FC = () => {
   const router = useRouter();
@@ -30,56 +32,91 @@ const MyJourneyPage: React.FC = () => {
   useSessionManagement(checkTokenAndLogout);
 
   return (
-    <AALayout>
+    <PubLayout>
       <BreadcrumbComponent location="My Journey" />
+      {user ? (
+          <TopStatusBar />
+      ) : (
+          <>
+              <div className={styles.statusbar}>
+                  <LogoComponent />
+              </div>
+              <div className={styles.loginSignup}>
+                  <LoginOrSignup />
+              </div>
+          </>
+      )}
       <div className={styles.contentContainer}>
         <div className={styles.content}>
           <h1 className={pageStyles.title}>My Atmospheric Journey</h1>
         </div>
+        <div className={styles.description}>
+          <p>Explore your Tarot journey in depth—review past readings, analyze your insights with dynamic charts, purchase additional Cloud Coins, or manage your 
+            transactions and membership. Everything you need is right here!</p>
+        </div>
+        {!user && (
+          <div className={styles.description}>
+            <p>Join us to access all these features and more!</p>
+          </div>
+        )}
+        {!user && (
+          <div className={styles.centerMe}>
+            <CreateAccountButton />
+          </div>
+        )}
         <div className={pageStyles.mainContainer}>
           <JourneyItem
             imageSrc="/icons/journey-readings.svg"
             title="My Readings"
             description="Access your Tarot Reading history to review past readings and insights."
-            url="/reading"
+            url={user ? '/reading' : '' }
           />
           <JourneyItem
             imageSrc="/icons/journey-analytics.svg"
             title="My Analytics"
             description="See charts and graphs about your journey with Atmospheric Arcana."
-            url="/analytics"
+            url={user ? '/analytics' : '' }
           />
           <JourneyItem
             imageSrc="/icons/journey-coins.svg"
             title="Get Coins"
             description="Purchase additional Cloud Coins to use for readings and other features."
-            url="/getcoins"
+            url={user ? '/getcoins' : '' }
           />
           <JourneyItem
             imageSrc="/icons/journey-transactions.svg"
             title="My Cloud Coin Transactions"
             description="View your Cloud Coin transaction history and keep track of your purchases and spending."
-            url="/transactions"
+            url={user ? '/transactions' : '' }
           />
           <JourneyItem
             imageSrc="/icons/membership.png"
             title="Membership"
             description="Update your membership history and purchase options."
-            url="/membership"
+            url={user ? '/membership' : '' }
           />
         </div>
         <div className={pageStyles.mainContainer}>
-          {user && (
-            <div className={pageStyles.accountInfoContainer}>
-              <h3>My Account</h3>
+          <div className={pageStyles.accountInfoContainer}>
+            <h3>My Account</h3>
+            {user ? (
               <p><strong>Email address:</strong><br />{user.email}<br />
               {formattedDate && (
                 <span>{formattedDate}<br /></span>
               )}
               <strong>Referral code:</strong><br />
               {user.referralCode}</p>
-            </div>
-          )}
+            ) : (
+              <>
+                <div className={styles.centerMe}>
+                  <p>To make the most of the features available, create your account today!</p>
+                </div>
+                <div className={styles.centerMe}>
+                  <CreateAccountButton />
+                </div>
+                </>
+            )}
+          </div>
         </div>
         <CustomButton 
           onClick={() => router.push('/')}
@@ -88,8 +125,8 @@ const MyJourneyPage: React.FC = () => {
         />
       </div>
       <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
-    </AALayout>
+    </PubLayout>
   );
 };
 
-export default withAuth(MyJourneyPage);
+export default MyJourneyPage;
