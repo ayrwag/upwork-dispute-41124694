@@ -38,33 +38,57 @@
     margin-bottom: 1rem;
 }
 
+.flexContent {
+    display: grid;
+    grid-template-columns: 5fr 5fr 7fr;
+    gap: 2rem;
+    max-width: 70vw;
+    margin: 0 auto;
+}
+
+.flexContent h2 {
+    font-family: NotoSans, sans-serif;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-align: center;
+    margin-top: 0.3rem;
+    margin-bottom: 1rem;
+}
+  
 .columnLeft, .columnCenter, .columnRight {
+    min-width: 0;
     margin: 0.5rem;
     padding: 1rem;
-    background-color: rgba(255, 255, 255, 0.3);
-    text-align: center;
-}
-
-.columnLeft, .columnRight {
-    flex: 0 0 35%;
-    border-radius: 10px;
-    border: 2.2px solid rgba(72, 234, 255, 0.6);
+    text-align: justify;
     align-self: flex-start;
-}
-
-.columnCenter {
-    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: rgba(255, 255, 255, 0);
-    margin: 0 2rem;
+    hyphens: none;
 }
 
 .columnLeft {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    flex: 2;
+    min-width: 18rem;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 1rem;
+    border: 0.2rem solid rgba(72, 234, 255, 0.6);
+}
+
+.columnCenter {
+    flex: 2;
+    min-width: 18rem;
+    border: none;
+    background-color: transparent;
+}
+
+.columnRight {
+    flex: 5;
+    min-width: 32rem;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 1rem;
+    border: 0.2rem solid rgba(72, 234, 255, 0.6);
 }
 
 .columnheader {
@@ -140,54 +164,6 @@
     .columnCenter {
         margin: 0 3rem;
     }
-}
-
-.flexContent {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 2rem;
-    max-width: 80rem;
-}
-
-.flexContent h2 {
-    font-family: NotoSans, sans-serif;
-    font-size: 1.25rem;
-    font-weight: bold;
-    color: var(--primary-color);
-    text-align: center;
-    margin-top: 0.3rem;
-    margin-bottom: 1rem;
-}
-  
-.flexBlock {
-    flex: 1 1 18rem;
-    max-width: 25rem;
-    min-width: 15rem;
-    border-radius: 0.625rem;
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    text-align: center;
-}
-
-
-.flexBlock:nth-child(2) {
-    background-color: transparent;
-}
-
-div.columnLeft, div.columnRight {
-    background-color: rgba(255, 255, 255, 0.3);
-    border-radius: 1rem;
-    border: 0.2rem solid rgba(72, 234, 255, 0.6);
-}
-
-div.columnCenter {
-    background-color: transparent;
-    border: none;
 }
 
 .sunImage {
@@ -267,4 +243,11 @@ div.columnCenter {
     width: 30%;
     height: auto;
     opacity: 0.6;
+}
+
+@media (max-width: 1600px) {
+    .flexContent {
+        grid-template-columns: 1fr;
+        max-width: 40rem;
+    }
 }

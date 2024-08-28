@@ -77,6 +77,7 @@ const CommunityPage: React.FC = () => {
                                 <CreateAccountButton />
                             </div>
                         )}
+                        <p>&nbsp;</p>
                         <Image src="/landing/semisun.png" alt="" width={320} height={140} className={`${cardstyles.sunImage} ${cardstyles.rotated}`} />
                     </div>
 
