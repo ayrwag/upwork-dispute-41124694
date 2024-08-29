@@ -12,6 +12,7 @@ export type Layout = {
     isdeleted: boolean;
     Placeholders: Placeholder[];
     Stages: Stage[];
+    tooltip: string;
   };
 
 export type Placeholder = {

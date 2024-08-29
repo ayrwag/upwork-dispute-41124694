@@ -47,7 +47,7 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, onSt
         </div>
         {layout.introduction && (
           <div className={styles.infoIcon}>
-            <Tooltip text={layout.introduction}>
+            <Tooltip text={layout.tooltip}>
               <FiInfo size="1.7em" />
             </Tooltip>
           </div>
