@@ -60,8 +60,8 @@ const ReadingTourPage: React.FC = () => {
               type="step"
               onClick={() => handleDummyAction('In a reading, this button would add another card to the spread. Sometimes more than one card can be added at a time.') }
               iconSrc={TwoCardsIcon}
-              iconAlt="Add a card"
-              buttonText="Add A Card"
+              iconAlt="Reveal next card"
+              buttonText="Reveal Next Card"
             >
               <div className='add-cards' style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, pointerEvents: 'none' }}></div>
             </CustomButton>
@@ -70,8 +70,8 @@ const ReadingTourPage: React.FC = () => {
               type="step"
               onClick={() => handleDummyAction('In a reading, this button would add the rest of the undrawn cards to the spread.') }
               iconSrc={TwoCardsIcon}
-              iconAlt="Skip Ahead"
-              buttonText="Skip Ahead"
+              iconAlt="Reveal All"
+              buttonText="Reveal All"
             >
               <div className='skip-ahead' style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, pointerEvents: 'none' }}></div>
             </CustomButton>

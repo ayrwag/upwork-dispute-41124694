@@ -5,12 +5,12 @@ import { TourStep } from '@/app/types';
 export const readingCanvasTourSteps: TourStep[] = [
   {
     element: '.add-cards',
-    title: "Add Cards",
+    title: "Reveal Next Card",
     description: 'In a reading, this button would add another card to the spread. Sometimes more than one card can be added at a time.',
   },
   {
       element: ".skip-ahead",
-      title: "Skip Ahead",
+      title: "Reveal All",
       description: 'In a reading, this button would add the rest of the undrawn cards to the spread.',
   },
   {
