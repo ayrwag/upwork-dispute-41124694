@@ -47,7 +47,6 @@ const SignupForm: React.FC<SignupFormProps> = ({
       <div className={styles.formcontent}>
         <h2 className={styles.title}>Create Your Account</h2>
         <p className={styles.description}>Sign up to access exclusive content and features.</p>
-        <p className={styles.description}>The <strong>waitlist</strong> is now open!</p>
         {error && <p className={styles.error}>{error}</p>}
         <form onSubmit={(e) => { e.preventDefault(); onSignup(); }}>
           <div className={styles['input-group']}>
@@ -151,7 +150,7 @@ const SignupForm: React.FC<SignupFormProps> = ({
               className={styles.button}
               type="submit"
             >
-              Sign Up for the Waitlist
+              Sign Up for free!
             </button>
           </div>
         </form>
