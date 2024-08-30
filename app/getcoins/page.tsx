@@ -125,10 +125,10 @@ const GetCoinsPage: React.FC = () => {
                             discount={selectedDiscount}
                             handlePaymentSuccess={handlePaymentSuccess} 
                             handleCancelPurchase={handleCancelPayment}  
-                            onClose={() => handleClosePaymentForm}
+                            onClose={handleClosePaymentForm}
                         />
                     </div>
-                )}
+                )}            
             </main>
             <CustomButton type='close' onClick={() => router.back()}>
                 Close

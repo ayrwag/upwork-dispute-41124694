@@ -1,5 +1,5 @@
 // app/components/purchasecomponents/CoinPaymentForm.tsx
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { CoinPackage } from '../../types/coinpackage';
 import CoinPayPalButtons from './CoinPayPalButtons';
 import styles from './PaymentForm.module.css';
@@ -27,19 +27,18 @@ const CoinPaymentForm: React.FC<PaymentFormProps> = ({
         setIsLoading(false);
     }, []);
 
-    useEffect(() => {
-        const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') {
-                onClose();
-            }
-        };
-
-        document.addEventListener('keydown', handleKeyDown);
-
-        return () => {
-            document.removeEventListener('keydown', handleKeyDown);
-        };
+    const handleEscapeKey = useCallback((event: KeyboardEvent) => {
+        if (event.key === 'Escape') {
+            onClose();
+        }
     }, [onClose]);
+
+    useEffect(() => {
+        document.addEventListener('keydown', handleEscapeKey);
+        return () => {
+            document.removeEventListener('keydown', handleEscapeKey);
+        };
+    }, [handleEscapeKey]);
 
     if (isLoading) {
         return <div className={styles.loadingMessage}>Loading...</div>;
@@ -76,6 +75,15 @@ const CoinPaymentForm: React.FC<PaymentFormProps> = ({
     return (
         <div className={styles.paymentFormContainer}>
             <div className={styles.paymentForm}>
+                <button 
+                    className={styles.closeButton} 
+                    onClick={() => {
+                        onClose();
+                    }}
+                    aria-label="Close"
+                >
+                    &times;
+                </button>
                 <FeaturedPackage product={product} />
                 <p className={styles.originalPrice}>Price: ${Number(product.price).toFixed(2)}</p>
                 {bestOfferDiscount ? (
