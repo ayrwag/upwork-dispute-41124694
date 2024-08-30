@@ -1,3 +1,8 @@
+/* Membership.module.css */
+.membershipListContainer {
+    position: relative;
+}
+
 .membershipList {
     max-width: 80vw; /* Adapts to 80% of the viewport width */
     margin: 0 auto;

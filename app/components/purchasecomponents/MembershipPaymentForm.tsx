@@ -49,6 +49,13 @@ const MembershipPaymentForm: React.FC<PaymentFormProps> = ({
     return (
         <div className={styles.paymentFormContainer}>
             <div className={styles.paymentForm}>
+                <button 
+                    className={styles.closeButton} 
+                    onClick={onClose}
+                    aria-label="Close"
+                >
+                    &times;
+                </button>
                 <FeaturedMembership membershipType={membershipType} bestPrice={bestPrice} />
                 <NonRecurringMembershipPayPalButtons 
                     amount={bestPrice}

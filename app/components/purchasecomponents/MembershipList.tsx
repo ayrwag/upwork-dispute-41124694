@@ -98,7 +98,7 @@ const MembershipList: React.FC<{ membershipTypes: MembershipType[] }> = ({ membe
   const isSelectable = user ? (currentMembership?.nextmembershipid ? false : true) : false;
 
   return (
-    <>
+    <div className={styles.membershipListContainer}>
       {error && (
         <div className={styles.error}>
           <h2>An error occurred</h2>
@@ -151,7 +151,7 @@ const MembershipList: React.FC<{ membershipTypes: MembershipType[] }> = ({ membe
           <p>Enjoy your new features!</p>
         </div>
       )}
-    </>
+    </div>
   );
 };
 

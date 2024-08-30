@@ -51,34 +51,36 @@ const RedeemDiscountModal: React.FC = () => {
   };
 
   return (
-    <Dialog.Root>
-      <Dialog.Trigger id="redeem-discount-modal">
-        <CustomButton type='submit'>Redeem Discount Code</CustomButton>
-      </Dialog.Trigger>
-      <Dialog.Content className={styles.modalContent}>
-        <div className={styles.modalBody}>
-          <form onSubmit={handleRedeem}>
-          <h2 className={styles.modalTitle}>Redeem Your Discount Code</h2>
-            <input
-              type="text"
-              placeholder="Enter discount code"
-              value={discountCode}
-              onChange={handleInputChange}
-              className={styles.input}
-              required
-            />
-            {!isSuccessful && (
-              <CustomButton type='submit'>
-                {isSubmitting ? 'Redeeming...' : 'Redeem' }
-              </CustomButton>
-            )}
-            {message && (
-              <p className={isError ? styles.errorMessage : styles.successMessage}>{message}</p>
-            )}
-          </form>
-        </div>
-      </Dialog.Content>
-    </Dialog.Root>
+    <div className={styles.modalContainer}>
+      <Dialog.Root>
+        <Dialog.Trigger id="redeem-discount-modal">
+          <CustomButton type='submit'>Redeem Discount Code</CustomButton>
+        </Dialog.Trigger>
+        <Dialog.Content className={styles.modalContent}>
+          <div className={styles.modalBody}>
+            <form onSubmit={handleRedeem}>
+            <h2 className={styles.modalTitle}>Redeem Your Discount Code</h2>
+              <input
+                type="text"
+                placeholder="Enter discount code"
+                value={discountCode}
+                onChange={handleInputChange}
+                className={styles.input}
+                required
+              />
+              {!isSuccessful && (
+                <CustomButton type='submit'>
+                  {isSubmitting ? 'Redeeming...' : 'Redeem' }
+                </CustomButton>
+              )}
+              {message && (
+                <p className={isError ? styles.errorMessage : styles.successMessage}>{message}</p>
+              )}
+            </form>
+          </div>
+        </Dialog.Content>
+      </Dialog.Root>
+    </div>
   );
 };
 
