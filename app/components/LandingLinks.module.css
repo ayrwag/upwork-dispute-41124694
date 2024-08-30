@@ -61,3 +61,25 @@
     z-Index: 100;
     width: 12%;
   }
+
+  .mobileLink {
+    display: flex;
+    align-items: center;
+    width: 90%;
+    text-decoration: none;
+}
+
+.mobileLink img {
+    width: 22px;
+    height: 22px;
+    margin-right: 8px;
+}
+
+.mobileLink p {
+    font-family: 'NotoSans-Regular', sans-serif;
+    text-align: left;
+    text-wrap: nowrap;
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    margin-bottom: 16px;
+}

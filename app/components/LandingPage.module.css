@@ -14,6 +14,12 @@
     margin-bottom: -3vh;
     margin-right: 3.5vw;
   }
+
+  .mobileLogo {
+    width: 60vw;
+    margin-bottom: -3vh;
+    margin-right: 3.5vw;
+  }
   
   .landingTitleContainer {
     display: flex;
@@ -23,6 +29,15 @@
     font-family: MakBold;
     line-height: 1.1;
     font-size: 4vw;
+    color: var(--primary-color);
+    text-align: center;
+    letter-spacing: 3px;
+  }
+
+  .mobileTitle {
+    font-family: MakBold;
+    line-height: 1.1;
+    font-size: 8vw;
     color: var(--primary-color);
     text-align: center;
     letter-spacing: 3px;
@@ -38,6 +53,16 @@
   .landingSubtitle {
     font-family: 'NotoSans-Regular', sans-serif;
     font-size: 1.5vw;
+    text-align: center;
+    color: var(--primary-color);
+    margin-top: 2.6vw;
+    margin-bottom: 2.6vw;
+    letter-spacing: 2px;
+  }
+
+  .mobileSubtitle {
+    font-family: 'NotoSans-Regular', sans-serif;
+    font-size: 4vw;
     text-align: center;
     color: var(--primary-color);
     margin-top: 2.6vw;
@@ -102,5 +127,54 @@
   
   .arrowIcon {
     height: 5vh;
+  }
+  
+  .mobileEnterBtnImg {
+    border-radius: 9.5vw;
+    width: 66vw;
+    background-color: var(--menu-blue);
+    height: 3rem;
+    margin-top: 1vw;
+    box-shadow: 0 8px 8px 0px rgba(0, 0, 0, 0.25);
+    display: inline-block;
+    margin-bottom: 2rem;
+  }
+
+  .mobileEnterBtnImg:hover {
+    cursor: pointer;
+  }
+  
+  .mobileEnterBtnContent {
+    display: flex;
+    justify-content: space-around;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    height: 100%;
+  }
+  
+  .mobileEnterBtnSubText {
+    font-family: 'NotoSans-Regular', sans-serif;
+    font-size: 0.5rem;
+    color: var(--white);
+    letter-spacing: 1px;
+    position: absolute;
+    margin-right: 2vw;
+    margin-top: 0.6vw;
+  }
+  
+  .mobileEnterBtnTextContainer {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    justify-content: center;
+  }
+  
+  .mobileEnterBtnText {
+    font-family: 'NotoSans-Regular';
+    font-size: 1.4rem;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-top: 0.4vw;
+    margin-left: 1.6vw;
   }
   
