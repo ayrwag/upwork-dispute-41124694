@@ -8,9 +8,10 @@ import BarChart from './chartcomponents/BarChart';
 import PieChart from './chartcomponents/PieChart';
 import CalendarChart from './chartcomponents/CalendarChart';
 import { useRouter } from 'next/navigation';
+import { CoinTransactionSummary } from '../types';
 
 const Charts: React.FC = () => {
-  const [data, setData] = useState<any[]>([]);
+  const [data, setData] = useState<CoinTransactionSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const token = useAuthConfig();
   const user = useUserStore((state) => state.user);
@@ -59,11 +60,13 @@ const Charts: React.FC = () => {
 
   const processCalendarDailies = (transactions: any[]): [string, number][] => {
     const dailyMap = transactions.reduce((acc, txn) => {
-      const date = txn.timestamp.split('T')[0];
-      if (date in acc) {
-        acc[date] += 1;
-      } else {
-        acc[date] = 1;
+      if (txn.type === 'Read') {
+        const date = txn.timestamp.split('T')[0];
+        if (date in acc) {
+          acc[date] += 1;
+        } else {
+          acc[date] = 1;
+        }
       }
       return acc;
     }, {} as Record<string, number>);
@@ -74,11 +77,13 @@ const Charts: React.FC = () => {
   const processDailiesValues = (transactions: any[], categories: string[]) => {
     const dailyCounts = categories.map(() => 0);
     const dailyMap = transactions.reduce((acc, txn) => {
-      const date = txn.timestamp.split('T')[0];
-      if (date in acc) {
-        acc[date] += 1;
-      } else {
-        acc[date] = 1;
+      if (txn.type === 'Read') {
+        const date = txn.timestamp.split('T')[0];
+        if (date in acc) {
+          acc[date] += 1;
+        } else {
+          acc[date] = 1;
+        }
       }
       return acc;
     }, {});
@@ -96,7 +101,9 @@ const Charts: React.FC = () => {
 
     transactions.forEach(txn => {
       const day = new Date(txn.timestamp).getDay();
-      readingsByDay[day] += 1;
+      if (txn.type === 'Read') {
+        readingsByDay[day] += 1;
+      }
       if (Number(txn.amount) < 0) {
         coinsSpentByDay[day] += Math.abs(Number(txn.amount));
       }
@@ -132,24 +139,36 @@ const Charts: React.FC = () => {
 
   return (
     <>
-      <div className='space-y-6'>
-        <BarChart data={readingsByDay} title="Number of Readings by Day of Week" categories={['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']} />
-      </div>
-      <div className='space-y-6'>
-        <PieChart data={summaries} title="Spread Types" />
-      </div>
-      <div className='space-y-6'>
-        <CalendarChart data={calendarDailies} title="Reading Count by Day" />
-      </div>
-      <div className='space-y-6'>
-        <LineChart data={{ dates: runningTotal.map(t => t.date), values: runningTotal.map(t => t.total) }} title="Cloud Coin Balance Over Time" />
-      </div>
-      <div className='space-y-6'>
-        <BarChart data={dailiesValues} title="Cloud Coins Spent Over Time" categories={dailiesCategories} />
-      </div>
-      <div className='space-y-6'>
-        <BarChart data={coinsSpentByDay} title="Cloud Coins Spent by Day of Week" categories={['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']} />
-      </div>
+      {data.length > 0 ? (
+        <>
+          {readingsByDay.reduce((sum, value) => sum + value, 0) > 0 && (
+            <div className='space-y-6'>
+              <BarChart data={readingsByDay} title="Number of Readings by Day of Week" categories={['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']} />
+            </div>
+          )}
+          {summaries.length > 0 && (
+            <div className='space-y-6'>
+              <PieChart data={summaries} title="Spread Types" />
+            </div>
+          )}
+          {calendarDailies.length > 0 && (
+            <div className='space-y-6'>
+              <CalendarChart data={calendarDailies} title="Reading Count by Day" />
+            </div>
+          )}
+          <div className='space-y-6'>
+            <LineChart data={{ dates: runningTotal.map(t => t.date), values: runningTotal.map(t => t.total) }} title="Cloud Coin Balance Over Time" />
+          </div>
+          <div className='space-y-6'>
+            <BarChart data={dailiesValues} title="Cloud Coins Spent Over Time" categories={dailiesCategories} />
+          </div>
+          <div className='space-y-6'>
+            <BarChart data={coinsSpentByDay} title="Cloud Coins Spent by Day of Week" categories={['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']} />
+          </div>
+        </>
+      ) : (
+        <div>Look forward to seeing readings by day of week, spread types, and cloud coin trends for your account.</div>
+      )}
     </>
   );
 };

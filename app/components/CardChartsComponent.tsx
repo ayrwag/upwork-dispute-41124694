@@ -158,7 +158,13 @@ const Charts: React.FC = () => {
   }
 
   return (
-    <ReactECharts option={options} style={{ height: '700px', width: '100%' }} />
+    <>
+      {data.length > 0 ? (
+        <ReactECharts option={options} style={{ height: '700px', width: '100%' }} />
+      ) : (
+        <div>Reading analytics will be available starting after your first reading.</div>
+      )}
+    </>
   );
 };
 
