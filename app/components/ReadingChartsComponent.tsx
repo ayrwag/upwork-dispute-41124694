@@ -29,11 +29,10 @@ const Charts: React.FC = () => {
       try {
         const response = await axios.get(url, headers);
         setData(response.data);
-        setLoading(false);
       } catch (error) {
-        console.error("Error fetching data:", error);
+        console.error("No coin transactions were found.");
+      } finally {
         setLoading(false);
-        router.push('/error');
       }
     };
 
