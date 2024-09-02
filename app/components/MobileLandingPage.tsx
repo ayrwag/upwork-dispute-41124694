@@ -26,6 +26,9 @@ const MobileLandingPage: React.FC = () => {
         <p className={styles.mobileSubtitle} id='mobileSubtitle'>
           A new path to tarot insight
         </p>
+        <p className={styles.mobileSubtitle} id='mobileSubtitle'>
+          We noticed you&apos;re on mobile. View the site on a larger screen for the best experience.
+        </p>
         <Link href="/do" style={{ zIndex: 200 }}>
           <div className={styles.mobileEnterBtnImg} id='dailyoutlookbutton'>
             <div className={styles.mobileEnterBtnContent}>
