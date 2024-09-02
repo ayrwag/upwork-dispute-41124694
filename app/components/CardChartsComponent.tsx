@@ -87,6 +87,9 @@ const Charts: React.FC = () => {
     }));
   };
 
+  const totalCardsDrawn = transformData().reduce((sum, item) => sum + item.timesDrawn, 0);
+  const formattedTotalCardsDrawn = totalCardsDrawn.toLocaleString();
+
   // Create a map for easy lookup of card titles
   const cardTitleMap = new Map<string, string>();
   transformData().forEach(item => {
@@ -97,6 +100,8 @@ const Charts: React.FC = () => {
   const options = {
     title: {
       text: 'Cards You Have Drawn',
+      subtext: `Total Cards Drawn: ${formattedTotalCardsDrawn}`,
+      subtextStyle: { color: '#000' },
       left: 'left'
     },
     tooltip: {
@@ -117,6 +122,9 @@ const Charts: React.FC = () => {
       data: Array.from({ length: 22 }, (_, i) => i + 1), // 22 positions for ranks
       splitArea: {
         show: true
+      },
+      axisLabel: {
+        color: '#000'
       }
     },
     yAxis: {
@@ -124,6 +132,9 @@ const Charts: React.FC = () => {
       data: Array.from(new Set(transformData().map(item => item.deckAndSuit))).sort(),
       splitArea: {
         show: true
+      },
+      axisLabel: {
+        color: '#000'
       }
     },
     visualMap: {

@@ -15,6 +15,15 @@ const PieChart: React.FC<PieChartProps> = ({ data, title }) => {
       {
         name: 'Transactions',
         type: 'pie',
+        label: {
+          show: true,
+          formatter: '{b} : {c}cc ({d}%)',
+          borderColor: 'transparent',
+          borderWidth: 0,
+          shadowBlur: 0,
+          shadowColor: 'transparent',
+          color: '#000',
+        },
         radius: '50%',
         data,
         emphasis: {

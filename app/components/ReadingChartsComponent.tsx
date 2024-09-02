@@ -147,7 +147,7 @@ const Charts: React.FC = () => {
           )}
           {summaries.length > 0 && (
             <div className='space-y-6'>
-              <PieChart data={summaries} title="Spread Types" />
+              <PieChart data={summaries} title="Cloud Coins Spent by Spread Type" />
             </div>
           )}
           {calendarDailies.length > 0 && (
@@ -156,7 +156,7 @@ const Charts: React.FC = () => {
             </div>
           )}
           <div className='space-y-6'>
-            <LineChart data={{ dates: runningTotal.map(t => t.date), values: runningTotal.map(t => t.total) }} title="Cloud Coin Balance Over Time" />
+            <LineChart data={{ dates: runningTotal.map(t => t.date), values: runningTotal.map(t => t.total) }} title="Cloud Coin Balance Change Over Time" />
           </div>
           <div className='space-y-6'>
             <BarChart data={dailiesValues} title="Cloud Coins Spent Over Time" categories={dailiesCategories} />
