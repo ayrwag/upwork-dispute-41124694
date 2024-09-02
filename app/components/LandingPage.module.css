@@ -68,6 +68,7 @@
     margin-top: 2.6vw;
     margin-bottom: 2.6vw;
     letter-spacing: 2px;
+    max-width: 80vw;
   }
   
   .enterBtnImg {

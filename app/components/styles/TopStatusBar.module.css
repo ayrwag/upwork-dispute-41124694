@@ -27,10 +27,21 @@
   align-items: center;
 }
 
+.mobileLogoContainer {
+  position: absolute;
+  left: 1px;
+  top: 1px;
+  transform: translateX(-35%);
+}
+
 .logoLink {
   display: flex;
   align-items: center;
   text-decoration: none;
+}
+
+.mobileLogoLink {
+  margin-left: 2rem;
 }
 
 .logoText {
@@ -132,11 +143,24 @@
     margin-right: 0.5vw;
 }
 
+.mobileCoinImage {
+    width: 30px;
+    height: 30px;
+    margin-right: 1vw;
+}
+
 .cointext {
     color: var(--white);
     font-weight: 400;
     font-size: 0.7vw;
     margin-right: 3.5vw;
+}
+
+.mobileCoinText {
+    color: var(--white);
+    font-weight: 400;
+    font-size: 0.85rem;
+    margin-right: 1vw;
 }
 
 .tm {

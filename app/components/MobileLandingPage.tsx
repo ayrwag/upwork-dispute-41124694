@@ -27,7 +27,7 @@ const MobileLandingPage: React.FC = () => {
           A new path to tarot insight
         </p>
         <p className={styles.mobileSubtitle} id='mobileSubtitle'>
-          We noticed you&apos;re on mobile. View the site on a larger screen for the best experience.
+          We&apos;re excited to bring you a fantastic mobile experience soon! For now, we recommend a larger screen to enjoy our full features.
         </p>
         <Link href="/do" style={{ zIndex: 200 }}>
           <div className={styles.mobileEnterBtnImg} id='dailyoutlookbutton'>

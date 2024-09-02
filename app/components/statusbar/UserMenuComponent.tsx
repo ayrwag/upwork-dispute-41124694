@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useUserStore } from '../../store/userStore';
 import { useTheme } from "next-themes";
 import { SunIcon, MoonIcon } from "@radix-ui/react-icons";
+import HamburgerMenuIcon from '../../../public/icons/hamburgermenu.svg';
 import Image from 'next/image';
 import MenuCloudImg from '/public/menucloud.png';
 import {
@@ -18,6 +19,7 @@ import {
     MenubarSubContent
   } from "@/components/ui/menubar"
   import useServerLogout from '../../hooks/useServerLogout';
+import { useDeviceType } from '@/app/hooks/useDeviceType';
   
 const UserMenu = () => {
     const { theme, setTheme } = useTheme();
@@ -26,6 +28,7 @@ const UserMenu = () => {
     const user = useUserStore((state) => state.user);
     const firstName = user?.firstName || 0;
     const serverLogout = useServerLogout();
+    const deviceType = useDeviceType();
 
     const handleLogout = () => {
         const token = user?.token || undefined;
@@ -38,11 +41,17 @@ const UserMenu = () => {
 
     return (
         <div className={styles.userMenu}>
-            <span className={styles.membershipinfo}>Hello, {firstName}!</span>
+            {deviceType != 'mobile' && (
+                <span className={styles.membershipinfo}>Hello, {firstName}!</span>
+            )}
             <Menubar className={styles.menubar}>
                 <MenubarMenu>
                     <MenubarTrigger className={styles.menubarTrigger}>
-                        <Image src={MenuCloudImg} alt="Login to Atmos" className={styles.menuCloudImg} />
+                        {deviceType === 'mobile' ? (
+                            <Image src={HamburgerMenuIcon} width={27} height={27} alt="Open Menu" className={styles.hamburgerMenuIcon} />
+                        ) : (
+                            <Image src={MenuCloudImg} alt="Login to Atmos" className={styles.menuCloudImg} />
+                        )}
                     </MenubarTrigger>
                     <MenubarContent>
                         <MenubarItem onClick={() => router.push('/myjourney')}>My Tarot Journey</MenubarItem>
