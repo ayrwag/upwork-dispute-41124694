@@ -35,7 +35,7 @@
     --radius: 0.5rem;
 
     --primary-color: #043c71;        /* Primary */
-    --primary-dark: #193147;         /* Darker shade of primary */
+    --primary-dark: rgb(25, 49, 71);         /* Darker shade of primary */
     --secondary-color: #101111;      /* Secondary */
     --accent-color-red: #800000;     /* Accent */
     --accent-color-blue: #0363d3;    /* Accent */
