@@ -1,0 +1,111 @@
+/* app/settings/SettingsPage.module.css */
+.settingsContainer {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: justify;
+}
+
+.consentSettings {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.switchItem {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 10px 0;
+}
+
+.switchLabel {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 5px;
+}
+
+.switch {
+    --radix-switch-thumb-width: 18px;
+    --radix-switch-thumb-height: 18px;
+    --radix-switch-width: 40px;
+    --radix-switch-height: 20px;
+    --radix-switch-background: #ccc;
+    --radix-switch-thumb-background: white;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 1px;
+    border-radius: 10px;
+    background-color: var(--radix-switch-background);
+    width: var(--radix-switch-width);
+    height: var(--radix-switch-height);
+    position: relative;
+    transition: background-color 0.3s;
+    margin-bottom: 8px;
+}
+
+.switch[aria-checked="true"] {
+    --radix-switch-background: #4a86b5;
+    justify-content: flex-end;
+}
+
+.switch::before {
+    content: '';
+    width: var(--radix-switch-thumb-width);
+    height: var(--radix-switch-thumb-height);
+    background-color: var(--radix-switch-thumb-background);
+    border-radius: 50%;
+    position: absolute;
+    left: 1px;
+    top: 1px;
+    transition: transform 0.3s;
+    transform: translateX(0);
+}
+
+.switch[aria-checked="true"]::before {
+    transform: translateX(20px);
+}
+
+.description {
+    font-size: 1rem;
+    text-align: center;
+    color: #333;
+    max-width: 600px;
+    margin: 0 auto 3rem auto;
+    text-align: justify;
+}
+
+.switchDescription {
+    font-size: 0.9rem !important;
+    color: #555;
+    margin-top: 3px;
+}
+
+.error {
+    color: var(--accent-color-red);
+    margin-top: 10px;
+    text-align: center;
+}
+
+.retryButton {
+    background-color: #034b92;
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.retryButton:hover, .retryButton:focus {
+    background-color: #023b7a;
+}

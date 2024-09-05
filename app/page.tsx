@@ -8,13 +8,17 @@ import PassingClouds from './components/PassingClouds';
 import styles from './components/UnifiedLayout.module.css';
 import NotificationBanner from './components/NotificationBanner';
 import MobileLandingPage from './components/MobileLandingPage';
+import ConsentBanner from './components/ConsentBanner';
+import { useConsentStore } from './store/consentStore';
 
 export default function Home() {
   const deviceType = useDeviceType();
+  const { consent } = useConsentStore();
 
   return (
     <UnifiedLayout constrainContent={deviceType != 'mobile'}>
       {deviceType != 'mobile' && <NotificationBanner />}
+      <ConsentBanner />
       <PassingClouds />
       <div className={styles.constrainedContent}>
         {deviceType === 'mobile' && (

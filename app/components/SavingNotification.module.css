@@ -1,0 +1,33 @@
+/* components/SavingNotification.module.css */
+.notification {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    font-family: NotoSans, sans-serif;
+    background-color: var(--bright-border);
+    color: var(--accent-color-blue);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: 700;
+    opacity: 0.9;
+    transition: opacity 1s;
+    z-index: 1000;
+}
+
+.saving {
+    opacity: 1;
+}
+
+.saved {
+    animation: fadeOut 1s 2s forwards;
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}

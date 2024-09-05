@@ -1,3 +1,4 @@
+// app/components/PrivacyPolicy.tsx
 import React from 'react';
 import tcpstyles from './styles/policies.module.css';
 
@@ -5,23 +6,42 @@ const PrivacyPolicy = () => (
   <div className={tcpstyles.privacyandterms}>
     <h1>Privacy Policy</h1>
     <p>Welcome to Atmospheric Arcana (&quot;the Service&quot;), operated by ZeminiBlue Technologies, LLC (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;). 
-    This Privacy Policy explains how we collect, use, disclose, and protect your information when you use our Service. By using the Service, you agree to the collection and 
-    use of information in accordance with this policy.</p>
+    This Privacy Policy explains how we collect, use, disclose, and protect your information when you use our Service. By using the Service, you agree to the 
+    collection and use of information in accordance with this policy.</p>
 
     <h2>Information We Collect</h2>
     <h3>Personal Information</h3>
-    <p>We may collect personal information that you provide to us directly, such as your name, email address, and payment information when you create an account, 
-    subscribe to our newsletter, or make a purchase.</p>
+    <p>We may collect personal information that you provide to us directly, such as your name, email address, and birthdate when you create an account.</p>
 
     <h3>Usage Data</h3>
     <p>We may also collect information that your browser sends whenever you visit our Service (&quot;Usage Data&quot;). This may include information such as your 
-    computer&apos;s Internet Protocol (IP) address, browser type, browser version, the pages of our Service that you visit, the time and date of your visit, the time spent 
-    on those pages, and other diagnostic data.</p>
+    computer&apos;s Internet Protocol (IP) address, browser type, browser version, the pages of our Service that you visit, the time and date of your visit, the time 
+    spent on those pages, and other diagnostic data.</p>
 
-    <h3>Tracking & Cookies Data</h3>
-    <p>We use cookies and similar tracking technologies to track the activity on our Service and hold certain information. Cookies are files with a small amount 
-    of data which may include an anonymous unique identifier. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, if you 
-    do not accept cookies, you may not be able to use some portions of our Service.</p>
+    <h2>Local Storage and Cookies</h2>
+    <p>We use local storage technologies and cookies to store certain information on your device. This helps us provide and improve our Service.</p>
+
+    <h3>How We Use Local Storage and Cookies</h3>
+    <p>We use these technologies to:</p>
+    <ul>
+      <li>Remember your preferences, settings, and login status</li>
+      <li>Maintain your session information</li>
+      <li>Provide a personalized experience</li>
+      <li>Analyze usage patterns and improve Service performance</li>
+    </ul>
+
+    <h3>Your Control</h3>
+    <p>Most web browsers allow you to view, manage, and clear data stored locally or in cookies. However, restricting or clearing this data may affect your experience 
+      with our Service.</p>
+
+    <h3>Third-Party Services</h3>
+    <p>Some of our third-party partners may use similar technologies on our Service. We encourage you to read their privacy policies.</p>
+
+    <h3>Do Not Track</h3>
+    <p>We do not currently respond to &quot;Do Not Track&quot; signals.</p>
+
+    <p>By using our Service, you agree to our use of local storage and cookies as described here. For any questions, please contact us using the information provided 
+      at the end of this Privacy Policy.</p>
 
     <h2>How We Use Your Information</h2>
     <p>We use the collected information for various purposes:</p>
@@ -55,13 +75,14 @@ const PrivacyPolicy = () => (
 
     <h2>Links to Other Sites</h2>
     <p>Our Service may contain links to other sites that are not operated by us. If you click on a third-party link, you will be directed to that third 
-    party&apos;s site. We strongly advise you to review the Privacy Policy of every site you visit. We have no control over and assume no responsibility for the content, 
-    privacy policies, or practices of any third-party sites or services.</p>
+    party&apos;s site. We strongly advise you to review the Privacy Policy of every site you visit. We have no control over and assume no responsibility for the 
+    content, privacy policies, or practices of any third-party sites or services.</p>
 
     <h2>Children&apos;s Privacy</h2>
-    <p>Our Service does not address anyone under the age of 18 (&quot;Children&quot;). We do not knowingly collect personally identifiable information from 
-    anyone under the age of 18. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact us. If we become 
-    aware that we have collected personal information from children without verification of parental consent, we take steps to remove that information from our servers.</p>
+    <p>Our Service does not address anyone under the age of 18 (&quot;Children&quot;). We do not knowingly collect personally identifiable information from anyone 
+    under the age of 18. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact us. If we become 
+    aware that we have collected personal information from children without verification of parental consent, we take steps to remove that information from our 
+    servers.</p>
 
     <h2>Changes to This Privacy Policy</h2>
     <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page. You are advised to 
