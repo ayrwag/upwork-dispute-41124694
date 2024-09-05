@@ -17,5 +17,6 @@ export interface User {
         functional: boolean;
         performance: boolean;
         marketing: boolean;
+        version: number;
     };
 }

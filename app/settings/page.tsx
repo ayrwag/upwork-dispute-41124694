@@ -76,7 +76,6 @@ const SettingsPage: React.FC = () => {
         }, 3000);
       } catch (err) {
         setError('Failed to update consent settings. Please try again.');
-        console.log(err);
         setSavingStatus((prev) => ({ ...prev, [type]: 'idle' }));
       }
     }

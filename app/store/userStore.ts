@@ -22,6 +22,12 @@ interface LoginData {
       isTestAccount: boolean;
       lastLogin: string;
       createdAt: string;
+      consents: {
+          functional: boolean;
+          performance: boolean;
+          marketing: boolean;
+          version: number;
+      };
   };
   memberships: Membership[];
 }
@@ -49,6 +55,7 @@ interface StoreState {
     checkTokenAndLogout: () => void;
     fetchCoins: () => Promise<void>;
     fetchMembership: () => Promise<void>;
+    saveConsent: (consent: { functional: boolean, performance: boolean, marketing: boolean, version: number }) => Promise<void>;
 }
 
 const initialPreferences: Preferences = {
@@ -100,7 +107,8 @@ export const useUserStore = create<StoreState>()(
               isTestAccount: user.isTestAccount,
               lastLogin: '', // TODO Placeholder if not provided
               isEmailVerified: user.isEmailVerified,
-              createdAt: user.createdAt
+              createdAt: user.createdAt,
+              consents: user.consents
             },
             coins: user.coins,
             currentMembership: getCurrentMembership(memberships),
@@ -208,6 +216,26 @@ export const useUserStore = create<StoreState>()(
           setTimeout(get().fetchCoins, 1000); // Retry logic with delay
         }
       },
+
+      saveConsent: async (consent: { functional: boolean, performance: boolean, marketing: boolean, version: number }) => {
+        const token = get().user?.token;
+        if (!token || get().isTokenExpired()) {
+          get().checkTokenAndLogout();
+          return;
+        }
+        try {
+          const headers = { Authorization: `Bearer ${token}` };
+          await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}/userconsent`, consent, { headers });
+          set((state) => ({
+            user: state.user ? {
+              ...state.user,
+              consents: consent
+            } : null
+          }));
+        } catch (error) {
+          console.error('Error saving consent:', error);
+        }
+      }
     }), 
     {
       name: "user-storage",

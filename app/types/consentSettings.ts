@@ -2,6 +2,6 @@ export type ConsentSettings = {
     functional: boolean;
     performance: boolean;
     marketing: boolean;
-    consentversion: number;
+    version: number;
     userconsentid?: number;
 };

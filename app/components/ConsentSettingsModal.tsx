@@ -1,24 +1,26 @@
+// app/components/ConsentSettingsModal.tsx
 'use client';
 import React, { useState, useEffect } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Switch } from '@radix-ui/react-switch';
 import styles from './ConsentSettingsModal.module.css';
-import axios from 'axios';
+import { useConsentStore } from '../store/consentStore';
+import { useUserStore } from '../store/userStore';
 
 interface ConsentSettingsModalProps {
   open: boolean;
   onClose: () => void;
-  sessionId: string;
   initialSettings: { functional: boolean; performance: boolean; marketing: boolean };
 }
 
 const ConsentSettingsModal: React.FC<ConsentSettingsModalProps> = ({
   open,
   onClose,
-  sessionId,
   initialSettings,
 }) => {
   const [settings, setSettings] = useState(initialSettings);
+  const { setConsent } = useConsentStore();
+  const { user, saveConsent } = useUserStore((state) => ({ user: state.user, saveConsent: state.saveConsent }));
 
   useEffect(() => {
     setSettings(initialSettings);
@@ -29,13 +31,19 @@ const ConsentSettingsModal: React.FC<ConsentSettingsModalProps> = ({
   };
 
   const handleSave = async () => {
+    const newConsent = {
+      functional: settings.functional,
+      performance: settings.performance,
+      marketing: settings.marketing,
+      version: 1,
+    };
+
     try {
-      await axios.post('/api/consent-settings', {
-        sessionid: sessionId,
-        functional: settings.functional,
-        performance: settings.performance,
-        marketing: settings.marketing,
-      });
+      if (user) {
+        await saveConsent(newConsent);
+      } else {
+        setConsent(newConsent);
+      }
       onClose();
     } catch (error) {
       console.error('Failed to save consent settings:', error);
