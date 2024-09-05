@@ -1,3 +1,5 @@
+import { ConsentSettings } from "./consentSettings";
+
 export interface User {
     userId: number;
     email: string;
@@ -11,4 +13,9 @@ export interface User {
     lastLogin: string;
     isEmailVerified: boolean;
     createdAt: string;
+    consents?: {
+        functional: boolean;
+        performance: boolean;
+        marketing: boolean;
+    };
 }
