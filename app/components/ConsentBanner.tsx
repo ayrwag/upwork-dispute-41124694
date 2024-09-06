@@ -6,7 +6,6 @@ import styles from './ConsentBanner.module.css';
 import { useDeviceType } from '../hooks/useDeviceType';
 import ConsentSettingsModal from './ConsentSettingsModal';
 import * as Dialog from '@radix-ui/react-dialog';
-import { useAuthConfig } from '../hooks/useAuthConfig';
 import { useUserStore } from '../store/userStore';
 
 const ConsentBanner: React.FC = () => {
@@ -21,12 +20,11 @@ const ConsentBanner: React.FC = () => {
 
     const storedConsent = useConsentStore.getState().consent;
     if (storedConsent && storedConsent.version !== 0) {
-      if (!user.consents || user.consents.version < storedConsent.version) {
-        // Call saveConsent to handle API update and state sync
-        saveConsent(storedConsent);
+      if (!user.consents || Object.keys(user.consents).length === 0 || user.consents.version < storedConsent.version) {
+        setConsent(null);
       }
     }
-  }, [user, saveConsent]);
+  }, [user, setConsent]);
 
   const handleAccept = async () => {
     const newConsent = { functional: true, performance: true, marketing: true, version: 1 };

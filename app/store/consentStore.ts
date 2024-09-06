@@ -5,14 +5,14 @@ import { ConsentSettings } from '../types/consentSettings';
 
 type ConsentState = {
   consent: ConsentSettings | null;
-  setConsent: (value: ConsentSettings) => void;
+  setConsent: (value: ConsentSettings | null) => void;
 };
 
 export const useConsentStore = create<ConsentState>()(
   persist(
     (set) => ({
       consent: null,
-      setConsent: (value: ConsentSettings) => set({ consent: value }),
+      setConsent: (value: ConsentSettings | null) => set({ consent: value }),
     }),
     {
       name: 'consent-storage',

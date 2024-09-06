@@ -65,7 +65,7 @@ const SettingsPage: React.FC = () => {
         const updatedConsent = { ...consent, [type]: value };
         const headers = createAuthHeaders(token);
         await axios.put(
-          `${process.env.NEXT_PUBLIC_API_BASE_URL}/userconsent/${consent.userconsentid}`,
+          `${process.env.NEXT_PUBLIC_API_BASE_URL}/userconsent/`,
           updatedConsent,
           headers
         );
