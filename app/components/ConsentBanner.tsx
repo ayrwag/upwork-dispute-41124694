@@ -8,27 +8,40 @@ import ConsentSettingsModal from './ConsentSettingsModal';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useUserStore } from '../store/userStore';
 
+const CONSENT_TRANSFER_THRESHOLD_MS = 15 * 60 * 1000; // 15 minutes
+
 const ConsentBanner: React.FC = () => {
   const [openModal, setOpenModal] = useState<boolean>(false);
+  const [showVersionMessage, setShowVersionMessage] = useState<boolean>(false);
   const initialSettings = { functional: true, performance: false, marketing: false };
   const deviceType = useDeviceType();
-  const { consent, setConsent } = useConsentStore();
+  const { consent, consentTimestamp, setConsent, setConsentWithTimestamp } = useConsentStore();
   const { user, saveConsent } = useUserStore((state) => ({ user: state.user, saveConsent: state.saveConsent }));
 
   useEffect(() => {
     if (!user) return;
 
     const storedConsent = useConsentStore.getState().consent;
+    const storedTimestamp = useConsentStore.getState().consentTimestamp;
+
     if (storedConsent && storedConsent.version !== 0) {
-      if (!user.consents || Object.keys(user.consents).length === 0 || user.consents.version < storedConsent.version) {
+      if (!user.consents || Object.keys(user.consents).length === 0) {
+        const now = Date.now();
+        if (storedTimestamp && now - storedTimestamp < CONSENT_TRANSFER_THRESHOLD_MS) {
+          saveConsent(storedConsent);
+        } else {
+          setConsent(null);
+        }
+      } else if (user.consents.version < storedConsent.version) {
         setConsent(null);
+        setShowVersionMessage(true);
       }
     }
-  }, [user, setConsent]);
+  }, [user, setConsent, saveConsent]);
 
   const handleAccept = async () => {
     const newConsent = { functional: true, performance: true, marketing: true, version: 1 };
-    setConsent(newConsent);
+    setConsentWithTimestamp(newConsent);
     if (user) {
       await saveConsent(newConsent);
     }
@@ -36,7 +49,7 @@ const ConsentBanner: React.FC = () => {
 
   const handleReject = async () => {
     const newConsent = { functional: true, performance: false, marketing: false, version: 1 };
-    setConsent(newConsent);
+    setConsentWithTimestamp(newConsent);
     if (user) {
       await saveConsent(newConsent);
     }
@@ -52,6 +65,11 @@ const ConsentBanner: React.FC = () => {
 
   return (
     <div className={`${styles.consentBanner} ${deviceType === 'mobile' ? styles.mobile : styles.desktop}`}>
+      {showVersionMessage && (
+        <p className={styles.versionMessage}>
+          The consent text has changed since you last accepted.
+        </p>
+      )}
       <p>
         We use local storage (it&apos;s like cookies) to improve your experience on our site. 
         By clicking &quot;Accept&quot;, you consent to our use of local storage. 

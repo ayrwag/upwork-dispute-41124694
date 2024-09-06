@@ -14,14 +14,20 @@
     border-radius: 2.3rem;
     border: 3px solid var(--bright-border);
   }
-  
+
+  .versionMessage {
+    color: var(--accent-color-red);
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+  }
+
   .consentButtons {
     display: flex;
     gap: 1rem;
     margin-top: 1rem;
     margin-bottom: 1rem;
   }
-  
+
   .acceptButton {
     background-color: #034b92;
     color: white;
