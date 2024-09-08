@@ -11,6 +11,7 @@ import Sparkles from './Sparkles';
 import LandingLinks from './LandingLinks';
 import TourStartComponent from './TourStartComponent';
 import { landingPageTourSteps, tourKey } from './tours/LandingPageTour';
+import DailyOutlookTeaser from './DailyOutlookTeaser';
 
 const LandingPage: React.FC = () => {
   const user = useUserStore((state) => state.user);
@@ -53,7 +54,10 @@ const LandingPage: React.FC = () => {
         </Link>
       </div>
       {user && (
-        <TourStartComponent tourSteps={landingPageTourSteps} tourKey={tourKey} />
+        <>
+          <DailyOutlookTeaser />
+          <TourStartComponent tourSteps={landingPageTourSteps} tourKey={tourKey} />
+        </>
       )}
     </>
   );
