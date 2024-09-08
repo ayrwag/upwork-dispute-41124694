@@ -1,5 +1,5 @@
 // app/components/SignupForm.tsx
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import styles from './SignupForm.module.css';
 import TsAndCsSheet from './TsAndCsSheet';
 
@@ -14,6 +14,8 @@ interface SignupFormProps {
   setFirstName: (value: string) => void;
   birthdate: string;
   setBirthdate: (value: string) => void;
+  isOver18: boolean;
+  setIsOver18: (value: boolean) => void;
   referralCode: string;
   setReferralCode: (value: string) => void;
   acceptTerms: boolean;
@@ -38,10 +40,41 @@ const SignupForm: React.FC<SignupFormProps> = ({
   setReferralCode,
   acceptTerms,
   setAcceptTerms,
+  isOver18,
+  setIsOver18,
   onSignup,
   error,
-  setFace
+  setFace,
 }) => {
+  const [isCheckboxDisabled, setIsCheckboxDisabled] = useState(false);
+
+  useEffect(() => {
+    if (birthdate) {
+      const birthDateObj = new Date(birthdate);
+      const currentYear = new Date().getFullYear();
+      const birthYear = birthDateObj.getFullYear();
+
+      if (birthYear > currentYear - 150 && birthYear <= currentYear) {
+        const ageDifMs = Date.now() - birthDateObj.getTime();
+        const ageDate = new Date(ageDifMs);
+        const age = Math.abs(ageDate.getUTCFullYear() - 1970);
+
+        if (age >= 18) {
+          setIsOver18(true);
+          setIsCheckboxDisabled(true);
+        } else {
+          setIsOver18(false);
+          setIsCheckboxDisabled(true);
+        }
+      } else {
+        setIsOver18(false);
+        setIsCheckboxDisabled(false);
+      }
+    } else {
+      setIsCheckboxDisabled(false);
+    }
+  }, [birthdate, setIsOver18]);
+
   return (
     <div className={styles.container}>
       <div className={styles.formcontent}>
@@ -110,6 +143,23 @@ const SignupForm: React.FC<SignupFormProps> = ({
               value={birthdate}
               onChange={(e) => setBirthdate(e.target.value)}
             />
+          </div>
+          <div className={styles['input-group']}>
+            <label className={styles['checkbox-container']}>
+              <input
+                className={styles.checkbox}
+                type="checkbox"
+                id="over18"
+                name="over18"
+                checked={isOver18}
+                onChange={(e) => setIsOver18(e.target.checked)}
+                disabled={isCheckboxDisabled}
+                required
+              />
+              <span className={styles['checkbox-text']}>
+                I confirm that I am 18 years old or over
+              </span>
+            </label>
           </div>
           <div className={styles['input-group']}>
             <label className={styles.label} htmlFor="referralCode">Referral Code (optional):</label>

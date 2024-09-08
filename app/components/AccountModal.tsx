@@ -31,6 +31,7 @@ const AccountModal: React.FC<AccountModalProps> = (
     const [firstName, setFirstName] = useState('');
     const [referralCode, setReferralCode] = useState('');
     const [birthdate, setBirthdate] = useState('');
+    const [isOver18, setIsOver18] = useState(false);
     const [acceptTerms, setAcceptTerms] = useState(false);
     const [error, setError] = useState<string | undefined>(undefined);
     const [isClient, setIsClient] = useState(false);
@@ -63,6 +64,27 @@ const AccountModal: React.FC<AccountModalProps> = (
             return;
         }
 
+        if (birthdate && !isOver18) {
+            setError('You must be 18 years old or over to sign up.');
+            return;
+        }
+
+        if (!birthdate && !isOver18) {
+            setError('Please enter your birthdate or confirm that you are 18 or over to sign up.');
+            return;
+        }
+
+        const currentDate = new Date();
+        const minDate = new Date();
+        minDate.setFullYear(currentDate.getFullYear() - 150);
+        const maxDate = new Date();
+        maxDate.setFullYear(currentDate.getFullYear() - 18);
+
+        if (birthdate && (new Date(birthdate) > minDate || new Date(birthdate) < maxDate)) {
+            setError('Please enter a valid date and be 18 years old or over to sign up.');
+            return;
+        }
+
         try {
             const response = await axios.post(
                 `${process.env.NEXT_PUBLIC_API_BASE_URL}/users`, 
@@ -71,6 +93,7 @@ const AccountModal: React.FC<AccountModalProps> = (
                     password,
                     firstname: firstName,
                     birthdate,
+                    isover18: isOver18,
                     referralcode: referralCode
                 }
             );
@@ -140,6 +163,8 @@ return (
                         setFirstName={handleFirstNameChange}
                         birthdate={birthdate}
                         setBirthdate={setBirthdate}
+                        isOver18={isOver18}
+                        setIsOver18={setIsOver18}
                         referralCode={referralCode}
                         setReferralCode={setReferralCode}
                         acceptTerms={acceptTerms}
