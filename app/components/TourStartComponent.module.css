@@ -58,8 +58,8 @@
 
   .hideIcon {
     color: var(--primary-color);
-    font-size: 1.1rem;
-    transform: translateX(333%) translateY(-180%);
+    font-size: 1.5rem;
+    transform: translateX(300%) translateY(-140%);
   }
 
   .hideIcon :hover {

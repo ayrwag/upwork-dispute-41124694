@@ -7,10 +7,21 @@ import styles from './DailyOutlookTeaser.module.css';
 import axios from 'axios';
 import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '@/lib/utils';
+import { useTeaser } from '../store/useTeaser';
 
 const getKeyForToday = () => {
   const encodedTimeZone = encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone);
   return `tdo-${encodedTimeZone}`;
+};
+
+const isToday = (dateString: string) => {
+  const today = new Date();
+  const date = new Date(dateString);
+  return (
+    date.getDate() === today.getDate() &&
+    date.getMonth() === today.getMonth() &&
+    date.getFullYear() === today.getFullYear()
+  );
 };
 
 const DailyOutlookTeaser: React.FC = () => {
@@ -21,7 +32,14 @@ const DailyOutlookTeaser: React.FC = () => {
   const [isSlideUp, setIsSlideUp] = useState<boolean>(false);
   const token = useAuthConfig();
 
+  const lastClosed = useTeaser((state) => state.lastClosed);
+  const closeTeaser = useTeaser((state) => state.close);
+
   useEffect(() => {
+    if (lastClosed && isToday(lastClosed)) {
+      return;
+    }
+
     if (!token || token === 'invalid token') return;
 
     const fetchTeaserData = async () => {
@@ -54,7 +72,7 @@ const DailyOutlookTeaser: React.FC = () => {
     };
 
     fetchTeaserData();
-  }, [token]);
+  }, [token, lastClosed]);
 
   useEffect(() => {
     if (isLoaded) {
@@ -66,10 +84,17 @@ const DailyOutlookTeaser: React.FC = () => {
     }
   }, [isLoaded]);
 
+  if (lastClosed && isToday(lastClosed)) {
+    return null;
+  }
+
   return (
     <div className={styles.teaserContainer}>
       {isLoaded && (
         <div className={`${styles.animatedContainer} ${isSlideUp ? styles.slideUp : ''}`}>
+          <button onClick={closeTeaser} className={styles.closeButton} aria-label="Close">
+            &times;
+          </button>
           {showQuestionMark ? (
             <Link href="/do" className={styles.link}>
               <Image

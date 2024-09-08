@@ -60,7 +60,7 @@ const TourStartComponent: React.FC<TourStartComponentProps> = ({ tourSteps, tour
     <div className={styles.iconContainer} onClick={handleIconClick}>
       <Image src={CloudIcon} alt="Cloud Icon" className={isTourStarted ? styles.fadedCloudIcon : styles.cloudIcon} />
       <Image src={BoltIcon} alt="Bolt Icon" className={isTourStarted ? styles.fadedBoltIcon : styles.boltIcon} />
-      <button onClick={hideTourIcon} className={styles.hideIcon}>X</button>
+      <button onClick={hideTourIcon} className={styles.hideIcon}>&times;</button>
       <div className={styles.tourText}>Tour</div>
     </div>
   );

@@ -61,7 +61,7 @@
   transform: translate(-50%, -50%);
   font-family: NotoSans, sans-serif;
   font-size: 3vw;
-  color: var(--accent-color-blue);
+  color: #054674;
   font-weight: bold;
 }
 
@@ -84,4 +84,16 @@
   .questionMark {
     font-size: 2.5vw;
   }
+}
+
+.closeButton {
+  position: absolute;
+  top: 0rem;
+  right: 3.5rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--primary-color);
+  z-index: 600;
 }
