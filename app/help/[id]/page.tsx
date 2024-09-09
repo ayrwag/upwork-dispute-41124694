@@ -13,6 +13,7 @@ import CustomButton from '../../components/CustomButton';
 import styles from '../../components/AALayout.module.css';
 import { Article } from '../../types/article';
 import Image from 'next/image';
+import FavoriteComponent from '@/app/components/FavoriteComponent';
 
 const ArticlePage: React.FC = () => {
   const router = useRouter();
@@ -60,7 +61,10 @@ const ArticlePage: React.FC = () => {
                 <>
                   <h1 className={styles.articleTitle}>{article.title}</h1>
                   <h2 className={styles.articleSubtitle}>{article.subtitle}</h2>
-                  <p className={styles.articleAuthor}>By {article.author}</p>
+                  <div className={styles.inlineContainer}>
+                    <FavoriteComponent entityType="article" entityId={article.articleid} />
+                    <p className={styles.articleAuthor}>By {article.author}</p>
+                  </div>
                   <div className={styles.articleBody} dangerouslySetInnerHTML={{ __html: article.body }} />
                 </>
             ) : (
