@@ -76,7 +76,6 @@ const FavoriteComponent: React.FC<FavoriteComponentProps> = ({ entityType, entit
       }
     } catch (error: any) {
       if (error.response && error.response.status === 404) {
-        console.log('Received 404 on unfavorite, assuming it is no longer favorited.');
         setIsFavorite(false);
       } else {
         console.error('Error toggling favorite status:', error);

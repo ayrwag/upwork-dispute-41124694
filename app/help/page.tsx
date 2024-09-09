@@ -124,12 +124,12 @@ const HelpPage: React.FC = () => {
           
           {favoriteArticles.length > 0 && (
             <div className={styles.favoriteArticles}>
-              <h2>Favorited Articles</h2>
+              <h2>Your Favorite Articles</h2>
               {favoriteArticles.map((article) => (
                 <div key={article.articleid} className={styles.favoriteArticleItem}>
                   <div className={styles.inlineContainer}>
                     <FavoriteComponent entityType="article" entityId={article.articleid} />
-                    <Link href={`/help/${article.articleid}`}>
+                    <Link className={styles.adjustUp} href={`/help/${article.articleid}`}>
                       <h3>{article.title}</h3>
                       <p>{article.subtitle}</p>
                     </Link>
