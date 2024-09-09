@@ -1,3 +1,4 @@
+// app/help/page.tsx
 'use client';
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
@@ -11,16 +12,40 @@ import LoginOrSignup from '../components/LoginOrSignup';
 import { ValidateCtaToast } from '../components/ValidateCtaToast';
 import CustomButton from '../components/CustomButton';
 import FaqAccordion from './FaqAccordion';
+import { useAuthConfig } from '@/app/hooks/useAuthConfig';
+import { createAuthHeaders } from '@/lib/utils';
 import styles from '../components/AALayout.module.css';
 import { Article } from '../types/article';
+import Link from 'next/link';
+import FavoriteComponent from '../components/FavoriteComponent';
 
 const HelpPage: React.FC = () => {
   const router = useRouter();
   const user = useUserStore((state) => state.user);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<Article[]>([]);
+  const [favoriteArticles, setFavoriteArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState(false);
   const [isSearched, setIsSearched] = useState(false);
+  const token = useAuthConfig();
+
+  useEffect(() => {
+    const fetchFavoriteArticles = async () => {
+      if (!token || token === 'invalid token') {
+        return;
+      }
+
+      try {
+        const headers = createAuthHeaders(token);
+        const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/favorites/articles`, headers);
+        setFavoriteArticles(response.data);
+      } catch (error) {
+        console.error('Error fetching favorited articles:', error);
+      }
+    };
+
+    fetchFavoriteArticles();
+  }, [token]);
 
   const handleSearch = async () => {
     if (!searchQuery.trim()) return;
@@ -29,9 +54,9 @@ const HelpPage: React.FC = () => {
     try {
       const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/articles/search?query=${encodeURIComponent(searchQuery)}`);
       setSearchResults(response.data);
-      setLoading(false);
     } catch (error) {
       console.error("Error fetching search results:", error);
+    } finally {
       setLoading(false);
     }
   };
@@ -96,6 +121,24 @@ const HelpPage: React.FC = () => {
               </div>
             ))}
           </div>
+          
+          {favoriteArticles.length > 0 && (
+            <div className={styles.favoriteArticles}>
+              <h2>Favorited Articles</h2>
+              {favoriteArticles.map((article) => (
+                <div key={article.articleid} className={styles.favoriteArticleItem}>
+                  <div className={styles.inlineContainer}>
+                    <FavoriteComponent entityType="article" entityId={article.articleid} />
+                    <Link href={`/help/${article.articleid}`}>
+                      <h3>{article.title}</h3>
+                      <p>{article.subtitle}</p>
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
           <FaqAccordion />
         </div>
       </div>

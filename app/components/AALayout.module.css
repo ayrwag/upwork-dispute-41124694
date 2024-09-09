@@ -696,3 +696,43 @@
   align-items: center;
   gap: 0.5rem;
 }
+
+.favoriteArticles {
+  margin-top: 1rem;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+}
+
+.favoriteArticles h2 {
+  font-family: 'Caudex', sans-serif;
+  color: var(--primary-color);
+  font-size: 1.8rem;
+  text-align: center;
+}
+
+.favoriteArticleItem {
+  display: flex;
+  align-items: center;
+}
+
+.favoriteArticleItem a {
+  text-decoration: none;
+  color: var(--primary-dark);
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.favoriteArticleItem h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.favoriteArticleItem p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--dark-gray);
+}
