@@ -8,6 +8,7 @@ import styles from '../ReadingLayout.module.css';
 import Image from 'next/image';
 import ArrowDownIcon from '@/public/icons/arrow_down.svg';
 import CustomButton from '../CustomButton';
+import FavoriteComponent from '../FavoriteComponent';
 
 interface ReadingActionsComponentProps {
   layout: Layout | null | undefined;
@@ -121,6 +122,9 @@ const ReadingActionsComponent: React.FC<ReadingActionsComponentProps> = ({
 
   return (
     <div className={styles.topRightActions}>
+      <div className={styles.inlineContainer}>
+        <FavoriteComponent entityType='reading' entityId={Number(reading!.readingid)} />
+      </div>
       {isFetching && (
         <div className={styles.loaderContainer}>
           <div className={styles.loader}></div>

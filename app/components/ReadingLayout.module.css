@@ -307,3 +307,10 @@
   margin: 0;
   padding: 1rem;
 }
+
+.inlineContainer {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 1rem;
+  margin-top: 1.2rem;
+}

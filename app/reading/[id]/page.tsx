@@ -17,6 +17,7 @@ import CustomButton from '@/app/components/CustomButton';
 import ShareComponent from '../../components/ShareComponent';
 import { driver } from 'driver.js';
 import "driver.js/dist/driver.css";
+import FavoriteComponent from '@/app/components/FavoriteComponent';
 
 const getDisplayKeywords = (keywords: string | undefined) => {
   const keywordList = keywords ? keywords.split(", ") : [];
@@ -145,7 +146,7 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
               {reading && layout && (
                   <main className={styles.main}>
                       <section className={styles.header}>
-                          <h2 className={styles.layoutName}>Reading type: {layout.name}</h2>
+                          <h2 className={styles.layoutName}>Reading type: <FavoriteComponent entityType='reading' entityId={Number(reading.readingid)} /> {layout.name}</h2>
                           <p className={styles.readingDate}>Reading date/time: {new Date(reading.timestamputc).toLocaleString()}</p>
                       </section>
                       {(!sharedReading || (sharedReading && !sharedReading.isshared)) && reading.iscomplete && (

@@ -701,6 +701,10 @@
   margin-top: -1rem;
 }
 
+.adjustDown {
+  margin-top: 1rem;
+}
+
 .favoriteArticles {
   margin-top: 1rem;
   padding: 0.5rem;

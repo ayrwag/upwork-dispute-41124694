@@ -12,16 +12,23 @@ import styles from './FavoriteComponent.module.css';
 interface FavoriteComponentProps {
   entityType: 'layout' | 'reading' | 'interpretation' | 'article' | 'collectivecards' | 'deck';
   entityId: number;
+  isFavoriteOverride?: boolean;
 }
 
-const FavoriteComponent: React.FC<FavoriteComponentProps> = ({ entityType, entityId }) => {
-  const [isFavorite, setIsFavorite] = useState<boolean>(false);
+const FavoriteComponent: React.FC<FavoriteComponentProps> = ({ entityType, entityId, isFavoriteOverride }) => {
+  const [isFavorite, setIsFavorite] = useState<boolean>(isFavoriteOverride ?? false);
   const [isHidden, setIsHidden] = useState<boolean>(false);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(!isFavoriteOverride);
   const [error, setError] = useState<string | null>(null);
   const token = useAuthConfig();
 
   useEffect(() => {
+    if (isFavoriteOverride !== undefined) {
+      setIsFavorite(isFavoriteOverride);
+      setLoading(false);
+      return;
+    }
+
     const fetchFavoriteStatus = async () => {
       if (!token || token === 'invalid token') {
         setIsHidden(true);
@@ -47,7 +54,7 @@ const FavoriteComponent: React.FC<FavoriteComponentProps> = ({ entityType, entit
     };
 
     fetchFavoriteStatus();
-  }, [entityType, entityId, token]);
+  }, [entityType, entityId, token, isFavoriteOverride]);
 
   const toggleFavorite = async () => {
     if (!token || token === 'invalid token') {

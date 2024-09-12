@@ -8,20 +8,22 @@ import CostBadgeComponent from './CostBadgeComponent';
 import { useUserStore } from '../../store/userStore';
 import CustomButton from '../CustomButton';
 import Tooltip from '../Tooltip';
+import FavoriteComponent from '../FavoriteComponent';
 
 interface LayoutSelectionProps {
   layout: Layout;
   onStartReading: () => void;
+  isFavorite: boolean;
 }
 
-const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, onStartReading }) => {
+const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, onStartReading, isFavorite }) => {
   const { user, coins } = useUserStore(state => ({ user: state.user, coins: state.coins }));
   const cost = Number(user?.roleId || 0) === 2 ? layout.membercost : layout.usercost;
-  
+
   return (
-    <div
-      className={`${styles.layout}`}
-      tabIndex={0}
+    <div 
+      className={styles.layout}
+      tabIndex={0} 
       role="button"
     >
       <div className={styles.imageContainer}>
@@ -32,7 +34,7 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, onSt
           fill
           className={styles.responsiveImage}
           z-index={1}
-        />
+          />
         <div className={styles.imageOverlay}>
           <Image
             src={`/layouts/${layout.thumbnail}`}
@@ -57,13 +59,18 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, onSt
         {cost > 0 && (
           <div className={styles.costBadge}>
             <CostBadgeComponent key={layout.layoutid + 'cbc' } coins={coins} cost={cost}/>
-          </div>
+            </div>
         )}
-        <h3 className={styles.layoutTitle}>{layout.name}</h3>
+        <div className={styles.inlineContainer}>
+          <h3 className={styles.layoutTitle}>
+            <FavoriteComponent entityType="layout" entityId={layout.layoutid} isFavoriteOverride={isFavorite} />
+            {layout.name}
+          </h3>
+        </div>
         <p className={styles.layoutDescription}>{layout.description}</p>
-        <CustomButton 
-          onClick={onStartReading} 
-          type='action' 
+        <CustomButton
+          onClick={onStartReading}
+          type='action'
           overrideStyles={{position: 'absolute', bottom: '2vh', transform: 'translatex(-4.25vw)'}}
           loadingMessage='Creating your reading...'
         >

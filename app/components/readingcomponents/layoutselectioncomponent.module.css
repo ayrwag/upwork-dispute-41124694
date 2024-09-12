@@ -93,3 +93,18 @@
   width: 30%;
   max-width: 30%;
 }
+
+.inlineContainer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sectionHeading {
+  font-family: 'NotoSans', sans-serif;
+  font-size: 1.4vw;
+  font-weight: 500;
+  color: var(--primary-dark);
+  margin: 0;
+  text-align: left;
+}

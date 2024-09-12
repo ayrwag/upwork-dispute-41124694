@@ -7,7 +7,7 @@ import axios, { AxiosRequestConfig } from 'axios';
 import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../lib/utils';
 import { ReadingHistory } from '../types';
-import { format, isWithinInterval, subDays } from 'date-fns'; // For date manipulation
+import { format, isWithinInterval, subDays } from 'date-fns';
 import { PlayIcon } from '@heroicons/react/24/solid';
 import AALayout from '../components/AALayout';
 import styles from '../components/AALayout.module.css';
@@ -15,18 +15,20 @@ import { useUserStore } from '../store/userStore';
 import { useSessionManagement } from '../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 import CustomButton from '../components/CustomButton';
+import FavoriteComponent from '../components/FavoriteComponent';
 
 const formatDate = (dateString: string) => {
   const date = new Date(dateString);
   const now = new Date();
   if (isWithinInterval(date, { start: subDays(now, 5), end: now })) {
-    return format(date, 'EEEE'); // Day of the week
+    return format(date, 'EEEE');
   }
-  return format(date, 'MM-dd-yyyy hh:mm a'); // Full date
+  return format(date, 'MM-dd-yyyy hh:mm a');
 };
 
 const HistoryPage: React.FC = () => {
   const [history, setHistory] = useState<ReadingHistory[]>([]);
+  const [favorites, setFavorites] = useState<{ [key: number]: boolean }>({});
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
   const token = useAuthConfig();
@@ -39,8 +41,8 @@ const HistoryPage: React.FC = () => {
     if (!token || token === 'invalid token') return;
     const fetchHistory = async (headers: AxiosRequestConfig) => {
       try {
-        const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/users/readings`;
-        const response = await axios.get(url, headers);
+        const historyUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/users/readings`;
+        const response = await axios.get(historyUrl, headers);
         setHistory(response.data);
       } catch (error) {
         console.error('Error fetching history:', error);
@@ -49,9 +51,28 @@ const HistoryPage: React.FC = () => {
         setIsLoading(false);
       }
     };
+
+    const fetchFavorites = async (headers: AxiosRequestConfig) => {
+      try {
+        const favoritesUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}/favorites/type/reading`;
+        const response = await axios.get(favoritesUrl, headers);
+        const favoritesMap = response.data.reduce((acc: any, favorite: any) => {
+          const entityId = Number(favorite.entityid);
+          if (entityId) {
+            acc[entityId] = true;
+          }
+          return acc;
+        }, {});
+        setFavorites(favoritesMap);
+      } catch (error) {
+        console.error('Error fetching favorites:', error);
+      }
+    };
+
     setDomLoaded(true);
     const headers = createAuthHeaders(token);
     fetchHistory(headers);
+    fetchFavorites(headers);
   }, [token, router]);
 
   const handleRowClick = (readingId: string) => {
@@ -60,17 +81,17 @@ const HistoryPage: React.FC = () => {
   };
 
   const handleActionClick = (event: React.MouseEvent, buttonUrl: string) => {
-    event.stopPropagation(); // Prevent the row click event from firing
+    event.stopPropagation();
     router.push(buttonUrl);
   };
 
   const getActionButton = (layoutId: string, isComplete: boolean, timestamp: string, readingId: string) => {
     const age = Math.floor((new Date().getTime() - new Date(timestamp).getTime()) / (1000 * 60 * 60 * 24));
-  
+
     if (age > 7) {
-      return null; // Return nothing if the age is over 7 days
+      return null;
     }
-  
+
     const isDailyOutlook = layoutId === process.env.NEXT_PUBLIC_DAILY_OUTLOOK_LAYOUT_ID;
     let buttonUrl = '';
     const buttonText = isComplete ? 'View' : 'Resume';
@@ -79,7 +100,7 @@ const HistoryPage: React.FC = () => {
     } else {
       buttonUrl = `/market/${readingId}`;
     }
-  
+
     return (
       <CustomButton
         type='action'
@@ -118,22 +139,40 @@ const HistoryPage: React.FC = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {history.map((item, index) => (
-                      <tr key={item.readingid}
-                        className={`cursor-pointer bg-opacity-60 hover:bg-purple-200 ${index % 6 < 3 ? 'bg-white' : 'bg-gray-100'}`}
-                        onClick={() => handleRowClick(item.readingid)}>
-                        <td>
-                          <PlayIcon className="inline-block h-5 w-5 text-blue-500" /> {item.layoutname}
-                        </td>
-                        <td title={format(new Date(item.timestamputc), 'MM-dd-yyyy hh:mm a')}>
-                          {formatDate(item.timestamputc)}
-                        </td>
-                        <td>{item.cardcount}</td>
-                        <td>{item.deckname}</td>
-                        <td>{item.keywords}</td>
-                        <td>{getActionButton(item.layoutid, item.iscomplete, item.timestamputc, item.readingid)}</td>
-                      </tr>
-                    ))}
+                    {history.map((item, index) => {
+                      const readingIdNumber = Number(item.readingid);
+                      const isFavorite = favorites[readingIdNumber] === true;
+
+                      return (
+                        <tr key={item.readingid}
+                          className={`cursor-pointer bg-opacity-60 hover:bg-purple-200 ${index % 6 < 3 ? 'bg-white' : 'bg-gray-100'}`}
+                          onClick={() => handleRowClick(item.readingid)}>
+                          <td>
+                            <PlayIcon className="inline-block h-5 w-5 text-blue-500" /> {item.layoutname}
+                          </td>
+                          <td title={format(new Date(item.timestamputc), 'MM-dd-yyyy hh:mm a')}>
+                            {formatDate(item.timestamputc)}
+                          </td>
+                          <td>{item.cardcount}</td>
+                          <td>{item.deckname}</td>
+                          <td>
+                            <div className={styles.inlineContainer}>
+                              {isFavorite && (
+                                <div className={styles.adjustDown} onClick={(e) => e.stopPropagation()}>
+                                  <FavoriteComponent 
+                                    entityType="reading" 
+                                    entityId={readingIdNumber} 
+                                    isFavoriteOverride={isFavorite}
+                                  />
+                                </div>
+                              )}
+                              {item.keywords}
+                            </div>
+                          </td>
+                          <td>{getActionButton(item.layoutid, item.iscomplete, item.timestamputc, item.readingid)}</td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               )}
