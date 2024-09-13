@@ -80,9 +80,13 @@ const AccountModal: React.FC<AccountModalProps> = (
         const maxDate = new Date();
         maxDate.setFullYear(currentDate.getFullYear() - 18);
 
-        if (birthdate && (new Date(birthdate) > minDate || new Date(birthdate) < maxDate)) {
-            setError('Please enter a valid date and be 18 years old or over to sign up.');
-            return;
+        if (birthdate) {
+            const birthDateObj = new Date(birthdate);
+            console.log('birthdateobj', birthDateObj, 'currentDate', currentDate, 'minDate', minDate, 'maxDate', maxDate, 'birthdate', birthdate, 'new date(birthdate)', new Date(birthdate));
+            if (birthDateObj < minDate || birthDateObj > maxDate) {
+                setError('Please enter a vralid date and be 18 years old or over to sign up.');
+                return;
+            }
         }
 
         try {
@@ -129,7 +133,7 @@ const AccountModal: React.FC<AccountModalProps> = (
     };
 
     if (!isClient) {
-    return null; // Prevent rendering on the server
+        return null;
     }
 
 return (

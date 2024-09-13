@@ -2,6 +2,9 @@
 import React, { useState, useEffect } from 'react';
 import styles from './SignupForm.module.css';
 import TsAndCsSheet from './TsAndCsSheet';
+import Image from 'next/image';
+import Eye from '../../public/icons/eye.svg';
+import EyeSlash from '../../public/icons/eyeslash.svg';
 
 interface SignupFormProps {
   email: string;
@@ -47,6 +50,7 @@ const SignupForm: React.FC<SignupFormProps> = ({
   setFace,
 }) => {
   const [isCheckboxDisabled, setIsCheckboxDisabled] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
     if (birthdate) {
@@ -97,22 +101,46 @@ const SignupForm: React.FC<SignupFormProps> = ({
           </div>
           <div className={styles['input-group']}>
             <label className={styles.label} htmlFor="password">Password:</label>
-            <input
-              className={styles.input}
-              type="password"
-              id="password"
-              name="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              autoComplete="new-password"
-            />
+            <div className={styles.passwordContainer}>
+              <input
+                className={styles.input}
+                type={showPassword ? "text" : "password"}
+                id="password"
+                name="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                autoComplete="new-password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className={styles.toggleButton}
+                aria-label={showPassword ? 'Hide Passwords' : 'Show Passwords'}
+              >
+                {showPassword ? (
+                  <Image
+                    src={EyeSlash}
+                    alt='Hide Passwords'
+                    className={styles.eyeIcon}
+                    title='Hide Passwords'
+                  />
+                ) : (
+                  <Image
+                    src={Eye}
+                    alt='Show Passwords'
+                    className={styles.eyeIcon}
+                    title='Show Passwords'
+                  />
+                )}
+              </button>
+            </div>
           </div>
           <div className={styles['input-group']}>
             <label className={styles.label} htmlFor="verify-password">Verify Password:</label>
             <input
               className={styles.input}
-              type="password"
+              type={showPassword ? "text" : "password"}
               id="verify-password"
               name="verify-password"
               value={verifyPassword}
@@ -145,7 +173,7 @@ const SignupForm: React.FC<SignupFormProps> = ({
             />
           </div>
           <div className={styles['input-group']}>
-            <label className={styles['checkbox-container']}>
+            <label className={styles.checkboxContainer}>
               <input
                 className={styles.checkbox}
                 type="checkbox"
@@ -156,7 +184,7 @@ const SignupForm: React.FC<SignupFormProps> = ({
                 disabled={isCheckboxDisabled}
                 required
               />
-              <span className={styles['checkbox-text']}>
+              <span className={styles.checkboxText}>
                 I confirm that I am 18 years old or over
               </span>
             </label>
@@ -173,7 +201,7 @@ const SignupForm: React.FC<SignupFormProps> = ({
             />
           </div>
           <div className={styles['input-group']}>
-            <label className={styles['checkbox-container']}>
+            <label className={styles.checkboxContainer}>
               <input
                 className={styles.checkbox}
                 type="checkbox"
@@ -183,7 +211,7 @@ const SignupForm: React.FC<SignupFormProps> = ({
                 onChange={(e) => setAcceptTerms(e.target.checked)}
                 required
               />
-              <span className={styles['checkbox-text']}>
+              <span className={styles.checkboxText}>
                 I accept the{" "}
                 <span onClick={(e) => e.preventDefault()}>
                   <TsAndCsSheet title="Terms & Conditions" link="/termsandconditions" />
