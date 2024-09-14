@@ -1,5 +1,6 @@
 // app/components/SignupForm.tsx
 import React, { useState, useEffect } from 'react';
+import axios from 'axios';
 import styles from './SignupForm.module.css';
 import TsAndCsSheet from './TsAndCsSheet';
 import Image from 'next/image';
@@ -51,6 +52,9 @@ const SignupForm: React.FC<SignupFormProps> = ({
 }) => {
   const [isCheckboxDisabled, setIsCheckboxDisabled] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [referralCodeStatus, setReferralCodeStatus] = useState<'valid' | 'invalid' | 'expired' | 'error' | null>(null);
+  const [referralCodeMessage, setReferralCodeMessage] = useState<string | null>(null);
+  const [isReferralValidating, setIsReferralValidating] = useState(false);
 
   useEffect(() => {
     if (birthdate) {
@@ -79,13 +83,64 @@ const SignupForm: React.FC<SignupFormProps> = ({
     }
   }, [birthdate, setIsOver18]);
 
+  const handleReferralCodeBlur = () => {
+    if (!referralCode) {
+      setReferralCodeStatus(null);
+      setReferralCodeMessage(null);
+      return;
+    }
+  
+    setIsReferralValidating(true);
+    axios
+      .get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/referralcodes/validate/${referralCode}`)
+      .then((response) => {
+        const { isvalid, expired } = response.data;
+        if (isvalid && !expired) {
+          setReferralCodeStatus('valid');
+          setReferralCodeMessage('Referral code is valid.');
+        } else if (isvalid && expired) {
+          setReferralCodeStatus('expired');
+          setReferralCodeMessage('This referral code is valid but has expired.');
+        }
+      })
+      .catch((error) => {
+        if (error.response) {
+          setReferralCodeStatus('invalid');
+          setReferralCodeMessage(error.response.data?.message || 'Referral code is not valid.');
+        } else if (error.request) {
+          setReferralCodeStatus('error');
+          setReferralCodeMessage('Unable to validate the referral code due to a server issue. Please try again later.');
+        } else {
+          setReferralCodeStatus('error');
+          setReferralCodeMessage('An unexpected error occurred. Please try again.');
+        }
+      })
+      .finally(() => {
+        setIsReferralValidating(false);
+      });
+  };
+      
+  const handleReferralCodeChange = (value: string) => {
+    setReferralCode(value);
+    setReferralCodeStatus(null);
+    setReferralCodeMessage(null);
+  };
+
+  const handleFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isReferralValidating) {
+      return;
+    }
+    onSignup();
+  };
+
   return (
     <div className={styles.container}>
       <div className={styles.formcontent}>
         <h2 className={styles.title}>Create Your Account</h2>
         <p className={styles.description}>Sign up to access exclusive content and features.</p>
         {error && <p className={styles.error}>{error}</p>}
-        <form onSubmit={(e) => { e.preventDefault(); onSignup(); }}>
+        <form onSubmit={handleFormSubmit}>
           <div className={styles['input-group']}>
             <label className={styles.label} htmlFor="email">Email:</label>
             <input
@@ -197,8 +252,14 @@ const SignupForm: React.FC<SignupFormProps> = ({
               id="referralCode"
               name="referralCode"
               value={referralCode}
-              onChange={(e) => setReferralCode(e.target.value)}
+              onChange={(e) => handleReferralCodeChange(e.target.value)}
+              onBlur={handleReferralCodeBlur}
             />
+            {referralCodeStatus && (
+              <p className={referralCodeStatus === 'valid' ? styles.success : styles.error}>
+                {referralCodeMessage}
+              </p>
+            )}
           </div>
           <div className={styles['input-group']}>
             <label className={styles.checkboxContainer}>
@@ -227,6 +288,7 @@ const SignupForm: React.FC<SignupFormProps> = ({
             <button
               className={styles.button}
               type="submit"
+              disabled={isReferralValidating}
             >
               Sign Up for free!
             </button>
