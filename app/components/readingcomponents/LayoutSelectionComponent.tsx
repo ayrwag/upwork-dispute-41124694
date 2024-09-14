@@ -34,7 +34,7 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, onSt
           fill
           className={styles.responsiveImage}
           z-index={1}
-          />
+        />
         <div className={styles.imageOverlay}>
           <Image
             src={`/layouts/${layout.thumbnail}`}
@@ -54,16 +54,20 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, onSt
             </Tooltip>
           </div>
         )}
+        <div className={styles.favoriteContainer}>
+          <div className={styles.favorite}>
+            <FavoriteComponent entityType="layout" entityId={layout.layoutid} isFavoriteOverride={isFavorite} />
+          </div>
+        </div>
       </div>
       <div className={styles.layoutInfo}>
         {cost > 0 && (
           <div className={styles.costBadge}>
             <CostBadgeComponent key={layout.layoutid + 'cbc' } coins={coins} cost={cost}/>
-            </div>
+          </div>
         )}
         <div className={styles.inlineContainer}>
           <h3 className={styles.layoutTitle}>
-            <FavoriteComponent entityType="layout" entityId={layout.layoutid} isFavoriteOverride={isFavorite} />
             {layout.name}
           </h3>
         </div>

@@ -108,3 +108,16 @@
   margin: 0;
   text-align: left;
 }
+
+.favoriteContainer {
+  position: absolute;
+  top: 3.4rem;
+  right: 1.18rem;
+  z-index: 10;
+}
+
+.favorite {
+  position: relative;
+  bottom: 0;
+  z-index: 10;
+}
