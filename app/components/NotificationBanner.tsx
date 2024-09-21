@@ -51,11 +51,13 @@ const NotificationBanner: React.FC = () => {
         const headers = createAuthHeaders(token);
         // const notification = user ? await axios.get(url, headers) : await axios.get(url);
         // Mocking the API call for testing
-        const notification = {
+        const notification = null;
+        /* {
               id: 1,
               criticality: 'feature',
               text: `Welcome Friends & Family<br />to the exclusive preview launch of<br />Atmospheric Arcana!"`
         } as Notification;
+        */
         setNotification(notification);
       } catch (error) {
         // Ignore the error
