@@ -32,32 +32,43 @@
   }
   
   .accountInfoContainer {
-    width: 100%;
-    max-width: 450px;
-    margin: 1rem;
-    padding: 1rem;
-    border-radius: 0.375rem;
-    background-color: rgba(255, 255, 255, 0.3);
-    border-color: rgba(186, 249, 255, 0.7);
-    border-width: 2px;
-}
-  
+    background-color: rgba(224, 240, 255, 0.5);
+    border-radius: 1vh;
+    border: 0.125rem solid rgba(186, 249, 255, 0.7);
+    padding: 1.5rem;
+    margin: 0.5rem auto;
+    box-sizing: border-box;
+  }
+
 .accountInfoContainer h3 {
   font-family: NotoSans, sans-serif;
-  font-size: 1.04rem;
+  font-size: calc(1rem + 0.25vw);
   font-weight: 700;
   text-align: center;
   color: rgba(4, 60, 113, 1);
-  overflow-wrap: break-word;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
 }
 
-.accountInfoContainer p {
+.infoRow {
+  margin-bottom: 0.3rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.infoRow strong {
   font-family: NotoSans, sans-serif;
-  font-size: 0.97rem;
+  font-size: calc(0.9rem + 0.2vw);
+  font-weight: 700;
+  color: rgba(4, 60, 113, 1);
+  margin-bottom: 0;
+}
+
+.infoRow span {
+  font-family: NotoSans, sans-serif;
+  font-size: calc(0.9rem + 0.2vw);
   font-weight: 500;
   color: rgba(4, 60, 113, 1);
-  margin-bottom: 1.3vh;
-  overflow-wrap: break-word;
-  word-break: break-word;
-  height: 10vh;
+  overflow-wrap: anywhere;
 }

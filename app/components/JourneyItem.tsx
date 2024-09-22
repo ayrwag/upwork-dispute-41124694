@@ -1,3 +1,4 @@
+// app/components/JourneyItem.tsx
 'use client';
 
 import React from 'react';
@@ -23,7 +24,7 @@ const JourneyItem: React.FC<JourneyItemProps> = ({ imageSrc, title, description,
   return (
     <div onClick={handleClick} className={styles['journey-item-container']}>
       <div className={styles['image-container']}>
-        <Image src={Starburst} alt='' style={{ position: 'absolute', width: '100%', height: '100%' }} />
+        <Image src={Starburst} alt='' className={styles['sunburst-image']} />
         <Image
           src={imageSrc}
           alt="Journey Icon"

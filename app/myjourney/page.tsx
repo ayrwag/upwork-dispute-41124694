@@ -100,12 +100,22 @@ const MyJourneyPage: React.FC = () => {
           <div className={pageStyles.accountInfoContainer}>
             <h3>My Account</h3>
             {user ? (
-              <p><strong>Email address:</strong><br />{user.email}<br />
-              {formattedDate && (
-                <span>{formattedDate}<br /></span>
-              )}
-              <strong>Referral code:</strong><br />
-              {user.referralCode}</p>
+              <>
+                <div className={pageStyles.infoRow}>
+                  <strong>Email address:</strong>
+                  <span>{user.email}</span>
+                </div>
+                {formattedDate && (
+                  <div className={pageStyles.infoRow}>
+                    <strong>Account created:</strong>
+                    <span>{formattedDate}</span>
+                  </div>
+                )}
+                <div className={pageStyles.infoRow}>
+                  <strong>Referral code:</strong>
+                  <span>{user.referralCode}</span>
+                </div>
+              </>
             ) : (
               <>
                 <div className={styles.centerMe}>
@@ -114,7 +124,7 @@ const MyJourneyPage: React.FC = () => {
                 <div className={styles.centerMe}>
                   <CreateAccountButton />
                 </div>
-                </>
+              </>
             )}
           </div>
         </div>
