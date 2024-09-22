@@ -71,36 +71,47 @@ const LayoutSelectorComponent: React.FC<LayoutSelectorProps> = ({ onStartReading
   const showAllLayoutsSection = layouts.length > 0;
   const showHeadings = showFavoriteSection && showAllLayoutsSection;
 
-  return (
-    <div className={styles.layoutSelector}>
-      {showFavoriteSection && (
-        <>
-          {showHeadings && <h2 className={styles.sectionHeading}>Your Favorite Layouts</h2>}
-          {layouts.filter(layout => favoriteLayoutIds.includes(layout.layoutid)).map((layout) => (
-            <LayoutSelectionComponent
-              key={layout.layoutid}
-              layout={layout}
-              onStartReading={() => onStartReading(layout.layoutid)}
-              isFavorite={true}
-            />
+return (
+  <div className={styles.layoutSelector}>
+    {showFavoriteSection && (
+      <>
+        {showHeadings && (
+          <h2 className={styles.sectionHeading}>Your Favorite Layouts</h2>
+        )}
+        <div className={styles.tilesContainer}>
+          {layouts
+            .filter((layout) => favoriteLayoutIds.includes(layout.layoutid))
+            .map((layout) => (
+              <LayoutSelectionComponent
+                key={layout.layoutid}
+                layout={layout}
+                onStartReading={() => onStartReading(layout.layoutid)}
+                isFavorite={true}
+              />
           ))}
-        </>
-      )}
-      {showAllLayoutsSection && (
-        <>
-          {showHeadings && <h2 className={styles.sectionHeading}>All Layouts</h2>}
-          {layouts.filter(layout => !favoriteLayoutIds.includes(layout.layoutid)).map((layout) => (
-            <LayoutSelectionComponent
-              key={layout.layoutid}
-              layout={layout}
-              onStartReading={() => onStartReading(layout.layoutid)}
-              isFavorite={false}
-            />
-          ))}
-        </>
-      )}
-    </div>
-  );
-};
+        </div>
+      </>
+    )}
+    {showAllLayoutsSection && (
+      <>
+        {showHeadings && (
+          <h2 className={styles.sectionHeading}>All Layouts</h2>
+        )}
+        <div className={styles.tilesContainer}>
+          {layouts
+            .filter((layout) => !favoriteLayoutIds.includes(layout.layoutid))
+            .map((layout) => (
+              <LayoutSelectionComponent
+                key={layout.layoutid}
+                layout={layout}
+                onStartReading={() => onStartReading(layout.layoutid)}
+                isFavorite={false}
+              />
+            ))}
+        </div>
+      </>
+    )}
+  </div>
+)};
 
 export default LayoutSelectorComponent;
