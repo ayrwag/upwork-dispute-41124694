@@ -14,6 +14,8 @@ import SavingNotification from '../components/SavingNotification';
 import { useAuthConfig } from '@/app/hooks/useAuthConfig';
 import { createAuthHeaders } from '@/lib/utils';
 import SunSign from '../components/SunSign';
+import SaveBirthdate from '../components/SaveBirthdate';
+import Link from 'next/link';
 
 type SavingStatus = {
   performance: 'idle' | 'saving' | 'saved';
@@ -24,6 +26,7 @@ const SettingsPage: React.FC = () => {
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
   const { consent, setConsent } = useConsentStore();
   const [sunSign, setSunSign] = useState<string | null>(null);
+  const [hasBirthdate, setHasBirthdate] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [savingStatus, setSavingStatus] = useState<SavingStatus>({
@@ -44,6 +47,7 @@ const SettingsPage: React.FC = () => {
         console.log(response.data);
         setConsent(response.data.userconsent);
         setSunSign(response.data.user.sunsign);
+        setHasBirthdate(response.data.user.hasbirthdate);
       } catch {
         setError('Failed to load settings. Please try again later.');
       } finally {
@@ -86,6 +90,11 @@ const SettingsPage: React.FC = () => {
   const isSaving = Object.values(savingStatus).includes('saving');
   const isSaved = Object.values(savingStatus).includes('saved');
 
+  const handleBirthdateSubmit = async (sunsign: string) => {
+    setHasBirthdate(true);
+    setSunSign(sunsign);
+  };
+
   return (
     <AALayout>
       <div>
@@ -93,22 +102,37 @@ const SettingsPage: React.FC = () => {
         <div className={styles.contentContainer}>
           <div className={styles.content}>
             <h1>My Settings</h1>
-            {sunSign && (
-                <div>
-                  <h3>Your Sun Sign</h3>
-                  <p className={settingsStyles.description}>
-                    Use your sun sign to explore personalized content including
-                    your daily horoscope and zodiac compatibility.
-                  </p>
-                  <SunSign sunSign={sunSign} />
-              </div>
-          )}
+            <div>
+              <h3>Your Sun Sign</h3>
+              <p className={settingsStyles.description}>
+                Choose your sun sign for daily horoscope, or enter your birthdate 
+                for more personalized content. These are optional, but may enhance
+                your experience on the site.
+              </p>
+              {!hasBirthdate ? (
+                <SaveBirthdate onBirthdateSaved={handleBirthdateSubmit} initialSunSign={sunSign}/>
+              ) : (
+                <p className={settingsStyles.description}>✔️ You have entered your birthdate.</p>
+              )}
+              {sunSign && (
+                <SunSign sunSign={sunSign} />
+              )}
+            </div>
             <h3>Privacy and Data Preferences</h3>
             <p className={settingsStyles.description}>
-              Manage your preferences here. You can customize how we use your
-              data to improve your experience. We use local storage (similar to
-              cookies but more secure) to store your settings and improve the
-              site&apos;s functionality.
+              Manage your preferences here. You can customize how we use your 
+              data to enhance your experience on our site. We use web storage 
+              technologies, including local storage and cookies, to store your 
+              settings and improve the site&apos;s functionality. Local storage 
+              allows us to store data in your browser, which can persist even 
+              after you close your browser window.
+            </p>
+            <p className={settingsStyles.description}>
+              Your choices here will be respected and applied to how we handle 
+              your data. We&apos;re committed to transparency and giving you 
+              control over your information. For more details on how we use and 
+              protect your data, please refer to our 
+              full <Link href="/privacypolicy">Privacy Policy</Link>.
             </p>
             {isLoading ? (
               <p>Loading your settings...</p>

@@ -3,10 +3,38 @@ import styles from './SunSign.module.css';
 
 interface SunSignProps {
     sunSign: string | null;
+    month?: string;
+    day?: string;
 }
 
-const SunSign: React.FC<SunSignProps> = ({ sunSign }) => {
-    console.log('Sun sign is', sunSign);
+// Function to determine sun sign based on month and day
+const getSunSign = (month: number, day: number) => {
+    if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return 'Aries';
+    if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return 'Taurus';
+    if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return 'Gemini';
+    if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return 'Cancer';
+    if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return 'Leo';
+    if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return 'Virgo';
+    if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return 'Libra';
+    if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return 'Scorpio';
+    if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return 'Sagittarius';
+    if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return 'Capricorn';
+    if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return 'Aquarius';
+    if ((month === 2 && day >= 19) || (month === 3 && day <= 20)) return 'Pisces';
+    return null;
+};
+
+const SunSign: React.FC<SunSignProps> = ({ sunSign, month, day }) => {
+    let calculatedSign = sunSign;
+
+    if (!calculatedSign && month && day) {
+        const parsedMonth = parseInt(month, 10);
+        const parsedDay = parseInt(day, 10);
+        if (!isNaN(parsedMonth) && !isNaN(parsedDay)) {
+            calculatedSign = getSunSign(parsedMonth, parsedDay);
+        }
+    }
+
     const sunSignImages: { [key in Exclude<SunSignProps['sunSign'], null>]: string } = {
         Aries: '♈︎︎',
         Taurus: '♉︎︎',
@@ -21,10 +49,11 @@ const SunSign: React.FC<SunSignProps> = ({ sunSign }) => {
         Aquarius: '♒︎︎',
         Pisces: '♓︎︎',
     };
-    console.log(sunSignImages);
 
     return (
-        <div className={styles.textsign}>{sunSign ? `${sunSignImages[sunSign]} ${sunSign}` : ''}</div>
+        <div className={styles.textsign}>
+            {calculatedSign ? `${sunSignImages[calculatedSign]} ${calculatedSign}` : ''}
+        </div>
     );
 };
 

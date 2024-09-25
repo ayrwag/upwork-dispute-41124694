@@ -1,8 +1,9 @@
 // app/myjourney/page.tsx
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import axios, { AxiosRequestConfig } from 'axios';
 import styles from '../components/AALayout.module.css';
 import { useUserStore } from '../store/userStore';
 import { useSessionManagement } from '../hooks/useSessionManagement';
@@ -17,11 +18,22 @@ import PubLayout from '../components/PubLayout';
 import TopStatusBar from '../components/TopStatusBar';
 import LogoComponent from '../components/statusbar/LogoComponent';
 import LoginOrSignup from '../components/LoginOrSignup';
+import SaveBirthdate from '../components/SaveBirthdate';
+import SunSign from '../components/SunSign';
+import { useAuthConfig } from '@/app/hooks/useAuthConfig';
+import { createAuthHeaders } from '@/lib/utils';
 
 const MyJourneyPage: React.FC = () => {
   const router = useRouter();
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
   const user = useUserStore((state) => state.user);
+  const token = useAuthConfig();
+  
+  const [sunSign, setSunSign] = useState<string | null>(null);
+  const [hasBirthdate, setHasBirthdate] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+
   let formattedDate;
   try {
     formattedDate = user ? 'Account created: ' + format(new Date(user?.createdAt), "MMMM do, yyyy") : '';
@@ -31,27 +43,55 @@ const MyJourneyPage: React.FC = () => {
 
   useSessionManagement(checkTokenAndLogout);
 
+  useEffect(() => {
+    const fetchSettings = async (headers: AxiosRequestConfig) => {
+      try {
+        const response = await axios.get(
+          `${process.env.NEXT_PUBLIC_API_BASE_URL}/users/settings/`,
+          headers
+        );
+        console.log(response.data);
+        setSunSign(response.data.user.sunsign);
+        setHasBirthdate(response.data.user.hasbirthdate);
+      } catch {
+        setError('Failed to load settings. Please try again later.');
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    if (token && token !== 'invalid token') {
+      const headers = createAuthHeaders(token);
+      fetchSettings(headers);
+    }
+  }, [token]);
+
+  const handleBirthdateSubmit = async (sunsign: string) => {
+    setHasBirthdate(true);
+    setSunSign(sunsign);
+  };
+
   return (
     <PubLayout>
       <BreadcrumbComponent location="My Journey" />
       {user ? (
-          <TopStatusBar />
+        <TopStatusBar />
       ) : (
-          <>
-              <div className={styles.statusbar}>
-                  <LogoComponent />
-              </div>
-              <div className={styles.loginSignup}>
-                  <LoginOrSignup />
-              </div>
-          </>
+        <>
+          <div className={styles.statusbar}>
+            <LogoComponent />
+          </div>
+          <div className={styles.loginSignup}>
+            <LoginOrSignup />
+          </div>
+        </>
       )}
       <div className={styles.contentContainer}>
         <div className={styles.content}>
           <h1 className={pageStyles.title}>My Atmospheric Journey</h1>
         </div>
         <div className={styles.description}>
-          <p>Explore your Tarot journey in depth—review past readings, analyze your insights with dynamic charts, purchase additional Cloud Coins, or manage your 
+          <p>Explore your Tarot journey in depth—review past readings, analyze your insights with dynamic charts, purchase additional Cloud Coins, or manage your
             transactions and membership. Everything you need is right here!</p>
         </div>
         {!user && (
@@ -114,6 +154,18 @@ const MyJourneyPage: React.FC = () => {
                 <div className={pageStyles.infoRow}>
                   <strong>Referral code:</strong>
                   <span>{user.referralCode}</span>
+                </div>
+
+                <div className={pageStyles.infoRow}>
+                  <h3>Your Sun Sign</h3>
+                  {isLoading ? (
+                    <p>Loading...</p>
+                  ) : !hasBirthdate ? (
+                    <SaveBirthdate onBirthdateSaved={handleBirthdateSubmit} initialSunSign={sunSign} />
+                  ) : (
+                    <p>✔️ You have entered your birthdate.</p>
+                  )}
+                  {sunSign && <SunSign sunSign={sunSign} />}
                 </div>
               </>
             ) : (
