@@ -43,25 +43,25 @@ const FunPage = () => {
                         imageSrc="/icons/funandgames.png"
                         title="Daily Horoscope"
                         description="Start each day with a cosmic guide to help you navigate life's twists and turns."
-                        url={user ? '/dailyhoroscope' : ''}
+                        url={''}
                     />
                     <JourneyItem
                         imageSrc="/icons/funandgames.png"
                         title="Birth Chart Analysis"
                         description="Curious about what the stars say about you? Our detailed birth chart analysis reveals your astrological blueprint."
-                        url={user ? '/birthchart' : ''}
+                        url={''}
                     />
                     <JourneyItem
                         imageSrc="/icons/funandgames.png"
                         title="Memory Games"
                         description="Sharpen your memory and challenge yourself with fun games to boost mental agility and test recall skills."
-                        url={user ? '/memorygames' : ''}
+                        url={''}
                     />
                     <JourneyItem
                         imageSrc="/icons/funandgames.png"
                         title="Tarot Intuition Games"
                         description="Tap into your intuition and strengthen your connection with Tarot through interactive games."
-                        url={user ? '/tarotintuition' : ''}
+                        url={''}
                     />
                 </div>
 
