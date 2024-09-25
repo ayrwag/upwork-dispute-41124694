@@ -84,7 +84,7 @@ const AccountModal: React.FC<AccountModalProps> = (
             const birthDateObj = new Date(birthdate);
             console.log('birthdateobj', birthDateObj, 'currentDate', currentDate, 'minDate', minDate, 'maxDate', maxDate, 'birthdate', birthdate, 'new date(birthdate)', new Date(birthdate));
             if (birthDateObj < minDate || birthDateObj > maxDate) {
-                setError('Please enter a vralid date and be 18 years old or over to sign up.');
+                setError('Please enter a valid date and be 18 years old or over to sign up.');
                 return;
             }
         }
