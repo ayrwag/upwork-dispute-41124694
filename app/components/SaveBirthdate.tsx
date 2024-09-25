@@ -8,7 +8,7 @@ import { createAuthHeaders } from '@/lib/utils';
 import axios from 'axios';
 
 interface SaveBirthdateProps {
-    onBirthdateSaved: (responseValue: string) => void;
+    onBirthdateSaved: (zodiacSign: string, hasbirthdate: boolean) => void;
     initialSunSign?: string | null;
 }
 
@@ -100,8 +100,13 @@ const SaveBirthdate: React.FC<SaveBirthdateProps> = ({
         e.preventDefault();
         setError(null);
 
-        if (!month || !day) {
-            setError('Month and Day are required.');
+        if (!selectedSunSign && !month && !day) {
+            setError('Please enter a birthdate or select a sun sign.');
+            return;
+        }
+
+        if ((!month && day) || (month && !day)) {
+            setError('Both Month and Day are required to update birthdate.');
             return;
         }
 
@@ -121,14 +126,14 @@ const SaveBirthdate: React.FC<SaveBirthdateProps> = ({
             const headers = createAuthHeaders(token);
             const response = await axios.put(
                 `${process.env.NEXT_PUBLIC_API_BASE_URL}/users/birthdate`,
-                { birthdate },
+                { birthdate, sunsign: selectedSunSign },
                 headers
             );
             setSuccess('Saved!');
 
             setTimeout(() => {
-                onBirthdateSaved(response.data);
-                setSuccess(response.data.zodiacSign);
+                onBirthdateSaved(response.data.zodiacSign, response.data.hasbirthdate);
+                setSuccess(null);
             }, 1800);
         } catch (error) {
             console.error(error);
@@ -152,7 +157,6 @@ const SaveBirthdate: React.FC<SaveBirthdateProps> = ({
                         id="month"
                         value={month}
                         onChange={(e) => handleMonthChange(e.target.value)}
-                        required
                     >
                         <option value="">MM</option>
                         {Array.from({ length: 12 }, (_, i) => (
@@ -168,7 +172,6 @@ const SaveBirthdate: React.FC<SaveBirthdateProps> = ({
                         id="day"
                         value={day}
                         onChange={(e) => handleDayChange(e.target.value)}
-                        required
                     >
                         <option value="">DD</option>
                         {validDays.map((dayNum) => (

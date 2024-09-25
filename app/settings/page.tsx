@@ -90,8 +90,8 @@ const SettingsPage: React.FC = () => {
   const isSaving = Object.values(savingStatus).includes('saving');
   const isSaved = Object.values(savingStatus).includes('saved');
 
-  const handleBirthdateSubmit = async (sunsign: string) => {
-    setHasBirthdate(true);
+  const handleBirthdateSubmit = async (sunsign: string, hasbirthdate: boolean) => {
+    setHasBirthdate(hasbirthdate);
     setSunSign(sunsign);
   };
 
@@ -114,7 +114,7 @@ const SettingsPage: React.FC = () => {
               ) : (
                 <p className={settingsStyles.description}>✔️ You have entered your birthdate.</p>
               )}
-              {sunSign && (
+              {sunSign && hasBirthdate && (
                 <SunSign sunSign={sunSign} />
               )}
             </div>

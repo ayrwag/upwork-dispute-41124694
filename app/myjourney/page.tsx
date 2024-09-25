@@ -66,8 +66,8 @@ const MyJourneyPage: React.FC = () => {
     }
   }, [token]);
 
-  const handleBirthdateSubmit = async (sunsign: string) => {
-    setHasBirthdate(true);
+  const handleBirthdateSubmit = async (sunsign: string, hasbirthdate: boolean) => {
+    setHasBirthdate(hasbirthdate);
     setSunSign(sunsign);
   };
 
@@ -165,7 +165,7 @@ const MyJourneyPage: React.FC = () => {
                   ) : (
                     <p>✔️ You have entered your birthdate.</p>
                   )}
-                  {sunSign && <SunSign sunSign={sunSign} />}
+                  {sunSign && hasBirthdate && <SunSign sunSign={sunSign} />}
                 </div>
               </>
             ) : (
