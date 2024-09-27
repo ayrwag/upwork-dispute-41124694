@@ -43,7 +43,7 @@ const FunPage = () => {
                         imageSrc="/icons/funandgames.png"
                         title="Daily Horoscope"
                         description="Start each day with a cosmic guide to help you navigate life's twists and turns."
-                        url={''}
+                        url={'/horoscope'}
                     />
                     <JourneyItem
                         imageSrc="/icons/funandgames.png"
