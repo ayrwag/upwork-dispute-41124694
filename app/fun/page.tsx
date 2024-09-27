@@ -9,9 +9,12 @@ import TopStatusBar from '../components/TopStatusBar';
 import LogoComponent from '../components/statusbar/LogoComponent';
 import LoginOrSignup from '../components/LoginOrSignup';
 import JourneyItem from '../components/JourneyItem';
+import CustomButton from '../components/CustomButton';
+import { useRouter } from 'next/navigation';
 
 const FunPage = () => {
     const user = useUserStore((state) => state.user);
+    const router = useRouter();
 
     return (
         <PubLayout>
@@ -70,6 +73,9 @@ const FunPage = () => {
                     <p><strong>Check back here for more updates soon!</strong> We&apos;re working hard to make sure these features are as engaging and insightful as possible.</p>
                 </div>
             </div>
+            <CustomButton type='close' onClick={() => router.back()}>
+                Close
+            </CustomButton>
         </PubLayout>
     );
 };

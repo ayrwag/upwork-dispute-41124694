@@ -65,6 +65,16 @@ export const BreadcrumbComponent: React.FC<BreadcrumbComponentProps> = ({ locati
                         <BreadcrumbSeparator />
                     </>
                 )}
+                {(location === 'Horoscope') && (
+                    <>
+                        <BreadcrumbItem>
+                            <BreadcrumbLink asChild>
+                                <Link href="/fun">Fun</Link>
+                            </BreadcrumbLink>
+                        </BreadcrumbItem>
+                        <BreadcrumbSeparator />
+                    </>
+                )}
                 <BreadcrumbItem>
                     <BreadcrumbPage><span className={styles.breadcrumbLastItem}>{location}</span></BreadcrumbPage>
                 </BreadcrumbItem>

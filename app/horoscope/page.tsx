@@ -9,25 +9,30 @@ import { createAuthHeaders } from '../../lib/utils';
 import VisitorHoroscope from '../components/horoscopecomponents/VisitorHoroscope';
 import PubLayout from '../components/PubLayout';
 import styles from '../components/AALayout.module.css';
+import pagestyles from './HoroscopePage.module.css';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 import TopStatusBar from '../components/TopStatusBar';
 import LogoComponent from '../components/statusbar/LogoComponent';
 import LoginOrSignup from '../components/LoginOrSignup';
 import { ValidateCtaToast } from '../components/ValidateCtaToast';
 import SaveBirthdate from '../components/SaveBirthdate';
+import CustomButton from '../components/CustomButton';
+import { useRouter } from 'next/navigation';
 
 const HoroscopePage: React.FC = () => {
     const token = useAuthConfig();
     const [horoscope, setHoroscope] = useState(null);
     const [sunSign, setSunSign] = useState<string | null>(null);
     const [hasBirthdate, setHasBirthdate] = useState(false);
-    const [isLoading, setIsLoading] = useState(true);
+    const [isLoadingSunSign, setIsLoadingSunSign] = useState(true);
+    const [isLoadingHoroscope, setIsLoadingHoroscope] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const user = useUserStore((state) => state.user);
+    const router = useRouter();
 
     useEffect(() => {
         if (!user) {
-            setIsLoading(false);
+            setIsLoadingSunSign(false);
             return;
         }
 
@@ -42,7 +47,7 @@ const HoroscopePage: React.FC = () => {
             } catch (error) {
                 setError('There was an error fetching the horoscope for your sun sign. Please try again later.');
             } finally {
-                setIsLoading(false);
+                setIsLoadingSunSign(false);
             }
         };
         fetchSunSign();
@@ -59,6 +64,8 @@ const HoroscopePage: React.FC = () => {
             } catch (error) {
                 console.error('Error fetching horoscope data:', error);
                 setError('Error fetching horoscope data');
+            } finally {
+                setIsLoadingHoroscope(false);
             }
         };
 
@@ -92,15 +99,19 @@ const HoroscopePage: React.FC = () => {
                     <h1>Daily Horoscope</h1>
                 </div>
                 <main className={styles.newmain}>
-                    {isLoading && <div>Loading...</div>}
-                    {!isLoading && !user && <VisitorHoroscope />}
-                    {!isLoading && user && !sunSign && (
+                    {(isLoadingSunSign || isLoadingHoroscope) && <div>Loading...</div>}
+                    {!isLoadingSunSign && !user && <VisitorHoroscope />}
+                    {!isLoadingSunSign && user && !sunSign && (
                         <SaveBirthdate onBirthdateSaved={handleBirthdateSubmit} />
                     )}
-                    {!isLoading && user && sunSign && horoscope && (
-                        <div className={styles.horoscopeDisplay}>
-                            <h2>Your Horoscope for {sunSign}</h2>
-                            <p>{horoscope}</p>
+                    {!isLoadingSunSign && !isLoadingHoroscope && user && sunSign && horoscope && (
+                        <div className={pagestyles.horoscopeDisplay}>
+                            <h2 className={pagestyles.heading}>Your Horoscope for {sunSign}</h2>
+                            <p className={pagestyles.horoscope}>{horoscope}</p>
+                            <p className={styles.reminder}>
+                                Remember, horoscopes are just tools for reflection and exploration. They can provide guidance, but ultimately, your choices 
+                                shape your path. Take what resonates and leave the rest.
+                            </p>
                         </div>
                     )}
                 </main>
@@ -111,6 +122,9 @@ const HoroscopePage: React.FC = () => {
                 </div>
             )}
             <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
+            <CustomButton type='close' onClick={() => router.back()}>
+                Close
+            </CustomButton>
         </PubLayout>
     );
 };
