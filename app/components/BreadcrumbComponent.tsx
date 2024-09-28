@@ -11,12 +11,19 @@ import {
     BreadcrumbSeparator,
     BreadcrumbEllipsis
 } from "@/components/ui/breadcrumb";
+import { useDeviceType } from "../hooks/useDeviceType";
 
 interface BreadcrumbComponentProps {
     location: string;
 }
 
 export const BreadcrumbComponent: React.FC<BreadcrumbComponentProps> = ({ location }) => {
+    const deviceType = useDeviceType();
+
+    if (deviceType === 'mobile') {
+        return null;
+    }
+
     return (
         <div className={styles.breadcrumb}>
         <Breadcrumb>
