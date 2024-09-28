@@ -1,28 +1,10 @@
-.glassmorphism {
-  background: rgba(110, 167, 252, 0.5);
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(4px);
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  max-width: 30vw;
-  padding-left: 5vw;
-  padding-right: 5vw;
-  padding-top: 1.6vw;
-  padding-bottom: 1vw;
-  z-index: 5;
-  position: absolute;
-  top: 13vh; /* Adjust this value to set the desired top offset */
-  left: 50%; /* Center horizontally */
-  transform: translateX(-50%); /* Center horizontally */
-}
-
 .inputBox {
   border-radius: 1.5vw;
   height: 2.4vw;
   width: 87%;
   margin-left: 6.5%;
   background-color: rgba(255, 255, 255, 0.5);
+  padding-left: 12px;
 }
 .inputBox > input {
   padding-left: 12px;
@@ -37,13 +19,6 @@
   font-family: NotoSans-Regular;
   letter-spacing: 1px;
   font-size: 1vw;
-}
-
-.tm {
-  position: relative;
-  font-size: medium;
-  vertical-align: super;
-  margin-left: 0.1vw;
 }
 
 .logintitlesm {
@@ -65,7 +40,7 @@
   font-family: NotoSans-Regular;
   font-size: 0.9rem;
   text-align: center;
-  color: maroon;
+  color: var(--accent-color-red);
 }
 
 .logintitle {
@@ -90,15 +65,6 @@
   padding-top: 1.6vh;
 }
 
-.modalLogo {
-  width: 11vw;
-  height: auto;
-  margin-bottom: -3vw;
-  margin-left: auto;
-  margin-right: auto;
-  transform: translateX(-1vw);
-}
-
 .passwordContainer {
   position: relative;
   display: flex;
@@ -117,4 +83,74 @@
   width: 1.25rem;
   height: 1.25rem;
   transform: translateX(-1.2vw);
+}
+
+@media (max-width: 768px) {
+  .inputBox {
+    width: 90%;
+    border-radius: 12px;
+    padding-left: 12px;
+    height: 3.5rem;
+    margin-left: 5%;
+    border: 1px solid rgba(72, 72, 72, 0.4);
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .inputBox > input {
+    font-size: 1rem;
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding-left: 12px;
+    outline: none;
+  }
+
+  .passwordContainer {
+    width: 90%;
+    border-radius: 12px;
+    padding-left: 12px;
+    height: 3.5rem;
+    margin-left: 5%;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(72, 72, 72, 0.4);
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .passwordContainer > input {
+    width: 100%;
+    padding-left: 12px;
+    font-size: 1rem;
+    border: none;
+    background: transparent;
+    outline: none;
+  }
+
+  .toggleButton {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .eyeIcon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .loginBtn {
+    width: 90%;
+    font-size: 1rem;
+    height: 3rem;
+    padding: 0.5rem;
+    margin-left: 5%;
+    border-radius: 12px;
+  }
+
+  .loginlinkarea {
+    padding-top: 1rem;
+  }
+
+  .landingtextsm {
+    font-size: 1rem;
+  }
 }

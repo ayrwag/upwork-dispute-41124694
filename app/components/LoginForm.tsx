@@ -1,5 +1,5 @@
 'use client';
-import { Button, Flex, TextField } from '@radix-ui/themes';
+import { Button, Flex } from '@radix-ui/themes';
 import styles from './styles/login.module.css';
 import React, { useState, Dispatch, SetStateAction } from 'react';
 import Image from 'next/image';
@@ -64,7 +64,8 @@ const LoginForm = (props: IProps) => {
   return (
       <form onSubmit={handleLogin}>
         <Flex direction="column" gap="5">
-          <TextField.Root
+          <input
+            type="text"
             placeholder="Login"
             autoComplete='username'
             className={styles.inputBox}
@@ -73,7 +74,7 @@ const LoginForm = (props: IProps) => {
           />
 
           <div className={styles.passwordContainer}>
-            <TextField.Root
+            <input
               type={showPassword ? "text" : "password"}
               autoComplete='current-password'
               placeholder="Password"
@@ -89,14 +90,14 @@ const LoginForm = (props: IProps) => {
               {showPassword ? (
                 <Image
                   src={EyeSlash}
-                  alt=''
+                  alt='Hide Password'
                   className={styles.eyeIcon}
                   title='Hide Password'
                 />
               ) : (
                 <Image
                   src={Eye}
-                  alt=''
+                  alt='Show Password'
                   className={styles.eyeIcon} 
                   title='Show Password'
                 />
