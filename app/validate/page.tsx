@@ -11,7 +11,9 @@ import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../lib/utils';
 import axios, { AxiosError } from 'axios';
 import { useRouter } from 'next/navigation';
-import withAuth from '../hooks/withAuth'
+import withAuth from '../hooks/withAuth';
+import { useDeviceType } from '../hooks/useDeviceType';
+import Image from 'next/image';
 
 interface BackendError {
     message?: string;
@@ -24,6 +26,7 @@ const ValidatePage: React.FC = () => {
     const router = useRouter();
     const token = useAuthConfig();
     const [successMessage, setSuccessMessage] = useState('');
+    const deviceType = useDeviceType();
 
     const handleCodeChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setCode(event.target.value);
@@ -44,7 +47,7 @@ const ValidatePage: React.FC = () => {
             setSuccessMessage('Validation successful. Redirecting...');
             setTimeout(() => {
                 router.push('/');
-              }, 1700);
+            }, 1700);
         } catch (error: unknown) {
             if (error instanceof AxiosError) {
                 const axiosError = error as AxiosError<BackendError>;
@@ -56,7 +59,36 @@ const ValidatePage: React.FC = () => {
         }
     };
 
-    const isWaitlist = user?.roleId ? Number(user!.roleId) === 6 : 0;
+    const renderForm = () => (
+        <form onSubmit={handleSubmit}>
+            <span className="flex">
+                <label>
+                    <input type="text" className="mr-4" value={code} onChange={handleCodeChange} />
+                </label>
+                <CustomButton type="submit">Validate</CustomButton>
+            </span>
+            {error && (
+                <div className={styles.errortext}>
+                    <p className={styles.errortext}>{error}</p>
+                </div>
+            )}
+            {successMessage && (
+                <div className="landing-text-xs pl-1vw" style={{ color: "darkgreen" }}>
+                    {successMessage}
+                </div>
+            )}
+        </form>
+    );
+
+    const renderWelcomeText = () => (
+        <>
+            <p className={styles.prose}>
+                We&apos;re delighted to have you embark on this mystical journey with us. 
+                To ensure the security of your account, please enter the unique code sent to your email. 
+                This step will unlock the door to the enchanting world of tarot, where wisdom and guidance await you.
+            </p>
+        </>
+    );
 
     return (
         <AALayout>
@@ -66,52 +98,45 @@ const ValidatePage: React.FC = () => {
                     <h1>Email Validation</h1>
                 </div>
                 <div className={styles.article}>
-                    <Section
-                        title={isWaitlist ? 'Welcome to the Atmospheric Arcana Waitlist!' : 'Welcome to Atmospheric Arcana!'}
-                        roundedCorners='top'
-                        backgroundColor='#f0f0f0'
-                        backgroundOpacity={0.3}
-                        spacingBelow='none'
-                    >
-                        {isWaitlist && (
-                            <p className={styles.prose}>Thank you for signing up! You are <strong>on the waitlist</strong> to be one of the first users of 
-                            Atmospheric Arcana Tarot!</p>
-                        )}
-                        <p className={styles.prose}>We&apos;re delighted to have you embark on this mystical journey with us. 
-                            To ensure the security of your account, please enter the unique code sent to your email. 
-                            This step will unlock the door to the enchanting world of tarot, where wisdom and guidance await you.</p>
-                        {isWaitlist && (
-                            <p className={styles.prose}>On the waitlist, you can still read your Daily Outlook, view the Collective Forecast Center, and read the 
-                            Explore Tarot links. We encourage exploration! Once the waitlist period has concluded, you will have full access to the site. In the 
-                            meantime, sit back, relax, enjoy the Daily Outlook and we will email you when we launch!</p>
-                        )}
-                    </Section>
-                    <Section
-                        title='Enter the validation code sent to your email'
-                        imgSrc='/validate.png'
-                        imgAlt='Welcome!'
-                        backgroundColor='#f0f0f0'
-                        backgroundOpacity={0.3}
-                        spacingBelow='none'
-                        roundedCorners='bottom'
-                    >
-                        <form onSubmit={handleSubmit}>
-                            <span className="flex">
-                                <label>
-                                    <input type="text" className="mr-4" value={code} onChange={handleCodeChange} />
-                                </label>
-                                <CustomButton type="submit">Validate</CustomButton>
-                            </span>
-                            {error && (
-                                <div className={styles.errortext}>
-                                  <p className={styles.errortext}>{error}</p>
-                                </div>
-                            )}
-                        </form>
-                        {successMessage && (
-                        <div className="landing-text-xs pl-1vw" style={{ color: "darkgreen" }}>{successMessage}</div>
-                        )}
-                    </Section>
+                    {deviceType === 'mobile' ? (
+                        <div className={styles.content}>
+                            <h3>Welcome to Atmospheric Arcana!</h3>
+                            {renderWelcomeText()}
+                            <h3>Enter the validation code sent to your email</h3>
+                            {renderForm()}
+                            <Image 
+                                src="/validate.png" 
+                                alt="Welcome!" 
+                                width={300} 
+                                height={500} 
+                                priority 
+                            />
+                            <p>&nbsp;</p>
+                        </div>
+                    ) : (
+                        <>
+                            <Section
+                                title={'Welcome to Atmospheric Arcana!'}
+                                roundedCorners='top'
+                                backgroundColor='#f0f0f0'
+                                backgroundOpacity={0.3}
+                                spacingBelow='none'
+                            >
+                                {renderWelcomeText()}
+                            </Section>
+                            <Section
+                                title='Enter the validation code sent to your email'
+                                imgSrc='/validate.png'
+                                imgAlt='Welcome!'
+                                backgroundColor='#f0f0f0'
+                                backgroundOpacity={0.3}
+                                spacingBelow='none'
+                                roundedCorners='bottom'
+                            >
+                                {renderForm()}
+                            </Section>
+                        </>
+                    )}
                 </div>
             </div>
         </AALayout>

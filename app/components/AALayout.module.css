@@ -79,8 +79,8 @@
   font-family: 'Caudex', sans-serif;
   color: inherit;
   text-shadow: inherit;
-  font-size: 1.1rem;
-  line-height: 1.6;
+  font-size: 1.2rem;
+  line-height: 1.8;
   margin-bottom: 1rem;
   text-align: justify;
 }
@@ -109,14 +109,6 @@
   min-width: none;
   margin-left: 3vw;
   margin-right: 3vw;
-}
-
-.content p {
-  color: inherit;
-  text-shadow: inherit;
-  font-size: 1.2rem;
-  line-height: 1.8;
-  margin-bottom: 1rem;
 }
 
 .content p:last-of-type {
@@ -230,11 +222,41 @@
   .content {
     max-width: 100%;
   }
-  .h1,
-  .p {
+
+  .content h1 {
+    font-size: 2.3rem;
+    margin-top: 0.6rem;
+    margin-bottom: 0;
+  }
+
+  .content h2 {
+    font-size: 2rem;
+  }
+
+  .content h3 {
     font-size: 1.5rem;
+  }
+
+  .prose {
     font-size: 1rem;
   }
+
+  .content p {
+    font-size: 1rem;
+  }
+
+  .contentContainer {
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .article {
+    max-width: 95vw;
+    padding: 10px;
+  }
+
   .form-container {
     flex-direction: column;
     padding: 1rem;
@@ -254,7 +276,7 @@
   font-family: MakBold;
   line-height: 1.2;
   font-size: 15px;
-  color: var(--primary-color);;
+  color: var(--primary-color);
   text-align: left;
 }
 
@@ -454,7 +476,6 @@
   }
 }
 
-/* In AALayout.module.css or a new CSS file */
 .mainContainer {
   flex-grow: 1;
   max-width: 100%;
@@ -464,18 +485,17 @@
   margin-right: auto;
 }
 
-/* Add responsive padding for different screen sizes */
 @media (min-width: 640px) {
   .mainContainer {
-      padding-left: 1.5rem;
-      padding-right: 1.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .mainContainer {
-      padding-left: 2rem;
-      padding-right: 2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
   }
 }
 
@@ -496,16 +516,17 @@
   width: 108px;
   height: 60px;
   color: var(--white);
-  --c: radial-gradient(farthest-side,currentColor 96%,#0000);
+  --c: radial-gradient(farthest-side, currentColor 96%, #0000);
   background: 
-    var(--c) 100% 100% /30% 60%,
-    var(--c) 70%  0    /50% 100%,
-    var(--c) 0    100% /36% 68%,
-    var(--c) 27%  18%  /26% 40%,
+    var(--c) 100% 100% / 30% 60%,
+    var(--c) 70% 0 / 50% 100%,
+    var(--c) 0 100% / 36% 68%,
+    var(--c) 27% 18% / 26% 40%,
     linear-gradient(currentColor 0 0) bottom/67% 58%;
   background-repeat: no-repeat;
   position: relative;
 }
+
 .defaultLoader:after {
   content: "";
   position: absolute;
@@ -514,8 +535,12 @@
   opacity: 0.4;
   animation: l7 1s infinite;
 }
+
 @keyframes l7 {
-  to {transform:scale(1.8);opacity:0}
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
 }
 
 .loginSignup {
@@ -697,10 +722,10 @@
   mask-image: radial-gradient(circle, transparent, transparent 70%, black 100%);
   mask-composite: intersect;
   mask-image: 
-      linear-gradient(to right, transparent, blue 60%, blue 70%, transparent),
-      linear-gradient(to bottom, transparent, blue 60%, blue 70%, transparent),
-      linear-gradient(to left, transparent, blue 60%, blue 70%, transparent),
-      linear-gradient(to top, transparent, blue 60%, blue 70%, transparent);
+    linear-gradient(to right, transparent, blue 60%, blue 70%, transparent),
+    linear-gradient(to bottom, transparent, blue 60%, blue 70%, transparent),
+    linear-gradient(to left, transparent, blue 60%, blue 70%, transparent),
+    linear-gradient(to top, transparent, blue 60%, blue 70%, transparent);
   mask-composite: source-over;
   opacity: 0.5;
 }

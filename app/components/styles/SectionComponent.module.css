@@ -42,10 +42,12 @@
     position: relative;
     padding-left: 6rem;
     padding-right: 6rem;
+    overflow: hidden;
 }
 
 .sectionImage {
     border-radius: 8px;
+    object-fit: cover;
 }
 
 .content {
@@ -69,4 +71,20 @@
 
 .content p {
     font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+    .imageContainer {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .sectionImage {
+        width: 100%;
+        height: auto;
+    }
+    
+    .content {
+        padding: 1rem;
+    }
 }

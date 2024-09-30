@@ -56,10 +56,11 @@ const Section: React.FC<SectionProps> = ({
                 <div className={styles.imageContainer}>
                     <Image 
                         src={imgSrc} 
-                        alt={imgAlt + ''} 
+                        alt={imgAlt || ''} 
                         className={styles.sectionImage} 
                         width={imageDimensions[imgSize].width} 
                         height={imageDimensions[imgSize].height} 
+                        priority
                     />
                 </div>
             )}
