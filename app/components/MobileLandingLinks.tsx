@@ -4,51 +4,98 @@ import Link from 'next/link';
 import React from 'react';
 import styles from './LandingLinks.module.css';
 import TwoCards from '../../public/icons/two_cards_sm.svg';
+import CustomButton from './CustomButton';
+import { useRouter } from 'next/navigation';
 
 interface LandingLinksProps {
     showVerifyEmail: boolean;
 }
 
 const LandingLinks: React.FC<LandingLinksProps> = ({ showVerifyEmail }) => {
+    const router = useRouter();
 
     return (
         <div>
           {showVerifyEmail && (
-            <Link href='/validate' className={styles.mobileLink}>
-                <Image src={TwoCards} alt='Verify Email' width={22} height={22} />
-                <p>Verify Email</p>
-            </Link>
+            <CustomButton 
+              iconSrc={TwoCards} 
+              buttonText='Verify Email' 
+              onClick={() => router.push('/validate')} 
+              overrideStyles={{
+                background: 'var(--primary-dark)',
+                color: 'var(--white)',
+                fontSize: '1.2rem', 
+                width: '85%', 
+                height: '2.9rem', 
+                marginBottom: '0.7rem'
+              }} 
+            />
           )}
-          <Link href='/market' className={styles.mobileLink} id='tomarket'>
-              <Image src={TwoCards} alt='Tarot Marketplace' width={22} height={22} />
-                <p>
-                Tarot Marketplace
-                </p>
-          </Link>
-          <Link href='/community' className={styles.mobileLink} id='tocommunity'>
-              <Image src={TwoCards} alt='Collective Forecast' width={22} height={22} />
-                <p>
-                Collective Forecast
-                </p>
-          </Link>
-          <Link href='/myjourney' className={styles.mobileLink} id='tojourney'>
-              <Image src={TwoCards} alt='My Tarot Journey' width={22} height={22} />
-                <p>
-                My Tarot Journey
-                </p>
-          </Link>
-          <Link href='/exploretarot' className={styles.mobileLink} id='toexplore'>
-              <Image src={TwoCards} alt='Explore Tarot' width={22} height={22} />
-                <p>
-                Explore Tarot
-                </p>
-          </Link>
-          <Link href='/fun' className={styles.mobileLink} id='tofun'>
-              <Image src={TwoCards} alt='Fun! Quizzes!' width={22} height={22} />
-                <p>
-                Fun! Quizzes!
-                </p>
-          </Link>
+          <CustomButton 
+            iconSrc={TwoCards} 
+            buttonText='Tarot Marketplace' 
+            onClick={() => router.push('/market')} 
+            overrideStyles={{
+              background: 'var(--primary-color)',
+              color: 'var(--white)',
+              fontSize: '1.2rem', 
+              width: '85%', 
+              height: '2.9rem', 
+              marginBottom: '0.7rem'
+            }} 
+          />
+          <CustomButton 
+            iconSrc={TwoCards} 
+            buttonText='Collective Forecast' 
+            onClick={() => router.push('/community')} 
+            overrideStyles={{
+              background: 'var(--menu-blue)',
+              color: 'var(--white)',
+              fontSize: '1.2rem', 
+              width: '85%', 
+              height: '2.9rem', 
+              marginBottom: '0.7rem'
+            }} 
+          />
+          <CustomButton 
+            iconSrc={TwoCards} 
+            buttonText='My Tarot Journey' 
+            onClick={() => router.push('/myjourney')} 
+            overrideStyles={{
+              background: 'var(--accent-color-blue)',
+              color: 'var(--white)',
+              fontSize: '1.2rem', 
+              width: '85%', 
+              height: '2.9rem', 
+              marginBottom: '0.7rem'
+            }} 
+          />
+          <CustomButton 
+            iconSrc={TwoCards} 
+            buttonText='Explore Tarot' 
+            onClick={() => router.push('/exploretarot')} 
+            overrideStyles={{
+              background: 'var(--light-gradient-start)',
+              color: 'var(--black)',
+              fontSize: '1.2rem', 
+              width: '85%', 
+              height: '2.9rem', 
+              marginBottom: '0.7rem'
+            }} 
+          />
+          <CustomButton 
+            iconSrc={TwoCards} 
+            buttonText='Fun! Quizzes!' 
+            onClick={() => router.push('/fun')} 
+            overrideStyles={{
+              background: 'var(--light-gradient-end)',
+              color: 'var(--black)',
+              fontSize: '1.2rem', 
+              width: '85%', 
+              height: '2.9rem', 
+              marginBottom: '0.7rem'
+            }} 
+          />
         </div>
     );
 };

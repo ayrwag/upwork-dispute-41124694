@@ -215,8 +215,8 @@ const SaveBirthdate: React.FC<SaveBirthdateProps> = ({
             {error && <p className={styles.errorMessage}>{error}</p>}
             {success && <p className={styles.successMessage}>{success}</p>}
 
-            <CustomButton type="submit" overrideStyles={{ width: '50%' }}>
-                Save Birthdate
+            <CustomButton type="submit" overrideStyles={{ width: '100%' }}>
+                Save {isSunSignDisabled || (!isSunSignDisabled && !selectedSunSign) ? 'Birthdate & Sun Sign' : 'Sun Sign'}
             </CustomButton>
         </form>
     );

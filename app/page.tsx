@@ -40,7 +40,7 @@ export default function Home() {
     <UnifiedLayout constrainContent={deviceType != 'mobile'}>
       {deviceType != 'mobile' && <NotificationBanner />}
       <ConsentBanner />
-      <PassingClouds />
+      {deviceType != 'mobile' && <PassingClouds />}
       <div className={styles.constrainedContent}>
         {deviceType === 'mobile' && (
           <MobileLandingPage />
