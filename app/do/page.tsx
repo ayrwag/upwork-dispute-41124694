@@ -4,6 +4,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import DailyOutlookForm from '../components/readingcomponents/DailyOutlookFormNew';
+import DailyOutlookFormMobile from '../components/readingcomponents/DailyOutlookFormMobile';
 import { Layout, Reading } from '../types';
 import axios, { AxiosRequestConfig } from 'axios';
 import { useAuthConfig } from '../hooks/useAuthConfig';
@@ -17,6 +18,7 @@ import TopStatusBar from '../components/TopStatusBar';
 import LogoComponent from '../components/statusbar/LogoComponent';
 import LoginOrSignup from '../components/LoginOrSignup';
 import { ValidateCtaToast } from '../components/ValidateCtaToast';
+import { useDeviceType } from '../hooks/useDeviceType';
 
 const getKeyForToday = (isLoggedIn: boolean) => {
     if (isLoggedIn) {
@@ -30,15 +32,16 @@ const getKeyForToday = (isLoggedIn: boolean) => {
 const DOPage: React.FC = () => {
     const token = useAuthConfig();
     const layoutRef = useRef<Layout | null>(null);
-    const [domLoaded, setDomLoaded] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
     const [reading, setReading] = useState<Reading | VisitorReading | null>(null);
     const router = useRouter();
     const isLoggedIn = !!(token && token !== 'invalid token');
     const user = useUserStore((state) => state.user);
+    const deviceType = useDeviceType();
 
     useEffect(() => {
         if (!isLoggedIn) {
-            setDomLoaded(true); // Directly set domLoaded to true for logged-out users
+            setIsLoading(false);
             return;
         }
 
@@ -47,7 +50,7 @@ const DOPage: React.FC = () => {
             try {
                 const response = await axios.get(url, headers);
                 layoutRef.current = response.data;
-                setDomLoaded(true);
+                setIsLoading(false);
             } catch (error) {
                 console.error('Error fetching layout data:', error);
                 router.push('/error');
@@ -100,15 +103,22 @@ const DOPage: React.FC = () => {
                     <h1>Daily Outlook</h1>
                 </div>
                 <main className={styles.newmain}>
-                    {!domLoaded && <div>Loading...</div>}
-                    {domLoaded && isLoggedIn && (
+                    {isLoading && <div>Loading...</div>}
+                    {!isLoading && isLoggedIn && deviceType !== 'mobile' && (
                         <DailyOutlookForm 
                             onFormSubmit={handleDailyOutlookFormSubmit} 
                             layout={layoutRef.current} 
                             reading={reading as Reading}
                         />
                     )}
-                    {domLoaded && !isLoggedIn && (
+                    {!isLoading && isLoggedIn && deviceType === 'mobile' && (
+                        <DailyOutlookFormMobile 
+                            onFormSubmit={handleDailyOutlookFormSubmit} 
+                            layout={layoutRef.current} 
+                            reading={reading as Reading}
+                        />
+                    )}
+                    {!isLoading && !isLoggedIn && (
                         <VisitorDailyOutlook 
                             cardId={(reading as VisitorReading)?.cardId}
                             imageUrl={(reading as VisitorReading)?.imageUrl}

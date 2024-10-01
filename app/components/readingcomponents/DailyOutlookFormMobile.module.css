@@ -1,0 +1,84 @@
+/* app/components/readingcomponents/DailyOutlookFormMobile.module.css */
+.container {
+    padding: 4vw;
+    background-color: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .description {
+    width: 100%;
+    padding: 0px;
+    background-color: transparent;
+  }
+  
+  .header {
+    font-family: 'Caudex', 'NotoSans', sans-serif;
+    font-size: 2.2vh;
+    font-weight: 600;
+    margin-top: 3rem;
+    margin-bottom: 0.4rem;
+    text-align: center;
+    color: var(--dark-gray);
+  }
+  
+  .description p {
+    font-size: 1rem;
+    font-family: NotoSans-Regular, sans-serif;
+    color: var(--dark-gray);
+    margin-bottom: 2vh;
+    text-align: justify;
+  }
+  
+  .tourLinkText {
+    font-family: NotoSans, sans-serif;
+    font-size: 1rem;
+    color: var(--primary-color);
+    font-weight: normal;
+    text-align: center;
+  }
+  
+  .tourLink {
+    color: var(--primary-color) !important;
+    text-decoration: underline !important;
+    font-weight: bold !important;
+    transition: color 0.3s ease, text-decoration 0.3s ease !important;
+  }
+  
+  .tourLink:hover {
+    color: var(--link-hover) !important;
+    text-decoration: none !important;
+  }
+  
+  .buttonContainer {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 2vh 0;
+    align-items: center;
+  }
+  
+  .buttonContainer > * {
+    width: 100%;
+    margin-bottom: 1vh;
+  }
+  
+  .costBadge {
+    align-self: center;
+    margin-bottom: 2vh;
+  }
+
+  .costBadgeContainer {
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    margin-left: 2vw;
+  }
+
+  .imageConatiner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 0.3rem;
+  }

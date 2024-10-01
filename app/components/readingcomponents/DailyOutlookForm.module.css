@@ -1,3 +1,4 @@
+/* app/components/readingcomponents/DailyOutlookForm.module.css */
 .container {
     padding: 2vw;
     background-color: transparent;
@@ -50,7 +51,7 @@
   }
   
   .card {
-    position: absolute;
+    position: relative;
     width: 8%;
     height: auto;
     aspect-ratio: 3.75 / 5.625;
