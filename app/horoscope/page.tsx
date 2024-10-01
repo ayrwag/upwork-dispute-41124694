@@ -33,12 +33,17 @@ const HoroscopePage: React.FC = () => {
     useEffect(() => {
         if (!user) {
             setIsLoadingSunSign(false);
+            setIsLoadingHoroscope(false);
             return;
         }
-
+    
         const fetchSunSign = async () => {
-            if (!token || token === 'invalid token') return;
-
+            if (!token || token === 'invalid token') {
+                setIsLoadingSunSign(false);
+                setIsLoadingHoroscope(false);
+                return;
+            }
+    
             const headers = createAuthHeaders(token);
             try {
                 const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/users/settings/`, headers);
@@ -51,7 +56,7 @@ const HoroscopePage: React.FC = () => {
             }
         };
         fetchSunSign();
-    }, [token, user]);
+    }, [token, user]);    
 
     useEffect(() => {
         const fetchHoroscopeForToday = async (sign: string) => {
