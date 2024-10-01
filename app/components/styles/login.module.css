@@ -85,6 +85,13 @@
   transform: translateX(-1.2vw);
 }
 
+.successMessage {
+  font-family: NotoSans-Regular;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--accent-color-green);
+}
+
 @media (max-width: 768px) {
   .inputBox {
     width: 90%;
@@ -152,5 +159,9 @@
 
   .landingtextsm {
     font-size: 1rem;
+  }
+
+  .logintitlesm {
+    font-size: 1.2rem;
   }
 }
