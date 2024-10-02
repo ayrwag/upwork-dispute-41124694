@@ -41,16 +41,18 @@ export default function Home() {
       {deviceType != 'mobile' && <NotificationBanner />}
       <ConsentBanner />
       {deviceType != 'mobile' && <PassingClouds />}
-      <div className={styles.constrainedContent}>
-        {deviceType === 'mobile' && (
+      {deviceType === 'mobile' && (
+        <div className={styles.scrollableContent}>
           <MobileLandingPage />
-        )}
-        {(deviceType === 'desktop' || deviceType === 'tablet') && (
+        </div>
+      )}
+      {(deviceType === 'desktop' || deviceType === 'tablet') && (
+        <div className={styles.constrainedContent}>
           <>
             <LandingPage />
           </>
-        )}
-      </div>
+        </div>
+      )}
     </UnifiedLayout>
   );
 }

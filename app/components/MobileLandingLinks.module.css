@@ -1,0 +1,32 @@
+.buttonWrapper {
+    width: 100%;
+    height: 3.2rem;
+    margin-bottom: 0.7rem;
+    position: relative;
+    background: none;
+    color: inherit;
+    padding: 0;
+    border: none;
+  }
+  
+  .buttonContent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .buttonImage {
+    margin-right: 12px;
+  }
+  
+  .buttonText {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #1b1c6e;
+  }
+  
+  .linksContainer {
+    width: 85%;
+  }
+  

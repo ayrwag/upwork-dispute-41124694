@@ -2,8 +2,8 @@
     position: relative;
     display: flex;
     align-items: center;
-    width: 100vw;
-    height: 100vh;
+    width: 90vw;
+    height: 90vh;
     flex-direction: column;
     justify-content: center;
     z-index: 1;
@@ -179,3 +179,29 @@
     margin-left: 1.6vw;
   }
   
+  @media (max-width: 600px) {
+    .mobileEnterBtnImg {
+        width: 80vw;
+        height: 2.5rem;
+    }
+
+    .mobileEnterBtnText {
+        font-size: 1rem;
+        margin-left: 1vw;
+    }
+
+    .mobileEnterBtnSubText {
+        font-size: 0.6rem;
+        margin-bottom: 0.2rem;
+        margin-left: -1rem;
+    }
+
+    .arrowIcon {
+        height: 3vh;
+    }
+
+    .mobileEnterBtnContent {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}  

@@ -1,103 +1,39 @@
 // app/components/MobileLandingLinks.tsx
-import Image from 'next/image';
-import Link from 'next/link';
 import React from 'react';
-import styles from './LandingLinks.module.css';
 import TwoCards from '../../public/icons/two_cards_sm.svg';
-import CustomButton from './CustomButton';
+import GradientButton from './GradientButton';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
+import styles from './MobileLandingLinks.module.css';
 
 interface LandingLinksProps {
-    showVerifyEmail: boolean;
+  showVerifyEmail: boolean;
 }
 
 const LandingLinks: React.FC<LandingLinksProps> = ({ showVerifyEmail }) => {
-    const router = useRouter();
+  const router = useRouter();
 
-    return (
-        <div>
-          {showVerifyEmail && (
-            <CustomButton 
-              iconSrc={TwoCards} 
-              buttonText='Verify Email' 
-              onClick={() => router.push('/validate')} 
-              overrideStyles={{
-                background: 'var(--primary-dark)',
-                color: 'var(--white)',
-                fontSize: '1.2rem', 
-                width: '85%', 
-                height: '2.9rem', 
-                marginBottom: '0.7rem'
-              }} 
-            />
-          )}
-          <CustomButton 
-            iconSrc={TwoCards} 
-            buttonText='Tarot Marketplace' 
-            onClick={() => router.push('/market')} 
-            overrideStyles={{
-              background: 'var(--primary-color)',
-              color: 'var(--white)',
-              fontSize: '1.2rem', 
-              width: '85%', 
-              height: '2.9rem', 
-              marginBottom: '0.7rem'
-            }} 
-          />
-          <CustomButton 
-            iconSrc={TwoCards} 
-            buttonText='Collective Forecast' 
-            onClick={() => router.push('/community')} 
-            overrideStyles={{
-              background: 'var(--menu-blue)',
-              color: 'var(--white)',
-              fontSize: '1.2rem', 
-              width: '85%', 
-              height: '2.9rem', 
-              marginBottom: '0.7rem'
-            }} 
-          />
-          <CustomButton 
-            iconSrc={TwoCards} 
-            buttonText='My Tarot Journey' 
-            onClick={() => router.push('/myjourney')} 
-            overrideStyles={{
-              background: 'var(--accent-color-blue)',
-              color: 'var(--white)',
-              fontSize: '1.2rem', 
-              width: '85%', 
-              height: '2.9rem', 
-              marginBottom: '0.7rem'
-            }} 
-          />
-          <CustomButton 
-            iconSrc={TwoCards} 
-            buttonText='Explore Tarot' 
-            onClick={() => router.push('/exploretarot')} 
-            overrideStyles={{
-              background: 'var(--light-gradient-start)',
-              color: 'var(--black)',
-              fontSize: '1.2rem', 
-              width: '85%', 
-              height: '2.9rem', 
-              marginBottom: '0.7rem'
-            }} 
-          />
-          <CustomButton 
-            iconSrc={TwoCards} 
-            buttonText='Fun! Quizzes!' 
-            onClick={() => router.push('/fun')} 
-            overrideStyles={{
-              background: 'var(--light-gradient-end)',
-              color: 'var(--black)',
-              fontSize: '1.2rem', 
-              width: '85%', 
-              height: '2.9rem', 
-              marginBottom: '0.7rem'
-            }} 
-          />
+  const renderButton = (text: string, onClick: () => void) => (
+    <div className={styles.buttonWrapper}>
+      <GradientButton onClick={onClick}>
+        <div className={styles.buttonContent}>
+          <Image src={TwoCards} alt="Two cards" width={35} height={35} className={styles.buttonImage} />
+          <span className={styles.buttonText}>{text}</span>
         </div>
-    );
+      </GradientButton>
+    </div>
+  );
+
+  return (
+    <div className={styles.linksContainer}>
+      {showVerifyEmail && renderButton('Verify Email', () => router.push('/validate'))}
+      {renderButton('Tarot Marketplace', () => router.push('/market'))}
+      {renderButton('Collective Forecast', () => router.push('/community'))}
+      {renderButton('My Tarot Journey', () => router.push('/myjourney'))}
+      {renderButton('Explore Tarot', () => router.push('/exploretarot'))}
+      {renderButton('Fun! Quizzes!', () => router.push('/fun'))}
+    </div>
+  );
 };
 
 export default LandingLinks;
