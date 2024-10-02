@@ -16,6 +16,7 @@ import { createAuthHeaders } from '@/lib/utils';
 import SunSign from '../components/SunSign';
 import SaveBirthdate from '../components/SaveBirthdate';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 type SavingStatus = {
   performance: 'idle' | 'saving' | 'saved';
@@ -34,6 +35,7 @@ const SettingsPage: React.FC = () => {
     marketing: 'idle'
   });
   const token = useAuthConfig();
+  const router = useRouter();
 
   useSessionManagement(checkTokenAndLogout);
 
@@ -58,6 +60,8 @@ const SettingsPage: React.FC = () => {
     if (token && token !== 'invalid token') {
       const headers = createAuthHeaders(token);
       fetchSettings(headers);
+    } else {
+      router.push('/');
     }
   }, [setConsent, token]);
 

@@ -27,9 +27,15 @@ const SharePage: React.FC = () => {
     const user = useUserStore((state) => state.user);
 
     useEffect(() => {
-        if (!token || token === 'invalid token') return;
         setIsLoading(false);
     }, [token, router]);
+
+    useEffect(() => {
+        if (isLoading) return;
+        if (!user) {
+            router.push('/');
+        }
+    }, [isLoading, user, router]);
 
     return (
         <PubLayout>
