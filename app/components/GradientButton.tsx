@@ -34,7 +34,6 @@ const GradientButton: React.FC<GradientButtonProps> = ({ children, onClick }) =>
     >
       <svg width="100%" height="100%" viewBox="0 0 200 60" preserveAspectRatio="none">
         <defs>
-          {/* Adding middle color between the two outer colors */}
           <linearGradient id="borderGradient" x1="100%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stopColor="#AAE1FF" />   {/* Light Blue */}
             <stop offset="50%" stopColor="#D77FFF" />  {/* Middle Color (Light Purple) */}
@@ -51,8 +50,7 @@ const GradientButton: React.FC<GradientButtonProps> = ({ children, onClick }) =>
           <rect width="100%" height="100%" fill="url(#borderGradient)" rx="4vw" />
         </g>
 
-        {/* Translucent inner background */}
-        <rect x="1%" y="3.33%" width="98%" height="93.33%" fill="rgba(255, 255, 255, 0.2)" rx="3.8vw" />
+        <rect x="1%" y="3.33%" width="98%" height="93.33%" fill="var(--special-button-background)" rx="3.8vw" />
       </svg>
       <div style={{
         position: 'absolute',

@@ -23,7 +23,7 @@
   .buttonText {
     font-size: 1.2rem;
     font-weight: bold;
-    color: #1b1c6e;
+    color: var(--special-button-text);
   }
   
   .linksContainer {

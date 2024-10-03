@@ -1,3 +1,4 @@
+// app/not-found.tsx
 import React from 'react';
 import styles from './not-found.module.css';
 

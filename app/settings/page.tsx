@@ -63,7 +63,7 @@ const SettingsPage: React.FC = () => {
     } else {
       router.push('/');
     }
-  }, [setConsent, token]);
+  }, [setConsent, token, router]);
 
   const handleToggleChange = async (
     type: 'performance' | 'marketing',

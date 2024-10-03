@@ -55,6 +55,9 @@
     --mid-gradient-end: #e5e8f0;     /* Mid gradient end */
     --menu-blue: #3f79e5;            /* Menu blue */
     --link-hover: #110ddb;           /* Link hover */
+
+    --special-button-background: #a3c1ff;
+    --special-button-text: #000000;
   }
 
   .dark {
@@ -112,6 +115,9 @@
     --text-color: #e4dfdf;          /* Text */
     --card-background: #1a1b1e;     /* Card Background */
     --card-text-color: #f5f5f5;     /* Card Text */
+
+    --special-button-background: #193147;
+    --special-button-text: #ffffff;
 
   }
 }

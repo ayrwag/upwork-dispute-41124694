@@ -1,3 +1,4 @@
+// app/components/BackgroundClouds.tsx
 import React from 'react';
 import Image from 'next/image';
 import styles from './BackgroundClouds.module.css';
@@ -7,18 +8,16 @@ import Cloud3 from '../../public/landing/clouds/cloud3.png';
 import Cloud4 from '../../public/landing/clouds/cloud4.png';
 import Cloud5 from '../../public/landing/clouds/cloud5.png';
 
-const AALayout: React.FC = ({}) => {
-    return (
-        <div className={styles.clouds}>
-            <Image src={Cloud1} alt="Cloud 1" className={styles.cloud} fill style={{ top: '5%', left: '2%', objectFit: 'contain' }} priority />
-            <Image src={Cloud2} alt="Cloud 2" className={styles.cloud} fill style={{ top: '30%', right: '3%', objectFit: 'contain' }} priority />
-            <Image src={Cloud3} alt="Cloud 3" className={styles.cloud} fill style={{ bottom: '5%', left: '15%', objectFit: 'contain' }} priority />
-            <Image src={Cloud4} alt="Cloud 4" className={styles.cloud} fill style={{ top: '10%', right: '20%', objectFit: 'contain' }} priority />
-            <Image src={Cloud5} alt="Cloud 5" className={styles.cloud} fill style={{ bottom: '1%', right: '2%', objectFit: 'contain' }} priority />
-        </div>
-    );
+const BackgroundClouds: React.FC = () => {
+  return (
+    <div className={styles.clouds}>
+      <Image src={Cloud1} alt="Cloud 1" className={`${styles.cloud} ${styles.cloud1}`} priority />
+      <Image src={Cloud2} alt="Cloud 2" className={`${styles.cloud} ${styles.cloud2}`} priority />
+      <Image src={Cloud3} alt="Cloud 3" className={`${styles.cloud} ${styles.cloud3}`} priority />
+      <Image src={Cloud4} alt="Cloud 4" className={`${styles.cloud} ${styles.cloud4}`} priority />
+      <Image src={Cloud5} alt="Cloud 5" className={`${styles.cloud} ${styles.cloud5}`} priority />
+    </div>
+  );
 };
 
-export default AALayout;
-
-
+export default BackgroundClouds;

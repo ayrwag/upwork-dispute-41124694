@@ -1,13 +1,13 @@
 .landingBox {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: 90vw;
-    height: 90vh;
-    flex-direction: column;
-    justify-content: center;
-    z-index: 1;
-  }
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 90vw;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 1;
+}
   
   .logoCenter {
     width: 23vw;
@@ -17,7 +17,8 @@
 
   .mobileLogo {
     width: 60vw;
-    margin-bottom: -3vh;
+    margin-top: 1rem;
+    margin-bottom: -2rem;
     margin-right: 3.5vw;
   }
   
@@ -204,4 +205,4 @@
         padding-left: 1rem;
         padding-right: 1rem;
     }
-}  
+}
