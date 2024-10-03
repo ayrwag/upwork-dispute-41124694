@@ -215,64 +215,6 @@
   margin-right: 0;
 }
 
-@media (max-width: 768px) {
-  .outer {
-    padding: 10px;
-  }
-  .content {
-    max-width: 100%;
-  }
-
-  .content h1 {
-    font-size: 2.3rem;
-    margin-top: 0.6rem;
-    margin-bottom: 0;
-  }
-
-  .content h2 {
-    font-size: 2rem;
-  }
-
-  .content h3 {
-    font-size: 1.5rem;
-  }
-
-  .prose {
-    font-size: 1rem;
-  }
-
-  .content p {
-    font-size: 1rem;
-  }
-
-  .contentContainer {
-    padding-left: 15px;
-    padding-right: 15px;
-    margin-left: 0;
-    margin-right: 0;
-    margin-top: 1rem;
-  }
-
-  .article {
-    max-width: 95vw;
-    padding: 10px;
-  }
-
-  .form-container {
-    flex-direction: column;
-    padding: 1rem;
-  }
-
-  .image-container,
-  .form-content {
-    width: 100%;
-  }
-
-  .form-content {
-    padding-left: 0;
-  }
-}
-
 .status-bar-title {
   font-family: MakBold;
   line-height: 1.2;
@@ -463,20 +405,6 @@
   padding-bottom: 3rem;
 }
 
-@media (min-width: 640px) {
-  .mainContent {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .mainContent {
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
-}
-
 .mainContainer {
   flex-grow: 1;
   max-width: 100%;
@@ -484,20 +412,6 @@
   padding-right: 1rem;
   margin-left: auto;
   margin-right: auto;
-}
-
-@media (min-width: 640px) {
-  .mainContainer {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .mainContainer {
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
 }
 
 .description {
@@ -610,40 +524,6 @@
 
 .newmain * {
   box-sizing: border-box;
-}
-
-@media (min-width: 640px) {
-  .newmain {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-    max-width: 640px;
-  }
-}
-
-@media (min-width: 768px) {
-  .newmain {
-    max-width: 768px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .newmain {
-    padding-left: 2rem;
-    padding-right: 2rem;
-    max-width: 1024px;
-  }
-}
-
-@media (min-width: 1280px) {
-  .newmain {
-    max-width: 1280px;
-  }
-}
-
-@media (min-width: 1536px) {
-  .newmain {
-    max-width: 1536px;
-  }
 }
 
 .customTable {
@@ -797,4 +677,138 @@
   margin: 0;
   font-size: 0.9rem;
   color: var(--dark-gray);
+}
+
+@media (max-width: 768px) {
+  .outer {
+    padding: 10px;
+  }
+  .content {
+    max-width: 100%;
+  }
+
+  .content h1 {
+    font-size: 2.3rem;
+    margin-top: 0.6rem;
+    margin-bottom: 0;
+  }
+
+  .content h2 {
+    font-size: 2rem;
+  }
+
+  .content h3 {
+    font-size: 1.5rem;
+  }
+
+  .prose {
+    font-size: 1rem;
+  }
+
+  .content p {
+    font-size: 1rem;
+  }
+
+  .contentContainer {
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 1rem;
+  }
+
+  .article {
+    max-width: 95vw;
+    padding: 10px;
+  }
+
+  .form-container {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .image-container,
+  .form-content {
+    width: 100%;
+  }
+
+  .form-content {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .contentContainer {
+    height: auto;
+    margin-top: 3rem;
+  }
+
+  .marketContent {
+    padding: 10px;
+  }
+
+  .marketContent h1 {
+    font-size: 2rem;
+  }
+
+  .mainContent {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .mainContent {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .mainContainer {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .newmain {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  .newmain {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mainContent {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .mainContainer {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .newmain {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .newmain {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .newmain {
+    max-width: 1536px;
+  }
 }

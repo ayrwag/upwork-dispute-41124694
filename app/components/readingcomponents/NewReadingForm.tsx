@@ -1,6 +1,6 @@
 // app/components/readingcomponents/NewReadingForm.tsx
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Reading } from '../../types';
 import LayoutSelectorComponent from './LayoutSelectorComponent';
@@ -10,6 +10,7 @@ import { createAuthHeaders } from '../../../lib/utils';
 import { useRouter } from 'next/navigation';
 import InsufficientCoinsAlert from '../purchasecomponents/InsufficientCoinsAlert';
 import CustomButton from '../CustomButton';
+import { useDeviceType } from '../../hooks/useDeviceType';
 import styles from './NewReadingForm.module.css';
 import Link from 'next/link';
 
@@ -25,6 +26,12 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit }) => {
     const [error, setError] = useState('');
     const token = useAuthConfig();
     const router = useRouter();
+    const deviceType = useDeviceType();
+    const [showFullText, setShowFullText] = useState(false);
+
+    useEffect(() => {
+        setShowFullText(deviceType !== 'mobile');
+    }, [deviceType]);
 
     const handleStartReading = async (layoutId: number) => {
         if (!user) {
@@ -70,11 +77,21 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit }) => {
                     {user && (
                         <>
                             <h2 className={styles.title}>Choose a spread from the Tarot Reading Marketplace</h2>
-                                <p className={styles.subtitle}>
-                                Select a layout and let the natural flow of insights shape your reading like the landscape is shaped by the elements.<br /> 
-                                Each layout brings a different perspective, like viewing the world through the lens of the changing seasons. Consider<br />
-                                your current situation as you would the weather, and choose a layout that suits your needs as a coat suits the climate.<br />
+                            <p className={styles.subtitle}>
+                                {deviceType === 'mobile' && !showFullText ? (
+                                    <>
+                                        Select a layout and let the natural flow of insights shape your reading like the landscape is shaped by the elements. 
+                                        Each layout brings a different perspective, like viewing the world through the changing seasons.
+                                        <span className={styles.readMoreToggle} onClick={() => setShowFullText(true)}> Read more</span>
+                                    </>
+                                ) : (
+                                    <>
+                                Select a layout and let the natural flow of insights shape your reading like the landscape is shaped by the elements.
+                                Each layout brings a different perspective, like viewing the world through the lens of the changing seasons. Consider 
+                                your current situation as you would the weather, and choose a layout that suits your needs as a coat suits the climate. 
                                 For a forecast to prepare for what&apos;s ahead or for understanding the current storm, the right layout is here to guide you.
+                                    </>
+                                )}
                             </p>
                         </>
                     )}

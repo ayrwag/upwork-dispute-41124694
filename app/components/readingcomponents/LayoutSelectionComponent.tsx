@@ -9,6 +9,7 @@ import { useUserStore } from '../../store/userStore';
 import CustomButton from '../CustomButton';
 import Tooltip from '../Tooltip';
 import FavoriteComponent from '../FavoriteComponent';
+import { useDeviceType } from '../../hooks/useDeviceType';
 
 interface LayoutSelectionProps {
   layout: Layout;
@@ -19,6 +20,7 @@ interface LayoutSelectionProps {
 const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, onStartReading, isFavorite }) => {
   const { user, coins } = useUserStore(state => ({ user: state.user, coins: state.coins }));
   const cost = Number(user?.roleId || 0) === 2 ? layout.membercost : layout.usercost;
+  const deviceType = useDeviceType();
 
   return (
     <div 
@@ -72,7 +74,10 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, onSt
           onClick={onStartReading}
           type='action'
           loadingMessage='Creating your reading...'
-          overrideStyles={{ marginTop: 'auto' }}
+          overrideStyles={{ 
+            marginTop: 'auto', 
+            ...(deviceType === 'mobile' && { width: '94%', marginLeft: '0.4rem' }) 
+          }}
         >
           Start Reading
         </CustomButton>
