@@ -63,7 +63,7 @@
 
   .mobileSubtitle {
     font-family: 'NotoSans-Regular', sans-serif;
-    font-size: 4vw;
+    font-size: 1.01rem;
     text-align: center;
     color: var(--primary-color);
     margin-top: 2.6vw;
