@@ -3,10 +3,10 @@ import { AnimationData } from "./animationData";
 export type Layout = {
     layoutid: number;
     name: string;
-    introduction: string; // TODO: NEW FIELD
+    introduction: string;
     description: string;
     thumbnail: string;
-    isselectable: boolean; // TODO: NEW FIELD
+    isselectable: boolean;
     usercost: number;
     membercost: number;
     isdeleted: boolean;
