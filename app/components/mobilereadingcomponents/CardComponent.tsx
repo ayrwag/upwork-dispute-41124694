@@ -12,49 +12,52 @@ interface CardComponentProps {
   backImage: string;
   faceImage: string;
   highlight: boolean;
+  isClickable: boolean;
 }
 
-const CardComponent: React.FC<CardComponentProps> = ({ isRevealed, onFlip, onClick, backImage, faceImage, highlight }) => {
+const CardComponent: React.FC<CardComponentProps> = ({ isRevealed, onFlip, onClick, backImage, faceImage, highlight, isClickable }) => {
   const [isFlipped, setIsFlipped] = useState<boolean>(isRevealed);
-  const [showFace, setShowFace] = useState<boolean>(false);
 
   const handleCardFlip = () => {
-    if (!isFlipped) {
-      onFlip();
-      setIsFlipped(true);
-
-      setTimeout(() => {
-        setShowFace(true);
-      }, 100);
-    }
+    if (!isClickable || isFlipped) return;
+    onFlip();
+    setIsFlipped(true);
   };
 
   useEffect(() => {
-    if (!isFlipped) {
-      setShowFace(false);
+    if (isRevealed) {
+      setIsFlipped(true);
     }
-  }, [isFlipped]);
+  }, [isRevealed]);
 
   return (
     <motion.div
       className={`${styles.cardContainer} ${highlight ? styles.highlight : ''}`}
-      onClick={isFlipped ? onClick : handleCardFlip}
+      onClick={isClickable ? handleCardFlip : undefined}
       animate={{ rotateY: isFlipped ? 180 : 0 }}
-      transition={{ duration: 0.3 }}
-      onAnimationComplete={() => {
-        if (!isFlipped) {
-          setShowFace(false);
-        }
-      }}
+      transition={{ duration: 0.6 }}
+      style={{ transformStyle: 'preserve-3d', perspective: '1000px' }}
     >
-      <Image
-        src={showFace ? faceImage : backImage}
-        alt="Card"
-        className={styles.cardImage}
-        width={60}
-        height={100}
-        style={{ width: '80%', height: 'auto' }}
-      />
+      <div className={styles.cardInner}>
+        <div className={`${styles.cardFace} ${styles.cardBack}`}>          
+          <Image
+            src={backImage}
+            alt="Card Back"
+            className={styles.cardImage}
+            width={150}
+            height={250}
+          />
+        </div>
+        <div className={`${styles.cardFace} ${styles.cardFront}`}>
+          <Image
+            src={faceImage}
+            alt="Card Front"
+            className={styles.cardImage}
+            width={150}
+            height={250}
+          />
+        </div>
+      </div>
     </motion.div>
   );
 };
