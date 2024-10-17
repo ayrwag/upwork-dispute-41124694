@@ -15,7 +15,6 @@ interface MobileReadingCanvasProps {
   highlightedCardIndex: number | null;
   onCardFlip: (stageIndex: number, cardIndex: number) => void;
   onCardClick: (card: CardDetail) => void;
-  onHighlightCard: (index: number) => void;
 }
 
 const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
@@ -131,7 +130,6 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
                   }}
                   backImage={`/decks/${reading.folder}/${reading.deckBackImage}`}
                   faceImage={cardDetail ? `/decks/${reading.folder}/${cardDetail.cardImageLink}` : ''}
-                  highlight={highlightedCardIndex === cardIndex && stageIndex === currentStageIndex}
                   isClickable={isClickable} // Add isClickable prop
                 />
               );

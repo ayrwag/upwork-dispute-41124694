@@ -11,11 +11,10 @@ interface CardComponentProps {
   onClick: () => void;
   backImage: string;
   faceImage: string;
-  highlight: boolean;
   isClickable: boolean;
 }
 
-const CardComponent: React.FC<CardComponentProps> = ({ isRevealed, onFlip, onClick, backImage, faceImage, highlight, isClickable }) => {
+const CardComponent: React.FC<CardComponentProps> = ({ isRevealed, onFlip, onClick, backImage, faceImage, isClickable }) => {
   const [isFlipped, setIsFlipped] = useState<boolean>(isRevealed);
 
   const handleCardFlip = () => {
@@ -27,12 +26,14 @@ const CardComponent: React.FC<CardComponentProps> = ({ isRevealed, onFlip, onCli
   useEffect(() => {
     if (isRevealed) {
       setIsFlipped(true);
+    } else {
+      setIsFlipped(false);
     }
   }, [isRevealed]);
 
   return (
     <motion.div
-      className={`${styles.cardContainer} ${highlight ? styles.highlight : ''}`}
+      className={`${styles.cardContainer} ${!isFlipped && isClickable ? styles.highlight : ''}`}
       onClick={isClickable ? handleCardFlip : undefined}
       animate={{ rotateY: isFlipped ? 180 : 0 }}
       transition={{ duration: 0.6 }}

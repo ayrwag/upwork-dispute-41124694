@@ -124,7 +124,6 @@ const MobileReadingDisplay: React.FC<PageProps> = ({ params }) => {
               highlightedCardIndex={highlightedCardIndex}
               onCardFlip={handleCardFlip}
               onCardClick={handleCardClick}
-              onHighlightCard={(index) => setHighlightedCardIndex(index)}
             />
           )}
         </div>

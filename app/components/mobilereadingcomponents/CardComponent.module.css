@@ -40,5 +40,17 @@
   .highlight {
     border: 3px solid #F4C542;
     box-shadow: 0 0 15px #F4C542;
+    border-radius: 13px;
+  }
+  
+  .flipped .highlight {
+    border: none;
+    box-shadow: none;
+  }
+  
+  .nextHighlight {
+    border: 3px solid #F4C542;
+    box-shadow: 0 0 15px #F4C542;
+    border-radius: 13px;
   }
   
