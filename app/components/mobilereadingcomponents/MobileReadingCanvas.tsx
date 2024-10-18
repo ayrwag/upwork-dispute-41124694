@@ -1,4 +1,5 @@
 // components/mobile/MobileReadingCanvas.tsx
+'use client';
 import React, { useState } from 'react';
 import styles from './MobileReadingCanvas.module.css';
 import { CardDetail, Layout, Reading } from '@/app/types';

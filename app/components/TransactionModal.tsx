@@ -1,3 +1,5 @@
+// app/components/TransactionModal.tsx
+'use client';
 import { Dialog, Transition } from '@headlessui/react';
 import { Fragment, useEffect, useState } from 'react';
 import { InformationCircleIcon } from '@heroicons/react/24/solid';

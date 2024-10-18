@@ -1,4 +1,5 @@
 // ReadingCanvas.tsx
+'use client';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createRenderableCards, createRenderablePlaceholders, createRenderableStagePlaceholders } from '@/lib/utils';
 import { ReadingCanvasProps } from '../../types/ReadingCanvasProps';

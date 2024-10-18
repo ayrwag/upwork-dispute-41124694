@@ -1,4 +1,5 @@
 // app/components/purchasecomponents/MembershipCard.tsx
+'use client';
 import React, { useState } from 'react';
 import styles from './Membership.module.css';
 import { MembershipType } from '../../types';

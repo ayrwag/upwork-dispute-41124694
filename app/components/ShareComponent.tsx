@@ -1,3 +1,5 @@
+// app/components/ShareComponent.tsx
+'use client';
 import React, { useState } from 'react';
 import { SocialIcon } from 'react-social-icons';
 import { HiChat, HiSaveAs } from 'react-icons/hi';

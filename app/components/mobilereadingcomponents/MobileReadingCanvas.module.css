@@ -1,0 +1,26 @@
+/* components/mobile/MobileReadingCanvas.module.css */
+.cardsCanvas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.stageContainer {
+  margin-bottom: 40px;
+  width: 100%;
+}
+
+.stageTitle {
+  font-size: 1.5rem;
+  color: #F4C542;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.cardsRow {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}

@@ -1,4 +1,5 @@
 // app/components/purchasecomponents/MembershipList.tsx
+'use client';
 import React, { useState, useEffect } from 'react';
 import MembershipCard from './MembershipCard';
 import MembershipComparison from './MembershipComparison';

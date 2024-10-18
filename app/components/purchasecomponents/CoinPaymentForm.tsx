@@ -1,4 +1,5 @@
 // app/components/purchasecomponents/CoinPaymentForm.tsx
+'use client';
 import React, { useState, useEffect, useCallback } from 'react';
 import { CoinPackage } from '../../types/coinpackage';
 import CoinPayPalButtons from './CoinPayPalButtons';

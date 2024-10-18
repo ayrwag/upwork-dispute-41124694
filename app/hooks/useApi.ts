@@ -1,3 +1,5 @@
+// app/hooks/useApi.ts
+'use client';
 import axios, { AxiosRequestConfig } from 'axios';
 import { useState, useCallback } from 'react';
 import { useAuthConfig } from './useAuthConfig';

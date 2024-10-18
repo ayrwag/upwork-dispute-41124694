@@ -1,3 +1,5 @@
+// app/components/ReadingChartsComponent.tsx
+'use client';
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useUserStore } from '../store/userStore';

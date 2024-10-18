@@ -1,3 +1,5 @@
+// app/components/Tooltip.tsx
+'use client';
 import React, { useState, ReactNode } from 'react';
 import styles from './Tooltip.module.css';
 

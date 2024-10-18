@@ -1,3 +1,5 @@
+// app/components/CurrentMembership.tsx
+'use client';
 import React, { useEffect, useState } from 'react';
 import { useUserStore } from '../store/userStore';
 import styles from './Membership.module.css';

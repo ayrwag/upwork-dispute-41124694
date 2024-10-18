@@ -1,4 +1,5 @@
-// app/components/DailyOutlookForm.tsx
+// app/components/DailyOutlookFormNew.tsx
+'use client';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Reading, Layout } from '../../types';

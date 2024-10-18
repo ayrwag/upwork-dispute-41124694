@@ -1,4 +1,5 @@
 // app/components/SaveBirthdate.tsx
+'use client';
 import React, { useState, useEffect } from 'react';
 import styles from './SaveBirthdate.module.css';
 import CustomButton from './CustomButton';

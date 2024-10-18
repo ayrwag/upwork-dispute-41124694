@@ -1,4 +1,5 @@
 // app/hooks/useDeviceType.ts
+'use client';
 import { useState, useEffect } from 'react';
 
 type DeviceType = 'mobile' | 'tablet' | 'desktop';

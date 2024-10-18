@@ -1,0 +1,28 @@
+/* components/mobile/HeaderComponent.module.css */
+.headerContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    box-shadow: none;
+  }
+  
+  .readingTitle {
+    font-family: NotoSans, sans-serif;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--primary-dark);
+    margin: 0;
+  }
+  
+  .favoriteIcon {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    font-size: 1.5rem;
+    color: #F4C542;
+  }
+  
+  .favoriteIcon:hover {
+    transform: scale(1.1);
+  }
+  

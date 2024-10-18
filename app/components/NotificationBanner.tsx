@@ -1,3 +1,5 @@
+// app/components/NotificationBanner.tsx
+'use client';
 import React, { useState, useEffect } from 'react';
 import styles from './NotificationBanner.module.css';
 import { useUserStore } from '../store/userStore';

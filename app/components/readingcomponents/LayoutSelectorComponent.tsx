@@ -1,4 +1,5 @@
 // app/components/readingcomponents/LayoutSelectorComponent.tsx
+'use client';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Layout } from '../../types';

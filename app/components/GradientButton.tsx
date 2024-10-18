@@ -1,3 +1,5 @@
+// app/components/GradientButton.tsx
+'use client';
 import React, { useState, MouseEvent } from 'react';
 
 interface GradientButtonProps {

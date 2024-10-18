@@ -1,3 +1,4 @@
+// app/components/AccountModal.tsx
 'use client';
 import { Dialog } from '@radix-ui/themes';
 import styles from './styles/AccountModal.module.css';

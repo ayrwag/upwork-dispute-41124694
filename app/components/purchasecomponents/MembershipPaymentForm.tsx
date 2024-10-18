@@ -1,4 +1,5 @@
 // app/components/purchasecomponents/MembershipPaymentForm.tsx
+'use client';
 import React, { useState, useEffect } from 'react';
 import { MembershipType } from '../../types/membershipType';
 import NonRecurringMembershipPayPalButtons from './NonRecurringMembershipPayPalButtons';

@@ -1,4 +1,5 @@
 // ReadingInterpretationBox.tsx
+'use client';
 import React, { useState, useEffect } from 'react';
 import { Skeleton } from "@/components/ui/skeleton"
 import styles from '../ReadingLayout.module.css';

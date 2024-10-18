@@ -1,3 +1,4 @@
+// app/help/[id]/page.tsx
 'use client';
 import React, { useEffect, useState } from 'react';
 import { useRouter, useParams } from 'next/navigation';

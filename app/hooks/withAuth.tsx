@@ -1,3 +1,5 @@
+// app/hooks/withAuth.tsx
+'use client';
 import React, { useEffect, useState, ComponentType } from 'react';
 import { useUserStore } from '../store/userStore';
 import useServerLogout from '../hooks/useServerLogout';
