@@ -11,7 +11,6 @@ import AALayout from '@/app/components/AALayout';
 import HeaderComponent from '@/app/components/mobilereadingcomponents/HeaderComponent';
 import MobileReadingCanvas from '@/app/components/mobilereadingcomponents/MobileReadingCanvas';
 import InterpretationPanel from '@/app/components/mobilereadingcomponents/InterpretationPanel';
-// import Sprite from '@/app/components/mobilereadingcomponents/Sprite';
 import withAuth from '@/app/hooks/withAuth';
 import { Layout, Reading, CardDetail } from '@/app/types';
 
@@ -78,9 +77,27 @@ const MobileReadingDisplay: React.FC<PageProps> = ({ params }) => {
     fetchReadingAndLayout(readingId);
   }, [readingId, token, checkTokenAndLogout]);
 
-  const handleCardFlip = (stageIndex: number, cardIndex: number) => {
-    // Logic to flip the card and update the reading state via API
-    // For brevity, implementation details are omitted
+  const fetchNewStage = async (stageIndex: number) => {
+    if (!reading) return;
+
+    try {
+      checkTokenAndLogout();
+      const headers = createAuthHeaders(token);
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${readingId}/stages`,
+        {},
+        headers
+      );
+      if (response.data) {
+        setReading(response.data);
+      } else {
+        throw new Error('Failed to fetch new stage details');
+      }
+    } catch (error) {
+      console.error('Error fetching new stage details:', error);
+      setError('Failed to fetch new stage details.');
+      return;
+    }
   };
 
   const handleRequestInterpretation = () => {
@@ -122,8 +139,8 @@ const MobileReadingDisplay: React.FC<PageProps> = ({ params }) => {
               layout={layout}
               currentStageIndex={currentStageIndex}
               highlightedCardIndex={highlightedCardIndex}
-              onCardFlip={handleCardFlip}
               onCardClick={handleCardClick}
+              fetchNewStage={fetchNewStage}
             />
           )}
         </div>

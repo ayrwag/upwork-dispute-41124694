@@ -4,18 +4,14 @@ import React, { useState } from 'react';
 import styles from './MobileReadingCanvas.module.css';
 import { CardDetail, Layout, Reading } from '@/app/types';
 import CardComponent from './CardComponent';
-import axios from 'axios';
-import { createAuthHeaders } from '@/lib/utils';
-import { useAuthConfig } from '@/app/hooks/useAuthConfig';
-import { useUserStore } from '@/app/store/userStore';
 
 interface MobileReadingCanvasProps {
   reading: Reading;
   layout: Layout;
   currentStageIndex: number;
   highlightedCardIndex: number | null;
-  onCardFlip: (stageIndex: number, cardIndex: number) => void;
   onCardClick: (card: CardDetail) => void;
+  fetchNewStage: (stageIndex: number) => void;
 }
 
 const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
@@ -23,14 +19,11 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
   layout,
   currentStageIndex,
   highlightedCardIndex,
-  onCardFlip,
   onCardClick,
+  fetchNewStage,
 }) => {
   // State to track if each card has been revealed
   const [revealedCards, setRevealedCards] = useState<{ [key: string]: boolean }>({});
-  const [error, setError] = useState<string | undefined>(undefined);
-  const token = useAuthConfig();
-  const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
 
   // Helper to determine if the card has been determined
   const isCardDetermined = (stageIndex: number, cardIndex: number) => {
@@ -78,30 +71,11 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
   const handleCardFlip = async (stageIndex: number, cardIndex: number) => {
     if (!isCardClickable(stageIndex, cardIndex)) return;
 
-    // If the card is not determined, fetch it from the API
+    // If the card is not determined, request it from the parent
     if (!isCardDetermined(stageIndex, cardIndex)) {
-      try {
-        checkTokenAndLogout();
-        const headers = createAuthHeaders(token);
-        const endpoint = stageIndex >= reading.readingstages.length ? 'skip' : 'stages';
-        const response = await axios.post(
-          `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${reading.readingid}/${endpoint}`,
-          {},
-          headers
-        );
-        if (response.data) {
-          reading = response.data;
-        } else {
-          throw new Error('Failed to fetch card details');
-        }
-      } catch (error) {
-        console.error('Error fetching card details:', error);
-        setError('Failed to fetch card details.');
-        return;
-      }
+      fetchNewStage(stageIndex);
     }
 
-    onCardFlip(stageIndex, cardIndex);
     setRevealedCards((prev) => ({
       ...prev,
       [`${stageIndex}-${cardIndex}`]: true,
@@ -131,7 +105,7 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
                   }}
                   backImage={`/decks/${reading.folder}/${reading.deckBackImage}`}
                   faceImage={cardDetail ? `/decks/${reading.folder}/${cardDetail.cardImageLink}` : ''}
-                  isClickable={isClickable} // Add isClickable prop
+                  isClickable={isClickable}
                 />
               );
             })}
