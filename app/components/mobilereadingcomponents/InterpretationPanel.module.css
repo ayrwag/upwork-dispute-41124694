@@ -1,0 +1,102 @@
+/* InterpretationPanel.module.css */
+.interpretationButton {
+    position: fixed;
+    top: 7rem;
+    right: 0;
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 0.5rem;
+    border-top-left-radius: 0.5rem;
+    border-bottom-left-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateX(0);
+  }
+  
+  .disabledButton {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+  
+  .openButton {
+    transform: translateX(-18.75rem);
+  }
+  
+  .closedButton {
+    transform: translateX(0);
+  }
+  
+  .closeIcon {
+    font-size: 2rem;
+    color: var(--white);
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+  }
+  
+  .interpretationPanel {
+    position: fixed;
+    top: 3.2rem;
+    right: 0;
+    width: 18.75rem;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    box-shadow: -0.125rem 0 0.3125rem rgba(0, 0, 0, 0.3);
+    z-index: 999;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .openPanel {
+    transform: translateX(0);
+  }
+  
+  .closedPanel {
+    transform: translateX(100%);
+  }
+  
+  .panelContent {
+    padding: 1.25rem;
+    margin-top: 3rem;
+  }
+  
+  .requestButton {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    margin-top: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  .interpretationsList {
+    margin-top: 1.5rem;
+  }
+
+  .interpretationItem {
+    margin-bottom: 1.25rem;
+  }
+
+  .defaultText {
+    font-size: 1rem;
+    color: #333;
+    margin-top: 1.5rem;
+  }
+
+  .loadingContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2rem;
+  }
+
+  .loadingSkeleton {
+    margin-top: 1rem;
+  }

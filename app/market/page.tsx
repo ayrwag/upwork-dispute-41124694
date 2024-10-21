@@ -15,6 +15,7 @@ import CreateAccountButton from '../components/CreateAccountButton';
 import TopStatusBar from '../components/TopStatusBar';
 import LogoComponent from '../components/statusbar/LogoComponent';
 import LoginOrSignup from '../components/LoginOrSignup';
+import { useDeviceType } from '../hooks/useDeviceType';
 
 const MarketPage: React.FC = () => {
   const [error, setError] = useState<string | undefined>(undefined);
@@ -22,6 +23,7 @@ const MarketPage: React.FC = () => {
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
   const { user } = useUserStore();
   const createAccountButtonRef = React.useRef<HTMLButtonElement | null>(null);
+  const deviceType = useDeviceType();
 
   useSessionManagement(checkTokenAndLogout);
 
@@ -34,7 +36,8 @@ const MarketPage: React.FC = () => {
 
     try {
       const readingId = newReading.readingid;
-      router.push(`/market/${readingId}`);
+      const target = `/market/${deviceType==='mobile' ? 'm/' : ''}${readingId}`;
+      router.push(target);
     } catch (error) {
       console.error('Error handling new reading:', error);
       setError('Failed to handle the new reading. Please try again.');

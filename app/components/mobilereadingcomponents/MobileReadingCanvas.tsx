@@ -1,6 +1,6 @@
 // components/mobile/MobileReadingCanvas.tsx
 'use client';
-import React, { useState } from 'react';
+import React from 'react';
 import styles from './MobileReadingCanvas.module.css';
 import { CardDetail, Layout, Reading } from '@/app/types';
 import CardComponent from './CardComponent';
@@ -12,6 +12,8 @@ interface MobileReadingCanvasProps {
   highlightedCardIndex: number | null;
   onCardClick: (card: CardDetail) => void;
   fetchNewStage: (stageIndex: number) => void;
+  revealedCards: { [key: string]: boolean };
+  updateRevealedCards: (stageIndex: number, cardIndex: number) => void;
 }
 
 const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
@@ -21,10 +23,9 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
   highlightedCardIndex,
   onCardClick,
   fetchNewStage,
+  revealedCards,
+  updateRevealedCards,
 }) => {
-  // State to track if each card has been revealed
-  const [revealedCards, setRevealedCards] = useState<{ [key: string]: boolean }>({});
-
   // Helper to determine if the card has been determined
   const isCardDetermined = (stageIndex: number, cardIndex: number) => {
     return !!reading.readingstages[stageIndex]?.cardDetails[cardIndex];
@@ -32,6 +33,8 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
 
   // Helper to determine if the card should be clickable
   const isCardClickable = (stageIndex: number, cardIndex: number) => {
+    if (revealedCards[`${stageIndex}-${cardIndex}`]) return false;
+
     if (stageIndex === 0 && cardIndex === 0) {
       // First card is always clickable
       return true;
@@ -68,7 +71,7 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
   };
 
   // Handle card flip
-  const handleCardFlip = async (stageIndex: number, cardIndex: number) => {
+  const handleCardFlip = (stageIndex: number, cardIndex: number) => {
     if (!isCardClickable(stageIndex, cardIndex)) return;
 
     // If the card is not determined, request it from the parent
@@ -76,10 +79,7 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
       fetchNewStage(stageIndex);
     }
 
-    setRevealedCards((prev) => ({
-      ...prev,
-      [`${stageIndex}-${cardIndex}`]: true,
-    }));
+    updateRevealedCards(stageIndex, cardIndex);
   };
 
   return (
