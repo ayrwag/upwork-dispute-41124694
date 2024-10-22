@@ -80,7 +80,7 @@ const DOPage: React.FC = () => {
 
     const handleDailyOutlookFormSubmit = (newReading: Reading) => {
         setReading(newReading);
-        router.push('/do/reading');
+        router.push(`/do/${ deviceType==='mobile' ? 'm/' : '' }reading`);
     };
 
     return (

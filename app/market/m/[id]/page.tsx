@@ -1,6 +1,6 @@
 // app/mobile/reading/[id]/page.tsx
 'use client';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import axios from 'axios';
 import styles from '@/app/components/AALayout.module.css';
 import { useAuthConfig } from '@/app/hooks/useAuthConfig';
@@ -60,55 +60,55 @@ const MobileReadingDisplay: React.FC<PageProps> = ({ params }) => {
     return isInterpretationAllowed ? 'Available' : 'Unavailable';
   };
 
-  useEffect(() => {
-    const pollInterpretation = async (reading: Reading) => {
-      const lastStageIndex = reading.readingstages.length - 1;
-      const interpretationId = reading.readingstages[lastStageIndex].interpretation?.interpretationid;
-      if (!interpretationId) return;
-  
-      const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations/${interpretationId}`;
-      let retryCount = 0;
-      const maxRetries = 60;
-  
-      const fetchInterpretation = async () => {
-        try {
-          const headers = createAuthHeaders(token);
-          const response = await axios.get(url, headers);
-          if (response.data.interpretation) {
-            setReading((currentReading: Reading | null) => {
-              const updatedReading: Reading = { ...currentReading! };
-              updatedReading.readingstages[lastStageIndex].interpretation = response.data;
-              return updatedReading;
-            });
-            // Set polling state to false when interpretation is received
-            setIsPollingInterpretation(false);
-            clearInterval(intervalId);
-          } else {
-            retryCount++;
-            if (retryCount >= maxRetries) {
-              clearInterval(intervalId);
-              setIsPollingInterpretation(false); // Also clear polling state on max retries
-              setError('I was unable to retrieve the interpretation. Please give me a minute and try again.');
-              console.warn('Max retries exceeded for interpretation:', interpretationId);
-            }
-          }
-        } catch (error) {
+  const pollInterpretation = useCallback(async (reading: Reading) => {
+    const lastStageIndex = reading.readingstages.length - 1;
+    const interpretationId = reading.readingstages[lastStageIndex].interpretation?.interpretationid;
+    if (!interpretationId) return;
+
+    const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/interpretations/${interpretationId}`;
+    let retryCount = 0;
+    const maxRetries = 60;
+
+    const fetchInterpretation = async () => {
+      try {
+        const headers = createAuthHeaders(token);
+        const response = await axios.get(url, headers);
+        if (response.data.interpretation) {
+          setReading((currentReading: Reading | null) => {
+            const updatedReading: Reading = { ...currentReading! };
+            updatedReading.readingstages[lastStageIndex].interpretation = response.data;
+            return updatedReading;
+          });
+          // Set polling state to false when interpretation is received
+          setIsPollingInterpretation(false);
+          clearInterval(intervalId);
+        } else {
           retryCount++;
           if (retryCount >= maxRetries) {
-            setIsPollingInterpretation(false); // Clear polling state on error
             clearInterval(intervalId);
+            setIsPollingInterpretation(false); // Also clear polling state on max retries
+            setError('I was unable to retrieve the interpretation. Please give me a minute and try again.');
+            console.warn('Max retries exceeded for interpretation:', interpretationId);
           }
         }
-      };
-  
-      const intervalId = setInterval(fetchInterpretation, 5000);
-  
-      return () => {
-        clearInterval(intervalId);
-        setIsPollingInterpretation(false); // Clear polling state on cleanup
-      };
+      } catch (error) {
+        retryCount++;
+        if (retryCount >= maxRetries) {
+          setIsPollingInterpretation(false); // Clear polling state on error
+          clearInterval(intervalId);
+        }
+      }
     };
-  
+
+    const intervalId = setInterval(fetchInterpretation, 5000);
+
+    return () => {
+      clearInterval(intervalId);
+      setIsPollingInterpretation(false); // Clear polling state on cleanup
+    };
+  }, [token]);
+
+  useEffect(() => {
     if (reading && layout) {
       const lastStageIndex = reading.readingstages.length - 1;
       const lastStage = reading.readingstages[lastStageIndex];
@@ -122,7 +122,7 @@ const MobileReadingDisplay: React.FC<PageProps> = ({ params }) => {
         pollInterpretation(reading);
       }
     }
-  }, [reading, layout, token]);
+  }, [reading, layout, pollInterpretation]);
 
   useEffect(() => {
     if (isRequestingInterpretation && reading?.readingstages[reading.readingstages.length - 1]?.interpretation?.interpretation) {

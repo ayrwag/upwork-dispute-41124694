@@ -15,7 +15,14 @@ interface CardComponentProps {
   isClickable: boolean;
 }
 
-const CardComponent: React.FC<CardComponentProps> = ({ isRevealed, onFlip, onClick, backImage, faceImage, isClickable }) => {
+const CardComponent: React.FC<CardComponentProps> = ({
+  isRevealed,
+  onFlip,
+  onClick,
+  backImage,
+  faceImage,
+  isClickable
+}) => {
   const [isFlipped, setIsFlipped] = useState<boolean>(isRevealed);
 
   const handleCardFlip = () => {
@@ -25,39 +32,54 @@ const CardComponent: React.FC<CardComponentProps> = ({ isRevealed, onFlip, onCli
   };
 
   useEffect(() => {
-    if (isRevealed) {
-      setIsFlipped(true);
-    } else {
-      setIsFlipped(false);
-    }
+    setIsFlipped(isRevealed);
   }, [isRevealed]);
+
+  // Pre-define animation variants
+  const cardVariants = {
+    flipped: { rotateY: 180 },
+    unflipped: { rotateY: 0 }
+  };
 
   return (
     <motion.div
       className={`${styles.cardContainer} ${!isFlipped && isClickable ? styles.highlight : ''}`}
       onClick={isClickable ? handleCardFlip : undefined}
-      animate={{ rotateY: isFlipped ? 180 : 0 }}
+      initial="unflipped"
+      animate={isFlipped ? "flipped" : "unflipped"}
+      variants={cardVariants}
       transition={{ duration: 0.6 }}
-      style={{ transformStyle: 'preserve-3d', perspective: '1000px' }}
+      style={{ 
+        transformStyle: 'preserve-3d',
+        perspective: '1000px',
+        width: '150px',
+        height: '250px'
+      }}
     >
       <div className={styles.cardInner}>
-        <div className={`${styles.cardFace} ${styles.cardBack}`}>          
-          <Image
-            src={backImage}
-            alt="Card Back"
-            className={styles.cardImage}
-            width={150}
-            height={250}
-          />
+        <div className={`${styles.cardFace} ${styles.cardBack}`}>
+          <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+            <Image
+              src={backImage}
+              alt="Fetching card image"
+              fill
+              sizes="150px"
+              priority
+              style={{ objectFit: 'cover' }}
+            />
+          </div>
         </div>
         <div className={`${styles.cardFace} ${styles.cardFront}`}>
-          <Image
-            src={faceImage}
-            alt="Card Front"
-            className={styles.cardImage}
-            width={150}
-            height={250}
-          />
+          <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+            <Image
+              src={faceImage}
+              alt="Fetching card image"
+              fill
+              sizes="150px"
+              priority
+              style={{ objectFit: 'cover' }}
+            />
+          </div>
         </div>
       </div>
     </motion.div>

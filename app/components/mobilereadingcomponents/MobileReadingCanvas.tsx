@@ -96,8 +96,6 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
     updateRevealedCards(stageIndex, cardIndex);
   };
 
-  console.log('Reading:', reading, 'Layout:', layout, 'Limiter:', limiter);
-
   return (
     <div className={styles.cardsCanvas}>
       {layout.Stages.slice(0, limiter).map((stage, stageIndex) => (
