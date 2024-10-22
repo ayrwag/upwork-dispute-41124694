@@ -10,7 +10,9 @@ export const useDeviceType = (): DeviceType => {
   useEffect(() => {
     const handleResize = () => {
       const width = window.innerWidth;
-      if (width <= 768) {
+      const height = window.innerHeight;
+
+      if (width <= 768 || (width <= 1024 && height <= 600)) {
         setDeviceType('mobile');
       } else if (width <= 1024) {
         setDeviceType('tablet');

@@ -16,6 +16,7 @@ import { useSessionManagement } from '../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 import CustomButton from '../components/CustomButton';
 import FavoriteComponent from '../components/FavoriteComponent';
+import { useDeviceType } from '../hooks/useDeviceType';
 
 const formatDate = (dateString: string) => {
   const date = new Date(dateString);
@@ -34,6 +35,7 @@ const HistoryPage: React.FC = () => {
   const token = useAuthConfig();
   const [domLoaded, setDomLoaded] = useState(false);
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+  const deviceType = useDeviceType();
 
   useSessionManagement(checkTokenAndLogout);
 
@@ -96,9 +98,9 @@ const HistoryPage: React.FC = () => {
     let buttonUrl = '';
     const buttonText = isComplete ? 'View' : 'Resume';
     if (isDailyOutlook) {
-      buttonUrl = age === 0 ? '/do/reading' : `/do/${readingId}`;
+      buttonUrl = age === 0 ? `/do/${deviceType === 'mobile' ? 'm/' : ''}reading` : `${deviceType === 'mobile' ? '/market/m/' : '/do/'}${readingId}`;
     } else {
-      buttonUrl = `/market/${readingId}`;
+      buttonUrl = `/market/${deviceType === 'mobile' ? 'm/' : ''}${readingId}`;
     }
 
     return (
