@@ -275,10 +275,6 @@ const MobileReadingDisplay: React.FC<PageProps> = ({ params }) => {
     setIsInterpretationPanelOpen(false);
   };
   
-  const getInterpretations = () => {
-    return reading?.readingstages?.map(stage => stage.interpretation?.interpretation).filter(Boolean) ?? [];
-  };
-
   return (
     <AALayout>
       <div className={styles.contentContainer}>

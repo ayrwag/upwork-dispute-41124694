@@ -26,6 +26,18 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
   revealedCards,
   updateRevealedCards,
 }) => {
+  let limiter = layout.Stages.length;
+  const lastStageIndex = reading.readingstages.length - 1;
+
+  if (
+    lastStageIndex >= 0 &&
+    reading.readingstages[lastStageIndex].interpretation.interpretation &&
+    (layout.Stages[lastStageIndex].interpretationtype.toLowerCase() === 'offramp' ||
+      layout.Stages[lastStageIndex].interpretationtype.toLowerCase() === 'terminus')
+  ) {
+    limiter = lastStageIndex + 1;
+  }
+
   // Helper to determine if the card has been determined
   const isCardDetermined = (stageIndex: number, cardIndex: number) => {
     return !!reading.readingstages[stageIndex]?.cardDetails[cardIndex];
@@ -34,6 +46,8 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
   // Helper to determine if the card should be clickable
   const isCardClickable = (stageIndex: number, cardIndex: number) => {
     if (revealedCards[`${stageIndex}-${cardIndex}`]) return false;
+
+    if (reading.iscomplete) return false;
 
     if (stageIndex === 0 && cardIndex === 0) {
       // First card is always clickable
@@ -44,9 +58,9 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
     let lastRevealedStageIndex = -1;
     let lastRevealedCardIndex = -1;
 
-    for (let sIndex = 0; sIndex < layout.Stages.length; sIndex++) {
-      const stage = layout.Stages[sIndex];
-      for (let cIndex = 0; cIndex < stage.cardcount; cIndex++) {
+    for (let sIndex = 0; sIndex < reading.readingstages.length; sIndex++) {
+      const stage = reading.readingstages[sIndex];
+      for (let cIndex = 0; cIndex < stage.cardDetails.length; cIndex++) {
         if (revealedCards[`${sIndex}-${cIndex}`]) {
           lastRevealedStageIndex = sIndex;
           lastRevealedCardIndex = cIndex;
@@ -54,13 +68,13 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
           break;
         }
       }
-      if (lastRevealedStageIndex !== -1 && lastRevealedCardIndex !== -1 && lastRevealedCardIndex < stage.cardcount - 1) {
+      if (lastRevealedStageIndex !== -1 && lastRevealedCardIndex !== -1 && lastRevealedCardIndex < stage.cardDetails.length - 1) {
         break;
       }
     }
 
-    // Make the next card clickable
     if (
+      (lastRevealedStageIndex === -1 && lastRevealedCardIndex === -1) ||
       (stageIndex === lastRevealedStageIndex && cardIndex === lastRevealedCardIndex + 1) ||
       (stageIndex === lastRevealedStageIndex + 1 && cardIndex === 0)
     ) {
@@ -82,9 +96,11 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
     updateRevealedCards(stageIndex, cardIndex);
   };
 
+  console.log('Reading:', reading, 'Layout:', layout, 'Limiter:', limiter);
+
   return (
     <div className={styles.cardsCanvas}>
-      {layout.Stages.map((stage, stageIndex) => (
+      {layout.Stages.slice(0, limiter).map((stage, stageIndex) => (
         <div key={stage.stageid} className={styles.stageContainer}>
           <h3 className={styles.stageTitle}>{stage.name}</h3>
           <div className={styles.cardsRow}>
