@@ -13,6 +13,7 @@ import MobileReadingCanvas from '@/app/components/mobilereadingcomponents/Mobile
 import InterpretationPanel from '@/app/components/mobilereadingcomponents/InterpretationPanel';
 import withAuth from '@/app/hooks/withAuth';
 import { Layout, Reading, CardDetail } from '@/app/types';
+import { useRouter } from 'next/navigation';
 
 // Function to get the key for today based on date and timezone
 const getKeyForToday = () => {
@@ -33,6 +34,7 @@ const MobileDailyOutlookDisplay: React.FC = () => {
   const token = useAuthConfig();
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
   const [isPollingInterpretation, setIsPollingInterpretation] = useState(false);
+  const router = useRouter();
 
   useSessionManagement(checkTokenAndLogout);
 
@@ -41,23 +43,26 @@ const MobileDailyOutlookDisplay: React.FC = () => {
     if (!reading || !layout) {
       return 'Unavailable';
     }
-    
+  
     const lastStageIndex = reading.readingstages.length - 1;
     const currentStage = reading.readingstages[lastStageIndex];
     const layoutStage = layout.Stages[lastStageIndex];
-    
+  
     if (currentStage?.interpretation?.interpretation) {
       return 'Current';
     }
-    
-    if (isRequestingInterpretation || isPollingInterpretation) {
+  
+    if (isRequestingInterpretation || isPollingInterpretation || layoutStage?.interpretationtype === 'Step') {
       return 'Pending';
     }
-    
-    return (layoutStage?.interpretationtype === 'Terminus' || 
-            layoutStage?.interpretationtype === 'Offramp') ? 'Available' : 'Unavailable';
-  }, [reading, layout, isRequestingInterpretation, isPollingInterpretation]);
-
+  
+    if (layoutStage?.interpretationtype === 'Terminus' || layoutStage?.interpretationtype === 'Offramp') {
+      return 'Available';
+    }
+  
+    return 'Unavailable';
+  }, [reading, layout, isRequestingInterpretation, isPollingInterpretation]);  
+  
   const pollInterpretation = useCallback(async (reading: Reading) => {
     const lastStageIndex = reading.readingstages.length - 1;
     const interpretationId = reading.readingstages[lastStageIndex].interpretation?.interpretationid;
@@ -175,7 +180,7 @@ const MobileDailyOutlookDisplay: React.FC = () => {
 
       } catch (error) {
         if (axios.isAxiosError(error)) {
-          setError(`Failed to load the daily outlook or layout: ${error.response?.statusText || error.message}`);
+          router.push('/do');
         } else {
           setError(`Unexpected error: ${error}`);
         }
@@ -183,7 +188,7 @@ const MobileDailyOutlookDisplay: React.FC = () => {
     };
 
     fetchReadingAndLayout(readingKey);
-  }, [token, checkTokenAndLogout]);
+  }, [token, checkTokenAndLogout, router]);
 
   const fetchNewStage = async (stageIndex: number) => {
     if (!reading) return;
@@ -192,7 +197,7 @@ const MobileDailyOutlookDisplay: React.FC = () => {
       checkTokenAndLogout();
       const headers = createAuthHeaders(token);
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${getKeyForToday()}/stages`,
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${reading.readingid}/stages`,
         {},
         headers
       );

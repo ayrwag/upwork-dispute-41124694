@@ -1,9 +1,9 @@
 // app/components/mobilereadingcomponents/InterpretationPanel.tsx
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import styles from './InterpretationPanel.module.css';
-import { Reading, Layout, CardDetail } from '@/app/types';
+import { Reading, Layout } from '@/app/types';
 import CustomButton from '../CustomButton';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
@@ -34,6 +34,16 @@ const InterpretationPanel: React.FC<InterpretationPanelProps> = ({
   isRequestingInterpretation,
   interpretationMode
 }) => {
+  const [hasOpened, setHasOpened] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setHasOpened(true);
+    } else if (interpretationMode === 'Pending') {
+      setHasOpened(false);
+    }
+  }, [isOpen, interpretationMode]);
+  
   const renderPriorInterpretations = () => {
     if (!reading || !layout) return null;
 
@@ -65,18 +75,51 @@ const InterpretationPanel: React.FC<InterpretationPanelProps> = ({
     );
   };
 
+    // Check if the current reading stage has an interpretation
+    const hasCurrentStageInterpretation = (): boolean => {
+      if (!reading) return false;
+      const currentStageIndex = reading.readingstages.length - 1;
+      return !!reading.readingstages[currentStageIndex]?.interpretation?.interpretation;
+    };
+  
+  // Render the spinner, crystal ball, and any other loader components
+  const renderIconAndLoaders = () => {
+    return (
+      <div className={styles.iconLoaderContainer}>
+        <Image
+          src="/icons/crystalball.svg"
+          alt="Interpretation Icon"
+          width={24}
+          height={24}
+          className={`${styles.interpretationIcon} ${
+            !hasOpened && hasCurrentStageInterpretation() ? styles.attentionGrabbingIcon : ''
+          }`}
+        />
+        {interpretationMode === 'Pending' && (
+          <div className={styles.pendingSpinner} />
+        )}
+        {!hasOpened && hasCurrentStageInterpretation() && interpretationMode === 'Current' && (
+          <div className={styles.currentSpinner}></div>
+        )}
+      </div>
+    );
+  };
+  // Render the content of the panel based on the interpretation mode
   const renderPanelContent = () => {
     if (!reading || !layout) return null;
-    
-    const currentStageIndex = reading?.readingstages.length - 1;
-    
+
+    const currentStageIndex = reading.readingstages.length - 1;
+
     switch (interpretationMode) {
       case 'Pending':
         return (
-          <div className={styles.loadingContainer}>
-            <p>Fetching interpretation...</p>
-            <Skeleton className="h-[245px] w-[245px] rounded-x1" />
-          </div>
+          <>
+            <div className={styles.loadingContainer}>
+              <p>Fetching interpretation...</p>
+              <Skeleton className={styles.loadingSkeleton} />
+            </div>
+            {renderPriorInterpretations()}
+          </>
         );
       case 'Current':
         return (
@@ -90,16 +133,15 @@ const InterpretationPanel: React.FC<InterpretationPanelProps> = ({
         );
       case 'Available':
         return (
-          <CustomButton 
-            type='action' 
-            onClick={() => {
-              onRequestInterpretation();
-            }}
+          <CustomButton
+            type='action'
+            onClick={onRequestInterpretation}
             overrideStyles={{ width: '100%' }}
           >
             Request Interpretation
           </CustomButton>
         );
+      case 'Unavailable':
       default:
         return (
           <>
@@ -122,12 +164,9 @@ const InterpretationPanel: React.FC<InterpretationPanelProps> = ({
         {isOpen ? (
           <span className={styles.closeIcon}>&times;</span>
         ) : (
-          <Image
-            src="/icons/book-open.svg"
-            alt="Interpretation Icon"
-            width={24}
-            height={24}
-          />
+          <div className={styles.iconLoaderContainer}>
+            {renderIconAndLoaders()}
+          </div>
         )}
       </button>
       <div className={`${styles.interpretationPanel} ${isOpen ? styles.openPanel : styles.closedPanel}`}>
