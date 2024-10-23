@@ -84,6 +84,8 @@ const InterpretationPanel: React.FC<InterpretationPanelProps> = ({
   
   // Render the spinner, crystal ball, and any other loader components
   const renderIconAndLoaders = () => {
+    const currentStageIndex = reading?.readingstages.length ? reading.readingstages.length - 1 : 0;
+    const interpretationType = layout?.Stages[currentStageIndex]?.interpretationtype ?? 'None';
     return (
       <div className={styles.iconLoaderContainer}>
         <Image
@@ -95,6 +97,9 @@ const InterpretationPanel: React.FC<InterpretationPanelProps> = ({
             !hasOpened && hasCurrentStageInterpretation() ? styles.attentionGrabbingIcon : ''
           }`}
         />
+        {(!hasOpened || interpretationType === 'Terminus') && interpretationMode === 'Available' && (
+          <div className={styles.goldCircle}></div>
+        )}
         {interpretationMode === 'Pending' && (
           <div className={styles.pendingSpinner} />
         )}
