@@ -13,6 +13,14 @@ import MobileReadingCanvas from '@/app/components/mobilereadingcomponents/Mobile
 import InterpretationPanel from '@/app/components/mobilereadingcomponents/InterpretationPanel';
 import withAuth from '@/app/hooks/withAuth';
 import { Layout, Reading, CardDetail } from '@/app/types';
+import CustomButton from '@/app/components/CustomButton';
+import { useRouter } from 'next/navigation';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
 
 interface PageProps {
   params: { id: string };
@@ -34,6 +42,7 @@ const MobileReadingDisplay: React.FC<PageProps> = ({ params }) => {
   const token = useAuthConfig();
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
   const [isPollingInterpretation, setIsPollingInterpretation] = useState(false);
+  const router = useRouter();
 
   useSessionManagement(checkTokenAndLogout);
 
@@ -279,6 +288,18 @@ const MobileReadingDisplay: React.FC<PageProps> = ({ params }) => {
     <AALayout>
       <div className={styles.contentContainer}>
         <HeaderComponent readingTitle={layout?.name || 'Tarot Interpretation'} readingId={reading?.readingid} />
+        {layout?.mobileintroduction && (
+          <Accordion type="single" collapsible className={styles.accordion}>
+            <AccordionItem key='intro' value='intro'>
+              <AccordionTrigger className={styles.introductionHeader}>
+                About {layout.name}
+              </AccordionTrigger>
+              <AccordionContent className={styles.introductionContent}>
+                <p>{layout.mobileintroduction}</p>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        )}
         <div className={styles.cardsCanvas}>
           {error ? (
             <p style={{ color: 'red' }}>{error}</p>
@@ -308,6 +329,9 @@ const MobileReadingDisplay: React.FC<PageProps> = ({ params }) => {
           interpretationMode={getInterpretationMode()}
         />
       </div>
+      <CustomButton type='close' onClick={() => router.back()}>
+        Close
+      </CustomButton>
     </AALayout>
   );
 };

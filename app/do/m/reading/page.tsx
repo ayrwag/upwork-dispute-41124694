@@ -14,6 +14,7 @@ import InterpretationPanel from '@/app/components/mobilereadingcomponents/Interp
 import withAuth from '@/app/hooks/withAuth';
 import { Layout, Reading, CardDetail } from '@/app/types';
 import { useRouter } from 'next/navigation';
+import CustomButton from '@/app/components/CustomButton';
 
 // Function to get the key for today based on date and timezone
 const getKeyForToday = () => {
@@ -308,6 +309,9 @@ const MobileDailyOutlookDisplay: React.FC = () => {
           interpretationMode={interpretationMode}
         />
       </div>
+      <CustomButton type='close' onClick={() => router.back()}>
+        Close
+      </CustomButton>
     </AALayout>
   );
 };

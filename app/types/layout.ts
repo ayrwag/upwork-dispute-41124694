@@ -4,6 +4,7 @@ export type Layout = {
     layoutid: number;
     name: string;
     introduction: string;
+    mobileintroduction: string;
     description: string;
     thumbnail: string;
     isselectable: boolean;
