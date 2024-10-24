@@ -1,4 +1,4 @@
-// app/anim2/Scene.tsx
+// app/components/readingcomponents/Scene.tsx
 'use client';
 
 import React, { useRef, useEffect, useState } from 'react';

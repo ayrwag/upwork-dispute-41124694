@@ -10,3 +10,8 @@ export type ReadingCanvasProps = {
     onCloseReading: () => void;
     error?: string | undefined;
 };
+
+export type ThumbnailCanvasProps = {
+    reading: Reading;
+    layout: Layout | null;
+}

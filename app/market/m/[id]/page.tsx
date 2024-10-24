@@ -11,6 +11,7 @@ import AALayout from '@/app/components/AALayout';
 import HeaderComponent from '@/app/components/mobilereadingcomponents/HeaderComponent';
 import MobileReadingCanvas from '@/app/components/mobilereadingcomponents/MobileReadingCanvas';
 import InterpretationPanel from '@/app/components/mobilereadingcomponents/InterpretationPanel';
+import ReadingThumbnail from '@/app/components/mobilereadingcomponents/ReadingThumbnail';
 import withAuth from '@/app/hooks/withAuth';
 import { Layout, Reading, CardDetail } from '@/app/types';
 import CustomButton from '@/app/components/CustomButton';
@@ -279,60 +280,62 @@ const MobileReadingDisplay: React.FC<PageProps> = ({ params }) => {
     setSelectedCard(card);
     setHighlightedCardIndex(null);
   };
-  
+
   const handleCloseInterpretationPanel = () => {
     setIsInterpretationPanelOpen(false);
   };
-  
+
   return (
-    <AALayout>
-      <div className={styles.contentContainer}>
-        <HeaderComponent readingTitle={layout?.name || 'Tarot Interpretation'} readingId={reading?.readingid} />
-        {layout?.mobileintroduction && (
-          <Accordion type="single" collapsible className={styles.accordion}>
-            <AccordionItem key='intro' value='intro'>
-              <AccordionTrigger className={styles.introductionHeader}>
-                About {layout.name}
-              </AccordionTrigger>
-              <AccordionContent className={styles.introductionContent}>
-                <p>{layout.mobileintroduction}</p>
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
-        )}
-        <div className={styles.cardsCanvas}>
-          {error ? (
-            <p style={{ color: 'red' }}>{error}</p>
-          ) : !reading || !layout ? (
-            <div>Loading...</div>
-          ) : (
-            <MobileReadingCanvas
-              reading={reading}
-              layout={layout}
-              currentStageIndex={currentStageIndex}
-              highlightedCardIndex={highlightedCardIndex}
-              onCardClick={handleCardClick}
-              fetchNewStage={fetchNewStage}
-              revealedCards={revealedCards}
-              updateRevealedCards={updateRevealedCards}
-            />
+    <>
+      <AALayout>
+        <div className={styles.contentContainer}>
+          <HeaderComponent readingTitle={layout?.name || 'Tarot Interpretation'} readingId={reading?.readingid} />
+          {layout?.mobileintroduction && (
+            <Accordion type="single" collapsible className={styles.accordion}>
+              <AccordionItem key='intro' value='intro'>
+                <AccordionTrigger className={styles.introductionHeader}>
+                  About {layout.name}
+                </AccordionTrigger>
+                <AccordionContent className={styles.introductionContent}>
+                  <p>{layout.mobileintroduction}</p>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           )}
+          <div className={styles.cardsCanvas}>
+            {error ? (
+              <p style={{ color: 'red' }}>{error}</p>
+            ) : !reading || !layout ? (
+              <div>Loading...</div>
+            ) : (
+              <MobileReadingCanvas
+                reading={reading}
+                layout={layout}
+                currentStageIndex={currentStageIndex}
+                highlightedCardIndex={highlightedCardIndex}
+                onCardClick={handleCardClick}
+                fetchNewStage={fetchNewStage}
+                revealedCards={revealedCards}
+                updateRevealedCards={updateRevealedCards}
+              />
+            )}
+          </div>
+          <InterpretationPanel
+            reading={reading}
+            layout={layout}
+            isOpen={isInterpretationPanelOpen}
+            onOpen={handleOpenInterpretationPanel}
+            onClose={handleCloseInterpretationPanel}
+            onRequestInterpretation={handleRequestInterpretation}
+            isRequestingInterpretation={isRequestingInterpretation}
+            interpretationMode={getInterpretationMode()}
+          />
         </div>
-        <InterpretationPanel
-          reading={reading}
-          layout={layout}
-          isOpen={isInterpretationPanelOpen}
-          onOpen={handleOpenInterpretationPanel}
-          onClose={handleCloseInterpretationPanel}
-          onRequestInterpretation={handleRequestInterpretation}
-          isRequestingInterpretation={isRequestingInterpretation}
-          interpretationMode={getInterpretationMode()}
-        />
-      </div>
-      <CustomButton type='close' onClick={() => router.back()}>
-        Close
-      </CustomButton>
-    </AALayout>
+        <CustomButton type='close' onClick={() => router.back()}>
+          Close
+        </CustomButton>
+      </AALayout>
+    </>
   );
 };
 

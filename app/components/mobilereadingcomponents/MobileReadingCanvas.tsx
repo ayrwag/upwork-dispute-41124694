@@ -4,6 +4,7 @@ import React from 'react';
 import styles from './MobileReadingCanvas.module.css';
 import { CardDetail, Layout, Reading } from '@/app/types';
 import CardComponent from './CardComponent';
+import ReadingThumbnail from './ReadingThumbnail';
 
 interface MobileReadingCanvasProps {
   reading: Reading;
@@ -97,37 +98,42 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
   };
 
   return (
-    <div className={styles.cardsCanvas}>
-      {layout.Stages.slice(0, limiter).map((stage, stageIndex) => (
-        <div key={stage.stageid} className={styles.stageContainer}>
-          <h3 className={styles.stageTitle}>{stage.name}</h3>
-          <div className={styles.cardsRow}>
-            {[...Array(stage.cardcount)].map((_, cardIndex) => {
-              const cardDetail = reading.readingstages[stageIndex]?.cardDetails[cardIndex];
-              const isRevealed = revealedCards[`${stageIndex}-${cardIndex}`] || false;
-              const isClickable = isCardClickable(stageIndex, cardIndex);
+    <>
+      <div className={styles.cardsCanvas}>
+        {layout.Stages.slice(0, limiter).map((stage, stageIndex) => (
+          <div key={stage.stageid} className={styles.stageContainer}>
+            <h3 className={styles.stageTitle}>{stage.name}</h3>
+            <div className={styles.cardsRow}>
+              {[...Array(stage.cardcount)].map((_, cardIndex) => {
+                const cardDetail = reading.readingstages[stageIndex]?.cardDetails[cardIndex];
+                const isRevealed = revealedCards[`${stageIndex}-${cardIndex}`] || false;
+                const isClickable = isCardClickable(stageIndex, cardIndex);
 
-              return (
-                <CardComponent
-                  key={cardIndex}
-                  isRevealed={isRevealed}
-                  onFlip={() => handleCardFlip(stageIndex, cardIndex)}
-                  onClick={() => {
-                    if (isClickable && cardDetail) {
-                      onCardClick(cardDetail);
-                    }
-                  }}
-                  backImage={`/decks/${reading.folder}/${reading.deckBackImage}`}
-                  faceImage={cardDetail ? `/decks/${reading.folder}/${cardDetail.cardImageLink}` : ''}
-                  isClickable={isClickable}
-                />
-              );
-            })}
+                return (
+                  <CardComponent
+                    key={cardIndex}
+                    isRevealed={isRevealed}
+                    onFlip={() => handleCardFlip(stageIndex, cardIndex)}
+                    onClick={() => {
+                      if (isClickable && cardDetail) {
+                        onCardClick(cardDetail);
+                      }
+                    }}
+                    backImage={`/decks/${reading.folder}/${reading.deckBackImage}`}
+                    faceImage={cardDetail ? `/decks/${reading.folder}/${cardDetail.cardImageLink}` : ''}
+                    isClickable={isClickable}
+                  />
+                );
+              })}
+            </div>
           </div>
-        </div>
-      ))}
-    </div>
-  );
+        ))}
+      </div>
+      <div className={styles.thumbnailWrapper}>
+        <ReadingThumbnail reading={reading} layout={layout} />
+      </div>
+    </>
+);
 };
 
 export default MobileReadingCanvas;
