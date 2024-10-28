@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import styles from './CardComponent.module.css';
 import Image from 'next/image';
-import { CardDetail } from '@/app/types';
+import CostBadgeComponent from '../readingcomponents/CostBadgeComponent';
 
 interface CardComponentProps {
   isRevealed: boolean;
@@ -13,6 +13,10 @@ interface CardComponentProps {
   backImage: string;
   faceImage: string;
   isClickable: boolean;
+  cost?: number;
+  userCoins?: number;
+  showLock?: boolean;
+  advanceText?: string;
 }
 
 const CardComponent: React.FC<CardComponentProps> = ({
@@ -21,7 +25,11 @@ const CardComponent: React.FC<CardComponentProps> = ({
   onClick,
   backImage,
   faceImage,
-  isClickable
+  isClickable,
+  cost = 0,
+  userCoins = 0,
+  showLock = false,
+  advanceText = ''
 }) => {
   const [isFlipped, setIsFlipped] = useState<boolean>(isRevealed);
 
@@ -35,7 +43,6 @@ const CardComponent: React.FC<CardComponentProps> = ({
     setIsFlipped(isRevealed);
   }, [isRevealed]);
 
-  // Pre-define animation variants
   const cardVariants = {
     flipped: { rotateY: 180 },
     unflipped: { rotateY: 0 }
@@ -49,7 +56,7 @@ const CardComponent: React.FC<CardComponentProps> = ({
       animate={isFlipped ? "flipped" : "unflipped"}
       variants={cardVariants}
       transition={{ duration: 0.6 }}
-      style={{ 
+      style={{
         transformStyle: 'preserve-3d',
         perspective: '1000px',
         width: '150px',
@@ -57,7 +64,7 @@ const CardComponent: React.FC<CardComponentProps> = ({
       }}
     >
       <div className={styles.cardInner}>
-        <div className={`${styles.cardFace} ${styles.cardBack}`}>
+        <div className={`${styles.cardFace} ${styles.cardBack} ${cost > 0 ? styles.blurred : ''}`}>
           <div style={{ position: 'relative', width: '100%', height: '100%' }}>
             <Image
               src={backImage}
@@ -69,6 +76,17 @@ const CardComponent: React.FC<CardComponentProps> = ({
             />
           </div>
         </div>
+        {cost > 0 && !isRevealed && showLock && (
+          <div className={styles.overlay}>
+            <div className={styles.shieldOverlay} />
+            <div className={styles.costContainer}>
+              {advanceText && (
+                <p className={styles.advanceText}>{advanceText}</p>
+              )}
+              <CostBadgeComponent cost={cost} coins={userCoins} />
+            </div>
+          </div>
+        )}
         <div className={`${styles.cardFace} ${styles.cardFront}`}>
           <div style={{ position: 'relative', width: '100%', height: '100%' }}>
             <Image

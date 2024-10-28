@@ -44,6 +44,7 @@ const MobileReadingDisplay: React.FC<PageProps> = ({ params }) => {
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
   const [isPollingInterpretation, setIsPollingInterpretation] = useState(false);
   const router = useRouter();
+  const { fetchCoins } = useUserStore();
 
   useSessionManagement(checkTokenAndLogout);
 
@@ -216,6 +217,7 @@ const MobileReadingDisplay: React.FC<PageProps> = ({ params }) => {
           });
         });
         setRevealedCards(newRevealedCards);
+        fetchCoins();
       } else {
         throw new Error('Failed to fetch new stage details');
       }

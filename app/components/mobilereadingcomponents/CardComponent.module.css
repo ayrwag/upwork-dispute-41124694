@@ -1,69 +1,125 @@
 /* components/mobile/CardComponent.module.css */
 .cardContainer {
-    perspective: 1000px;
-    position: relative;
-    width: 150px;
-    height: 250px;
-    margin: 20px;
-    cursor: pointer;
-    transform-style: preserve-3d;
+  perspective: 1000px;
+  position: relative;
+  width: 150px;
+  height: 250px;
+  margin: 20px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+.cardInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+.cardFace {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.cardBack {
+  transform: rotateY(0deg);
+}
+
+.cardFront {
+  transform: rotateY(180deg);
+}
+
+.cardImage {
+  width: 100%;
+  height: auto;
+}
+
+.highlight {
+  border: 3px solid #F4C542;
+  box-shadow: 0 0 15px #F4C542;
+  border-radius: 13px;
+  animation: pulse 2s infinite;
+}
+
+.flipped .highlight {
+  border: none;
+  box-shadow: none;
+}
+
+.nextHighlight {
+  border: 3px solid #F4C542;
+  box-shadow: 0 0 15px #F4C542;
+  border-radius: 13px;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
   }
-  
-  .cardInner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.6s;
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
   }
-  
-  .cardFace {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
   }
-  
-  .cardBack {
-    transform: rotateY(0deg);
-  }
-  
-  .cardFront {
-    transform: rotateY(180deg);
-  }
-  
-  .cardImage {
-    width: 100%;
-    height: auto;
-  }
-  
-  .highlight {
-    border: 3px solid #F4C542;
-    box-shadow: 0 0 15px #F4C542;
-    border-radius: 13px;
-    animation: pulse 2s infinite;
-  }
-  
-  .flipped .highlight {
-    border: none;
-    box-shadow: none;
-  }
-  
-  .nextHighlight {
-    border: 3px solid #F4C542;
-    box-shadow: 0 0 15px #F4C542;
-    border-radius: 13px;
-  }
-  
-  @keyframes pulse {
-    0% {
-      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
-    }
-    70% {
-      box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
-    }
-    100% {
-      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
-    }
-  }
+}
+
+.blurred {
+  filter: blur(3px);
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+.shieldOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+  background-image: url("/reading/shieldpattern.svg");
+  background-size: 35px 35px;
+  background-repeat: repeat;
+}
+
+.costBadge {
+  z-index: 10;
+}
+
+.costContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  padding: 0.4em;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  width: fit-content;
+  margin: 0 auto;
+  z-index: 10;
+}
+
+.advanceText {
+  font-size: 0.9rem;
+  color: var(--white);
+  text-align: center;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
+}

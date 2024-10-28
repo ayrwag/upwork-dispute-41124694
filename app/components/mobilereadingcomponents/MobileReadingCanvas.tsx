@@ -5,6 +5,7 @@ import styles from './MobileReadingCanvas.module.css';
 import { CardDetail, Layout, Reading } from '@/app/types';
 import CardComponent from './CardComponent';
 import ReadingThumbnail from './ReadingThumbnail';
+import { useUserStore } from '@/app/store/userStore';
 
 interface MobileReadingCanvasProps {
   reading: Reading;
@@ -27,6 +28,9 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
   revealedCards,
   updateRevealedCards,
 }) => {
+  const userCoins = useUserStore(state => state.coins);
+    const isMember = useUserStore(state => state.user?.roleName === 'Member');
+  
   let limiter = layout.Stages.length;
   const lastStageIndex = reading.readingstages.length - 1;
 
@@ -97,43 +101,78 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
     updateRevealedCards(stageIndex, cardIndex);
   };
 
+  // Helper to determine the cost for revealing a card
+  const getCostForAction = (costType: 'Advance' | 'Skip' | 'Interpret', stageIndex: number): number | undefined => {
+    const previousStageIndex = stageIndex - 1;
+    if (previousStageIndex < 0) return 0;
+    const previousStage = layout.Stages[previousStageIndex];
+    const stageCost = previousStage?.StageCosts?.find(cost => cost.costtype === costType && cost.ismember === isMember);
+    return stageCost?.cost;
+  };
+  
+  let firstLockedCardFound = false;
+  let costToUnlock = 0;
+  let firstLockCardShown = false;
+
   return (
     <>
       <div className={styles.cardsCanvas}>
-        {layout.Stages.slice(0, limiter).map((stage, stageIndex) => (
-          <div key={stage.stageid} className={styles.stageContainer}>
-            <h3 className={styles.stageTitle}>{stage.name}</h3>
-            <div className={styles.cardsRow}>
-              {[...Array(stage.cardcount)].map((_, cardIndex) => {
-                const cardDetail = reading.readingstages[stageIndex]?.cardDetails[cardIndex];
-                const isRevealed = revealedCards[`${stageIndex}-${cardIndex}`] || false;
-                const isClickable = isCardClickable(stageIndex, cardIndex);
+        {layout.Stages.slice(0, limiter).map((stage, stageIndex) => {
+          const stageCost = getCostForAction('Advance', stageIndex) || 0;
 
-                return (
-                  <CardComponent
-                    key={cardIndex}
-                    isRevealed={isRevealed}
-                    onFlip={() => handleCardFlip(stageIndex, cardIndex)}
-                    onClick={() => {
-                      if (isClickable && cardDetail) {
-                        onCardClick(cardDetail);
-                      }
-                    }}
-                    backImage={`/decks/${reading.folder}/${reading.deckBackImage}`}
-                    faceImage={cardDetail ? `/decks/${reading.folder}/${cardDetail.cardImageLink}` : ''}
-                    isClickable={isClickable}
-                  />
-                );
-              })}
+          if (!firstLockedCardFound && stageCost > 0) {
+            costToUnlock = stageCost;
+            firstLockedCardFound = true;
+          }
+
+          return (
+            <div key={stage.stageid} className={styles.stageContainer}>
+              <h3 className={styles.stageTitle}>{stage.name}</h3>
+              <div className={styles.cardsRow}>
+                {[...Array(stage.cardcount)].map((_, cardIndex) => {
+                  const cardDetail = reading.readingstages[stageIndex]?.cardDetails[cardIndex];
+                  const isRevealed = revealedCards[`${stageIndex}-${cardIndex}`] || false;
+                  const isClickable = isCardClickable(stageIndex, cardIndex);
+
+                  // Show lock only for the first locked card that has a cost
+                  let showLock = false;
+                  if (!isRevealed && stageCost > 0 && !firstLockCardShown) {
+                    showLock = true;
+                    firstLockCardShown = true;
+                  }
+
+                  const cardCost = firstLockedCardFound ? costToUnlock : 0;
+
+                  return (
+                    <CardComponent
+                      key={cardIndex}
+                      isRevealed={isRevealed}
+                      onFlip={() => handleCardFlip(stageIndex, cardIndex)}
+                      onClick={() => {
+                        if (isClickable && cardDetail) {
+                          onCardClick(cardDetail);
+                        }
+                      }}
+                      backImage={`/decks/${reading.folder}/${reading.deckBackImage}`}
+                      faceImage={cardDetail ? `/decks/${reading.folder}/${cardDetail.cardImageLink}` : ''}
+                      isClickable={isClickable}
+                      cost={cardCost}
+                      userCoins={userCoins}
+                      showLock={showLock}
+                      advanceText={stage.advancetext}                   
+                    />
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
       <div className={styles.thumbnailWrapper}>
         <ReadingThumbnail reading={reading} layout={layout} />
       </div>
     </>
-);
+  );
 };
 
 export default MobileReadingCanvas;
