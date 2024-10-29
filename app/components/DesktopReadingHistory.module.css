@@ -1,0 +1,79 @@
+/* app/components/DesktopReadingHistory.module.css */
+.table {
+    width: 100%;
+    max-width: 1200px;
+    margin: 2rem auto;
+    background: transparent;
+    border-spacing: 0;
+    border-collapse: collapse;
+    box-shadow: none;
+    transition: box-shadow 0.3s ease;
+  }
+  
+  .table:hover {
+    box-shadow: none;
+  }
+  
+  .headerRow {
+    text-align: left;
+    font-weight: bold;
+    color: #043c71;
+    font-size: 1.2rem;
+    padding: 0.75rem;
+    background-color: transparent;
+  }
+  
+  .tableRow {
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.85);
+    transition: background-color 0.3s ease;
+  }
+  
+  .tableRow:hover {
+    background-color: #f3d1fc;
+  }
+  
+  .rowWhite {
+    background-color: #bcd5fa;
+  }
+  
+  .rowGray {
+    background-color: #abcbfc;
+  }
+  
+  .playIcon {
+    display: inline-block;
+    height: 1.25rem;
+    width: 1.25rem;
+    color: #0363d3;
+  }
+  
+  .inlineContainer {
+    display: flex;
+    align-items: center;
+  }
+  
+  .adjustDown {
+    margin-right: 0.5rem;
+  }
+  
+  .card {
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+  }
+  
+  .card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    background-color: #f3d1fc;
+  }
+  
+  .icon,
+  .playIcon {
+    height: 1.25rem;
+    width: 1.25rem;
+    color: #0363d3;
+  }
+  

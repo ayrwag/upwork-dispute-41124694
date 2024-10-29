@@ -1,0 +1,74 @@
+/* app/components/MobileReadingHistory.module.css */
+.readingCardContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    background: transparent;
+    align-items: center;
+  }
+  
+  .readingCard {
+    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 0.75rem;
+    padding: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    width: 100%;
+    max-width: 700px;
+  }
+  
+  .readingCard:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-3px);
+  }
+  
+  .cardHeaderCompact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.25rem;
+  }
+  
+  .cardTitleCompact {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #043c71;
+  }
+  
+  .cardActionsCompact {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  .shareButton,
+  .viewButton {
+    background: none;
+    border: 1px solid #0363d3;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .icon {
+    height: 1rem;
+    width: 1rem;
+    color: #0363d3;
+  }
+  
+  .cardDateCompact {
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    color: #4a5568;
+  }
+  
+  .cardDetailsCompact {
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    color: #2d3748;
+    line-height: 1.4;
+  }
+  

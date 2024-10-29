@@ -1,0 +1,67 @@
+// app/components/MobileReadingHistory.tsx
+import React from 'react';
+import { ReadingHistory } from '../types';
+import { PlayIcon, ShareIcon } from '@heroicons/react/24/solid';
+import FavoriteComponent from './FavoriteComponent';
+import styles from './MobileReadingHistory.module.css';
+import formatDate from '../utils/dateUtils';
+
+interface MobileReadingHistoryProps {
+  history: ReadingHistory[];
+  favorites: { [key: number]: boolean };
+}
+
+const MobileReadingHistory: React.FC<MobileReadingHistoryProps> = ({ history, favorites }) => {
+  const handleRowClick = (readingId: string) => {
+    // Handle row click
+  };
+
+  const handleShareClick = (event: React.MouseEvent, readingId: string) => {
+    event.stopPropagation();
+    handleRowClick(readingId);
+  };
+
+  const getActionButton = (layoutId: string, isComplete: boolean, timestamp: string, readingId: string) => {
+    const age = Math.floor((new Date().getTime() - new Date(timestamp).getTime()) / (1000 * 60 * 60 * 24));
+    if (age > 7) {
+      return null;
+    }
+    return (
+      <button className={styles.viewButton} onClick={(event) => event.stopPropagation()}>
+        <PlayIcon className={styles.icon} />
+      </button>
+    );
+  };
+
+  return (
+    <div className={styles.readingCardContainer}>
+      {history.map((item) => {
+        const readingIdNumber = Number(item.readingid);
+        const isFavorite = favorites[readingIdNumber] === true;
+        return (
+          <div key={item.readingid} className={styles.readingCard}>
+            <div className={styles.cardHeaderCompact}>
+              <div className={styles.cardTitleCompact}>
+                {item.layoutname}
+              </div>
+              <div className={styles.cardActionsCompact}>
+                <button className={styles.shareButton} onClick={(event) => handleShareClick(event, item.readingid)}>
+                  <ShareIcon className={styles.icon} />
+                </button>
+                {getActionButton(item.layoutid, item.iscomplete, item.timestamputc, item.readingid)}
+              </div>
+            </div>
+            <div className={styles.cardDateCompact}>
+              {formatDate(item.timestamputc)}
+            </div>
+            <div className={styles.cardDetailsCompact}>
+              {item.keywords ? item.keywords : item.iscomplete ? 'No keywords' : 'Incomplete (No keywords)'}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+export default MobileReadingHistory;
