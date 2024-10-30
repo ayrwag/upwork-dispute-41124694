@@ -6,6 +6,7 @@ import FavoriteComponent from './FavoriteComponent';
 import CustomButton from './CustomButton';
 import styles from './DesktopReadingHistory.module.css';
 import formatDate from '../utils/dateUtils';
+import { useRouter } from 'next/navigation';
 
 interface DesktopReadingHistoryProps {
   history: ReadingHistory[];
@@ -13,8 +14,11 @@ interface DesktopReadingHistoryProps {
 }
 
 const DesktopReadingHistory: React.FC<DesktopReadingHistoryProps> = ({ history, favorites }) => {
-  const handleRowClick = (readingId: string) => {
-    // Handle row click
+  const router = useRouter();
+
+  const handleNavigationClick = (event: React.MouseEvent, readingId: string, url: string) => {
+    event.stopPropagation();
+    router.push(url.replace('{readingId}', readingId));
   };
 
   const getActionButton = (layoutId: string, isComplete: boolean, timestamp: string, readingId: string) => {
@@ -22,11 +26,21 @@ const DesktopReadingHistory: React.FC<DesktopReadingHistoryProps> = ({ history, 
     if (age > 7) {
       return null;
     }
+
+    const isDailyOutlook = layoutId === process.env.NEXT_PUBLIC_DAILY_OUTLOOK_LAYOUT_ID;
+    let buttonUrl = '';
+    if (isDailyOutlook) {
+      buttonUrl = age === 0 ? `/do/reading` : `/market/${readingId}`;
+    } else {
+      buttonUrl = `/market/${readingId}`;
+    }
+
     const buttonText = isComplete ? 'View' : 'Resume';
+
     return (
       <CustomButton
         type='action'
-        onClick={(event) => event.stopPropagation()} // Placeholder for real handler
+        onClick={(event) => handleNavigationClick(event, readingId, buttonUrl)}
         overrideStyles={{ padding: '0.2rem 0.45rem', fontSize: '0.875rem', borderRadius: '0.75rem' }}
       >
         {buttonText}
@@ -53,7 +67,7 @@ const DesktopReadingHistory: React.FC<DesktopReadingHistoryProps> = ({ history, 
           return (
             <tr key={item.readingid}
               className={`${styles.tableRow} ${index % 6 < 3 ? styles.rowWhite : styles.rowGray}`}
-              onClick={() => handleRowClick(item.readingid)}>
+              onClick={(event) => handleNavigationClick(event, item.readingid, `/reading/{readingId}`)}>
               <td>
                 <PlayIcon className={styles.playIcon} /> {item.layoutname}
               </td>

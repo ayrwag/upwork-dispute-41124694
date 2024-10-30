@@ -5,6 +5,7 @@ import { PlayIcon, ShareIcon } from '@heroicons/react/24/solid';
 import FavoriteComponent from './FavoriteComponent';
 import styles from './MobileReadingHistory.module.css';
 import formatDate from '../utils/dateUtils';
+import { useRouter } from 'next/navigation';
 
 interface MobileReadingHistoryProps {
   history: ReadingHistory[];
@@ -12,13 +13,11 @@ interface MobileReadingHistoryProps {
 }
 
 const MobileReadingHistory: React.FC<MobileReadingHistoryProps> = ({ history, favorites }) => {
-  const handleRowClick = (readingId: string) => {
-    // Handle row click
-  };
+  const router = useRouter();
 
-  const handleShareClick = (event: React.MouseEvent, readingId: string) => {
+  const handleNavigationClick = (event: React.MouseEvent, readingId: string, url: string) => {
     event.stopPropagation();
-    handleRowClick(readingId);
+    router.push(url.replace('{readingId}', readingId));
   };
 
   const getActionButton = (layoutId: string, isComplete: boolean, timestamp: string, readingId: string) => {
@@ -26,8 +25,20 @@ const MobileReadingHistory: React.FC<MobileReadingHistoryProps> = ({ history, fa
     if (age > 7) {
       return null;
     }
+
+    const isDailyOutlook = layoutId === process.env.NEXT_PUBLIC_DAILY_OUTLOOK_LAYOUT_ID;
+    let buttonUrl = '';
+    if (isDailyOutlook) {
+      buttonUrl = age === 0 ? `/do/m/reading` : `/market/m/${readingId}`;
+    } else {
+      buttonUrl = `/market/m/${readingId}`;
+    }
+
     return (
-      <button className={styles.viewButton} onClick={(event) => event.stopPropagation()}>
+      <button
+        className={styles.viewButton}
+        onClick={(event) => handleNavigationClick(event, readingId, buttonUrl)}
+      >
         <PlayIcon className={styles.icon} />
       </button>
     );
@@ -39,13 +50,18 @@ const MobileReadingHistory: React.FC<MobileReadingHistoryProps> = ({ history, fa
         const readingIdNumber = Number(item.readingid);
         const isFavorite = favorites[readingIdNumber] === true;
         return (
-          <div key={item.readingid} className={styles.readingCard}>
+          <div
+            key={item.readingid}
+            className={styles.readingCard}
+            onClick={(event) => handleNavigationClick(event, item.readingid, `/reading/{readingId}`)}
+          >
             <div className={styles.cardHeaderCompact}>
-              <div className={styles.cardTitleCompact}>
-                {item.layoutname}
-              </div>
+              <div className={styles.cardTitleCompact}>{item.layoutname}</div>
               <div className={styles.cardActionsCompact}>
-                <button className={styles.shareButton} onClick={(event) => handleShareClick(event, item.readingid)}>
+                <button
+                  className={styles.shareButton}
+                  onClick={(event) => handleNavigationClick(event, item.readingid, `/reading/{readingId}`)}
+                >
                   <ShareIcon className={styles.icon} />
                 </button>
                 {getActionButton(item.layoutid, item.iscomplete, item.timestamputc, item.readingid)}
