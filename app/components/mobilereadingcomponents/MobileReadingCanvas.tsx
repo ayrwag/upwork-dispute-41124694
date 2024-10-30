@@ -29,8 +29,8 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
   updateRevealedCards,
 }) => {
   const userCoins = useUserStore(state => state.coins);
-    const isMember = useUserStore(state => state.user?.roleName === 'Member');
-  
+  const isMember = useUserStore(state => state.user?.roleName === 'Member');
+
   let limiter = layout.Stages.length;
   const lastStageIndex = reading.readingstages.length - 1;
 
@@ -128,6 +128,9 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
           return (
             <div key={stage.stageid} className={styles.stageContainer}>
               <h3 className={styles.stageTitle}>{stage.name}</h3>
+              {layout.Stages[stageIndex].mobiledescription && (
+                <p className={styles.mobileDescription}>{layout.Stages[stageIndex].mobiledescription}</p>
+              )}
               <div className={styles.cardsRow}>
                 {[...Array(stage.cardcount)].map((_, cardIndex) => {
                   const cardDetail = reading.readingstages[stageIndex]?.cardDetails[cardIndex];

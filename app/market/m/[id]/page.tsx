@@ -11,7 +11,6 @@ import AALayout from '@/app/components/AALayout';
 import HeaderComponent from '@/app/components/mobilereadingcomponents/HeaderComponent';
 import MobileReadingCanvas from '@/app/components/mobilereadingcomponents/MobileReadingCanvas';
 import InterpretationPanel from '@/app/components/mobilereadingcomponents/InterpretationPanel';
-import ReadingThumbnail from '@/app/components/mobilereadingcomponents/ReadingThumbnail';
 import withAuth from '@/app/hooks/withAuth';
 import { Layout, Reading, CardDetail } from '@/app/types';
 import CustomButton from '@/app/components/CustomButton';

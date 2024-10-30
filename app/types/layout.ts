@@ -59,6 +59,7 @@ export type Stage = {
     layoutid: number;
     name: string;
     description: string;
+    mobiledescription: string;
     sequence: number;
     stagetype: 'draw' | 'shuffle' | 'burn';
     cardcount: number;

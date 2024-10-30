@@ -39,3 +39,9 @@
   align-items: left;
   justify-content: left;
 }
+
+.mobileDescription {
+  font-size: 1rem;
+  color: var(--dark-gray);
+  text-align: center;
+}
