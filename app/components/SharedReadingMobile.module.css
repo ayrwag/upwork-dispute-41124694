@@ -1,0 +1,153 @@
+/* app/components/SharedReadingMobile.module.css */
+.container {
+    padding: 1rem;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+.headerSpacing {
+    height: 70px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 0.875rem;
+    color: var(--gray-600);
+}
+
+.layoutSection {
+    background-color: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.layoutTitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.layoutDescription {
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+.layoutImage {
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.stageContainer {
+    background-color: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.cardsContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.cardWrapper {
+    text-align: center;
+    width: 150px;
+    margin: 0 auto;
+}
+
+.cardImage {
+    width: 150px;
+    height: 250px;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    object-fit: cover;
+}
+
+.cardName {
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}
+
+.interpretationSection {
+    background-color: var(--blue-50);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.interpretationTitle {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.interpretationText {
+    font-size: 0.875rem;
+}
+
+.keywords {
+    font-size: 0.875rem;
+    font-style: italic;
+    margin-top: 0.5rem;
+}
+
+.layoutImage {
+    position: relative;
+    width: 100%;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+.responsiveImage {
+    object-fit: contain;
+    max-height: 240px;
+    width: auto;
+}
+
+.imageOverlay {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+
+/* Media Queries based on Tailwind breakpoints */
+@media (min-width: 640px) {
+    .cardWrapper {
+        width: 150px;
+    }
+}
+
+@media (min-width: 768px) {
+    .container {
+        padding: 1.5rem;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+}

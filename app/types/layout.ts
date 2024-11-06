@@ -78,8 +78,8 @@ export type StageCard = {
     stagecardid: number;
     stageid: number;
     sequence: number;
-    stylestart: JSON;
-    styleend: JSON;
+    stylestart?: JSON;
+    styleend?: JSON;
     tarotid?: number;
     uiid?: number;
     animationduration: number;

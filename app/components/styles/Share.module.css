@@ -1,209 +1,219 @@
-.statusBar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 70px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 20px;
-    box-sizing: border-box;
-    z-index: 10;
-    background: linear-gradient(
-      61deg,
-      rgba(125, 176, 247, 0.8) 0%,
-      rgba(62, 120, 228, 0.8) 100%
-    );
-  }
-  
-  .loginSignupContainer {
-    display: flex;
-    position: fixed;
-    top: 24px;
-    right: 35px;
-    z-index: 20;
-    color: var(--white);
-    align-items: center;
-  }
-  
-  .contentContainer {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    grid-template-rows: auto 1fr auto;
-    width: 100%;
-    height: calc(100vh - 90px);
-    padding-top: 100px; /* Adjust padding-top for proper spacing */
-    gap: 20px;
-  }
+/* app/components/styles/Share.module.css */
+.pageContainer {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
 
-  .cardsContainer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    padding-top: 1vh;
-  }
-  
-  .content {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 20px; /* Added padding to provide space around the heading */
-  }
-  
-  .content h1 {
-    font-family: 'Caudex', sans-serif;
-    font-size: 3.7rem;
-    margin-bottom: 1rem;
-  }
-  
-  .leftPanel {
-    grid-row: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-  
-  .rightPanel {
-    grid-row: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    overflow-y: auto;
-  }
-  
-  .fullWidthSection {
-    grid-column: 1 / -1;
-    max-width: 60vw;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    margin: 0 auto;
-  }
-  
-  .notFoundContainer {
-    padding-bottom: 11vh;
-  }
-  
-  .notFoundSection {
-    font-size: 1.125rem;
-  }
-  
-  .notFoundTitle {
-    font-size: 1.5rem;
-    font-weight: bold;
-  }
-  
-  .cardItem {
-    padding: 0.5rem;
-  }
-  
-  .cardImage {
-    border-radius: 0.25rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
-  }
-  
-  .cardName {
-    text-align: center;
-    margin-top: 0.25rem;
-  }
-  
-  .layoutContainer {
-    border: 2px solid var(--bright-border);
-    border-radius: 1vw;
-    padding: 0.8vw;
-    box-shadow: 0 0.4vw 0.8vw rgba(0, 0, 0, 0.1);
-    display: inline-block;
-    text-align: center;
-    transition: transform 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    background-color: rgba(249, 249, 249, 0.2);
-  }
-  
-  .imageContainer {
-    position: relative;
-    width: 100%;
-    height: 60%;
-    overflow: hidden;
-  }
-  
-  .imageOverlay {
-    position: relative;
-    padding: 3vw;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-  
-  .responsiveImage {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  
-  .layoutTitle {
-    font-family: 'NotoSans', sans-serif;
-    font-size: 1.1rem;
-    color: var(--primary-dark);
-  }
-  
-  .layoutSubtitle {
-    font-family: 'NotoSans', sans-serif;
-    font-size: 0.8rem !important;
-    color: var(--primary-dark);
-  }
-  
-  .flexGrowContainer {
-    flex-grow: 1;
-    width: 100%;
-    padding: 4rem 1rem;
-  }
-  
-  .flexSection {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-  }
-  
-  .stageContainer {
-    margin-top: 1rem;
-    padding: 1rem;
-    background-color: var(--white);
-    border-radius: 0.25rem;
-  }
-  
-  .stageTitle {
-    font-family: 'NotoSans', sans-serif;
-    font-size: 1.25rem;
-    font-weight: 600;
-  }
-  
-  .stageKeywords {
-    margin-top: 0.5rem;
-  }
-  
-  .infoText {
-    font-family: 'NotoSans', sans-serif;
-    font-size: 1rem;
-    margin-top: 1rem;
-  }
-  
-  .narrow {
-    margin-left: 20vw;
-    margin-right: 20vw;
-  }
-  
-  .createAccountButtonContainer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 1.5rem;
-  }
+.statusBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-sizing: border-box;
+  z-index: 10;
+  background: linear-gradient(
+    61deg,
+    rgba(125, 176, 247, 0.8) 0%, 
+    rgba(62, 120, 228, 0.8) 100%
+  );
+}
+
+.loginSignupContainer {
+  display: flex;
+  position: fixed;
+  top: 24px;
+  right: 35px;
+  z-index: 20;
+  color: var(--white);
+  align-items: center;
+}
+
+.sharedReadingContent {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.layoutSection {
+  text-align: center;
+}
+
+.layoutContainer {
+  display: inline-block;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: rgba(249, 249, 249, 0.8);
+}
+
+.layoutContainerTwoColumn {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px;
+  background-color: rgba(249, 249, 249, 0.8);
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.layoutDescriptionContainer {
+  flex: 1;
+  padding-right: 20px;
+}
+
+.layoutIntro {
+  margin-bottom: 20px;
+  font-size: 1rem;
+  color: var(--secondary-color);
+  text-align: justify;
+}
+
+.layoutImageContainer {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.layoutTitle {
+  font-size: 1.75rem;
+  margin-bottom: 10px;
+}
+
+.content {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 20px;
+}
+
+.content h1 {
+  font-family: 'Caudex', sans-serif;
+  font-size: 3.7rem;
+  margin-bottom: 1rem;
+}
+
+.layoutImage {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.layoutTitle {
+  font-size: 1.5rem;
+  margin: 10px 0;
+}
+
+.layoutDate {
+  font-size: 1rem;
+  color: var(--light-gray);
+}
+
+.cardsAndInterpretationsWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+}
+
+.stageWithInterpretationContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.stageCardsContainer {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.interpretationContainer {
+  flex: 1;
+  min-width: 300px;
+}
+
+.stagesWithoutInterpretationsContainer {
+  width: 100%;
+}
+
+.cardGroupContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: flex-start;
+}
+
+.cardItem {
+  text-align: center;
+}
+
+.cardImage {
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cardName {
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+.stageTitle {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.stageKeywords {
+  margin-top: 10px;
+  font-style: italic;
+  color: var(--primary-dark);
+}
+
+.closeButtonContainer {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.narrow {
+  margin-left: 20vw;
+  margin-right: 20vw;
+}
+
+.closeButton {
+  background-color: var(--primary-dark);
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.closeButton:hover {
+  background-color: var(--accent-color-blue);
+}
+
+.createAccountButtonReferralContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.referralCode {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--secondary-color);
+}
