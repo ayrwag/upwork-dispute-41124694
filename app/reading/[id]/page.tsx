@@ -146,8 +146,8 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
               {reading && layout && (
                   <main className={styles.main}>
                       <section className={styles.header}>
-                          <h2 className={styles.layoutName}>Reading type: <FavoriteComponent entityType='reading' entityId={Number(reading.readingid)} /> {layout.name}</h2>
-                          <p className={styles.readingDate}>Reading date/time: {new Date(reading.timestamputc).toLocaleString()}</p>
+                          <h2 className={styles.layoutName}><FavoriteComponent entityType='reading' entityId={Number(reading.readingid)} /> {layout.name}</h2>
+                          <p className={styles.readingDate}>When: {new Date(reading.timestamputc).toLocaleString()}</p>
                       </section>
                       {(!sharedReading || (sharedReading && !sharedReading.isshared)) && reading.iscomplete && (
                           <div className={styles.shareButtonContainer}>
