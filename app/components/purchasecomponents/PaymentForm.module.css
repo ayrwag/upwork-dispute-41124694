@@ -1,4 +1,4 @@
-/* PaymentForm.css */
+/* app/components/purchasecomponents/PaymentForm.module.css */
 .paymentFormContainer {
     min-height: 100vh;
     display: flex;
@@ -55,7 +55,7 @@
 .closeButton {
     position: absolute;
     top: 0.5rem;
-    right: 1.2rem;
+    right: 1.5rem;
     background: none;
     border: none;
     font-size: 24px;
@@ -63,13 +63,22 @@
     color: #333;
 }
 
-.closeButton {
-    position: absolute;
-    top: 0.5rem;
-    right: 1.5rem;
-    background: none;
-    border: none;
-    font-size: 24px;
-    cursor: pointer;
-    color: #333;
+@media (max-width: 768px) {
+    .paymentForm {
+        width: 90%;
+        padding: 1rem;
+        position: static;
+        transform: none;
+        margin: 2rem auto;
+    }
+
+    .paymentFormTitle {
+        font-size: 1.25rem;
+    }
+
+    .closeButton {
+        top: 0.25rem;
+        right: 0.5rem;
+        font-size: 20px;
+    }
 }

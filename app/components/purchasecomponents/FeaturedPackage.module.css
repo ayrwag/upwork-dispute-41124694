@@ -1,0 +1,50 @@
+/* app/components/purchasecomponents/FeaturedPackage.module.css */
+.featuredPackage {
+    margin-top: 0;
+}
+
+.paymentFormTitle {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.productDescription {
+    margin-bottom: 3.5rem;
+}
+
+.productImage {
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .featuredPackage {
+        width: 95%;
+    }
+
+    .paymentFormContainer {
+        width: 100%;
+    }
+     
+    .paymentForm {
+        width: 90%;
+        padding: 1rem;
+        position: static;
+        transform: none;
+        margin: 2rem auto;
+    }
+
+    .paymentFormTitle {
+        font-size: 1.25rem;
+    }
+
+    .closeButton {
+        top: 0.25rem;
+        right: 0.5rem;
+        font-size: 20px;
+    }
+
+    .productDescription {
+        margin-bottom: 1.5rem;
+    }
+} 
