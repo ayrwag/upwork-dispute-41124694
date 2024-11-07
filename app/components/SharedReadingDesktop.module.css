@@ -74,51 +74,24 @@
     color: var(--secondary-color);
 }
 
-.genericMessage {
-    text-align: center;
-    font-size: 1.125rem;
-    color: var(--gray-600);
-    margin: 1rem 0;
-}
-
-.readingContent {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-}
-
-.stageContainer {
-    background-color: white;
-    border-radius: 0.75rem;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 2rem;
-    display: flex;
-    gap: 2rem;
-}
-
 .cardGroupContainer {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem;
+    gap: 2rem;
     justify-content: center;
-    margin-bottom: 2rem;
-}
-
-.cardsContainer {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    justify-content: center;
+    margin: 2rem 0;
 }
 
 .cardWrapper {
     text-align: center;
-    flex: 0 1 auto;
+    width: 150px;
 }
 
 .cardImage {
+    width: 100%;
+    height: auto;
     border-radius: 0.5rem;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     transition: transform 0.2s ease;
 }
 
@@ -127,33 +100,65 @@
 }
 
 .cardName {
-    margin-top: 0.75rem;
     font-size: 1rem;
+    margin-top: 0.75rem;
+    color: var(--gray-700);
 }
 
 .interpretationSection {
-    flex: 1;
     background-color: var(--blue-50);
-    border-radius: 0.5rem;
-    padding: 1.5rem;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    margin: 2rem auto;
+    position: relative;
+    max-width: 800px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.interpretationSection::before,
+.interpretationSection::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.interpretationSection::before {
+    top: 12px;
+    left: 12px;
+    background-image: url('/reading/decorativecorner.svg');
+}
+
+.interpretationSection::after {
+    bottom: 12px;
+    right: 12px;
+    background-image: url('/reading/decorativecorner.svg');
+    transform: rotate(180deg);
 }
 
 .interpretationTitle {
     font-size: 1.25rem;
-    font-weight: bold;
+    font-weight: 600;
     margin-bottom: 1rem;
+    color: var(--primary-dark);
 }
 
 .interpretationText {
     font-size: 1rem;
     line-height: 1.6;
     margin-bottom: 1rem;
+    color: var(--gray-700);
 }
 
 .keywords {
     font-size: 1rem;
     font-style: italic;
-    color: var(--primary-dark);
+    color: var(--gray-600);
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .layoutImage {
@@ -178,7 +183,6 @@
     z-index: 2;
 }
 
-/* Responsive adjustments for smaller desktop screens */
 @media (max-width: 1024px) {
     .layoutInfo {
         flex-direction: column;
@@ -188,7 +192,7 @@
         margin-top: 1.5rem;
     }
 
-    .stageContainer.withInterpretation {
-        flex-direction: column;
+    .cardWrapper {
+        width: calc(33.333% - 1.33rem);
     }
 }

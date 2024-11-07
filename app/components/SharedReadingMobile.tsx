@@ -125,8 +125,8 @@ const SharedReadingMobile: React.FC<SharedReadingMobileProps> = ({
                         // Render single interpreted stage
                         const stage = section[0];
                         return (
-                            <div key={`section-${sectionIndex}`} className={styles.stageContainer}>
-                                <div className={styles.cardsContainer}>
+                            <React.Fragment key={`section-${sectionIndex}`}>
+                                <div className={styles.cardGroupContainer}>
                                     {stage.cardDetails.map((card) => (
                                         <div key={card.cardId} className={styles.cardWrapper}>
                                             <Image
@@ -159,7 +159,7 @@ const SharedReadingMobile: React.FC<SharedReadingMobileProps> = ({
                                         </p>
                                     )}
                                 </div>
-                            </div>
+                            </React.Fragment>
                         );
                     } else {
                         // Render group of non-interpreted stages
@@ -185,7 +185,7 @@ const SharedReadingMobile: React.FC<SharedReadingMobileProps> = ({
                     }
                 })}
             </div>
-
+            
             {!user && <DiscoverYourPath />}
         </div>
     );

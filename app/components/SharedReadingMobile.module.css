@@ -1,6 +1,7 @@
 /* app/components/SharedReadingMobile.module.css */
 .container {
     padding: 1rem;
+    padding-bottom: 4rem;
     width: 100%;
     max-width: 100vw;
     overflow-x: hidden;
@@ -46,37 +47,27 @@
 }
 
 .layoutImage {
+    position: relative;
     width: 100%;
-    height: auto;
-    border-radius: 0.5rem;
     margin-bottom: 1rem;
 }
 
-.stageContainer {
-    background-color: white;
-    border-radius: 0.5rem;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    padding: 1rem;
-    margin-bottom: 1.5rem;
-}
-
-.cardsContainer {
+.cardGroupContainer {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
     justify-content: center;
-    margin-bottom: 1rem;
+    margin: 1rem 0;
 }
 
 .cardWrapper {
     text-align: center;
-    width: 150px;
-    margin: 0 auto;
+    width: calc(50% - 0.5rem);
 }
 
 .cardImage {
-    width: 150px;
-    height: 250px;
+    width: 100%;
+    height: auto;
     border-radius: 0.5rem;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     object-fit: cover;
@@ -85,29 +76,62 @@
 .cardName {
     font-size: 0.875rem;
     margin-top: 0.5rem;
+    color: var(--gray-700);
 }
 
 .interpretationSection {
     background-color: var(--blue-50);
     border-radius: 0.5rem;
-    padding: 1rem;
-    margin-top: 1rem;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.interpretationSection::before,
+.interpretationSection::after {
+    content: '';
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.interpretationSection::before {
+    top: 0px;
+    left: 0px;
+    background-image: url('/reading/decorativecorner.svg');
+}
+
+.interpretationSection::after {
+    bottom: 12px;
+    right: 12px;
+    background-image: url('/reading/decorativecorner.svg');
+    transform: rotate(180deg);
 }
 
 .interpretationTitle {
     font-size: 1rem;
     font-weight: 600;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--primary-dark);
 }
 
 .interpretationText {
     font-size: 0.875rem;
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+    color: var(--gray-700);
 }
 
 .keywords {
     font-size: 0.875rem;
     font-style: italic;
-    margin-top: 0.5rem;
+    color: var(--gray-600);
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .layoutImage {

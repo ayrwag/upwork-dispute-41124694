@@ -129,8 +129,9 @@ const SharedReadingDesktop: React.FC<SharedReadingDesktopProps> = ({
                             // Render single interpreted stage
                             const stage = section[0];
                             return (
-                                <div key={`section-${sectionIndex}`} className={styles.stageContainer}>
-                                    <div className={styles.cardsContainer}>
+                                <React.Fragment key={`section-${sectionIndex}`}>
+                                    {/* Cards are now rendered the same way as non-interpreted stages */}
+                                    <div className={styles.cardGroupContainer}>
                                         {stage.cardDetails.map((card) => (
                                             <div key={card.cardId} className={styles.cardWrapper}>
                                                 <Image
@@ -138,13 +139,15 @@ const SharedReadingDesktop: React.FC<SharedReadingDesktopProps> = ({
                                                     alt={card.cardName}
                                                     width={200}
                                                     height={300}
-                                                    className={styles.cardImage}
                                                     priority={stage.position === 1}
+                                                    className={styles.cardImage}
                                                 />
                                                 <p className={styles.cardName}>{card.cardName}</p>
                                             </div>
                                         ))}
                                     </div>
+                                    
+                                    {/* Interpretation box is now separate */}
                                     <div className={styles.interpretationSection}>
                                         <h3 className={styles.interpretationTitle}>
                                             Interpretation for Stage {stage.position}
@@ -163,7 +166,7 @@ const SharedReadingDesktop: React.FC<SharedReadingDesktopProps> = ({
                                             </p>
                                         )}
                                     </div>
-                                </div>
+                                </React.Fragment>
                             );
                         } else {
                             // Render group of non-interpreted stages
