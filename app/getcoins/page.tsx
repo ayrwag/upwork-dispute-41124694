@@ -9,7 +9,7 @@ import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../lib/utils';
 import { useRouter } from 'next/navigation';
 import AALayout from '../components/AALayout';
-import styles from '../components/AALayout.module.css'
+import styles from './Page.module.css'
 import { useUserStore } from '../store/userStore';
 import { useSessionManagement } from '../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
@@ -100,40 +100,40 @@ const GetCoinsPage: React.FC = () => {
 
     return (
         <AALayout>
-        <BreadcrumbComponent location="Get Coins" />
-        <div className={styles.contentContainer}>
-            <div className={styles.content}>
-                <h1>Purchase Cloud Coins</h1>
-            </div>
-            <main className={styles.newmain}>
-                {isPurchased && purchasedProduct? (
-                    <div style={{ position: 'absolute', zIndex: 100 }}>
-                        <div className={styles.content}>
-                            <h1>Purchase successful!</h1>
-                            <FeaturedPackage product={purchasedProduct} />
+            <BreadcrumbComponent location="Get Coins" />
+            <div className={styles.contentContainer}>
+                <div className={styles.content}>
+                    <h1>Purchase Cloud Coins</h1>
+                </div>
+                <main className={styles.newmain}>
+                    {isPurchased && purchasedProduct? (
+                        <div style={{ position: 'absolute', zIndex: 100 }}>
+                            <div className={styles.content}>
+                                <h1>Purchase successful!</h1>
+                                <FeaturedPackage product={purchasedProduct} />
+                            </div>
                         </div>
-                    </div>
-                ) : (
-                    <div className={styles.centerMe} style={{ zIndex: 100 }}>
-                        <ProductList products={coinPackages} onSelectProduct={handleProductSelect} offers={offers}/>
-                    </div>
-                )}
-                {selectedProduct && (
-                    <div style={{ position: 'relative', zIndex: 150 }}>
-                        <CoinPaymentForm 
-                            product={selectedProduct} 
-                            discount={selectedDiscount}
-                            handlePaymentSuccess={handlePaymentSuccess} 
-                            handleCancelPurchase={handleCancelPayment}  
-                            onClose={handleClosePaymentForm}
-                        />
-                    </div>
-                )}            
-            </main>
-            <CustomButton type='close' onClick={() => router.back()}>
-                Close
-            </CustomButton>
-        </div>
+                    ) : (
+                        <div className={styles.centerMe} style={{ zIndex: 100 }}>
+                            <ProductList products={coinPackages} onSelectProduct={handleProductSelect} offers={offers}/>
+                        </div>
+                    )}
+                    {selectedProduct && (
+                        <div style={{ position: 'relative', zIndex: 150 }}>
+                            <CoinPaymentForm 
+                                product={selectedProduct} 
+                                discount={selectedDiscount}
+                                handlePaymentSuccess={handlePaymentSuccess} 
+                                handleCancelPurchase={handleCancelPayment}  
+                                onClose={handleClosePaymentForm}
+                            />
+                        </div>
+                    )}            
+                </main>
+                <CustomButton type='close' onClick={() => router.back()}>
+                    Close
+                </CustomButton>
+            </div>
         </AALayout>
     );
 };

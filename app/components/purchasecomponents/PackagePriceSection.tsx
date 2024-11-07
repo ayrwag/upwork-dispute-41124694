@@ -30,7 +30,7 @@ const PackagePriceSection: React.FC<ProductPriceSectionProps> = ({
         paddingLeft: '1rem',
         paddingRight: '1rem',
         backgroundColor: '#ffffff',
-        width: '12vw',
+        width: '80%',
         zIndex: 50,
     };
 
