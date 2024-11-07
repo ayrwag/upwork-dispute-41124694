@@ -1,11 +1,13 @@
+/* app/components/PassingClouds.module.css */
 .clouds {
   position: fixed;
   bottom: 0;
   left: 0;
-  width: 100%;
-  height: auto;
+  width: 100vw;
+  height: 100vh;
   z-index: 1;
   pointer-events: none;
+  overflow: hidden;
 }
 
 .cloud {

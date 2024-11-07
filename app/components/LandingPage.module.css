@@ -1,17 +1,26 @@
+/* app/components/LandingPage.module.css */
 .landingBox {
   position: relative;
   display: flex;
   align-items: center;
-  width: 90vw;
-  min-height: 100vh;
+  width: 100vw;
+  overflow-x: hidden;
+  max-height: 100vh;
+  max-height: 100svh;
+  max-height: 100dvh;
   flex-direction: column;
+  flex-grow: 1;
   justify-content: center;
   z-index: 1;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
 }
+
   
   .logoCenter {
     width: 23vw;
-    margin-bottom: -3vh;
+    margin-bottom: -2vh;
     margin-right: 3.5vw;
   }
 
@@ -79,9 +88,11 @@
     background-repeat: no-repeat;
     background-size: contain;
     height: 6.35vw;
-    margin-top: 1vw;
+    margin-top: 2vw;
     box-shadow: 0 8px 8px 0px rgba(0, 0, 0, 0.25);
     display: inline-block;
+    position: relative;
+    margin-bottom: 1.5vw;
   }
 
   .enterBtnImg:hover {

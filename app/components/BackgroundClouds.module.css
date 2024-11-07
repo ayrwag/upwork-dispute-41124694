@@ -7,6 +7,8 @@
   height: 100vh;
   z-index: 0;
   overflow: hidden;
+  pointer-events: none;
+  box-sizing: border-box;
 }
 
 .cloud {
@@ -44,4 +46,3 @@
   bottom: 1%;
   right: 2%;
 }
-
