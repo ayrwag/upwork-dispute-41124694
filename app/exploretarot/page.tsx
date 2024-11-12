@@ -42,7 +42,6 @@ const ExploreTarotPage: React.FC = () => {
                         title='Welcome to Explore Tarot'
                         imgSrc='/explore/aalogowithclouds.png'
                         imgAlt='logo'
-                        backgroundImage='/explore/banner.png'
                         backgroundColor="#f0f0f0"
                         backgroundOpacity={0.6}
                         spacingBelow="none"
@@ -103,7 +102,6 @@ const ExploreTarotPage: React.FC = () => {
                         <p>Fun! And Quizzes! Is under construction and we can&apos;t wait to reveal the fun Tarot adjacent activities and resources available to our users and members.</p>
                         <CustomButton type='action' onClick={() => router.push('/fun')}>Fun! And Quizzes!</CustomButton>
                     </Section>
-
 
                     <ThreeColumnSection
                         columns={[

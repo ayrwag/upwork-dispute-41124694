@@ -1,7 +1,9 @@
+// app/components/SectionComponent.tsx
 'use client';
-import React from 'react';
+import React, { CSSProperties } from 'react';
 import Image from 'next/image';
 import styles from './styles/SectionComponent.module.css';
+import { useDeviceType } from '../hooks/useDeviceType';
 
 interface SectionProps {
     title?: string;
@@ -13,7 +15,7 @@ interface SectionProps {
     backgroundOpacity?: number;
     spacingBelow?: 'none' | 'narrow' | 'standard' | 'wide';
     roundedCorners?: 'none' | 'top' | 'bottom' | 'both';
-    imgSize?: 'smaller' | 'small' | 'standard' | 'large' | 'larger'; // Updated to include 'standard'
+    imgSize?: 'smaller' | 'small' | 'standard' | 'large' | 'larger';
     children?: React.ReactNode;
 }
 
@@ -30,17 +32,23 @@ const Section: React.FC<SectionProps> = ({
     imgSize = 'standard',
     children
 }) => {
+    const deviceType = useDeviceType();
+    const isMobile = deviceType === 'mobile';
+
     const rgbaBackgroundColor = backgroundColor
         ? `rgba(${parseInt(backgroundColor.slice(1, 3), 16)}, ${parseInt(backgroundColor.slice(3, 5), 16)}, ${parseInt(backgroundColor.slice(5, 7), 16)}, ${backgroundOpacity})`
         : undefined;
 
-    const sectionStyle = {
+    const sectionStyle: CSSProperties = {
         backgroundImage: backgroundImage ? `url(${backgroundImage})` : undefined,
         backgroundColor: rgbaBackgroundColor,
         paddingBottom: spacingBelow === 'none' ? '0' : spacingBelow === 'narrow' ? '1rem' : spacingBelow === 'standard' ? '2rem' : '4rem',
-        borderRadius: roundedCorners === 'none' ? '0' : roundedCorners === 'top' ? '8px 8px 0 0' : roundedCorners === 'bottom' ? '0 0 8px 8px' : '8px'
+        borderRadius: roundedCorners === 'none' ? '0' : roundedCorners === 'top' ? '8px 8px 0 0' : roundedCorners === 'bottom' ? '0 0 8px 8px' : '8px',
+        flexDirection: isMobile ? 'column' : imgPosition === 'center' ? 'column' : 'row',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
     };
-    const contentClass = imgPosition === 'center' ? styles.centerContent : '';
 
     const imageDimensions = {
         smaller: { width: 200, height: 120 },
@@ -53,18 +61,18 @@ const Section: React.FC<SectionProps> = ({
     return (
         <div className={`${styles.section} ${styles[imgPosition]} ${styles[spacingBelow]}`} style={sectionStyle}>
             {imgSrc && (
-                <div className={styles.imageContainer}>
-                    <Image 
-                        src={imgSrc} 
-                        alt={imgAlt || ''} 
-                        className={styles.sectionImage} 
-                        width={imageDimensions[imgSize].width} 
-                        height={imageDimensions[imgSize].height} 
+                <div className={styles.imageContainer} style={{ textAlign: isMobile ? 'center' : undefined }}>
+                    <Image
+                        src={imgSrc}
+                        alt={imgAlt || ''}
+                        className={styles.sectionImage}
+                        width={imageDimensions[imgSize].width}
+                        height={imageDimensions[imgSize].height}
                         priority
                     />
                 </div>
             )}
-            <div className={`${styles.content} ${contentClass}`}>
+            <div className={`${styles.content} ${imgPosition === 'center' ? styles.centerContent : ''}`} style={{ width: isMobile ? '100%' : 'auto', textAlign: isMobile ? 'center' : undefined }}>
                 {title && <h2>{title}</h2>}
                 {children}
             </div>
