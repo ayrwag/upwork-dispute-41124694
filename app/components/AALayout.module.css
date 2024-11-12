@@ -18,8 +18,14 @@
   z-index: 3;
 }
 
+.successText {
+  font-size: 0.75rem;
+  padding-left: 1vw;
+  color: var(--success-color);
+}
+  
 .errortext p {
-  color: maroon !important;
+  color: var(--fail-color) !important;
 }
 
 .infotext {

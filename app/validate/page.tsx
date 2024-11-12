@@ -69,11 +69,11 @@ const ValidatePage: React.FC = () => {
             </span>
             {error && (
                 <div className={styles.errortext}>
-                    <p className={styles.errortext}>{error}</p>
+                    <p>{error}</p>
                 </div>
             )}
             {successMessage && (
-                <div className="landing-text-xs pl-1vw" style={{ color: "darkgreen" }}>
+                <div className={styles.successText}>
                     {successMessage}
                 </div>
             )}

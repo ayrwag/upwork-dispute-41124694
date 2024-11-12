@@ -55,6 +55,8 @@
     --mid-gradient-end: #e5e8f0;     /* Mid gradient end */
     --menu-blue: #3f79e5;            /* Menu blue */
     --link-hover: #110ddb;           /* Link hover */
+    --success-color: darkgreen;
+    --fail-color: maroon;
 
     --special-button-background: #a3c1ff;
     --special-button-text: #000000;
