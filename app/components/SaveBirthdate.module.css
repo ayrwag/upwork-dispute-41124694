@@ -1,3 +1,4 @@
+/* app/components/SaveBirthdate.module.css */
 .form {
     display: flex;
     flex-direction: column;
@@ -73,4 +74,20 @@
     margin-bottom: -0.3rem !important;
     font-family: NotoSans, sans-serif !important;
     color: var(--primary-dark);
+}
+
+@media (max-width: 640px) {
+    .dateGroup {
+        flex-direction: column;
+        gap: 0rem;
+    }
+
+    .inputWrapper {
+        width: 100%;
+        margin-bottom: 0.8rem;
+    }
+
+    .inputWrapper label {
+        white-space: nowrap;
+    }
 }
