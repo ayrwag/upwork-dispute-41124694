@@ -14,6 +14,7 @@ import styles from '../components/AALayout.module.css'
 import { useSessionManagement } from '../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 import CustomButton from '../components/CustomButton';
+import { useDeviceType } from '../hooks/useDeviceType';
 
 const formatDate = (dateString: string) => {
   const date = new Date(dateString);
@@ -33,6 +34,8 @@ const TransactionHistoryPage: React.FC = () => {
   const coins = useUserStore((state) => state.coins);
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
   const { response, callApi } = useApi<CoinTransactionSummary[]>();
+  const deviceType = useDeviceType();
+  const isMobile = deviceType === 'mobile';
 
   useSessionManagement(checkTokenAndLogout);
 
@@ -102,14 +105,25 @@ const TransactionHistoryPage: React.FC = () => {
                       className={`${styles.customRow} ${index % 6 < 3 ? styles.bgWhite : styles.bgGray100}`}
                       onClick={() => handleRowClick(item)}
                     >
-                      <td>
+                      <td className={styles.readingName}>
                         <PlayIcon className={styles.customIcon} /> {item.description}
                       </td>
-                      <td title={format(new Date(item.timestamp), 'MM-dd-yyyy hh:mm a')}>
-                        {formatDate(item.timestamp)}
+                      <td className={styles.readingDate}>
+                        <span>{formatDate(item.timestamp)}</span>
+                        {isMobile && (
+                          <span className={styles.incrementCost}>{item.amount}</span>
+                        )}
                       </td>
-                      <td className={styles.textRight}>{item.amount}</td>
-                      <td className={styles.textRight}>{currentTotal}</td>
+                      {!isMobile ? (
+                        <>
+                          <td className={styles.textRight}>{item.amount}</td>
+                          <td className={styles.textRight}>{currentTotal}</td>
+                        </>
+                      ) : (
+                        <td className={styles.textRight}>
+                          <div className={styles.incrementCost}>Total: {currentTotal}</div>
+                        </td>
+                      )}
                     </tr>
                   );
                 })}

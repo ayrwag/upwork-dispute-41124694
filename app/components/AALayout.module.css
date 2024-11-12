@@ -565,6 +565,10 @@
   background-color: rgba(255, 255, 255, 0.6);
 }
 
+.readingName {
+  font-size: 1rem;
+}
+
 .bgWhite {
   background-color: rgba(255, 255, 255, 0.1);
 }
@@ -740,6 +744,65 @@
 
   .form-content {
     padding-left: 0;
+  }
+
+  .customTable {
+    display: block;
+    width: 105%;
+    border: none;
+    line-height: 1;
+    margin-top: 0.5rem;
+  }
+
+  .customTable th, .customTable td {
+    font-size: 0.9rem;
+    padding: 0.4rem;
+  }
+
+  .customTable th {
+    display: none;
+  }
+
+  .customRow {
+    display: block;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    font-size: 1rem;
+  }
+
+  .readingName {
+    font-size: 2rem;
+    font-weight: bold;
+  }
+
+  .readingDate {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-top: 0rem;
+  }
+
+  .incrementCost {
+    text-align: right;
+    padding-left: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .customRow td {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding-left: 0;
+    padding-right: 0;
+    font-size: 0.85rem;
+  }
+
+  .customIcon {
+    vertical-align: middle;
+    margin-right: 0.5rem;
+  }
+
+  .textRight {
+    text-align: left;
   }
 }
 
