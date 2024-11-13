@@ -121,12 +121,6 @@
   margin-bottom: 2rem;
 }
 
-.article {
-  margin: 0 auto;
-  max-width: 60vw;
-  padding: 20px;
-}
-
 .prose {
   font-family: 'NotoSans', sans-serif;
   font-size: 1.2rem !important;
@@ -354,34 +348,6 @@
   color: var(--dark-gray);
 }
 
-.articleBody {
-  margin-top: 20px;
-  font-size: 1.1rem;
-  line-height: 1.6;
-  color: var(--primary-color);
-}
-
-.articleTitle {
-  font-size: 2.5rem;
-  font-weight: bold;
-  color: var(--primary-color);
-  margin-bottom: 1rem;
-}
-
-.articleSubtitle {
-  font-size: 1.5rem;
-  font-weight: normal;
-  color: var(--dark-gray);
-  margin-bottom: 1rem;
-}
-
-.articleAuthor {
-  font-size: 1rem;
-  font-weight: normal;
-  color: var(--light-gray);
-  margin-bottom: 2rem;
-}
-
 .marketContent {
   margin: 0 auto;
   padding: 20px;
@@ -606,32 +572,6 @@
   font-weight: 500;
   margin-bottom: 1.5rem;
   text-align: justify;
-}
-
-.marquee {
-  mask-image: radial-gradient(circle, transparent, transparent 70%, black 100%);
-  mask-composite: intersect;
-  mask-image: 
-    linear-gradient(to right, transparent, blue 60%, blue 70%, transparent),
-    linear-gradient(to bottom, transparent, blue 60%, blue 70%, transparent),
-    linear-gradient(to left, transparent, blue 60%, blue 70%, transparent),
-    linear-gradient(to top, transparent, blue 60%, blue 70%, transparent);
-  mask-composite: source-over;
-  opacity: 0.5;
-}
-
-.lostimage {
-  color: var(--primary-dark);
-  font-size: 1.3rem;
-  line-height: 1.8;
-  text-align: center;
-  margin-bottom: 1rem;
-  font-family: 'NotoSans', sans-serif;
-  width: 100%;
-  height: auto;
-  max-width: 1100px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .inlineContainer {

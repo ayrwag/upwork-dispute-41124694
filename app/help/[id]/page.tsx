@@ -12,6 +12,7 @@ import LoginOrSignup from '../../components/LoginOrSignup';
 import { ValidateCtaToast } from '../../components/ValidateCtaToast';
 import CustomButton from '../../components/CustomButton';
 import styles from '../../components/AALayout.module.css';
+import helpstyles from './page.module.css';
 import { Article } from '../../types/article';
 import Image from 'next/image';
 import FavoriteComponent from '@/app/components/FavoriteComponent';
@@ -55,23 +56,23 @@ const ArticlePage: React.FC = () => {
       {loading? (
         <p>Loading...</p>
       ) : (
-        <div className={styles.contentContainer}>
-          <div className={styles.content}>
-            <div className={styles.infoBox}>
+        <div className={helpstyles.contentContainer}>
+          <div className={helpstyles.content}>
+            <div className={helpstyles.infoBox}>
               {article? (
                 <>
-                  <h1 className={styles.articleTitle}>{article.title}</h1>
-                  <h2 className={styles.articleSubtitle}>{article.subtitle}</h2>
-                  <div className={styles.inlineContainer}>
+                  <h1 className={helpstyles.articleTitle}>{article.title}</h1>
+                  <h2 className={helpstyles.articleSubtitle}>{article.subtitle}</h2>
+                  <div className={helpstyles.inlineContainer}>
                     <FavoriteComponent entityType="article" entityId={article.articleid} />
-                    <p className={styles.articleAuthor}>By {article.author}</p>
+                    <p className={helpstyles.articleAuthor}>By {article.author}</p>
                   </div>
-                  <div className={styles.articleBody} dangerouslySetInnerHTML={{ __html: article.body }} />
+                  <div className={helpstyles.articleBody} dangerouslySetInnerHTML={{ __html: article.body }} />
                 </>
             ) : (
               <>
                 <h1>Article Not Found</h1>
-                <div className={`${styles.lostimage} ${styles.marquee}`}>
+                <div className={`${helpstyles.lostimage} ${styles.marquee}`}>
                   <Image alt='' src='/helpmissing.png' width={9999} height={3333} />
                 </div>
                 <div className={styles.centerMe}>

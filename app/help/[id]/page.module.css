@@ -1,0 +1,202 @@
+/* app/help/[id]/page.module.css */
+.contentContainer {
+    height: 90vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .content {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    padding-left: 20px;
+    padding-right: 20px;
+    justify-content: center;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+    margin-top: 5vh;
+    text-align: justify;
+  }
+  
+  .content h1 {
+    font-family: 'Caudex', sans-serif;
+    color: inherit;
+    text-shadow: inherit;
+    font-size: 3.7rem;
+    text-align: center;
+    margin-top: 0.3rem;
+    margin-bottom: 1rem;
+  }
+  
+  .content h2 {
+    font-family: 'Caudex', sans-serif;
+    color: inherit;
+    text-shadow: inherit;
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  
+  .content h3 {
+    font-family: 'Caudex', sans-serif;
+    color: inherit;
+    text-shadow: inherit;
+    font-size: 2.3rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  
+  .content p {
+    font-family: 'Caudex', sans-serif;
+    color: inherit;
+    text-shadow: inherit;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    text-align: justify;
+  }
+  
+  .infoBox {
+    max-width: 75%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .article {
+    margin: 0 auto;
+    max-width: 60vw;
+    padding: 20px;
+  }
+  
+  .articleBody {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--primary-color);
+  }
+  
+  .articleTitle {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+  }
+  
+  .articleSubtitle {
+    font-size: 1.5rem;
+    font-weight: normal;
+    color: var(--dark-gray);
+    margin-bottom: 1rem;
+  }
+  
+  .articleAuthor {
+    font-size: 1rem;
+    font-weight: normal;
+    color: var(--light-gray);
+    margin-bottom: 2rem;
+  }
+
+  .lostimage {
+    color: var(--primary-dark);
+    font-size: 1.3rem;
+    line-height: 1.8;
+    text-align: center;
+    margin-bottom: 1rem;
+    font-family: 'NotoSans', sans-serif;
+    width: 100%;
+    height: auto;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .inlineContainer {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .centerMe {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .marquee {
+    mask-image: radial-gradient(circle, transparent, transparent 70%, black 100%);
+    mask-composite: intersect;
+    mask-image: 
+      linear-gradient(to right, transparent, blue 60%, blue 70%, transparent),
+      linear-gradient(to bottom, transparent, blue 60%, blue 70%, transparent),
+      linear-gradient(to left, transparent, blue 60%, blue 70%, transparent),
+      linear-gradient(to top, transparent, blue 60%, blue 70%, transparent);
+    mask-composite: source-over;
+    opacity: 0.5;
+  }
+ 
+@media (max-width: 768px) {
+  .contentContainer {
+      margin-left: 0;
+      margin-right: 0;
+      margin-top: 1rem;
+      margin-bottom: 4rem;
+    }
+
+    .content {
+      max-width: 100%;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .content h1 {
+      font-size: 1.8rem;
+      margin-top: 0.8rem;
+      margin-bottom: 0;
+    }
+
+    .content h2 {
+      font-size: 1.6rem;
+    }
+
+    .content h3 {
+      font-size: 1.3rem;
+    }
+
+    .content p {
+        font-size: 1.1rem;
+      }
+    
+    .articleTitle {
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .articleSubtitle {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .articleBody {
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .articleAuthor {
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .infoBox {
+        max-width: 85%;
+    }    
+
+  .inlineContainer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+}
