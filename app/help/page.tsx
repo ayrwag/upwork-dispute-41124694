@@ -129,7 +129,9 @@ const HelpPage: React.FC = () => {
                 <div key={article.articleid} className={styles.favoriteArticleItem}>
                   <div className={styles.favoriteHeader}>
                     <FavoriteComponent entityType="article" entityId={article.articleid}/>
-                    <h3 className={styles.favoriteTitle}>{article.title}</h3>
+                    <Link className={styles.adjustUp} href={`/help/${article.articleid}`}>
+                      <h3 className={styles.favoriteTitle}>{article.title}</h3>
+                    </Link>                    
                   </div>
                   <p className={styles.favoriteDescription}>{article.subtitle}</p>
                 </div>
