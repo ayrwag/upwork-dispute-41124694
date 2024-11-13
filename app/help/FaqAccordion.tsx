@@ -1,3 +1,4 @@
+// app/help/FaqAccordion.tsx
 import React from 'react';
 import {
   Accordion,
@@ -6,6 +7,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import styles from './FaqAccordion.module.css';
+import { useDeviceType } from '../hooks/useDeviceType';
 
 const faqs = [
   { question: "What is Atmospheric Arcana?", answer: "Atmospheric Arcana is a unique tarot service that integrates weather phenomena into each reading, providing innovative and insightful tarot experiences." },
@@ -19,12 +21,15 @@ const faqs = [
 ];
 
 const FaqAccordion = () => {
+  const deviceType = useDeviceType();
+  const isMobile = deviceType === 'mobile';
+
   return (
     <Accordion type="single" collapsible className={styles.faqAccordion}>
       {faqs.map((faq, index) => (
-        <AccordionItem key={`item-${index}`} value={`${index}`}>
-          <AccordionTrigger className={styles.faqquestion}>{faq.question}</AccordionTrigger>
-          <AccordionContent className={styles.faqanswer}>
+        <AccordionItem key={`item-${index}`} value={`${index}`} className={`${styles.accordionItem} ${isMobile ? styles.accordionItemMobile : ''}`}>
+          <AccordionTrigger className={`${styles.faqquestion} ${isMobile ? styles.faqquestionMobile : ''}`}>{faq.question}</AccordionTrigger>
+          <AccordionContent className={`${styles.faqanswer} ${isMobile ? styles.faqanswerMobile : ''}`}>
             {faq.answer}
           </AccordionContent>
         </AccordionItem>
