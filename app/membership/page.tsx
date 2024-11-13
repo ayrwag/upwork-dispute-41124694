@@ -1,10 +1,11 @@
+// app/memberhip/page.tsx
 'use client';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useUserStore } from '../store/userStore';
 import { useSessionManagement } from '../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
-import styles from '../components/AALayout.module.css';
+import styles from './page.module.css';
 import MembershipList from '../components/purchasecomponents/MembershipList';
 import PubLayout from '../components/PubLayout';
 import TopStatusBar from '../components/TopStatusBar';

@@ -1,36 +1,36 @@
+// app/components/MembershipHistoryComponent.tsx
 'use client';
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import { useUserStore } from '../store/userStore';
 import styles from './Membership.module.css';
 import { useSessionManagement } from '../hooks/useSessionManagement';
-import { format, isWithinInterval, subDays } from 'date-fns';
+import { format } from 'date-fns';
 import { PlayIcon } from '@heroicons/react/24/solid';
 import MembershipModal from '../components/MembershipModal';
 import { Membership } from '../types';
-// TODO add accordion
+import { useDeviceType } from '../hooks/useDeviceType';
 
-const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    const now = new Date();
-    if (isWithinInterval(date, { start: subDays(now, 5), end: now })) {
-      return format(date, 'EEEE');
-    }
-    return format(date, 'MM-dd-yyyy hh:mm a');
-  };
-  
+const formatDateRange = (start: string, end: string) => {
+    const startDate = new Date(start);
+    const endDate = new Date(end);
+    return `${format(startDate, 'MM/yyyy')} - ${format(endDate, 'MM/yyyy')}`;
+};
+
 const MembershipHistory: React.FC = () => {
     const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
     const user = useUserStore((state) => state.user);
     const memberships = useUserStore((state) => state.memberships);
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
     const [selectedMembership, setSelectedMembership] = useState<Membership | null>(null);
+    const deviceType = useDeviceType();
+    const isMobile = deviceType === 'mobile';
 
     useSessionManagement(checkTokenAndLogout);
 
     const handleRowClick = useCallback((membership: Membership) => {
         setSelectedMembership(membership);
         setIsModalOpen(true);
-      }, []);
+    }, []);
     
     const closeModal = useCallback(() => {
         setIsModalOpen(false);
@@ -46,37 +46,68 @@ const MembershipHistory: React.FC = () => {
     return (
         <div className={styles.contentContainer}>
             <div className={styles.content}>
-                <h2 className={styles.h2}>Membership History</h2>
+                <h2 className={styles.headerTitle}>Membership History</h2>
             </div>
-            <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <div className={styles.bottomSpace}>
-                    <table className="min-w-full leading-normal bg-opacity-20">
-                        <thead>
-                            <tr className="text-left">
-                                <th>Membership Type</th>
-                                <th>Start Date</th>
-                                <th>End Date</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {sortedMemberships.map((membership, index) => (
-                                <tr key={membership.membershipid}
-                                    className={`cursor-pointer bg-opacity-60 hover:bg-purple-200 ${index % 6 < 3 ? 'bg-white' : 'bg-gray-100'}`}
-                                    onClick={() => handleRowClick(membership)}>
-                                    <td>
-                                        <PlayIcon className="inline-block h-5 w-5 text-blue-500" /> {membership.MembershipType.name}
-                                    </td>
-                                    <td title={format(new Date(membership.startdateutc), 'MM-dd-yyyy hh:mm a')}>
-                                        {formatDate(membership.startdateutc)}
-                                    </td>
-                                    <td>{formatDate(membership.enddateutc)}</td>
-                                    <td>{membership.status}</td>
-                                </tr>
+            <main className={styles.mainContent}>
+                {isMobile ? (
+                    <div className={styles.tableContainer}>
+                        <div className={styles.membershipTable}>
+                            {sortedMemberships.map((membership) => (
+                                <div
+                                    key={membership.membershipid}
+                                    className={styles.membershipCard}
+                                    onClick={() => handleRowClick(membership)}
+                                >
+                                    <PlayIcon className={styles.membershipIcon} />
+                                    <div className={styles.membershipDetails}>
+                                        <div className={styles.membershipDetail}>
+                                            {membership.MembershipType.name}
+                                        </div>
+                                        <div className={styles.membershipDateRange}>
+                                            {formatDateRange(membership.startdateutc, membership.enddateutc)}
+                                        </div>
+                                    </div>
+                                </div>
                             ))}
-                        </tbody>
-                    </table>
-                </div>
+                        </div>
+                    </div>
+                ) : (
+                    <div className={styles.tableContainer}>
+                        <table className={styles.membershipTable}>
+                            <thead>
+                                <tr className={styles.tableHeaderRow}>
+                                    <th className={styles.tableHeaderCell}>Membership Type</th>
+                                    <th className={styles.tableHeaderCell}>Start Date</th>
+                                    <th className={styles.tableHeaderCell}>End Date</th>
+                                    <th className={styles.tableHeaderCell}>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {sortedMemberships.map((membership, index) => (
+                                    <tr
+                                        key={membership.membershipid}
+                                        className={`${styles.tableDataRow} ${index % 2 === 0 ? styles.alternatingBackgroundLight : styles.alternatingBackgroundDark}`}
+                                        onClick={() => handleRowClick(membership)}
+                                    >
+                                        <td className={styles.tableDataCell}>
+                                            <PlayIcon className={styles.membershipIcon} />
+                                            {membership.MembershipType.name}
+                                        </td>
+                                        <td className={styles.tableDataCell}>
+                                            {format(new Date(membership.startdateutc), 'MM-dd-yyyy hh:mm a')}
+                                        </td>
+                                        <td className={styles.tableDataCell}>
+                                            {format(new Date(membership.enddateutc), 'MM-dd-yyyy hh:mm a')}
+                                        </td>
+                                        <td className={styles.tableDataCell}>
+                                            {membership.status}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
                 {isModalOpen && selectedMembership && (
                     <MembershipModal
                         membership={selectedMembership}

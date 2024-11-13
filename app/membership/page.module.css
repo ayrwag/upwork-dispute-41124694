@@ -1,0 +1,229 @@
+/* app/membership/page.module.css */
+.statusbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-sizing: border-box;
+    z-index: 10;
+    background: linear-gradient(
+      61deg,
+      rgba(125, 176, 247, 0.8) 0%,
+      rgba(62, 120, 228, 0.8) 100%
+    );
+  }
+  
+  .statusbar span,
+  .statusbar svg {
+    margin-right: 10px;
+  }
+  
+  .rightitems > :last-child {
+    margin-right: 0;
+  }
+  
+  .status-bar-title {
+    font-family: MakBold;
+    line-height: 1.2;
+    font-size: 15px;
+    color: var(--primary-color);
+    text-align: left;
+  }
+  
+  .loginSignup {
+    display: flex;
+    position: fixed;
+    color: white;
+    align-items: center;
+    right: 2.1875rem;
+    top: 1.5rem;
+    z-index: 20;
+  }
+  
+  .centerMe {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .contentContainer {
+    height: 90vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .content {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    padding-left: 20px;
+    padding-right: 20px;
+    justify-content: center;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+    margin-top: 5vh;
+    text-align: justify;
+  }
+  
+  .content h1 {
+    font-family: 'Caudex', sans-serif;
+    color: inherit;
+    text-shadow: inherit;
+    font-size: 3.7rem;
+    text-align: center;
+    margin-top: 0.3rem;
+    margin-bottom: 1rem;
+  }
+  
+  .content h2 {
+    font-family: 'Caudex', sans-serif;
+    color: inherit;
+    text-shadow: inherit;
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  
+  .content h3 {
+    font-family: 'Caudex', sans-serif;
+    color: inherit;
+    text-shadow: inherit;
+    font-size: 2.3rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  
+  .content p {
+    font-family: 'Caudex', sans-serif;
+    color: inherit;
+    text-shadow: inherit;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    text-align: justify;
+  }
+  
+  .content ul {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .content li {
+    font-family: 'Caudex', sans-serif;
+    color: inherit;
+    text-shadow: inherit;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+  
+  .description {
+    color: var(--primary-dark);
+    font-size: 1.3rem;
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 1rem;
+    font-family: 'NotoSans', sans-serif;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .bottomSpace {
+    margin-bottom: 3vh;
+  }
+  
+  @media (max-width: 768px) {
+    .content {
+        max-width: 100%;
+        padding-left: 2px;
+        padding-right: 2px;
+        margin-left: 0;
+        margin-right: 0;
+    }
+  
+    .content h1 {
+        font-size: 2rem;
+        margin-top: 0.3rem;
+        margin-bottom: 0.3rem;
+    }
+  
+    .content h2 {
+        font-size: 1.8rem;
+        margin-bottom: 0.4rem;
+    }
+  
+    .content h3 {
+        font-size: 1.4rem;
+        margin-bottom: 0.4rem;
+    }
+  
+    .content p {
+        font-size: 0.9rem;
+        margin-bottom: 0.8rem;
+    }
+  
+    .contentContainer {
+        padding-left: 2px;
+        padding-right: 2px;
+        margin-left: 0;
+        margin-right: 0;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+        align-items: center;
+    }
+}
+  
+@media (max-width: 640px) {
+    .contentContainer {
+        height: auto;
+        margin-top: 1rem;
+        padding-left: 0;
+        padding-right: 0;
+        align-items: flex-start;
+    }
+
+    .content {
+        padding-left: 10px;
+        padding-right: 10px;
+        width: 100%;
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .description {
+        max-width: 100%;
+        padding-left: 10px;
+        padding-right: 10px;
+        text-align: left;
+    }
+
+    .bottomSpace {
+        margin-bottom: 0.8rem;
+    }
+
+    .content h1 {
+        font-size: 1.6rem;
+        margin-top: 0.2rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .content h2 {
+        font-size: 1.4rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .content h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.3rem;
+    }
+}
