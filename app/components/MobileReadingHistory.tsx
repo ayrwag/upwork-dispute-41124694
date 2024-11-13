@@ -2,10 +2,11 @@
 import React from 'react';
 import { ReadingHistory } from '../types';
 import { PlayIcon, ShareIcon } from '@heroicons/react/24/solid';
-import FavoriteComponent from './FavoriteComponent';
+import ViewIcon from '../../public/icons/view-reading.svg';
 import styles from './MobileReadingHistory.module.css';
 import formatDate from '../utils/dateUtils';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 interface MobileReadingHistoryProps {
   history: ReadingHistory[];
@@ -62,7 +63,11 @@ const MobileReadingHistory: React.FC<MobileReadingHistoryProps> = ({ history, fa
                   className={styles.shareButton}
                   onClick={(event) => handleNavigationClick(event, item.readingid, `/reading/{readingId}`)}
                 >
-                  <ShareIcon className={styles.icon} />
+                  {item.iscomplete && item.createdat && (new Date().getTime() - new Date(item.createdat).getTime()) / (1000 * 60 * 60 * 24) <= 7 ? (
+                    <ShareIcon className={styles.icon} />
+                  ) : (
+                    <Image src={ViewIcon} alt="View" width={18} height={18} />
+                  )}
                 </button>
                 {getActionButton(item.layoutid, item.iscomplete, item.timestamputc, item.readingid)}
               </div>
