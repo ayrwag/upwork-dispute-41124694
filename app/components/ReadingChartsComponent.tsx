@@ -11,6 +11,8 @@ import PieChart from './chartcomponents/PieChart';
 import CalendarChart from './chartcomponents/CalendarChart';
 import { useRouter } from 'next/navigation';
 import { CoinTransactionSummary } from '../types';
+import { useDeviceType } from '../hooks/useDeviceType';
+import CoinsSpentBoxChart from './CoinsSpentBoxChart';
 
 const Charts: React.FC = () => {
   const [data, setData] = useState<CoinTransactionSummary[]>([]);
@@ -18,6 +20,8 @@ const Charts: React.FC = () => {
   const token = useAuthConfig();
   const user = useUserStore((state) => state.user);
   const router = useRouter();
+  const deviceType = useDeviceType();
+  const isMobile = deviceType === 'mobile';
 
   useEffect(() => {
     if (!token || token === 'invalid token') return;
@@ -41,8 +45,8 @@ const Charts: React.FC = () => {
     fetchData();
   }, [user, token, router]);
 
-  const processSummaries = (transactions: any[]) => {
-    const summaryMap = transactions.reduce((acc, txn) => {
+  const processSummaries = (transactions: CoinTransactionSummary[]) => {
+    const summaryMap = transactions.reduce((acc: Record<string, number>, txn) => {
       if (txn.amount < 0) {
         if (txn.description in acc) {
           acc[txn.description] += Math.abs(Number(txn.amount));
@@ -59,8 +63,34 @@ const Charts: React.FC = () => {
     }));
   };
 
-  const processCalendarDailies = (transactions: any[]): [string, number][] => {
-    const dailyMap = transactions.reduce((acc, txn) => {
+  const processCalendarDailies = (transactions: CoinTransactionSummary[]): [string, number][] => {
+    const dailyMap = transactions.reduce((acc: Record<string, number>, txn) => {
+      if (txn.type === 'Read') {
+        const date = txn.timestamp.split('T')[0];
+        if (date in acc) {
+          acc[date] += 1;
+        } else {
+          acc[date] = 1;
+        }
+      }
+      return acc;
+    }, {} as Record<string, number>);
+  
+    const today = new Date();
+    const last30Days = Array.from({ length: 30 }, (_, i) => {
+      const day = new Date();
+      day.setDate(today.getDate() - i);
+      return day.toISOString().split('T')[0];
+    }).reverse();
+  
+    return last30Days
+      .filter(date => date in dailyMap)
+      .map(date => [date, dailyMap[date]] as [string, number]);
+  };
+
+  const processDailiesValues = (transactions: CoinTransactionSummary[], categories: string[]) => {
+    const dailyCounts = categories.map(() => 0);
+    const dailyMap = transactions.reduce((acc: Record<string, number>, txn) => {
       if (txn.type === 'Read') {
         const date = txn.timestamp.split('T')[0];
         if (date in acc) {
@@ -72,23 +102,6 @@ const Charts: React.FC = () => {
       return acc;
     }, {} as Record<string, number>);
 
-    return Object.keys(dailyMap).map(date => [date, dailyMap[date]] as [string, number]);
-  };
-
-  const processDailiesValues = (transactions: any[], categories: string[]) => {
-    const dailyCounts = categories.map(() => 0);
-    const dailyMap = transactions.reduce((acc, txn) => {
-      if (txn.type === 'Read') {
-        const date = txn.timestamp.split('T')[0];
-        if (date in acc) {
-          acc[date] += 1;
-        } else {
-          acc[date] = 1;
-        }
-      }
-      return acc;
-    }, {});
-
     categories.forEach((date, index) => {
       dailyCounts[index] = dailyMap[date] || 0;
     });
@@ -96,7 +109,7 @@ const Charts: React.FC = () => {
     return dailyCounts;
   };
 
-  const processDayOfWeek = (transactions: any[]) => {
+  const processDayOfWeek = (transactions: CoinTransactionSummary[]) => {
     const readingsByDay = Array(7).fill(0);
     const coinsSpentByDay = Array(7).fill(0);
 
@@ -116,15 +129,16 @@ const Charts: React.FC = () => {
     };
   };
 
-  const processRunningTotal = (transactions: any[]) => {
+  const processRunningTotal = (transactions: CoinTransactionSummary[]) => {
     let total = 0;
-    return transactions.map(txn => {
+    const allTotals = transactions.map(txn => {
       total += Number(txn.amount);
       return {
         date: txn.timestamp.split('T')[0],
         total
       };
     });
+    return isMobile ? allTotals.slice(-30) : allTotals;
   };
 
   if (loading) {
@@ -134,7 +148,7 @@ const Charts: React.FC = () => {
   const runningTotal = processRunningTotal(data);
   const summaries = processSummaries(data);
   const dailiesCategories = Array.from(new Set(data.map(txn => txn.timestamp.split('T')[0]))).sort();
-  const dailiesValues = processDailiesValues(data, dailiesCategories);
+  const dailiesValues = isMobile ? dailiesCategories.slice(-30).map(date => processDailiesValues(data, [date])[0]) : processDailiesValues(data, dailiesCategories);
   const { readingsByDay, coinsSpentByDay } = processDayOfWeek(data);
   const calendarDailies = processCalendarDailies(data);
 
@@ -142,29 +156,56 @@ const Charts: React.FC = () => {
     <>
       {data.length > 0 ? (
         <>
-          {readingsByDay.reduce((sum, value) => sum + value, 0) > 0 && (
+          {readingsByDay.reduce((sum: number, value: number) => sum + value, 0) > 0 && (
             <div className='space-y-6'>
-              <BarChart data={readingsByDay} title="Number of Readings by Day of Week" categories={['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']} />
+              <BarChart
+                data={readingsByDay}
+                title={isMobile ? "Readings by Day" : "Number of Readings by Day of Week"}
+                categories={['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']}
+              />
             </div>
           )}
           {summaries.length > 0 && (
             <div className='space-y-6'>
-              <PieChart data={summaries} title="Cloud Coins Spent by Spread Type" />
+              {isMobile ? (
+                <CoinsSpentBoxChart data={summaries} />
+              ) : (
+                <PieChart data={summaries} title="Cloud Coins Spent by Spread Type" />
+              )}
             </div>
           )}
           {calendarDailies.length > 0 && (
             <div className='space-y-6'>
-              <CalendarChart data={calendarDailies} title="Reading Count by Day" />
+              {isMobile ? (
+                <BarChart
+                  data={calendarDailies.map(item => item[1])}
+                  title="30 Day Reading Count"
+                  categories={calendarDailies.map(item => item[0])}
+                />
+              ) : (
+                <CalendarChart data={calendarDailies} title="Reading Count by Day" />
+              )}
             </div>
           )}
           <div className='space-y-6'>
-            <LineChart data={{ dates: runningTotal.map(t => t.date), values: runningTotal.map(t => t.total) }} title="Cloud Coin Balance Change Over Time" />
+            <LineChart
+              data={{ dates: runningTotal.map(t => t.date), values: runningTotal.map(t => t.total) }}
+              title="Cloud Coin Balance"
+            />
           </div>
           <div className='space-y-6'>
-            <BarChart data={dailiesValues} title="Cloud Coins Spent Over Time" categories={dailiesCategories} />
+            <BarChart
+              data={dailiesValues}
+              title="Cloud Coins Spent"
+              categories={isMobile ? dailiesCategories.slice(-30) : dailiesCategories}
+            />
           </div>
           <div className='space-y-6'>
-            <BarChart data={coinsSpentByDay} title="Cloud Coins Spent by Day of Week" categories={['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']} />
+            <BarChart
+              data={coinsSpentByDay}
+              title="Cloud Coins by Day"
+              categories={['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']}
+            />
           </div>
         </>
       ) : (

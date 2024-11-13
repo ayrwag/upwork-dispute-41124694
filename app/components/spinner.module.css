@@ -1,3 +1,4 @@
+/* app/components/spinner.module.css */
 .centered {
     display: flex;
     justify-content: center;
@@ -67,6 +68,19 @@
     90%, 100% {
        opacity: 0;
        transform: rotateY(-180deg);
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .title {
+      font-size: 1.5em;
+      text-align: center;
+      margin-right: 2vw;
+    }
+
+    .spinner {
+      width: 20vw;
+      height: 10vh;
     }
   }
   
