@@ -51,7 +51,16 @@ const CardComponent: React.FC<CardComponentProps> = ({
   return (
     <motion.div
       className={`${styles.cardContainer} ${!isFlipped && isClickable ? styles.highlight : ''}`}
-      onClick={isClickable ? handleCardFlip : undefined}
+      onClick={() => {
+        if (isRevealed) {
+          onClick?.();
+          return;
+        }
+        
+        if (isClickable) {
+          handleCardFlip();
+        }
+      }}
       initial="unflipped"
       animate={isFlipped ? "flipped" : "unflipped"}
       variants={cardVariants}

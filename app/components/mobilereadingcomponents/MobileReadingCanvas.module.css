@@ -45,3 +45,40 @@
   color: var(--dark-gray);
   text-align: center;
 }
+
+.zoomable {
+  transition: transform 0.3s ease;
+}
+
+.zoomable:active {
+  transform: scale(0.95);
+}
+
+.zoomOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zoomedCard {
+  position: relative;
+  width: 90vw;
+  height: 80vh;
+  max-width: 800px;
+  animation: zoomIn 0.3s ease-out;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

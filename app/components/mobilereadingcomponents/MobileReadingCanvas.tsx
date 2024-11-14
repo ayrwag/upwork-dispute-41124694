@@ -6,6 +6,8 @@ import { CardDetail, Layout, Reading } from '@/app/types';
 import CardComponent from './CardComponent';
 import ReadingThumbnail from './ReadingThumbnail';
 import { useUserStore } from '@/app/store/userStore';
+import { useState } from 'react';
+import ZoomedCard from './ZoomedCard';
 
 interface MobileReadingCanvasProps {
   reading: Reading;
@@ -16,6 +18,11 @@ interface MobileReadingCanvasProps {
   fetchNewStage: (stageIndex: number) => void;
   revealedCards: { [key: string]: boolean };
   updateRevealedCards: (stageIndex: number, cardIndex: number) => void;
+}
+
+interface ZoomedCardState {
+  isZoomed: boolean;
+  imageUrl: string;
 }
 
 const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
@@ -33,6 +40,10 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
 
   let limiter = layout.Stages.length;
   const lastStageIndex = reading.readingstages.length - 1;
+  const [zoomedCard, setZoomedCard] = useState<ZoomedCardState>({
+    isZoomed: false,
+    imageUrl: ''
+  });
 
   if (
     lastStageIndex >= 0 &&
@@ -110,6 +121,24 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
     return stageCost?.cost;
   };
   
+  const handleCardClick = (cardDetail: CardDetail) => {
+    console.log('handleCardClick called with:', cardDetail);
+    if (cardDetail) {
+      console.log('Setting zoomed card with image:', `/decks/${reading.folder}/${cardDetail.cardImageLink}`);
+      setZoomedCard({
+        isZoomed: true,
+        imageUrl: `/decks/${reading.folder}/${cardDetail.cardImageLink}`
+      });
+    }
+  };
+
+  const handleCloseZoom = () => {
+    setZoomedCard({
+      isZoomed: false,
+      imageUrl: ''
+    });
+  };
+
   let firstLockedCardFound = false;
   let costToUnlock = 0;
   let firstLockCardShown = false;
@@ -152,7 +181,9 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
                       isRevealed={isRevealed}
                       onFlip={() => handleCardFlip(stageIndex, cardIndex)}
                       onClick={() => {
-                        if (isClickable && cardDetail) {
+                        if (isRevealed && cardDetail) {
+                          handleCardClick(cardDetail);
+                        } else if (isClickable && cardDetail) {
                           onCardClick(cardDetail);
                         }
                       }}
@@ -174,6 +205,11 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
       <div className={styles.thumbnailWrapper}>
         <ReadingThumbnail reading={reading} layout={layout} />
       </div>
+      <ZoomedCard 
+        imageUrl={zoomedCard.imageUrl}
+        isZoomed={zoomedCard.isZoomed}
+        onClose={handleCloseZoom}
+      />
     </>
   );
 };
