@@ -29,6 +29,11 @@ const CurrentMembership: React.FC = () => {
         case 'Infinite Skies':
             image = '/mem/infiniteskies.png';
             break;
+        case 'One Month Membership':
+        case 'Two Month Membership':
+        case 'Three Month Membership':
+            image = '/mem/freespirit.png';
+            break;
         default:
             image = '/mem/zephyr.png';
             break;
@@ -38,7 +43,7 @@ const CurrentMembership: React.FC = () => {
         <div className={styles.section}>
             <Section 
                 title='Current Membership' 
-                imgSrc={image} imgSize='smaller' imgAlt={currentMembership.MembershipType.name} imgPosition='left' 
+                imgSrc={image} imgSize='standard' imgAlt={currentMembership.MembershipType.name} imgPosition='left' 
                 backgroundColor="#f0f0f0" backgroundOpacity={0.2}
                 spacingBelow="narrow" roundedCorners="both" 
             >
