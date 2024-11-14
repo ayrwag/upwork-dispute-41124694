@@ -7,6 +7,7 @@ import styles from './MobileReadingHistory.module.css';
 import formatDate from '../utils/dateUtils';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import { useUserStore } from '../store/userStore';
 
 interface MobileReadingHistoryProps {
   history: ReadingHistory[];
@@ -15,6 +16,7 @@ interface MobileReadingHistoryProps {
 
 const MobileReadingHistory: React.FC<MobileReadingHistoryProps> = ({ history, favorites }) => {
   const router = useRouter();
+  const user = useUserStore((state) => state.user);
 
   const handleNavigationClick = (event: React.MouseEvent, readingId: string, url: string) => {
     event.stopPropagation();
@@ -23,7 +25,8 @@ const MobileReadingHistory: React.FC<MobileReadingHistoryProps> = ({ history, fa
 
   const getActionButton = (layoutId: string, isComplete: boolean, timestamp: string, readingId: string) => {
     const age = Math.floor((new Date().getTime() - new Date(timestamp).getTime()) / (1000 * 60 * 60 * 24));
-    if (age > 7) {
+    const ageLimit = user?.roleName === 'Member' ? 30 : 7;
+    if (age > ageLimit) {
       return null;
     }
 
@@ -76,7 +79,7 @@ const MobileReadingHistory: React.FC<MobileReadingHistoryProps> = ({ history, fa
               {formatDate(item.timestamputc)}
             </div>
             <div className={styles.cardDetailsCompact}>
-              {item.keywords ? item.keywords : item.iscomplete ? 'No keywords' : 'Incomplete (No keywords)'}
+              {item.keywords ? item.keywords : item.iscomplete ? 'No keywords' : 'Paused (No keywords yet)'}
             </div>
           </div>
         );

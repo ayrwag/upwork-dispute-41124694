@@ -7,6 +7,7 @@ import CustomButton from './CustomButton';
 import styles from './DesktopReadingHistory.module.css';
 import formatDate from '../utils/dateUtils';
 import { useRouter } from 'next/navigation';
+import { useUserStore } from '../store/userStore';
 
 interface DesktopReadingHistoryProps {
   history: ReadingHistory[];
@@ -15,6 +16,7 @@ interface DesktopReadingHistoryProps {
 
 const DesktopReadingHistory: React.FC<DesktopReadingHistoryProps> = ({ history, favorites }) => {
   const router = useRouter();
+  const user = useUserStore((state) => state.user);
 
   const handleNavigationClick = (event: React.MouseEvent, readingId: string, url: string) => {
     event.stopPropagation();
@@ -23,7 +25,8 @@ const DesktopReadingHistory: React.FC<DesktopReadingHistoryProps> = ({ history, 
 
   const getActionButton = (layoutId: string, isComplete: boolean, timestamp: string, readingId: string) => {
     const age = Math.floor((new Date().getTime() - new Date(timestamp).getTime()) / (1000 * 60 * 60 * 24));
-    if (age > 7) {
+    const ageLimit = user?.roleName === 'Member' ? 30 : 7;
+    if (age > ageLimit) {
       return null;
     }
 
@@ -87,7 +90,7 @@ const DesktopReadingHistory: React.FC<DesktopReadingHistoryProps> = ({ history, 
                       />
                     </div>
                   )}
-                  {item.keywords}
+                  {item.keywords ? item.keywords : item.iscomplete ? 'No keywords' : 'Paused (No keywords yet)'}
                 </div>
               </td>
               <td>{getActionButton(item.layoutid, item.iscomplete, item.timestamputc, item.readingid)}</td>
