@@ -10,7 +10,7 @@ interface CostBadgeComponentProps {
 const CostBadgeComponent: React.FC<CostBadgeComponentProps> = ({ cost, coins }) => {
   const badgeContent = cost === 0 ? 'Free!' : `${cost} cc`;
   const badgeColor = coins >= cost ? 'bg-gradient-default' : 'bg-gradient-secondary';
-  const textColor = 'text-black';
+  const textColor = 'text-base';
 
   // Render the Badge component with dynamic content
   return (

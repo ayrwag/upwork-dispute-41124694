@@ -63,7 +63,7 @@ const ValidatePage: React.FC = () => {
         <form onSubmit={handleSubmit}>
             <span className="flex">
                 <label>
-                    <input type="text" className="mr-4" value={code} onChange={handleCodeChange} />
+                    <input type="text" className="mr-4 input-base" value={code} onChange={handleCodeChange} />
                 </label>
                 <CustomButton type="submit">Validate</CustomButton>
             </span>

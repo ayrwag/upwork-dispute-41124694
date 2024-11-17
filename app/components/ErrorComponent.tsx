@@ -17,7 +17,7 @@ const ErrorComponent: React.FC<ErrorProps> = ({
 }) => (
     <div className="flex justify-center items-center h-screen w-1/3">
         <Alert>
-        <AlertTitle><ExclamationCircleIcon className="h-6 w-6 text-red-500" aria-hidden="true" /> {title}</AlertTitle>
+        <AlertTitle><ExclamationCircleIcon className="h-6 w-6 text-error" aria-hidden="true" /> {title}</AlertTitle>
         <p><AlertDescription>
             {error}
         </AlertDescription></p>

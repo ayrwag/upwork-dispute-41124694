@@ -22,10 +22,10 @@ const ReadingInterpretationComponent = ({ output }: { output: string }) => {
       {output && (
         <div className={styles.interpretation}>
           <div className='acc-panel-content'>
-          <div className={`${styles.interpretationheader} ${styles.textPrimary}`}>
+          <div className={`${styles.interpretationheader} text-base`}>
               Your Interpretation
             </div>
-            <p className={`${styles.interpretationtext} ${styles.textPrimary}`}>
+            <p className={`${styles.interpretationtext} text-base`}>
               {output === 'skeleton' ? (
                 <Skeleton className="h-[245px] w-[245px] rounded-x1"></Skeleton>
               ) : (

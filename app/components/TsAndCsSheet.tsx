@@ -38,7 +38,7 @@ const TsAndCsSheet: React.FC<TsAndCsSheetProps> = ({ title, link }) => {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <span className="text-blue-600 underline cursor-pointer">{title}</span>
+        <span className="text-info underline cursor-pointer">{title}</span>
       </SheetTrigger>
       <SheetContent side="right" ref={sheetRef} className={styles.modal}>
         <SheetHeader>

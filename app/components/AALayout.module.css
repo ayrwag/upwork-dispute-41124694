@@ -55,7 +55,7 @@
 
 .content h1 {
   font-family: 'Caudex', sans-serif;
-  color: inherit;
+  color: var(--primary-dark);
   text-shadow: inherit;
   font-size: 3.7rem;
   text-align: center;
@@ -65,7 +65,7 @@
 
 .content h2 {
   font-family: 'Caudex', sans-serif;
-  color: inherit;
+  color: var(--primary-dark);
   text-shadow: inherit;
   font-size: 3rem;
   text-align: center;
@@ -74,7 +74,7 @@
 
 .content h3 {
   font-family: 'Caudex', sans-serif;
-  color: inherit;
+  color: var(--primary-dark);
   text-shadow: inherit;
   font-size: 2.3rem;
   text-align: center;
@@ -83,7 +83,7 @@
 
 .content p {
   font-family: 'Caudex', sans-serif;
-  color: inherit;
+  color: var(--primary-dark);
   text-shadow: inherit;
   font-size: 1.2rem;
   line-height: 1.8;
@@ -317,9 +317,13 @@
 
 .searchInput {
   flex-grow: 1;
-  padding-right: 7vw;
   margin-right: 2vw;
   max-width: 800px;
+  background-color: var(--white);
+  color: var(--primary-dark);
+  border: 1px solid var(--bright-border);
+  padding: 0.5rem;
+  border-radius: var(--radius);
 }
 
 .searchResults {

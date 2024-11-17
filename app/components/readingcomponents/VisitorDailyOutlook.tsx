@@ -35,7 +35,7 @@ const VisitorDailyOutlook: React.FC<VisitorReading> = ({ cardId, imageUrl, title
             <h3 className="text-xl font-semibold text-center mb-2">{title}</h3>
             <p className={styles.interpretation}>{interpretation}</p>
             <div className="text-center mb-4">
-                <p className="text-gray-800 font-medium">
+                <p className="text-emphasis font-medium">
                     Sign up for an account to get detailed insights, additional features, and personalized daily readings!
                 </p>
             </div>

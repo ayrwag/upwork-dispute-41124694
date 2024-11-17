@@ -63,64 +63,70 @@
   }
 
   .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-
-    --primary-color: #9ecbff;        /* Primary */
-    --primary-dark: #aac7e6;         /* Darker shade of primary */
-    --secondary-color: #f2f3f5;      /* Secondary */
-    --accent-color-red: #ff6b6b;     /* Accent */
-    --accent-color-blue: #7fbfff;    /* Accent */
-    --accent-color-green: #00ff7f;   /* Accent */
-    --light-gray: #a0aec0;           /* Accent/Neutral */
-    --black: #ffffff;                /* Neutral */
-    --dark-gray: #444;               /* Neutral */
-    --white: #1a1a1a;                /* Neutral */
-    --bright-border: #4e89ff;        /* Border */
-    --line-hover: #b793f9;           /* Hover color for lines */
-    --light-line-hover: #8aa2ff;     /* Hover color for lines */
-    --alternating-even: #3c4b6e;     /* Even row color in a table */
-    --alternating-odd: #4a5b7d;      /* Odd row color in a table */
-    --light-gradient-start: #2b3647; /* Light gradient start */
-    --light-gradient-end: #3a4b5c;   /* Light gradient end */
-    --mid-gradient-start: #2d2f38;   /* Mid gradient start */
-    --mid-gradient-end: #3c3e48;     /* Mid gradient end */
-    --menu-blue: #507ad6;            /* Menu blue */
-    --link-hover: #5d8eff;           /* Link hover */
+    color: rgb(var(--foreground)) !important; /* added this setting for text */
     
-    --background-color: #101111;    /* Background */
-    --text-color: #e4dfdf;          /* Text */
-    --card-background: #1a1b1e;     /* Card Background */
-    --card-text-color: #f5f5f5;     /* Card Text */
+    --background: 0 0% 100%; /* Original dark mode value: 0 0% 3.9% */
+    --foreground: 0 0% 3.9%; /* Original dark mode value: 0 0% 98% */
 
-    --special-button-background: #193147;
-    --special-button-text: #ffffff;
+    --card: 0 0% 100%; /* Original dark mode value: 0 0% 3.9% */
+    --card-foreground: 0 0% 3.9%; /* Original dark mode value: 0 0% 98% */
 
+    --popover: 0 0% 100%; /* Original dark mode value: 0 0% 3.9% */
+    --popover-foreground: 0 0% 3.9%; /* Original dark mode value: 0 0% 98% */
+
+    --primary: 209, 93%, 23%; /* Original dark mode value: 0 0% 98% */
+    --primary-foreground: 0 0% 98%; /* Original dark mode value: 0 0% 9% */
+
+    --secondary: 0 0% 96.1%; /* Original dark mode value: 0 0% 14.9% */
+    --secondary-foreground: 0 0% 9%; /* Original dark mode value: 0 0% 98% */
+
+    --muted: 0 0% 96.1%; /* Original dark mode value: 0 0% 14.9% */
+    --muted-foreground: 0 0% 45.1%; /* Original dark mode value: 0 0% 63.9% */
+
+    --accent: 0 0% 96.1%; /* Original dark mode value: 0 0% 14.9% */
+    --accent-foreground: 0 0% 9%; /* Original dark mode value: 0 0% 98% */
+
+    --destructive: 0 84.2% 60.2%; /* Original dark mode value: 0 62.8% 30.6% */
+    --destructive-foreground: 0 0% 98%; /* Original dark mode value: 0 0% 98% */
+
+    --border: 0 0% 89.8%; /* Original dark mode value: 0 0% 14.9% */
+    --input: 0 0% 89.8%; /* Original dark mode value: 0 0% 14.9% */
+    --ring: 0 0% 3.9%; /* Original dark mode value: 0 0% 83.1% */
+
+    --radius: 0.5rem;
+
+    --primary-color: #043c71;        /* Primary - Original dark: #9ecbff */
+    --primary-dark: rgb(25, 49, 71); /* Darker shade of primary - Original dark: #aac7e6 */
+    --secondary-color: #101111;      /* Secondary - Original dark: #f2f3f5 */
+    --accent-color-red: #800000;     /* Accent - Original dark: #ff6b6b */
+    --accent-color-blue: #0363d3;    /* Accent - Original dark: #7fbfff */
+    --accent-color-green: #008000;   /* Accent - Original dark: #00ff7f */
+    --light-gray: #4a5568;           /* Accent/Neutral - Original dark: #a0aec0 */
+    --black: #000000;                /* Neutral - Original dark: #ffffff */
+    --dark-gray: #222;               /* Neutral - Original dark: #444 */
+    --white: #e4dfdf;                /* Neutral - Original dark: #1a1a1a */
+    --bright-border: #b6d4f3;        /* Border - Original dark: #4e89ff */
+    --line-hover: #a772db;           /* Hover color for lines - Original dark: #b793f9 */
+    --light-line-hover: #e0f0ff;     /* Hover color for lines - Original dark: #8aa2ff */
+    --alternating-even: #abcbfc;     /* Even row color in a table - Original dark: #3c4b6e */
+    --alternating-odd: #bcd5fa;      /* Odd row color in a table - Original dark: #4a5b7d */
+    --light-gradient-start: #e0eaff; /* Light gradient start - Original dark: #2b3647 */
+    --light-gradient-end: #a3c1ff;   /* Light gradient end - Original dark: #3a4b5c */
+    --mid-gradient-start: #d6d9e0;   /* Mid gradient start - Original dark: #2d2f38 */
+    --mid-gradient-end: #e5e8f0;     /* Mid gradient end - Original dark: #3c3e48 */
+    --menu-blue: #3f79e5;            /* Menu blue - Original dark: #507ad6 */
+    --link-hover: #110ddb;           /* Link hover - Original dark: #5d8eff */
+    
+    /* Original background-color: #101111 */
+    /* Original text-color: #e4dfdf */
+    /* Original card-background: #1a1b1e */
+    /* Original card-text-color: #f5f5f5 */
+
+    --success-color: darkgreen;
+    --fail-color: maroon;
+
+    --special-button-background: #a3c1ff;    /* Original dark: #193147 */
+    --special-button-text: #000000;          /* Original dark: #ffffff */
   }
 }
 
@@ -129,7 +135,209 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background;
+    color: var(--primary-dark);
+  }
+  /* Core text elements */
+  h1, h2, h3, h4, h5, h6,
+  p, span, label, li,
+  td, th,
+  input, textarea {
+    color: var(--primary-dark) !important;
+  }
+  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6,
+  .dark p, .dark span, .dark label, .dark li,
+  .dark td, .dark th,
+  .dark input, .dark textarea {
+    color: var(--primary-dark) !important;
+  }
+
+  /* Exception for inputs */
+  input::placeholder, textarea::placeholder {
+    color: var(--light-gray) !important;
+  }
+  .dark input::placeholder, .dark textarea::placeholder {
+    color: var(--light-gray) !important;
+  }
+}
+
+@layer utilities {
+  /* Text colors */
+  .text-base {
+    color: var(--primary-dark);
+  }
+
+  .text-muted {
+    color: var(--light-gray);
+  }
+
+  .text-emphasis {
+    color: var(--primary-color);
+  }
+
+  .text-success {
+    color: var(--success-color);
+  }
+
+  .text-error {
+    color: var(--accent-color-red);
+  }
+
+  .text-info {
+    color: var(--accent-color-blue);
+  }
+
+  /* Background colors */
+  .bg-base {
+    background-color: var(--white);
+  }
+
+  .bg-muted {
+    background-color: var(--light-gray);
+    opacity: 0.1;
+  }
+
+  .bg-overlay {
+    background-color: var(--black);
+    opacity: 0.8;
+  }
+
+  .bg-card {
+    background-color: var(--white);
+    opacity: 0.95;
+  }
+
+  .bg-success {
+    background-color: var(--accent-color-green);
+    opacity: 0.1;
+  }
+
+  .bg-error {
+    background-color: var(--accent-color-red);
+    opacity: 0.1;
+  }
+
+  .bg-info {
+    background-color: var(--accent-color-blue);
+    opacity: 0.1;
+  }
+
+  /* Border colors */
+  .border-base {
+    border-color: var(--bright-border);
+  }
+
+  .border-emphasis {
+    border-color: var(--primary-color);
+  }
+
+  .border-error {
+    border-color: var(--accent-color-red);
+  }
+
+  .border-success {
+    border-color: var(--accent-color-green);
+  }
+
+  /* Gradient backgrounds */
+  .bg-gradient-primary {
+    background: linear-gradient(
+      61deg,
+      var(--light-gradient-start) 0%,
+      var(--light-gradient-end) 100%
+    );
+  }
+
+  .bg-gradient-muted {
+    background: linear-gradient(
+      145deg,
+      var(--mid-gradient-start),
+      var(--mid-gradient-end)
+    );
+  }
+
+  /* Table row backgrounds */
+  .bg-row-even {
+    background-color: var(--alternating-even);
+  }
+
+  .bg-row-odd {
+    background-color: var(--alternating-odd);
+  }
+
+  /* Hover states */
+  .hover\:bg-muted:hover {
+    background-color: var(--light-gray);
+    opacity: 0.2;
+  }
+
+  .hover\:text-emphasis:hover {
+    color: var(--primary-color);
+  }
+
+  .hover\:border-emphasis:hover {
+    border-color: var(--primary-color);
+  }
+
+  /* Focus states */
+  .focus\:border-emphasis:focus {
+    border-color: var(--primary-color);
+    outline: none;
+  }
+
+  /* Opacity variants */
+  .bg-opacity-75 {
+    opacity: 0.75;
+  }
+
+  .bg-opacity-50 {
+    opacity: 0.5;
+  }
+
+  .bg-opacity-25 {
+    opacity: 0.25;
+  }
+
+  /* Composite classes for common patterns */
+  .modal-overlay {
+    background-color: var(--black);
+    opacity: 0.5;
+  }
+
+  .modal-content {
+    background-color: var(--white);
+    color: var(--primary-dark);
+  }
+
+  .alert-success {
+    background-color: var(--accent-color-green);
+    opacity: 0.1;
+    color: var(--success-color);
+  }
+
+  .alert-error {
+    background-color: var(--accent-color-red);
+    opacity: 0.1;
+    color: var(--accent-color-red);
+  }
+
+  .alert-info {
+    background-color: var(--accent-color-blue);
+    opacity: 0.1;
+    color: var(--accent-color-blue);
+  }
+
+  .input-base {
+    background-color: var(--white);
+    color: var(--primary-dark);
+    border: 1px solid var(--bright-border);
+    padding: 0.5rem;
+    border-radius: var(--radius);
+  }
+
+  .input-base:focus {
+      outline: none;
+      border-color: var(--primary-color);
   }
 }
 

@@ -120,13 +120,13 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit, layout, rea
                     </p>
                     <p className={styles.tourLinkText}>Before you get started, <Link className={styles.tourLink} href="/readingtour">click here to take a tour of the reading interface.</Link></p>
                     {isMember ? (
-                        <p className="text-gray-600">
+                        <p className="text-muted">
                         As a valued member, you receive <strong className="font-semibold">1 free card and its interpretation daily</strong>. 
                         Feeling curious for more insight? Expand your daily reading to <strong className="font-semibold">3 cards at no extra cost</strong>. 
                         For those seeking comprehensive guidance, you have the option to use coins to explore a full spread of up to <strong className="font-semibold">7 cards</strong>.
                         </p>
                     ) : (
-                        <p className="text-gray-600">
+                        <p className="text-muted">
                         Welcome to your daily dose of insight. Each day, you are invited to receive <strong className="font-semibold">1 free card and its interpretation</strong>. 
                         Intrigued by what you find? Use coins to expand your reading up to <strong className="font-semibold">7 cards</strong>, choosing to stop and 
                         receive your interpretation after 3, 5, or the full 7 cards.

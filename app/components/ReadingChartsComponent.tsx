@@ -93,10 +93,11 @@ const Charts: React.FC = () => {
     const dailyMap = transactions.reduce((acc: Record<string, number>, txn) => {
       if (txn.type === 'Read') {
         const date = txn.timestamp.split('T')[0];
+        const amount = Math.abs(Number(txn.amount));
         if (date in acc) {
-          acc[date] += 1;
+          acc[date] += amount;
         } else {
-          acc[date] = 1;
+          acc[date] = amount;
         }
       }
       return acc;
@@ -131,7 +132,11 @@ const Charts: React.FC = () => {
 
   const processRunningTotal = (transactions: CoinTransactionSummary[]) => {
     let total = 0;
-    const allTotals = transactions.map(txn => {
+    const sortedTransactions = [...transactions].sort((a, b) => 
+      new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
+    );
+
+    const allTotals = sortedTransactions.map(txn => {
       total += Number(txn.amount);
       return {
         date: txn.timestamp.split('T')[0],

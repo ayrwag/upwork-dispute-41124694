@@ -20,7 +20,7 @@ const LoginOrSignup: React.FC = () => {
             style={{ color: '#e4dfdf', cursor: 'pointer' }}
             variant="ghost"
             size="3"
-            className="text-white responsive-text-sm font-noto"
+            className="text-base responsive-text-sm font-noto"
           >
             Sign up
           </Button>
@@ -34,7 +34,7 @@ const LoginOrSignup: React.FC = () => {
             style={{ color: 'white', cursor: 'pointer' }}
             variant="ghost"
             size="3"
-            className="text-white responsive-text-sm font-noto"
+            className="text-base responsive-text-sm font-noto"
           >
             Login
           </Button>

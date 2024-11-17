@@ -118,7 +118,7 @@ const SharePage: React.FC = () => {
                                 )}
                             </section>
                             {includeInterpretation && reading.readingstages.map(stage => stage.interpretation.interpretation && (
-                                <div key={stage.readingstageid} className="mt-4 p-4 bg-blue-100 rounded">
+                                <div key={stage.readingstageid} className="mt-4 p-4 bg-info rounded">
                                     <h2 className="text-xl font-semibold">Interpretation for Stage {stage.position}</h2>
                                     <p>{stage.interpretation.interpretation}</p>
                                     {stage.interpretation.keywords && (

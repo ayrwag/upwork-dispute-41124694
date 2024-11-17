@@ -24,11 +24,11 @@ const SunsetPage = () => {
 
   const PeacefulLogout = () => {
     return (
-      <div className={`max-w-3xl mx-auto mt-10 p-6 bg-white bg-opacity-35 shadow-md rounded-lg border border-blue-300 flex ${styles['form-container']}`}>
+      <div className={`max-w-3xl mx-auto mt-10 p-6 bg-base bg-opacity-35 shadow-md rounded-lg border border-emphasis flex ${styles['form-container']}`}>
         <div className={`w-1/2 ${styles['image-container']}`}>
           <Image src={sunsetImage} alt="Logged out" className="h-full object-cover rounded-l-lg" width={281} style={{ height: 'auto' }} priority />
         </div>
-        <div className={`w-1/2 pl-6 ${styles['form-content']}`}>
+        <div className={`w-1/2 pl-6 text-black ${styles['form-content']}`}>
           <p>Thank you for visiting Atmospheric Arcana. You have successfully logged out.</p>
           <p>We hope to see you again soon. Feel free to return whenever you&apos;re ready for another tarot reading.</p>
           <p>Meanwhile, enjoy the calm and serenity that follows every sunset. Peace and clarity await you.</p>
