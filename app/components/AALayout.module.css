@@ -637,6 +637,39 @@
   width: 100%;
 }
 
+.formContainer {
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+.inputGroup {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--bright-border);
+  border-radius: var(--radius);
+  background-color: var(--white);
+  color: var(--primary-dark);
+}
+
+.errortext {
+  color: var(--accent-color-red);
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.successText {
+  color: var(--success-color);
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
 @media (max-width: 768px) {
   .outer {
     padding: 10px;
@@ -752,6 +785,16 @@
 
   .textRight {
     text-align: left;
+  }
+
+  .inputGroup {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .input {
+    width: 100%;
+    margin-bottom: 0.5rem;
   }
 }
 

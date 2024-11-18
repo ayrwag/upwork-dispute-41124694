@@ -59,14 +59,23 @@ const ValidatePage: React.FC = () => {
         }
     };
 
-    const renderForm = () => (
-        <form onSubmit={handleSubmit}>
-            <span className="flex">
-                <label>
-                    <input type="text" className="mr-4 input-base" value={code} onChange={handleCodeChange} />
-                </label>
-                <CustomButton type="submit">Validate</CustomButton>
-            </span>
+    const renderForm = (deviceType: string) => (
+        <form onSubmit={handleSubmit} className={styles.formContainer}>
+            <div className={styles.inputGroup}>
+                <input 
+                    type="text" 
+                    className={styles.input}
+                    value={code} 
+                    onChange={handleCodeChange}
+                    placeholder="Enter code"
+                />
+                <CustomButton 
+                    type="submit"
+                    overrideStyles={deviceType === 'mobile' ? { width: '100%' } : undefined}
+                >
+                    Validate
+                </CustomButton>
+            </div>
             {error && (
                 <div className={styles.errortext}>
                     <p>{error}</p>
@@ -103,7 +112,7 @@ const ValidatePage: React.FC = () => {
                             <h3>Welcome to Atmospheric Arcana!</h3>
                             {renderWelcomeText()}
                             <h3>Enter the validation code sent to your email</h3>
-                            {renderForm()}
+                            {renderForm(deviceType)}
                             <Image 
                                 src="/validate.png" 
                                 alt="Welcome!" 
@@ -133,7 +142,7 @@ const ValidatePage: React.FC = () => {
                                 spacingBelow='none'
                                 roundedCorners='bottom'
                             >
-                                {renderForm()}
+                                {renderForm(deviceType)}
                             </Section>
                         </>
                     )}
