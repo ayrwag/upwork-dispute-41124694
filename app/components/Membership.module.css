@@ -81,6 +81,13 @@
     margin-right: 0.5rem;
 }
 
+.membershipDateRange {
+    font-family: 'NotoSans-Regular', sans-serif;
+    font-size: 1rem;
+    color: var(--light-gray);
+    line-height: 1.4;
+  }
+  
 /* Mobile specific styles */
 @media (max-width: 640px) {
     .section {
@@ -129,7 +136,12 @@
         font-weight: bold;
         color: var(--accent-color-blue);
     }
-}
+    .membershipDateRange {
+        font-size: 0.85rem;
+        text-align: left;
+        margin-top: 0.25rem;
+      }
+  }
 
 @media (min-width: 640px) and (max-width: 1440px) {
     .section {

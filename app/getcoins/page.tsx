@@ -107,11 +107,10 @@ const GetCoinsPage: React.FC = () => {
                 </div>
                 <main className={styles.newmain}>
                     {isPurchased && purchasedProduct? (
-                        <div style={{ position: 'absolute', zIndex: 100 }}>
-                            <div className={styles.content}>
-                                <h1>Purchase successful!</h1>
-                                <FeaturedPackage product={purchasedProduct} />
-                            </div>
+                        <div className={styles.purchaseSuccess}>
+                            <h2 className={styles.purchaseTitle}>Purchase successful!</h2>
+                            <p className={styles.purchaseLabel}>Payment for:</p>
+                            <FeaturedPackage product={purchasedProduct} />
                         </div>
                     ) : (
                         <div className={styles.centerMe} style={{ zIndex: 100 }}>

@@ -1,0 +1,90 @@
+/* app/components/purchasecomponents/InsufficientCoinsAlert.module.css */
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 10;
+    overflow-y: auto;
+  }
+  
+  .modalContainer {
+    position: relative;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--radius);
+    border: 1px solid var(--bright-border);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+    width: 100%;
+    max-width: 28rem;
+    margin: 2rem auto;
+    backdrop-filter: blur(8px);
+  }
+  
+  .modalContent {
+    padding: 1rem;
+  }
+  
+  .modalHeader {
+    display: flex;
+    align-items: start;
+    gap: 0.75rem;
+  }
+  
+  .iconContainer {
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: rgba(128, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.25rem;
+  }
+  
+  .icon {
+    width: 2rem;
+    height: 2rem;
+    color: var(--accent-color-red);
+  }
+  
+  .modalBody {
+    flex-grow: 1;
+  }
+  
+  .modalTitle {
+    font-family: 'Caudex', sans-serif;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+  }
+  
+  .modalMessage {
+    font-family: 'NotoSans-Regular', sans-serif;
+    font-size: 1rem;
+    color: var(--light-gray);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+  
+  .modalFooter {
+    background-color: rgba(182, 212, 243, 0.2);
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    border-top: 1px solid var(--bright-border);
+  }
+  
+  @media (max-width: 640px) {
+    .modalTitle {
+      font-size: 1.25rem;
+    }
+  
+    .modalMessage {
+      font-size: 0.9rem;
+    }
+  }
