@@ -1,4 +1,31 @@
-.horoscopeDisplay {
+/* app/horoscope/HoroscopePage.module.css */
+.contentContainer {
+    height: 90vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .content {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    padding: 0 20px;
+    width: 100%;
+    margin: 0 auto;
+    margin-top: 5vh;
+    text-align: justify;
+  }
+  
+  .content h1 {
+    font-family: 'Caudex', sans-serif;
+    color: var(--primary-dark);
+    font-size: 3.7rem;
+    text-align: center;
+    margin: 0.3rem 0 1rem;
+  }
+
+  .horoscopeDisplay {
     max-width: 800px;
     margin: 0 auto;
     margin-bottom: 2rem;
@@ -39,4 +66,311 @@
     margin-top: 2rem;
     margin-bottom: 0;
     color: var(--dark-gray);
-}
+  }
+  
+  .mainContent {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  
+  .currentSign {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    transition: transform 0.3s ease;
+  }
+  
+  .currentSign:hover {
+    transform: translateY(-2px);
+  }
+  
+  .mobileContainer {
+    padding-bottom: 5rem;
+  }
+  
+  .signSymbol {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    font-size: 5rem;
+    font-family: serif;
+    opacity: 0.2;
+    color: var(--primary-dark);
+  }
+  
+  .signHeader h2 {
+    font-family: 'Caudex', sans-serif;
+    font-size: 2.8rem;
+    color: var(--primary-dark);
+    margin: 0;
+    line-height: 1.2;
+  }
+  
+  .signHeader {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .headerSymbol {
+    font-size: 3.5rem;
+    color: var(--primary-dark);
+  }
+  
+  .signDates {
+    font-family: 'NotoSans', sans-serif;
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+    margin: 0.3rem 0 0;
+    opacity: 0.8;
+  } 
+  .horoscopeContent {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+  }
+  
+  .horoscopeText {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--primary-dark);
+    margin-bottom: 1rem;
+  }
+  
+  .elementTag {
+    text-align: center;
+    font-style: italic;
+    color: var(--primary-dark);
+    opacity: 0.8;
+    margin-bottom: 1rem;
+  }
+  
+  .signSelector {
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    margin-bottom: 2rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .signSelector:hover {
+    background: rgba(255, 255, 255, 0.8);
+  }
+  
+  .selectorHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+    color: var(--primary-dark);
+  }
+  
+  .signGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 5rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .signCard {
+    background: rgba(255, 255, 255, 0.4);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+  }
+  
+  .signCard:hover {
+    background: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+  }
+  
+  .signCard.active {
+    background: rgba(255, 255, 255, 0.8);
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .signCardContent {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .signCardSymbol {
+    font-size: 2rem;
+    font-family: serif;
+  }
+  
+  .signCardInfo {
+    flex: 1;
+  }
+  
+  .signCardTitle {
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin: 0;
+  }
+  
+  .signCardElement {
+    font-size: 0.875rem;
+    color: var(--primary-dark);
+    opacity: 0.8;
+    margin: 0;
+  }
+  
+  .navigationControls {
+    position: fixed;
+    bottom: 2rem;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    z-index: 5;
+    pointer-events: none;
+  }
+  
+  .navButton {
+    background: rgba(255, 255, 255, 0.6);
+    border: none;
+    border-radius: 50%;
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    pointer-events: auto;
+  }
+  
+  .navButton:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: translateY(-2px);
+  }
+
+  .backToMySign {
+    display: block;
+    width: fit-content;
+    margin: 1rem auto 0;
+    padding: 0.5rem 1.5rem;
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(4, 60, 113, 0.3);
+    border-radius: 2rem;
+    color: var(--primary-dark);
+    font-family: NotoSans, sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .backToMySign:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: translateY(-1px);
+  }
+  
+  .elementFire { background: linear-gradient(135deg, rgba(255, 166, 0, 0.2), rgba(255, 69, 0, 0.2)); }
+  .elementEarth { background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(0, 150, 136, 0.2)); }
+  .elementAir { background: linear-gradient(135deg, rgba(33, 150, 243, 0.2), rgba(3, 169, 244, 0.2)); }
+  .elementWater { background: linear-gradient(135deg, rgba(0, 188, 212, 0.2), rgba(25, 118, 210, 0.2)); }
+  
+  .loadingPulse {
+    animation: pulse 2s infinite;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 0.75rem;
+    height: 8rem;
+  }
+  
+  @keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 0.8; }
+    100% { opacity: 0.6; }
+  }
+  
+  @media (max-width: 768px) {
+    .content h1 {
+      font-size: 2.4rem;
+      margin: 0.5rem 0 0rem;
+    }
+    
+    .mainContent {
+      padding-top: 0;
+    }
+  
+    .currentSign {
+      margin-top: 0;
+    }
+    
+    .signGrid {
+      grid-template-columns: 1fr;
+    }
+    
+    .horoscopeText {
+      font-size: 1.1rem;
+    }
+    
+    .signHeader h2 {
+      font-size: 1.75rem;
+    }
+    
+    .navigationControls {
+      bottom: 1rem;
+    }
+    
+    .signSymbol {
+      font-size: 4rem;
+    }
+  }
+
+  @media (min-width: 769px) {
+    .mainContent {
+      padding-top: 1rem;
+    }
+
+    .signSelector {
+      display: none;
+    }
+      
+    .signGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .currentSign {
+      padding: 1rem;
+    }
+    
+    .horoscopeContent {
+      padding: 1rem;
+    }
+    
+    .signSymbol {
+      font-size: 3rem;
+    }
+    
+    .navButton {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+  }
