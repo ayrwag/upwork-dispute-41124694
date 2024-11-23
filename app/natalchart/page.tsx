@@ -1,0 +1,441 @@
+// app/natalchart/page.tsx
+'use client';
+import React, { useState, useEffect } from 'react';
+import { useAuthConfig } from '../hooks/useAuthConfig';
+import { useUserStore } from '../store/userStore';
+import axios from 'axios';
+import { createAuthHeaders } from '../../lib/utils';
+import PubLayout from '../components/PubLayout';
+import styles from './Page.module.css';
+import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
+import TopStatusBar from '../components/TopStatusBar';
+import LogoComponent from '../components/statusbar/LogoComponent';
+import LoginOrSignup from '../components/LoginOrSignup';
+import { ValidateCtaToast } from '../components/ValidateCtaToast';
+import CustomButton from '../components/CustomButton';
+import { useRouter } from 'next/navigation';
+import NatalChart from '../components/NatalChart';
+import { useDeviceType } from '../hooks/useDeviceType';
+import debounce from 'lodash/debounce';
+
+interface Location {
+  display_name: string;
+  lat: string;
+  lon: string;
+}
+
+interface PlanetaryPosition {
+  latitude: number;
+  longitude: number;
+}
+
+interface NatalChartData {
+  userid: string;
+  sunsign: string;
+  moonsign: string;
+  ascendantsign: string;
+  planets: {
+    sun: PlanetaryPosition;
+    moon: PlanetaryPosition;
+    mercury: PlanetaryPosition;
+    venus: PlanetaryPosition;
+    mars: PlanetaryPosition;
+    jupiter: PlanetaryPosition;
+    saturn: PlanetaryPosition;
+  };
+}
+
+interface ChartRequestData {
+  year: number;
+  month: number;
+  day: number;
+  hour: number;
+  minute: number;
+  second: number;
+  timezone: string;
+  latitude: number;
+  longitude: number;
+}
+
+interface KeyboardNavigationState {
+    highlightedIndex: number;
+}
+
+const ChartRequestForm: React.FC<{
+  onSubmit: (data: ChartRequestData) => Promise<void>;
+}> = ({ onSubmit }) => {
+  // Form data state
+  const [formData, setFormData] = useState<ChartRequestData>({
+    year: new Date().getFullYear(),
+    month: new Date().getMonth() + 1,
+    day: new Date().getDate(),
+    hour: 12,
+    minute: 0,
+    second: 0,
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    latitude: 0,
+    longitude: 0
+  });
+
+  // Location search state
+  const [locationSearch, setLocationSearch] = useState('');
+  const [locationResults, setLocationResults] = useState<Location[]>([]);
+  const [isSearching, setIsSearching] = useState(false);
+  const [selectedLocation, setSelectedLocation] = useState<string>('');
+  const [keyboardNav, setKeyboardNav] = useState<KeyboardNavigationState>({
+    highlightedIndex: -1
+  });
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (locationResults.length === 0) return;
+  
+    switch (e.key) {
+      case 'ArrowDown':
+        e.preventDefault();
+        setKeyboardNav(prev => ({
+          highlightedIndex: Math.min(prev.highlightedIndex + 1, locationResults.length - 1)
+        }));
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        setKeyboardNav(prev => ({
+          highlightedIndex: Math.max(prev.highlightedIndex - 1, -1)
+        }));
+        break;
+      case 'Enter':
+        e.preventDefault();
+        if (keyboardNav.highlightedIndex >= 0) {
+          handleLocationSelect(locationResults[keyboardNav.highlightedIndex]);
+        }
+        break;
+      case 'Escape':
+        e.preventDefault();
+        setLocationResults([]);
+        setKeyboardNav({ highlightedIndex: -1 });
+        break;
+    }
+  };
+  
+  // Date and time input states
+  const [dateInput, setDateInput] = useState(() => {
+    const today = new Date();
+    return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  });
+  const [timeInput, setTimeInput] = useState('12:00');
+
+  // Location search function
+  const searchLocations = React.useCallback(async (query: string) => {
+    if (!query.trim() || query.length < 3) {
+      setLocationResults([]);
+      return;
+    }
+
+    setIsSearching(true);
+    try {
+      const response = await axios.get(
+        `https://nominatim.openstreetmap.org/search`, {
+          params: {
+            q: query,
+            format: 'json',
+            addressdetails: 1,
+            limit: 10
+          }
+        }
+      );
+      setLocationResults(response.data);
+    } catch (error) {
+      console.error('Error searching locations:', error);
+      setLocationResults([]);
+    } finally {
+      setIsSearching(false);
+    }
+  }, []);
+
+  const debouncedSearch = React.useMemo(
+    () => debounce(searchLocations, 300),
+    [searchLocations]
+  );
+
+  React.useEffect(() => {
+    return () => {
+      debouncedSearch.cancel();
+    };
+  }, [debouncedSearch]);
+
+  // Handlers
+  const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newDate = e.target.value;
+    setDateInput(newDate);
+    
+    if (newDate) {
+      const [year, month, day] = newDate.split('-').map(Number);
+      setFormData(prev => ({
+        ...prev,
+        year,
+        month,
+        day
+      }));
+    }
+  };
+
+  const handleTimeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newTime = e.target.value;
+    setTimeInput(newTime);
+    
+    if (newTime) {
+      const [hour, minute] = newTime.split(':').map(Number);
+      setFormData(prev => ({
+        ...prev,
+        hour,
+        minute
+      }));
+    }
+  };
+
+  const handleLocationSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setLocationSearch(value);
+    setKeyboardNav({ highlightedIndex: -1 });
+    if (value.length >= 3) {
+      debouncedSearch(value);
+    } else {
+      setLocationResults([]);
+    }
+  };
+
+  const handleLocationSelect = (location: Location) => {
+    setFormData(prev => ({
+      ...prev,
+      latitude: parseFloat(location.lat),
+      longitude: parseFloat(location.lon)
+    }));
+    setSelectedLocation(location.display_name);
+    setLocationResults([]);
+    setLocationSearch('');
+    setKeyboardNav({ highlightedIndex: -1 });
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onSubmit(formData);
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className={styles.chartForm}>
+      <h2>Generate Your Natal Chart</h2>
+      
+      <div className={styles.formGroup}>
+        <label>Birth Date</label>
+        <input
+          type="date"
+          value={dateInput}
+          onChange={handleDateChange}
+          required
+          max={new Date().toISOString().split('T')[0]}
+        />
+      </div>
+
+      <div className={styles.formGroup}>
+        <label>Birth Time</label>
+        <input
+          type="time"
+          value={timeInput}
+          onChange={handleTimeChange}
+          required
+        />
+      </div>
+
+      <div className={styles.formGroup}>
+        <label>Birth Location</label>
+        <div className={styles.locationInputWrapper}>
+        <input
+            type="text"
+            value={locationSearch}
+            onChange={handleLocationSearchChange}
+            onKeyDown={handleKeyDown}
+            placeholder="Enter city name..."
+            className={styles.locationInput}
+            autoComplete="off"
+        />
+        {locationResults.length > 0 && (
+            <div className={styles.searchTips}>
+            Use ↑↓ keys to navigate, Enter to select
+            </div>
+        )}
+        </div>
+        
+        {locationSearch.length > 0 && locationSearch.length < 3 && (
+        <div className={styles.searchHint}>
+            Please enter at least 3 characters
+        </div>
+        )}
+        
+        {selectedLocation && (
+        <div className={styles.selectedLocation}>
+            <div className={styles.selectedLocationLabel}>Selected Location:</div>
+            <div className={styles.selectedLocationValue}>{selectedLocation}</div>
+        </div>
+        )}
+        
+        {isSearching && locationSearch.length >= 3 && (
+        <div className={styles.searchingIndicator}>
+            Searching...
+        </div>
+        )}
+        
+        {locationResults.length > 0 && (
+        <div 
+            className={styles.locationResults}
+            onMouseDown={(e) => e.preventDefault()}
+        >
+            {locationResults.map((location, index) => (
+            <div
+                key={index}
+                className={`${styles.locationResult} ${
+                index === keyboardNav.highlightedIndex ? styles.highlighted : ''
+                }`}
+                onClick={() => handleLocationSelect(location)}
+            >
+                {location.display_name}
+                {index === keyboardNav.highlightedIndex && (
+                <span className={styles.selectHint}>Press Enter to select</span>
+                )}
+            </div>
+            ))}
+        </div>
+        )}
+    </div>
+
+      <button 
+        type="submit" 
+        className={styles.submitButton}
+        disabled={!selectedLocation}
+      >
+        Generate Chart
+      </button>
+    </form>
+  );
+};
+
+const NatalChartPage: React.FC = () => {
+  const token = useAuthConfig();
+  const [chartData, setChartData] = useState<NatalChartData | null>(null);
+  const [isLoadingChart, setIsLoadingChart] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const user = useUserStore((state) => state.user);
+  const router = useRouter();
+  const deviceType = useDeviceType();
+
+  useEffect(() => {
+    if (!user) {
+      setIsLoadingChart(false);
+      return;
+    }
+
+    const fetchNatalChart = async () => {
+      if (!token || token === 'invalid token') {
+        setIsLoadingChart(false);
+        return;
+      }
+
+      console.log('Fetching natal chart...');
+      const headers = createAuthHeaders(token);
+      try {
+        const response = await axios.get(
+          `${process.env.NEXT_PUBLIC_API_BASE_URL}/natalcharts/`,
+          headers
+        );
+        console.log(response.data);
+        setChartData(response.data);
+      } catch (error: any) {
+        if (error.response?.status !== 404) {
+          setError('There was an error fetching your natal chart. Please try again later.');
+        } else {
+            console.log('Did not find your chart.');
+        }
+      } finally {
+        setIsLoadingChart(false);
+      }
+    };
+
+    fetchNatalChart();
+  }, [token, user]);
+
+  const handleChartRequest = async (data: ChartRequestData) => {
+    if (!token || !user) return;
+    console.log('Requesting chart with data:', data);
+
+    setIsLoadingChart(true);
+    const headers = createAuthHeaders(token);
+    
+    try {
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/natalcharts/`,
+        data,
+        headers
+      );
+      console.log('Chart data:', response.data);
+      setChartData(response.data);
+      setError(null);
+    } catch (error: any) {
+      if (error.response?.status === 400) {
+        setError('You already have a natal chart generated. Please refresh the page to view it.');
+      } else {
+        setError('There was an error generating your natal chart. Please try again later.');
+      }
+    } finally {
+      setIsLoadingChart(false);
+    }
+  };
+
+  return (
+    <PubLayout>
+      <BreadcrumbComponent location="Natal Chart" />
+      {user ? (
+        <TopStatusBar />
+      ) : (
+        <>
+          <div className={styles.statusbar}>
+            <LogoComponent />
+          </div>
+          <div className={styles.loginSignup}>
+            <LoginOrSignup />
+          </div>
+        </>
+      )}
+      <div className={styles.contentContainer}>
+        <div className={styles.content}>
+          <h1>Your Natal Chart</h1>
+        </div>
+        <main className={styles.newmain}>
+          {isLoadingChart && <div>Loading...</div>}
+          {!isLoadingChart && !user && (
+            <div className={styles.visitorMessage}>
+              <h2>Sign up to generate your natal chart!</h2>
+              <p>Create an account to access your personalized astrological birth chart.</p>
+            </div>
+          )}
+          {!isLoadingChart && user && !chartData && !error && (
+            <ChartRequestForm onSubmit={handleChartRequest} />
+          )}
+          {!isLoadingChart && chartData && (
+            <div className={styles.chartContainer}>
+              <NatalChart data={chartData} />
+            </div>
+          )}
+        </main>
+      </div>
+      {error && (
+        <div className={styles.error}>
+          <p>{error}</p>
+        </div>
+      )}
+      <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
+      <CustomButton type='close' onClick={() => router.back()}>
+        Close
+      </CustomButton>
+    </PubLayout>
+  );
+};
+
+export default NatalChartPage;

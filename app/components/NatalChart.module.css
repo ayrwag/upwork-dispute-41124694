@@ -1,0 +1,386 @@
+/* app/components/NatalChart.module.css */
+.container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    padding: 2rem;
+    gap: 2rem;
+  }
+  
+  .placementsBox {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    background: var(--white);
+    padding: 1.2rem 1.8rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    z-index: 10;
+  }
+  
+  .placementsTitle {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+  }
+  
+  .placement {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .placementSymbol {
+    width: 1.5rem;
+    text-align: center;
+    color: var(--primary-dark);
+  }
+  
+  .mainContent {
+    flex-direction: row;
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    width: 100%;
+    max-width: 1200px;
+  }
+
+  .chartArea {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .legendArea {
+    flex: 0 0 280px;
+  }
+  
+  .legendBox {
+    background: var(--white);
+    padding: 1.2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .legendTitle {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .legendTitle:first-child {
+    margin-top: 0;
+  }
+  
+  .planetItem {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+  }
+  
+  .planetItem,
+  .planetItem:hover {
+    background-color: var(--light-line-hover);
+  }
+  
+  .planetSymbol {
+    width: 1.5rem;
+    text-align: center;
+    color: var(--accent-color-blue);
+  }
+  
+  .aspectLine {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem;
+    margin-bottom: 0.3rem;
+  }
+  .aspectLine:hover {
+    background-color: var(--light-line-hover);
+  }
+  
+  .aspectSample {
+    width: 1.5rem;
+    height: 2px;
+    flex-shrink: 0;
+  }
+  
+  .aspectText {
+    font-size: 0.9rem;
+    color: var(--primary-dark);
+    line-height: 1;
+  }
+  
+  /* SVG-specific styles */
+  .planetSymbolSvg {
+    transition: all 0.2s;
+  }
+  
+  .planetSymbolSvg.highlighted {
+    transform: scale(1.2);
+  }
+  
+  .aspectLineSvg {
+    transition: all 0.2s;
+    opacity: 0.5;
+    stroke-width: 1;
+  }
+  
+  .aspectLineSvg.highlighted {
+    opacity: 1;
+    stroke-width: 2;
+  }
+
+  .detailedExplanation {
+    width: 100%;
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    line-height: 1.6;
+    margin-top: 2rem;
+  }
+  
+  .explanationTitle {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+  
+  .signSection {
+    margin-bottom: 1.5rem;
+  }
+  
+  .signSection strong {
+    color: var(--primary-color);
+  }
+  
+  .signSection .signName {
+    color: var(--accent-color-blue);
+    font-weight: normal;
+  }
+  
+  .planetaryPlacements {
+    margin-top: 2rem;
+  }
+  
+  .planetaryPlacements h3 {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+  
+  .planetList {
+    list-style-type: none;
+    padding: 0;
+  }
+  
+  .planetList li {
+    margin-bottom: 1rem;
+    color: var(--primary-dark);
+    line-height: 1.6;
+  }
+  
+  .planetList strong {
+    color: var(--primary-color);
+  }
+  
+  .planetList .coordinates {
+    color: var(--light-gray);
+    font-style: italic;
+  }
+
+  .aspectsSection {
+    margin-top: 2rem;
+  }
+  
+  .aspectsSection h3 {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+  
+  .aspectsSection p {
+    color: var(--primary-dark);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+  
+  .aspectsList {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 2rem;
+  }
+  
+  .aspectsList li {
+    margin-bottom: 0.75rem;
+    color: var(--primary-dark);
+    line-height: 1.6;
+  }
+  
+  .aspectsList strong {
+    color: var(--primary-color);
+  }
+  
+  .readingSection {
+    margin-top: 2rem;
+    border-top: 1px solid var(--bright-border);
+    padding-top: 2rem;
+  }
+  
+  .readingSection h3 {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+  
+  .readingSection p {
+    color: var(--primary-dark);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+  
+  .readingSection p:last-child {
+    font-style: italic;
+    color: var(--accent-color-blue);
+  }
+
+  @media (max-width: 640px) {
+    .container {
+      padding: 1rem;
+      gap: 1rem;
+      width: 100vw;
+    }
+  
+    .placementsBox {
+      position: static;
+      width: 100%;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+  
+    .mainContent {
+      flex-direction: column;
+      gap: 1rem;
+    }
+  
+    .chartArea {
+      width: 100%;
+      min-height: auto;
+    }
+  
+    .legendArea {
+      width: 100%;
+    }
+  
+    .legendBox {
+      padding: 1rem;
+    }
+  
+    .planetItem {
+      padding: 0.5rem;
+    }
+  
+    .aspectLine {
+      padding: 0.5rem;
+    }
+  
+    .detailedExplanation {
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+  
+    .explanationTitle {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+  
+    .signSection {
+      margin-bottom: 1rem;
+    }
+  
+    .planetaryPlacements {
+      margin-top: 1rem;
+    }
+  
+    .planetaryPlacements h3 {
+      font-size: 1.1rem;
+    }
+  
+    .planetList li {
+      margin-bottom: 0.75rem;
+    }
+  
+    /* Improve readability of coordinates on mobile */
+    .planetList .coordinates {
+      display: block;
+      margin: 0.25rem 0;
+    }
+  
+    .aspectsSection {
+      margin-top: 1rem;
+    }
+  
+    .aspectsSection h3 {
+      font-size: 1.1rem;
+    }
+  
+    .aspectsList {
+      margin-bottom: 1rem;
+    }
+  
+    .readingSection {
+      margin-top: 1rem;
+      padding-top: 1rem;
+    }
+  
+    .readingSection h3 {
+      font-size: 1.1rem;
+    }
+  
+    /* Adjust SVG chart size for mobile */
+    .svg {
+      width: 100%;
+      height: auto;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+  
+    /* Make planet symbols and text more readable on mobile */
+    .planetSymbolSvg {
+      font-size: 30px;
+    }
+
+    .planetSymbolSvg.highlighted {
+        font-size: 35px;
+    }
+  
+    /* Ensure aspect lines are visible on smaller screens */
+    .aspectLineSvg {
+      stroke-width: 1.5;
+    }
+
+    .aspectText {
+        line-height: 0.5;
+    }
+
+    .planetItem {
+        line-height: 0.5;
+    }
+}

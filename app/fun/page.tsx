@@ -52,7 +52,7 @@ const FunPage = () => {
                         imageSrc="/icons/funandgames.png"
                         title="Birth Chart Analysis"
                         description="Curious about what the stars say about you? Our detailed birth chart analysis reveals your astrological blueprint."
-                        url={''}
+                        url={'/natalchart'}
                     />
                     <JourneyItem
                         imageSrc="/icons/funandgames.png"

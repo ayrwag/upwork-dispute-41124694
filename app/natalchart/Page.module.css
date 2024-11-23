@@ -1,0 +1,191 @@
+/* app/natalchart/Page.module.css */
+.contentContainer {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .content h1 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  
+  .chartContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+  
+  .chartInfo {
+    background: white;
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .chartForm {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 3rem;
+  }
+  
+  .formGroup {
+    margin-bottom: 1.5rem;
+  }
+  
+  .formGroup label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  
+  .formGroup input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 0.25rem;
+  }
+  
+  .submitButton {
+    width: 100%;
+    padding: 0.75rem;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  
+  .submitButton:hover {
+    background: #357abd;
+  }
+  
+  .error {
+    color: #dc3545;
+    text-align: center;
+    margin: 1rem 0;
+  }
+  
+  .visitorMessage {
+    text-align: center;
+    padding: 2rem;
+  }
+  
+  .loginSignup {
+    margin: 2rem 0;
+    text-align: center;
+  }
+  
+  .statusbar {
+    padding: 1rem;
+    background: #f8f9fa;
+  }
+
+  .locationInputWrapper {
+    position: relative;
+  }
+  
+  .locationInput {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 0.25rem;
+    margin-bottom: 0.5rem;
+  }
+    
+  .locationResults {
+    position: absolute;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 0.25rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    margin-top: 0.25rem;
+  }
+
+  .locationResult {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .locationResult:hover,
+  .locationResult.highlighted {
+    background: #f0f7ff;
+  }
+  
+  .searchTips {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    color: #666;
+    background: #f5f5f5;
+    padding: 0.25rem 0.5rem;
+    border-radius: 3px;
+    pointer-events: none;
+  }
+  
+  .selectedLocation {
+    margin-top: 0.5rem;
+    color: var(--primary-color);
+    padding: 1rem;
+    background: var(--light-gradient-end);
+    border: 2px solid var(--accent-color-blue);
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+  
+  .selectedLocationLabel {
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+  }
+  
+  .selectedLocationValue {
+    font-weight: 500;
+  }
+  
+  .searchingIndicator {
+    font-size: 0.875rem;
+    color: #666;
+    margin-top: 0.25rem;
+  }
+  
+  .formGroup {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+
+  .searchHint {
+    font-size: 0.875rem;
+    color: #666;
+    margin-top: 0.25rem;
+  }
+
+  .selectHint {
+    font-size: 0.75rem;
+    color: #666;
+    font-style: italic;
+    margin-left: 1rem;
+  }
+
+@media (max-width: 640px) {
+    .content h1 {
+        margin-top: 3rem;
+        margin-bottom: 0;
+    }
+}
