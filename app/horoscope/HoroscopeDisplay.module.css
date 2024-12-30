@@ -1,0 +1,195 @@
+.horoscopeContent {
+    font-family: 'Caudex', serif;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 1rem;
+    padding: 2rem;
+    position: relative;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  }
+  
+  .horoscopeHeader {
+    margin-bottom: 1.5rem;
+  }
+  
+  .horoscopeContent h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #1a365d;
+    margin-bottom: 1.5rem;
+    font-family: 'Caudex', serif;
+    letter-spacing: -0.02em;
+  }
+  
+  .horoscopeContent h2 {
+    font-size: 1.875rem;
+    line-height: 1.3;
+    font-weight: 600;
+    color: #2d4a72;
+    margin-top: 0rem;
+    margin-bottom: 1rem;
+    font-family: 'Caudex', serif;
+  }
+  
+  .horoscopeContent p {
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: #2d3748;
+    margin-bottom: 1.25rem;
+    font-family: 'NotoSans', sans-serif;
+  }
+  
+  .horoscopeContent ul {
+    margin: 1.5rem 0;
+    padding-left: 1.5rem;
+  }
+  
+  .horoscopeContent li {
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: #2d3748;
+    margin-bottom: 0.75rem;
+    font-family: 'NotoSans', sans-serif;
+  }
+  
+  .timeframeTabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    justify-content: center;
+  }
+
+  .timeframeTab {
+    padding: 10px 20px;
+    border: none;
+    background: #f0f0f0;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .timeframeTab:hover {
+    background: #e0e0e0;
+  }
+
+  .timeframeTab.active {
+    background: #333;
+    color: white;
+  }
+
+  .zodiacGrid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+
+  .zodiacButton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 10px;
+    border: 2px solid var(--element-color);
+    background: white;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .zodiacButton:hover {
+    background: var(--element-color-light);
+    transform: translateY(-2px);
+  }
+
+  .zodiacButton.active {
+    background: var(--element-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .zodiacSymbol {
+    font-size: 24px;
+    margin-bottom: 5px;
+  }
+
+  .zodiacName {
+    font-size: 14px;
+  }
+
+  .horoscopeDates {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    font-size: 14px;
+    color: #666;
+  }
+
+  .element {
+    padding: 4px 12px;
+    border-radius: 12px;
+    color: white;
+    font-weight: 500;
+  }
+
+  .readingDate {
+    margin-left: auto;
+    font-style: italic;
+  }
+
+  /* Additional styles for the horoscope container */
+  .contentWrapper {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    position: relative;
+  }
+  
+  /* Style for dates and metadata */
+  .metadata {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-bottom: 2rem;
+    font-family: 'NotoSans', sans-serif;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 1rem;
+  }
+
+  .toggleContainer {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 10;
+  }
+
+  @media (max-width: 768px) {
+    .zodiacGrid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .timeframeTabs {
+      flex-wrap: wrap;
+    }
+
+    .horoscopeContent h1 {
+        font-size: 2rem;
+    }
+
+    .horoscopeContent h2 {
+      font-size: 1.5rem;
+    }
+
+    .horoscopeContent p,
+    .horoscopeContent li {
+      font-size: 1rem;
+    }
+  }
+  @media (maxWidth: 480px) {
+    .zodiac-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }

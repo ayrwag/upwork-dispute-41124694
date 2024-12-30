@@ -1,6 +1,7 @@
 // app/horoscope/EnhancedHoroscope.tsx
 import React, { useState, useEffect } from 'react';
 import styles from './HoroscopePage.module.css';
+import CreateAccountButton from '../components/CreateAccountButton';
 
 interface ZodiacSign {
   sign: string;
@@ -15,6 +16,7 @@ interface EnhancedHoroscopeProps {
   horoscope: string;
   onSignSelect: (sign: string) => Promise<void>;
   isMobile: boolean;
+  isLoggedIn?: boolean;
 }
 
 const zodiacSigns: ZodiacSign[] = [
@@ -37,7 +39,8 @@ const zodiacSigns: ZodiacSign[] = [
     currentSign,
     horoscope,
     onSignSelect,
-    isMobile
+    isMobile,
+    isLoggedIn = false
   }) => {
   const [showAll, setShowAll] = useState<boolean>(!isMobile);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -71,7 +74,8 @@ const zodiacSigns: ZodiacSign[] = [
     return (
     <div className={`${styles.contentContainer} ${isMobile ? styles.mobileContainer : ''}`}>
       <div className={styles.pageBackground} />
-      <div className={styles.mainContent}>
+      {isLoggedIn ? (
+        <div className={styles.mainContent}>
         <div className={`${styles.currentSign} ${styles[`element${currentSignData.element}`]}`}>
           <span className={styles.signSymbol}>{currentSignData.symbol}</span>
           
@@ -166,7 +170,32 @@ const zodiacSigns: ZodiacSign[] = [
             →
           </button>
         </div>
-      </div>
+        </div>
+      ) : (
+        // New visitor experience
+        <div className={styles.visitorContent}>
+          <div className={styles.sampleHoroscope}>
+            <h2>Daily Horoscope Preview</h2>
+            <p>{horoscope?.substring(0, 150) || 'nothing to show'}...</p>
+            <div className={styles.centerMe}>
+              <CreateAccountButton />
+            </div>
+          </div>
+          <div className={styles.signPreview}>
+            {/* Show limited sign selection */}
+            {zodiacSigns.slice(0, 4).map((zodiac) => (
+              <button
+                key={zodiac.sign}
+                onClick={() => handleSignChange(zodiac.sign)}
+                className={styles.previewSignCard}
+              >
+                <span>{zodiac.symbol}</span>
+                <span>{zodiac.sign}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

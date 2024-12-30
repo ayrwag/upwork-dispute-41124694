@@ -17,8 +17,8 @@ import { ValidateCtaToast } from '../components/ValidateCtaToast';
 import SaveBirthdate from '../components/SaveBirthdate';
 import CustomButton from '../components/CustomButton';
 import { useRouter } from 'next/navigation';
-import EnhancedHoroscope from './EnhancedHoroscope';
 import { useDeviceType } from '../hooks/useDeviceType';
+import HoroscopeDisplay from './HoroscopeDisplay';
 
 interface HoroscopeData {
     sign: string;
@@ -27,12 +27,13 @@ interface HoroscopeData {
 
 const HoroscopePage: React.FC = () => {
     const token = useAuthConfig();
-    const [currentHoroscope, setCurrentHoroscope] = useState<HoroscopeData | null>(null);
+    const [horoscopeData, setHoroscopeData] = useState(null);
     const [sunSign, setSunSign] = useState<string | null>(null);
     const [hasBirthdate, setHasBirthdate] = useState(false);
     const [isLoadingSunSign, setIsLoadingSunSign] = useState(true);
     const [isLoadingHoroscope, setIsLoadingHoroscope] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [currentSign, setCurrentSign] = useState<string | null>(null);
     const user = useUserStore((state) => state.user);
     const router = useRouter();
     const deviceType = useDeviceType();
@@ -44,7 +45,7 @@ const HoroscopePage: React.FC = () => {
             return;
         }
     
-        const fetchSunSign = async () => {
+        const fetchUserData = async () => {
             if (!token || token === 'invalid token') {
                 setIsLoadingSunSign(false);
                 setIsLoadingHoroscope(false);
@@ -53,57 +54,64 @@ const HoroscopePage: React.FC = () => {
     
             const headers = createAuthHeaders(token);
             try {
-                const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/users/settings/`, headers);
-                const userSunSign = response.data.user.sunsign;
-                setHasBirthdate(response.data.user.hasbirthdate);
+                // Fetch user settings
+                const settingsResponse = await axios.get(
+                    `${process.env.NEXT_PUBLIC_API_BASE_URL}/users/settings/`, 
+                    headers
+                );
+                const userSunSign = settingsResponse.data.user.sunsign;
+                setHasBirthdate(settingsResponse.data.user.hasbirthdate);
                 setSunSign(userSunSign);
-                
-                // Fetch initial horoscope for user's sun sign
-                if (userSunSign) {
-                    const horoscopeResponse = await axios.get(
-                        `${process.env.NEXT_PUBLIC_API_BASE_URL}/horoscopes/${userSunSign}`,
-                        headers
-                    );
-                    if (horoscopeResponse.data && !horoscopeResponse.data.message) {
-                        setCurrentHoroscope({
-                            sign: userSunSign,
-                            horoscope: horoscopeResponse.data.horoscope
-                        });
-                    }
-                }
+                setCurrentSign(userSunSign);
+
+                // Fetch horoscope data
+                const horoscopeResponse = await axios.get(
+                    `${process.env.NEXT_PUBLIC_API_BASE_URL}/horoscopes/user/current`,
+                    headers
+                );
+                setHoroscopeData(horoscopeResponse.data);
             } catch (error) {
-                setError('There was an error fetching the horoscope for your sun sign. Please try again later.');
+                setError('There was an error fetching your horoscope data. Please try again later.');
             } finally {
                 setIsLoadingSunSign(false);
                 setIsLoadingHoroscope(false);
             }
         };
-        fetchSunSign();
+
+        fetchUserData();
     }, [token, user]);    
 
-    const handleSignSelect = async (sign: string): Promise<void> => {
+    const fetchHoroscopeData = async () => {
+        if (!token || !user) {
+            return;
+        }
+        
         setIsLoadingHoroscope(true);
         const headers = createAuthHeaders(token);
         try {
-            const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/horoscopes/${sign}`, headers);
-            if (response.data && !response.data.message) {
-                setCurrentHoroscope({
-                    sign: sign,
-                    horoscope: response.data.horoscope
-                });
-            }
+            const horoscopeResponse = await axios.get(
+                `${process.env.NEXT_PUBLIC_API_BASE_URL}/horoscopes/user/current`,
+                headers
+            );
+            setHoroscopeData(horoscopeResponse.data);
         } catch (error) {
-            setError('Error fetching horoscope data');
+            console.error('fetchHoroscopeData: Error', error);
+            setError('There was an error fetching your horoscope data. Please try again later.');
         } finally {
             setIsLoadingHoroscope(false);
         }
     };
 
+    const handleSignSelect = async (sign: string): Promise<void> => {
+        setCurrentSign(sign);
+    };
+
     const handleBirthdateSubmit = async (sunsign: string, hasbirthdate: boolean) => {
         setHasBirthdate(hasbirthdate);
         setSunSign(sunsign);
+        setCurrentSign(sunsign);
     };
-    
+
     return (
         <PubLayout>
             <BreadcrumbComponent location="Horoscope" />
@@ -122,35 +130,53 @@ const HoroscopePage: React.FC = () => {
             <div className={styles.contentContainer}>
                 <div className={styles.content}>
                     <h1>Daily Horoscope</h1>
+                    <main className={styles.mainContent}>
+                        {(isLoadingSunSign || isLoadingHoroscope) && (
+                            <div>Loading...</div>
+                        )}
+                        
+                        {!isLoadingSunSign && !user && (
+                            <VisitorHoroscope />
+                        )}
+                        
+                        {!isLoadingSunSign && user && !sunSign && (
+                            <SaveBirthdate onBirthdateSaved={handleBirthdateSubmit} />
+                        )}
+                        
+                        {!isLoadingSunSign && 
+                         !isLoadingHoroscope && 
+                         user && 
+                         sunSign && 
+                         currentSign && 
+                         horoscopeData && (
+                            <HoroscopeDisplay
+                                userSign={sunSign}
+                                currentSign={currentSign}
+                                horoscopeData={horoscopeData}
+                                onSignSelect={handleSignSelect}
+                                onHoroscopeRequest={fetchHoroscopeData}  // Add this prop
+                                isMobile={deviceType === 'mobile'}
+                                isLoggedIn={!!user}
+                            />
+                        )}
+                    </main>
                 </div>
-                <main className={styles.newmain}>
-                    {(isLoadingSunSign || isLoadingHoroscope) && <div>Loading...</div>}
-                    {!isLoadingSunSign && !user && <VisitorHoroscope />}
-                    {!isLoadingSunSign && user && !sunSign && (
-                        <SaveBirthdate onBirthdateSaved={handleBirthdateSubmit} />
-                    )}
-                    {!isLoadingSunSign && !isLoadingHoroscope && user && sunSign && currentHoroscope && (
-                        <EnhancedHoroscope
-                            userSign={sunSign}
-                            currentSign={currentHoroscope.sign}
-                            horoscope={currentHoroscope.horoscope}
-                            onSignSelect={handleSignSelect}
-                            isMobile={deviceType === 'mobile'}
-                        />
-                    )}
-                </main>
             </div>
             {error && (
                 <div className={styles.error}>
                     <p>{error}</p>
                 </div>
             )}
-            <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
+            
+            {user && (
+                <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
+            )}
+            
             <CustomButton type='close' onClick={() => router.back()}>
                 Close
             </CustomButton>
         </PubLayout>
     );
-};
+}
 
 export default HoroscopePage;
