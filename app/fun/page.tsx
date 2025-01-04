@@ -34,10 +34,9 @@ const FunPage = () => {
             <div className={styles.contentContainer}>
                 <div className={styles.content}>
                     <h1>Fun and Games</h1>
-                    <h2>Exciting New Features Are on the Way!</h2>
                     <p>
-                        We&apos;re thrilled to be building a set of fun, interactive tools that will take your 
-                        experience to the next level. Here&apos;s a sneak peek at what&apos;s coming soon:
+                        We&apos;re thrilled to present a set of fun, interactive tools that take your 
+                        experience to the next level.
                     </p>
                 </div>
 

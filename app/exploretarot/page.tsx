@@ -98,9 +98,9 @@ const ExploreTarotPage: React.FC = () => {
                         for purchase on this page.</p>
                         <CustomButton type='action' onClick={() => router.push('/myjourney')}>My Tarot Journey</CustomButton>
                     </Section>
-                    <Section title="Fun! And Quizzes!" imgSrc="/explore/fire.png" imgAlt="Fun! And Quizzes!" imgPosition="right" backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="both" backgroundOpacity={0.28}>
-                        <p>Fun! And Quizzes! Is under construction and we can&apos;t wait to reveal the fun Tarot adjacent activities and resources available to our users and members.</p>
-                        <CustomButton type='action' onClick={() => router.push('/fun')}>Fun! And Quizzes!</CustomButton>
+                    <Section title="Fun! Quizzes! Horoscopes!" imgSrc="/explore/fire.png" imgAlt="Fun! Quizzes! Horoscopes!" imgPosition="right" backgroundColor="#f0f0f0" spacingBelow="none" roundedCorners="both" backgroundOpacity={0.28}>
+                        <p>Horoscopes are live! Fun and quizzes are under construction and we can&apos;t wait to reveal the fun Tarot adjacent activities and resources available to our users and members.</p>
+                        <CustomButton type='action' onClick={() => router.push('/fun')}>Fun! Quizzes! Horoscopes!</CustomButton>
                     </Section>
 
                     <ThreeColumnSection

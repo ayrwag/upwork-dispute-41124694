@@ -31,7 +31,7 @@ const LandingLinks: React.FC<LandingLinksProps> = ({ showVerifyEmail }) => {
       {renderButton('Collective Forecast', () => router.push('/community'))}
       {renderButton('My Tarot Journey', () => router.push('/myjourney'))}
       {renderButton('Explore Tarot', () => router.push('/exploretarot'))}
-      {renderButton('Fun! Quizzes!', () => router.push('/fun'))}
+      {renderButton('Horoscopes and Fun!', () => router.push('/fun'))}
     </div>
   );
 };

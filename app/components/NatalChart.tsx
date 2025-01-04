@@ -28,8 +28,10 @@ interface NatalChartProps {
     data: NatalChartData;
 }
 
+type HighlightType = keyof PlanetaryData | 'ascendant';
+
 const NatalChart: React.FC<NatalChartProps> = ({ data }) => {
-    const [highlightedPlanet, setHighlightedPlanet] = useState<keyof PlanetaryData | null>(null);
+    const [highlightedPlanet, setHighlightedPlanet] = useState<HighlightType | null>(null);
     const [highlightedAspect, setHighlightedAspect] = useState<string | null>(null);
 
     const RADIUS = 150;
@@ -66,23 +68,37 @@ const NatalChart: React.FC<NatalChartProps> = ({ data }) => {
     };
 
     const zodiacSymbols: string[] = [
-        '♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'
+        '♈︎', '♉︎', '♊︎', '♋︎', '♌︎', '♍︎', '♎︎', '♏︎', '♐︎', '♑︎', '♒︎', '♓︎'
     ];
 
     const getZodiacSymbols = (): JSX.Element[] => {
         return zodiacSymbols.map((symbol, i) => {
-            const point = getPointOnCircle(i * 30 + 15, RADIUS + 20);
+            const point = getPointOnCircle(i * 30 + 15, RADIUS + 25);
+            const colors = [
+                '#F26462', '#FF7E56', '#FFB03A', '#FFD03C', '#FBE74A', '#A6D177',
+                '#75C378', '#3BAFA4', '#2E82D8', '#2E83D6', '#8B67C7', '#B259C3'
+            ];
+            
             return (
-                <text
-                    key={`zodiac-${i}`}
-                    x={point.x}
-                    y={point.y}
-                    fontSize="20"
-                    textAnchor="middle"
-                    dominantBaseline="middle"
-                >
-                    {symbol}
-                </text>
+                <g key={`zodiac-${i}`}>
+                    <circle 
+                        cx={point.x} 
+                        cy={point.y} 
+                        r="14"
+                        fill={colors[i]}
+                        filter="url(#glow)"
+                    />
+                    <text
+                        x={point.x}
+                        y={point.y}
+                        fontSize="15"
+                        fill="white"
+                        textAnchor="middle"
+                        dominantBaseline="middle"
+                    >
+                        {symbol}
+                    </text>
+                </g>
             );
         });
     };
@@ -96,19 +112,26 @@ const NatalChart: React.FC<NatalChartProps> = ({ data }) => {
         jupiter: 'black',
         saturn: 'black',
     };
-  
-    const getPlanetSymbols = (): JSX.Element[] => {
-        const planetSymbols: Record<keyof PlanetaryData, string> = {
-            sun: '☉',
-            moon: '☽',
-            mercury: '☿',
-            venus: '♀',
-            mars: '♂',
-            jupiter: '♃',
-            saturn: '♄'
-        };
 
-        return Object.entries(data.planets).map(([planet, position]) => {
+    const planetSymbols: Record<keyof PlanetaryData, string> = {
+        sun: '☉',
+        moon: '☽',
+        mercury: '☿',
+        venus: '♀',
+        mars: '♂',
+        jupiter: '♃',
+        saturn: '♄'
+    };
+  
+    const zodiacToLongitude = (sign: string): number => {
+        const signs = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 
+                      'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'];
+        const index = signs.findIndex(s => s.toLowerCase() === sign.toLowerCase());
+        return index >= 0 ? index * 30 : 0;
+    };
+    
+    const getPlanetSymbols = (): JSX.Element[] => {
+        const symbols = Object.entries(data.planets).map(([planet, position]) => {
             const planetKey = planet as keyof PlanetaryData;
             const point = getPointOnCircle(position.longitude, RADIUS - 60);
             const isHighlighted = planetKey === highlightedPlanet;
@@ -128,8 +151,27 @@ const NatalChart: React.FC<NatalChartProps> = ({ data }) => {
                 </text>
             );
         });
+    
+        const ascLongitude = zodiacToLongitude(data.ascendantsign);
+        const ascPoint = getPointOnCircle(ascLongitude, RADIUS - 60);
+        symbols.push(
+            <text
+                key="ascendant"
+                x={ascPoint.x}
+                y={ascPoint.y}
+                fontSize={highlightedPlanet === 'ascendant' ? '20' : '16'}
+                fill="var(--accent-color-blue)"
+                textAnchor="middle"
+                dominantBaseline="middle"
+                className={`${styles.planetSymbolSvg} ${highlightedPlanet === 'ascendant' ? styles.highlighted : ''}`}
+            >
+                ↑
+            </text>
+        );
+    
+        return symbols;
     };
-  
+      
     const aspectColors: Record<string, string> = {
         sextile: 'accent-color-blue',
         square: 'accent-color-red',
@@ -195,7 +237,15 @@ const NatalChart: React.FC<NatalChartProps> = ({ data }) => {
                         viewBox={`0 0 ${CHART_SIZE} ${CHART_SIZE}`}
                         className="w-full max-w-xl mx-auto"
                     >
-                        {/* Outer circle */}
+                    <defs>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="1" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
                         <circle
                             cx={CENTER}
                             cy={CENTER}
@@ -204,8 +254,6 @@ const NatalChart: React.FC<NatalChartProps> = ({ data }) => {
                             stroke="black"
                             strokeWidth="2"
                         />
-
-                        {/* Inner circle */}
                         <circle
                             cx={CENTER}
                             cy={CENTER}
@@ -214,17 +262,9 @@ const NatalChart: React.FC<NatalChartProps> = ({ data }) => {
                             stroke="black"
                             strokeWidth="1"
                         />
-                    
-                        {/* House lines */}
                         {getHouseLines()}
-                    
-                        {/* Zodiac symbols */}
                         {getZodiacSymbols()}
-                    
-                        {/* Aspect lines */}
                         {getAspectLines()}
-                    
-                        {/* Planet symbols */}
                         {getPlanetSymbols()}
                     </svg>
                 </div>
@@ -232,41 +272,38 @@ const NatalChart: React.FC<NatalChartProps> = ({ data }) => {
                 <div className={styles.legendArea}>
                     <div className={styles.legendBox}>
                         <h3 className={styles.placementsTitle}>Your Planetary Placements</h3>
-                        <div className={styles.placement}>
-                            <span className={styles.placementSymbol}>☉</span>
-                            <span>Sun Sign: {data.sunsign}</span>
-                        </div>
-                        <div className={styles.placement}>
-                            <span className={styles.placementSymbol}>☽</span>
-                            <span>Moon Sign: {data.moonsign}</span>
-                        </div>
-                        <div className={styles.placement}>
-                            <span className={styles.placementSymbol}>↑</span>
-                            <span>Ascending Sign: {data.ascendantsign}</span>
-                        </div>
+                        {[
+                            { key: 'sun', symbol: '☉', label: 'Sun Sign', value: data.sunsign },
+                            { key: 'moon', symbol: '☽', label: 'Moon Sign', value: data.moonsign },
+                            { key: 'ascendant', symbol: '↑', label: 'Ascending Sign', value: data.ascendantsign }
+                        ].map(({ key, symbol, label, value }) => (
+                            <div 
+                                key={key}
+                                className={`${styles.placement} ${highlightedPlanet === key ? styles.highlighted : ''}`}
+                                onMouseEnter={() => setHighlightedPlanet(key as HighlightType)}
+                                onMouseLeave={() => setHighlightedPlanet(null)}
+                            >
+                                <span className={styles.placementSymbol}>{symbol}</span>
+                                <span>{label}: {value}</span>
+                            </div>
+                        ))}
+
                         <h3 className={styles.legendTitle}>Planets</h3>
-                        {Object.entries(data.planets).map(([planet]) => {
-                            const planetKey = planet as keyof PlanetaryData;
-                            const planetSymbols: Record<keyof PlanetaryData, string> = {
-                                sun: '☉',
-                                moon: '☽',
-                                mercury: '☿',
-                                venus: '♀',
-                                mars: '♂',
-                                jupiter: '♃',
-                                saturn: '♄'
-                            };
-                            return (
-                                <div 
-                                    key={planet}
-                                    className={`${styles.planetItem} ${highlightedPlanet === planetKey ? styles.highlighted : ''}`}
-                                    onMouseEnter={() => setHighlightedPlanet(planetKey)}
-                                    onMouseLeave={() => setHighlightedPlanet(null)}
-                                >
-                                    <span className={styles.planetSymbol}>{planetSymbols[planetKey]}</span>
-                                    <span>{planet.charAt(0).toUpperCase() + planet.slice(1)}</span>
-                                </div>
-                            );
+                        {Object.entries(data.planets)
+                            .filter(([planet]) => planet !== 'sun' && planet !== 'moon')
+                            .map(([planet]) => {
+                                const planetKey = planet as keyof PlanetaryData;
+                                return (
+                                    <div 
+                                        key={planet}
+                                        className={`${styles.planetItem} ${highlightedPlanet === planetKey ? styles.highlighted : ''}`}
+                                        onMouseEnter={() => setHighlightedPlanet(planetKey)}
+                                        onMouseLeave={() => setHighlightedPlanet(null)}
+                                    >
+                                        <span className={styles.planetSymbol}>{planetSymbols[planetKey]}</span>
+                                        <span>{planet.charAt(0).toUpperCase() + planet.slice(1)}</span>
+                                    </div>
+                                );
                         })}
             
                         <h3 className={styles.legendTitle}>Aspects</h3>
@@ -294,89 +331,84 @@ const NatalChart: React.FC<NatalChartProps> = ({ data }) => {
             </div>
             <div className={styles.detailedExplanation}>
                 <h2 className={styles.explanationTitle}>Your Natal Chart Explained</h2>
-                
+                <div className={styles.readingSection}>
+                    <h3>How to Read Your Chart</h3>
+                    <p>
+                        The combination of your Sun, Moon, and Ascending signs provides the foundation of your personality. 
+                        The planets and their aspects add layers of complexity, revealing your strengths, challenges, and areas of focus.
+                    </p>
+                    <p>
+                        Use this chart as a tool for self-reflection and understanding your unique journey in life.
+                    </p>
+                </div>
                 <div className={styles.signSection}>
                     Your <strong>Sun Sign</strong> (<span className={styles.signName}>{data.sunsign}</span>) represents 
                     your core self, individuality, and essence. It is the center of your personality and indicates 
                     your purpose in life.
                 </div>
-                
                 <div className={styles.signSection}>
                     Your <strong>Moon Sign</strong> (<span className={styles.signName}>{data.moonsign}</span>) governs 
                     your emotional world, instincts, and how you react internally. It reflects your inner emotional 
                     needs and subconscious habits.
                 </div>
-                
                 <div className={styles.signSection}>
                     Your <strong>Ascending Sign</strong> (<span className={styles.signName}>{data.ascendantsign}</span>) describes 
                     how you present yourself to others, your outward behavior, and the first impressions you make on 
                     the world.
                 </div>
-
                 <div className={styles.planetaryPlacements}>
-                    <h3>Planetary Placements</h3>
-                    <ul className={styles.planetList}>
-                    {Object.entries(data.planets).map(([planet, position]) => {
-                        const descriptions: Record<keyof PlanetaryData, string> = {
-                            sun: "represents your core identity, ego, and fundamental self-expression",
-                            mars: "shows how you assert yourself, your energy levels, and how you pursue your desires",
-                            moon: "reflects your emotional nature, instincts, and subconscious patterns",
-                            venus: "influences your approach to love, beauty, pleasure, and material values",
-                            saturn: "indicates areas where you face challenges, learn discipline, and develop maturity",
-                            jupiter: "shows where you find expansion, good fortune, and philosophical growth",
-                            mercury: "reveals your communication style, learning approach, and thought patterns"
-                        };
-                        
-                        return (
-                            <li key={planet}>
-                                <strong>{planet.charAt(0).toUpperCase() + planet.slice(1)}</strong>:{' '}
-                                <span className={styles.coordinates}>
-                                    Located at latitude {position.latitude.toFixed(2)}° 
-                                    and longitude {position.longitude.toFixed(2)}°.
-                                </span>{' '}
-                                This placement {descriptions[planet as keyof PlanetaryData]}.
-                            </li>
-                        );
-                    })}
-                    </ul>
-                    <div className={styles.aspectsSection}>
-                        <h3>Key Aspects</h3>
-                        <p>
-                            The aspects between planets reveal how they interact and influence your life. For example:
-                        </p>
-                        <ul className={styles.aspectsList}>
-                            <li>
-                                <strong>Conjunction</strong>: Planets close together in the chart, merging their energies.
-                            </li>
-                            <li>
-                                <strong>Sextile (60°)</strong>: Harmonious opportunities and natural talent.
-                            </li>
-                            <li>
-                                <strong>Square (90°)</strong>: Dynamic tension that encourages growth through challenges.
-                            </li>
-                            <li>
-                                <strong>Trine (120°)</strong>: Smooth flow of energy and innate abilities.
-                            </li>
-                            <li>
-                                <strong>Opposition (180°)</strong>: A polarizing influence that requires balance.
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div className={styles.readingSection}>
-                        <h3>How to Read Your Chart</h3>
-                        <p>
-                            The combination of your Sun, Moon, and Ascending signs provides the foundation of your personality. 
-                            The planets and their aspects add layers of complexity, revealing your strengths, challenges, and areas of focus.
-                        </p>
-                        <p>
-                            Use this chart as a tool for self-reflection and understanding your unique journey in life.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
+                   <h3>Planetary Placements</h3>
+                   <ul className={styles.planetList}>
+                   {Object.entries(data.planets)
+                       .filter(([planet]) => planet !== 'sun' && planet !== 'moon')
+                       .map(([planet, position]) => {
+                           const descriptions: Record<Exclude<keyof PlanetaryData, 'sun' | 'moon'>, string> = {
+                               mars: "shows how you assert yourself, your energy levels, and how you pursue your desires",
+                               venus: "influences your approach to love, beauty, pleasure, and material values",
+                               saturn: "indicates areas where you face challenges, learn discipline, and develop maturity",
+                               jupiter: "shows where you find expansion, good fortune, and philosophical growth",
+                               mercury: "reveals your communication style, learning approach, and thought patterns"
+                           };
+                           const planetKey = planet as keyof typeof descriptions;
+                           return (
+                               <li key={planet}>
+                                   <strong>{planet.charAt(0).toUpperCase() + planet.slice(1)}</strong>:{' '}
+                                   <span className={styles.coordinates}>
+                                       Located at latitude {position.latitude.toFixed(2)}° 
+                                       and longitude {position.longitude.toFixed(2)}°.
+                                   </span>{' '}
+                                   This placement {descriptions[planetKey]}.
+                               </li>
+                           );
+                       })}
+                   </ul>
+                   <div className={styles.aspectsSection}>
+                       <h3>Key Aspects</h3>
+                       <p>
+                           The aspects between planets reveal how they interact and influence your life. For example:
+                       </p>
+                       <ul className={styles.aspectsList}>
+                           <li>
+                               <strong>Conjunction</strong>: Planets close together in the chart, merging their energies.
+                           </li>
+                           <li>
+                               <strong>Sextile (60°)</strong>: Harmonious opportunities and natural talent.
+                           </li>
+                           <li>
+                               <strong>Square (90°)</strong>: Dynamic tension that encourages growth through challenges.
+                           </li>
+                           <li>
+                               <strong>Trine (120°)</strong>: Smooth flow of energy and innate abilities.
+                           </li>
+                           <li>
+                               <strong>Opposition (180°)</strong>: A polarizing influence that requires balance.
+                           </li>
+                       </ul>
+                   </div>
+               </div>
+           </div>
+       </div>
+   );
 };
-  
+ 
 export default NatalChart;

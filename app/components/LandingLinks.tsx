@@ -22,10 +22,10 @@ const LandingLinks: React.FC<LandingLinksProps> = ({ isEmailVerified }) => {
           </Link>
           <Link href='/fun' className={styles.funLink} id='tofun'>
             <div style={{width: '93%'}}>
-              <Image src={cardImg} alt='Fun! Quizzes!' className={styles.cardImg} />
+              <Image src={cardImg} alt='Horoscopes! Fun! Quizzes!' className={styles.cardImg} />
             </div>
             <span className={styles.cardText}>
-              Fun! Quizzes!
+              Horoscopes! Fun! Quizzes!
             </span>
           </Link>
           <Link href='/exploretarot' className={styles.exploreLink} id='toexplore'>
