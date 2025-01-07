@@ -78,7 +78,7 @@ const ExploreTarotPage: React.FC = () => {
                             { 
                                 type: 'text', 
                                 header: 'Collective Forecast',
-                                content: 'Collective Forecast reveals the daily “collective” card to foster deeper connections within ourselves, our communities, and all of Atmospheric Arcana&apos;s users around the world.',
+                                content: 'Collective Forecast reveals the daily “collective” card to foster deeper connections within ourselves, our communities, and all of Atmospheric Arcana\'s users around the world.',
                                 button: { text: 'Collective', onClick: () => router.push('/community') }
                             }
                         ]}
