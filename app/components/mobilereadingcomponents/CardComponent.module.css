@@ -119,7 +119,8 @@
 
 .advanceText {
   font-size: 0.9rem;
-  color: var(--white);
+  color: rgb(255, 255, 255) !important;
+  -webkit-text-fill-color: white !important;
   text-align: center;
-  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 1);
 }
