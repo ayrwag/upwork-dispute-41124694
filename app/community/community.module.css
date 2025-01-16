@@ -67,9 +67,17 @@
     font-family: NotoSans, sans-serif;
     font-size: 1.25rem;
     font-weight: bold;
-    color: var(--primary-color);
+    color: var(--dark-gray);
     text-align: center;
     margin: 0.5rem 0;
+}
+
+.columnLeft p, .columnRight p {
+    font-family: NotoSans-Regular, sans-serif;
+    font-size: 1rem;
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 2vh;
 }
 
 .sunImage {
@@ -77,6 +85,8 @@
     max-width: 320px;
     height: auto;
     margin: 1rem auto;
+    margin-top: 1rem !important;
+    margin-bottom: 1rem !important;
 }
 
 .rotated {

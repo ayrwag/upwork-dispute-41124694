@@ -125,12 +125,14 @@
   }
   
   .description {
-    color: var(--primary-dark);
-    font-size: 1.3rem;
-    line-height: 1.8;
+    color: var(--dark-gray) !important;
+    font-size: 1.2rem !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
     text-align: justify;
-    margin-bottom: 1rem;
-    font-family: 'NotoSans', sans-serif;
+    margin-bottom: 2vh;
+    font-family: 'NotoSans-Regular', sans-serif !important;
+    text-align: center;
     max-width: 600px;
     margin-left: auto;
     margin-right: auto;
