@@ -1,0 +1,198 @@
+/* app/admin/admin.module.css */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+  
+  .title {
+    font-size: 1.875rem;
+    font-weight: bold;
+    color: hsl(var(--foreground));
+  }
+  
+  .saveButton {
+    padding: 0.5rem 1rem;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  
+  .saveButton:hover {
+    background-color: var(--primary-dark);
+  }
+  
+  .saveButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  .message {
+    padding: 1rem;
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+  }
+  
+  .messageSuccess {
+    background-color: var(--alternating-even);
+    color: var(--success-color);
+  }
+  
+  .messageError {
+    background-color: var(--alternating-odd);
+    color: var(--fail-color);
+  }
+  
+  .gridContainer {
+    display: grid;
+    gap: 1.5rem;
+  }
+  
+  .card {
+    background-color: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid hsl(var(--border));
+  }
+  
+  .cardHeader {
+    margin-bottom: 1rem;
+  }
+  
+  .cardTitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: hsl(var(--card-foreground));
+  }
+  
+  .cardDescription {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.875rem;
+  }
+  
+  .settingRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+  }
+  
+  .settingLabel {
+    font-weight: 500;
+    color: hsl(var(--foreground));
+  }
+  
+  .settingDescription {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.875rem;
+  }
+  
+  /* Tabs styling */
+  .tabsList {
+    display: flex;
+    border-bottom: 1px solid hsl(var(--border));
+    margin-bottom: 1rem;
+  }
+  
+  .tabTrigger {
+    padding: 0.5rem 1rem;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: hsl(var(--muted-foreground));
+  }
+  
+  .tabTrigger[data-state='active'] {
+    border-bottom-color: var(--primary-color);
+    color: var(--primary-color);
+  }
+  
+  .tabContent {
+    display: grid;
+    gap: 1rem;
+  }
+  
+  /* Form controls */
+  .inputGroup {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 1rem;
+    align-items: center;
+  }
+  
+  .label {
+    font-weight: 500;
+    text-transform: capitalize;
+    color: hsl(var(--foreground));
+  }
+  
+  .input {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid hsl(var(--input));
+    border-radius: var(--radius);
+    width: 100%;
+    background-color: transparent;
+    color: hsl(var(--foreground));
+  }
+  
+  .input:focus {
+    outline: none;
+    border-color: var(--bright-border);
+    box-shadow: 0 0 0 2px var(--light-line-hover);
+  }
+  
+  .resetButton {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    color: hsl(var(--muted-foreground));
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  
+  .resetButton:hover {
+    color: var(--link-hover);
+  }
+  
+  /* Switch component styling */
+  .switch {
+    width: 2.75rem;
+    height: 1.5rem;
+    background-color: hsl(var(--secondary));
+    border-radius: 9999px;
+    position: relative;
+    transition: background-color 0.2s;
+    cursor: pointer;
+  }
+  
+  .switch[data-state='checked'] {
+    background-color: var(--primary-color);
+  }
+  
+  .switchThumb {
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    background-color: hsl(var(--background));
+    border-radius: 50%;
+    transition: transform 0.2s;
+    transform: translateX(0.125rem);
+    will-change: transform;
+  }
+  
+  .switchThumb[data-state='checked'] {
+    transform: translateX(1.375rem);
+  }
