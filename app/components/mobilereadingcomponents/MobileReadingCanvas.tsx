@@ -122,9 +122,7 @@ const MobileReadingCanvas: React.FC<MobileReadingCanvasProps> = ({
   };
   
   const handleCardClick = (cardDetail: CardDetail) => {
-    console.log('handleCardClick called with:', cardDetail);
     if (cardDetail) {
-      console.log('Setting zoomed card with image:', `/decks/${reading.folder}/${cardDetail.cardImageLink}`);
       setZoomedCard({
         isZoomed: true,
         imageUrl: `/decks/${reading.folder}/${cardDetail.cardImageLink}`

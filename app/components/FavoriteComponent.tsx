@@ -58,7 +58,6 @@ const FavoriteComponent: React.FC<FavoriteComponentProps> = ({ entityType, entit
 
   const toggleFavorite = async () => {
     if (!token || token === 'invalid token') {
-      console.log('Invalid or missing token on toggle:', token);
       return;
     }
 
