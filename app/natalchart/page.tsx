@@ -338,14 +338,12 @@ const NatalChartPage: React.FC = () => {
         return;
       }
 
-      console.log('Fetching natal chart...');
       const headers = createAuthHeaders(token);
       try {
         const response = await axios.get(
           `${process.env.NEXT_PUBLIC_API_BASE_URL}/natalcharts/`,
           headers
         );
-        console.log(response.data);
         setChartData(response.data);
       } catch (error: any) {
         if (error.response?.status !== 404) {
@@ -363,7 +361,6 @@ const NatalChartPage: React.FC = () => {
 
   const handleChartRequest = async (data: ChartRequestData) => {
     if (!token || !user) return;
-    console.log('Requesting chart with data:', data);
 
     setIsLoadingChart(true);
     const headers = createAuthHeaders(token);
@@ -374,7 +371,6 @@ const NatalChartPage: React.FC = () => {
         data,
         headers
       );
-      console.log('Chart data:', response.data);
       setChartData(response.data);
       setError(null);
     } catch (error: any) {

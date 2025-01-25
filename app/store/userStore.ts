@@ -157,7 +157,7 @@ export const useUserStore = create<StoreState>()(
       fetchMembership: async () => {
         const token = get().user?.token;
         if (!token || get().isTokenExpired()) {
-            get().checkTokenAndLogout(); // Ensure active token or logout
+            get().checkTokenAndLogout();
             return;
         }
         try {
@@ -185,7 +185,7 @@ export const useUserStore = create<StoreState>()(
                     })),
                     user: user ? {
                         ...user,
-                        roleId: Role.id,  // Assuming you update the role ID here
+                        roleId: Role.id,
                         roleName: Role.rolename
                     } : null
                 });
@@ -239,7 +239,7 @@ export const useUserStore = create<StoreState>()(
     }), 
     {
       name: "user-storage",
-      storage: createJSONStorage(() => sessionStorage), // Customize depending on your needs
+      storage: createJSONStorage(() => sessionStorage),
     }
   )
 );

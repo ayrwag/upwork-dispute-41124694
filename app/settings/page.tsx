@@ -47,7 +47,6 @@ const SettingsPage: React.FC = () => {
           `${process.env.NEXT_PUBLIC_API_BASE_URL}/users/settings/`,
           headers
         );
-        console.log(response.data);
         setConsent(response.data.userconsent);
         setSunSign(response.data.user.sunsign);
         setHasBirthdate(response.data.user.hasbirthdate);
