@@ -11,7 +11,8 @@ const PrivacyPolicy = () => (
 
     <h2>Information We Collect</h2>
     <h3>Personal Information</h3>
-    <p>We may collect personal information that you provide to us directly, such as your name, email address, and birthdate when you create an account.</p>
+    <p>We may collect personal information that you provide to us directly, such as your name, email address, and birthdate when you create an account. 
+    Any personally identifiable information (PII) collected will be used solely for the purposes of providing and improving the Service.</p>
 
     <h3>Usage Data</h3>
     <p>We may also collect information that your browser sends whenever you visit our Service (&quot;Usage Data&quot;). This may include information such as your 
@@ -53,14 +54,13 @@ const PrivacyPolicy = () => (
     <li>To gather analysis or valuable information so that we can improve our Service</li>
     <li>To monitor the usage of our Service</li>
     <li>To detect, prevent, and address technical issues</li>
-    <li>To provide you with news, special offers, and general information about other goods, services, and events which we offer that are similar to those that 
-    you have already purchased or enquired about unless you have opted not to receive such information</li>
+    <li>To provide you with information about our Service features and updates. Your personal information will not be used for third-party marketing purposes</li>
     </ul>
 
     <h2>How We Share Your Information</h2>
     <p>We may share your information with third parties in the following situations:</p>
     <ul>
-    <li>With service providers to perform Service-related services or to assist us in analyzing how our Service is used</li>
+    <li>With service providers who are contractually bound to use your information solely for Service-related purposes and prohibited from using it for their own purposes</li>
     <li>With your consent, we may disclose your personal information for any other purpose</li>
     <li>To comply with a legal obligation</li>
     <li>To protect and defend the rights or property of ZeminiBlue Technologies, LLC</li>

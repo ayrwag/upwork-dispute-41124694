@@ -50,6 +50,10 @@ accordance with these Terms.</p>
         <p>Your use of the Service is also governed by our Privacy Policy, which is incorporated into these Terms by reference. Please review our Privacy Policy to 
 understand our practices regarding the collection and use of your information.</p>
     
+        <h3>Personal Information Usage</h3>
+        <p>Any personally identifiable information (PII) collected through the Service will be used solely for the purposes of providing and improving the Service. 
+We will not sell, rent, or share your PII with third parties for their marketing purposes without your explicit consent.</p>
+
         <h2>Disclaimers and Limitation of Liability</h2>
         <h3>No Professional Advice</h3>
         <p>The Service is provided for entertainment purposes only and is not intended to provide professional advice or counseling. You should not rely on the Service 
