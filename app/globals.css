@@ -45,6 +45,7 @@
     --dark-gray: #222;               /* Neutral */
     --white: #e4dfdf;                /* Neutral */
     --bright-border: #b6d4f3;        /* Border */
+    --bright-header: #e2f4ff;        /* Bright header */
     --line-hover: #a772db;           /* Hover color for lines */
     --light-line-hover: #e0f0ff;     /* Hover color for lines */
     --alternating-even: #abcbfc;     /* Even row color in a table */
@@ -106,6 +107,7 @@
     --dark-gray: #222;               /* Neutral - Original dark: #444 */
     --white: #e4dfdf;                /* Neutral - Original dark: #1a1a1a */
     --bright-border: #b6d4f3;        /* Border - Original dark: #4e89ff */
+    --bright-header: #e2f4ff;        /* Bright header */
     --line-hover: #a772db;           /* Hover color for lines - Original dark: #b793f9 */
     --light-line-hover: #e0f0ff;     /* Hover color for lines - Original dark: #8aa2ff */
     --alternating-even: #abcbfc;     /* Even row color in a table - Original dark: #3c4b6e */

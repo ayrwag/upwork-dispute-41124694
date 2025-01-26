@@ -49,8 +49,8 @@ const FunPage = () => {
                     />
                     <JourneyItem
                         imageSrc="/icons/funandgames.png"
-                        title="Birth Chart Analysis"
-                        description="Curious about what the stars say about you? Our detailed birth chart analysis reveals your astrological blueprint."
+                        title="Natal Chart Analysis"
+                        description="Curious about what the stars say about you? Our detailed natal chart analysis reveals your astrological blueprint."
                         url={'/natalchart'}
                     />
                     <JourneyItem

@@ -408,7 +408,7 @@ const NatalChartPage: React.FC = () => {
           {!isLoadingChart && !user && (
             <div className={styles.visitorMessage}>
               <h2>Sign up to generate your natal chart!</h2>
-              <p>Create an account to access your personalized astrological birth chart.</p>
+              <p>Create an account to access your personalized astrological natal chart.</p>
             </div>
           )}
           {!isLoadingChart && user && !chartData && !error && (
