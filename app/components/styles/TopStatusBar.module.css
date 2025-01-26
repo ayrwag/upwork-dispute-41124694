@@ -69,7 +69,7 @@
 .membershipinfo {
   font-family: 'NotoSans-Regular', sans-serif;
   font-size: medium;
-  color: var(--white);
+  color: var(--white) !important;
   margin-right: 20px;
 }
 
@@ -150,14 +150,14 @@
 }
 
 .cointext {
-    color: var(--white);
+    color: var(--white) !important;
     font-weight: 400;
     font-size: 0.7vw;
     margin-right: 3.5vw;
 }
 
 .mobileCoinText {
-    color: var(--white);
+    color: var(--white) !important;
     font-weight: 400;
     font-size: 0.85rem;
     margin-right: 1vw;
@@ -166,6 +166,7 @@
 .tm {
   font-size: xx-small;
   position: absolute;
+  color: var(--white) !important;
   top: 0;
   right: -0.7vw;
 }

@@ -46,6 +46,7 @@
   
   .tm {
     position: relative;
+    color: var(--primary-color);
     font-size: medium;
     vertical-align: super;
     margin-left: 0.1vw;

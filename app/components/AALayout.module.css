@@ -227,6 +227,7 @@
 .tm {
   font-size: x-small;
   position: absolute;
+  color: var(--primary-color) !important;
   top: 0;
 }
 
