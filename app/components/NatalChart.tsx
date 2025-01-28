@@ -1,4 +1,5 @@
 // app/components/NatalChart.tsx
+const PLANET_SPACING = 30;
 import React, { useState } from 'react';
 import styles from './NatalChart.module.css';
 
@@ -29,6 +30,14 @@ interface NatalChartProps {
 }
 
 type HighlightType = keyof PlanetaryData | 'ascendant';
+
+const formatDegrees = (longitude: number): string => {
+    // Get position within the sign (0-29 degrees)
+    const totalDegrees = longitude % 30;
+    const degrees = Math.floor(totalDegrees);
+    const minutes = Math.floor((totalDegrees - degrees) * 60);
+    return `${degrees}°${minutes.toString().padStart(2, '0')}'`;
+};
 
 const NatalChart: React.FC<NatalChartProps> = ({ data }) => {
     const [highlightedPlanet, setHighlightedPlanet] = useState<HighlightType | null>(null);
@@ -129,26 +138,46 @@ const NatalChart: React.FC<NatalChartProps> = ({ data }) => {
         const index = signs.findIndex(s => s.toLowerCase() === sign.toLowerCase());
         return index >= 0 ? index * 30 : 0;
     };
-    
+
     const getPlanetSymbols = (): JSX.Element[] => {
         const symbols = Object.entries(data.planets).map(([planet, position]) => {
             const planetKey = planet as keyof PlanetaryData;
             const point = getPointOnCircle(position.longitude, RADIUS - 60);
+            const textRadius = position.longitude <= 180 ? RADIUS - 35 : RADIUS - 7;
+            const textPoint = getPointOnCircle(position.longitude, textRadius);
             const isHighlighted = planetKey === highlightedPlanet;
-    
+            
+            const angle = position.longitude;
+            const rotation = angle <= 180 ? angle - 90 : angle + 90;
+        
             return (
-                <text
-                    key={`planet-${planet}`}
-                    x={point.x}
-                    y={point.y}
-                    fontSize={isHighlighted ? '20' : '16'}
-                    fill={`var(--${planetColors[planetKey]})`}
-                    textAnchor="middle"
-                    dominantBaseline="middle"
-                    className={`${styles.planetSymbolSvg} ${isHighlighted ? styles.highlighted : ''}`}
-                >
-                    {planetSymbols[planetKey]}
-                </text>
+                <g key={`planet-${planet}`}>
+                    <text
+                        x={point.x}
+                        y={point.y}
+                        fontSize={isHighlighted ? '20' : '16'}
+                        fill={`var(--${planetColors[planetKey]})`}
+                        textAnchor="middle"
+                        dominantBaseline="middle"
+                        className={`${styles.planetSymbolSvg} ${isHighlighted ? styles.highlighted : ''}`}
+                    >
+                        {planetSymbols[planetKey]}
+                    </text>
+                    
+                    <g transform={`translate(${textPoint.x}, ${textPoint.y}) rotate(${rotation})`}>
+                        <text
+                            x="0"
+                            y="0"
+                            fontSize="10"
+                            fill={`var(--${planetColors[planetKey]})`}
+                            textAnchor="start"
+                            dominantBaseline="middle"
+                            className={styles.degreeText}
+                        >
+                            {formatDegrees(position.longitude)}
+                        </text>
+                    </g>
+                </g>
             );
         });
     
