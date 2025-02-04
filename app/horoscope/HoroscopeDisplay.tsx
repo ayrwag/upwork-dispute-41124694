@@ -1,4 +1,6 @@
+// HoroscopeDisplay.tsx
 import React, { useState } from 'react';
+import * as Tabs from '@radix-ui/react-tabs';
 import styles from './HoroscopeDisplay.module.css';
 import { useUserStore } from '@/app/store/userStore';
 import { useAuthConfig } from '@/app/hooks/useAuthConfig';
@@ -188,18 +190,6 @@ const HoroscopeDisplay: React.FC<HoroscopeDisplayProps> = ({
 
   return (
     <div className={styles.horoscopeContainer}>
-      <div className={styles.timeframeTabs}>
-        {timeframes.map((timeframe) => (
-          <button
-            key={timeframe.id}
-            onClick={() => setSelectedTimeframe(timeframe.id)}
-            className={`${styles.timeframeTab} ${selectedTimeframe === timeframe.id ? styles.active : ''}`}
-          >
-            {timeframe.label}
-          </button>
-        ))}
-      </div>
-
       <div className={`${styles.zodiacGrid} ${isMobile ? styles.mobile : ''}`}>
         {zodiacSigns.map(({ sign, symbol, element }) => (
           <button
@@ -219,34 +209,53 @@ const HoroscopeDisplay: React.FC<HoroscopeDisplayProps> = ({
 
       {currentZodiacSign && (
         <div className={styles.horoscopeContent}>
-          <div className={styles.horoscopeHeader}>
-            <h2>{currentZodiacSign.sign} {currentZodiacSign.symbol}</h2>
-            <div className={styles.horoscopeDates}>
-              <span 
-                className={styles.element} 
-                style={{ backgroundColor: elementColors[currentZodiacSign.element] }}
-              >
-                {currentZodiacSign.element}
-              </span>
-              <span>{currentZodiacSign.dates}</span>
-              <span className={styles.readingDate}>
-                Horoscope for {formatTimeframeDate(date, selectedTimeframe)}
-              </span>
-            </div>
-          </div>
-            
-          <PersonalizedHoroscope
-            currentSign={currentSign}
-            userSign={userSign}
-            timeframe={selectedTimeframe}
-            isPersonalized={isPersonalized}
-            setIsPersonalized={setIsPersonalized}
-            hasPersonalizedContent={hasPersonalizedContent}
-            generalContent={generalContent}
-            personalizedContent={personalizedContent}
-            onRequestSubmit={handleRequestSubmit}
-            token={token}
-          />
+          <Tabs.Root 
+            value={selectedTimeframe} 
+            onValueChange={(value) => setSelectedTimeframe(value as TimeframeType)}
+          >
+            <Tabs.List className={styles.timeframeTabs}>
+              {timeframes.map((timeframe) => (
+                <Tabs.Trigger
+                  key={timeframe.id}
+                  value={timeframe.id}
+                  className={styles.timeframeTab}
+                >
+                  {timeframe.label}
+                </Tabs.Trigger>
+              ))}
+            </Tabs.List>
+
+            <Tabs.Content value={selectedTimeframe}>
+              <div className={styles.horoscopeHeader}>
+                <h2>{currentZodiacSign.sign} {currentZodiacSign.symbol}</h2>
+                <div className={styles.horoscopeDates}>
+                  <span 
+                    className={styles.element} 
+                    style={{ backgroundColor: elementColors[currentZodiacSign.element] }}
+                  >
+                    {currentZodiacSign.element}
+                  </span>
+                  <span>{currentZodiacSign.dates}</span>
+                  <span className={styles.readingDate}>
+                    Horoscope for {formatTimeframeDate(date, selectedTimeframe)}
+                  </span>
+                </div>
+              </div>
+                
+              <PersonalizedHoroscope
+                currentSign={currentSign}
+                userSign={userSign}
+                timeframe={selectedTimeframe}
+                isPersonalized={isPersonalized}
+                setIsPersonalized={setIsPersonalized}
+                hasPersonalizedContent={hasPersonalizedContent}
+                generalContent={generalContent}
+                personalizedContent={personalizedContent}
+                onRequestSubmit={handleRequestSubmit}
+                token={token}
+              />
+            </Tabs.Content>
+          </Tabs.Root>
         </div>
       )}
     </div>

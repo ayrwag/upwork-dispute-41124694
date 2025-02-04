@@ -54,27 +54,36 @@
   
   .timeframeTabs {
     display: flex;
-    gap: 10px;
-    margin-bottom: 30px;
-    justify-content: center;
+    width: 100%;
+    border-bottom: 1px solid var(--border-color, #e2e8f0);
+    margin-bottom: 1rem;
   }
 
   .timeframeTab {
-    padding: 10px 20px;
+    flex: 1;
+    padding: 0.75rem 1rem;
+    background: none;
     border: none;
-    background: #f0f0f0;
-    border-radius: 20px;
+    border-bottom: 2px solid transparent;
+    color: var(--text-color-secondary, #64748b);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
     cursor: pointer;
-    transition: all 0.3s ease;
   }
 
   .timeframeTab:hover {
-    background: #e0e0e0;
+    color: var(--primary-color, #2563eb);
   }
 
-  .timeframeTab.active {
-    background: #333;
-    color: white;
+  .timeframeTab[data-state='active'] {
+    color: var(--primary-color, #2563eb);
+    border-bottom-color: var(--primary-color, #2563eb);
+  }
+  
+  .timeframeTab:focus {
+    outline: none;
+    background-color: var(--focus-background, rgba(37, 99, 235, 0.1));
   }
 
   .zodiacGrid {
