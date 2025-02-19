@@ -107,7 +107,7 @@ const SettingsPage: React.FC = () => {
             <div>
               <h3>Your Sun Sign</h3>
               <p className={settingsStyles.description}>
-                Choose your sun sign for daily horoscope, or enter your birthdate 
+                Choose your sun sign for horoscopes, or enter your birthdate 
                 for more personalized content. These are optional, but may enhance
                 your experience on the site.
               </p>

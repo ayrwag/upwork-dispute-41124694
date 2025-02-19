@@ -33,7 +33,7 @@ const FunPage = () => {
             )}
             <div className={styles.contentContainer}>
                 <div className={styles.content}>
-                    <h1>Fun and Games</h1>
+                    <h1>Horoscopes, Games, and Fun</h1>
                     <p>
                         We&apos;re thrilled to present a set of fun, interactive tools that take your 
                         experience to the next level.
@@ -43,7 +43,7 @@ const FunPage = () => {
                 <div className={pageStyles.mainContainer}>
                     <JourneyItem
                         imageSrc="/icons/funandgames.png"
-                        title="Daily Horoscope"
+                        title="Horoscopes"
                         description="Start each day with a cosmic guide to help you navigate life's twists and turns."
                         url={'/horoscope'}
                     />

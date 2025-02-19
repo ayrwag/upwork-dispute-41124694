@@ -47,7 +47,7 @@ const HoroscopeForm: React.FC<HoroscopeFormProps> = ({ onFormSubmit, layout, hor
     return (
         <div className={styles.container}>
             <div className={styles.rightBox}>
-                <h1>Welcome to Your Daily Horoscope!</h1>
+                <h1>Welcome to Your Horoscope!</h1>
                 <p>Your cosmic guide for the day, personalized to your sun sign. Reflect, recharge, and realign with the celestial energies guiding you.</p>
                 <form onSubmit={handleSubmit}>
                     <CustomButton
