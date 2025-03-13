@@ -18,15 +18,18 @@ interface PlanetaryData {
     mercury: PlanetaryPosition;
 }
 
-interface NatalChartData {
+export interface NatalChartData {
     sunsign: string;
     moonsign: string;
     ascendantsign: string;
     planets: PlanetaryData;
+    interpretation?: string;
 }
 
 interface NatalChartProps {
     data: NatalChartData;
+    isPolling?: boolean;
+    pollFailed?: boolean;
 }
 
 type HighlightType = keyof PlanetaryData | 'ascendant';
@@ -39,7 +42,7 @@ const formatDegrees = (longitude: number): string => {
     return `${degrees}°${minutes.toString().padStart(2, '0')}'`;
 };
 
-const NatalChart: React.FC<NatalChartProps> = ({ data }) => {
+const NatalChart: React.FC<NatalChartProps> = ({ data, isPolling = false, pollFailed = false }) => {
     const [highlightedPlanet, setHighlightedPlanet] = useState<HighlightType | null>(null);
     const [highlightedAspect, setHighlightedAspect] = useState<string | null>(null);
 
@@ -258,6 +261,11 @@ const NatalChart: React.FC<NatalChartProps> = ({ data }) => {
         return aspects;
     };
 
+    // Helper to strip any <html> tags.
+    const sanitizeInterpretation = (html: string): string => {
+        return html.replace(/<html>/gi, '').replace(/<\/html>/gi, '');
+    };
+
     return (
         <div className={styles.container}>
             <div className={styles.mainContent}>
@@ -360,6 +368,20 @@ const NatalChart: React.FC<NatalChartProps> = ({ data }) => {
             </div>
             <div className={styles.detailedExplanation}>
                 <h2 className={styles.explanationTitle}>Your Natal Chart Explained</h2>
+                {data.interpretation ? (
+                    <div
+                      dangerouslySetInnerHTML={{
+                        __html: sanitizeInterpretation(data.interpretation)
+                      }}
+                    />
+                ) : isPolling ? (
+                    <div className={styles.spinner}></div>
+                ) : pollFailed ? (
+                    <div>
+                      The interpretation is not available now. Please return to this page again later.
+                    </div>
+                ) : null}
+                
                 <div className={styles.readingSection}>
                     <h3>How to Read Your Chart</h3>
                     <p>
@@ -368,6 +390,9 @@ const NatalChart: React.FC<NatalChartProps> = ({ data }) => {
                     </p>
                     <p>
                         Use this chart as a tool for self-reflection and understanding your unique journey in life.
+                    </p>
+                    <p style={{ fontStyle: 'italic' }}>
+                        (If you just generated your chart, the interpretation may take a moment to appear.)
                     </p>
                 </div>
                 <div className={styles.signSection}>

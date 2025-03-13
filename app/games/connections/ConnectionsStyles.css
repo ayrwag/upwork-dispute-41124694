@@ -1,0 +1,810 @@
+/* app/games/connections/ConnectionsStyles.css */
+
+/* Main Container */
+.connections-container {
+    max-width: 1200px;
+    padding: 1rem;
+    margin: 0 auto;
+    font-family: 'Montserrat', sans-serif;
+    color: #333;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4eaf5 100%);
+    min-height: 100vh;
+    position: relative;
+  }
+  
+  /* Header */
+  .connections-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+  
+  .connections-header h1 {
+    font-size: 2rem;
+    margin: 0;
+    background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  }
+  
+  .connections-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  .timer {
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    background-color: #e4eaf5;
+    border-radius: 4px;
+    color: #4b6cb7;
+  }
+  
+  .control-btn {
+    background-color: #4b6cb7;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+  
+  .control-btn:hover {
+    background-color: #3a5a9f;
+  }
+  
+  .restart-btn {
+    background-color: #8e44ad;
+  }
+  
+  .restart-btn:hover {
+    background-color: #7d3c98;
+  }
+  
+  /* Daily Info */
+  .daily-info {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding: 0.75rem;
+    background-color: rgba(75, 108, 183, 0.1);
+    border-radius: 8px;
+    font-weight: 500;
+    color: #4b6cb7;
+  }
+  
+  /* Game Content */
+  .game-content {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) minmax(500px, 3fr);
+    grid-template-areas: 
+      "panels board"
+      "history board";
+    gap: 1.5rem;
+    height: calc(100vh - 200px); /* Adjust based on your header/footer size */
+  }
+  
+  @media (max-width: 768px) {
+    .game-content {
+      grid-template-columns: 1fr;
+      grid-template-areas: 
+        "panels"
+        "board"
+        "history";
+    }
+  }
+  
+  .game-panels {
+    grid-area: panels;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  /* Score Panel */
+  .score-panel {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .score-panel h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    color: #4b6cb7;
+    border-bottom: 1px solid #e4eaf5;
+    padding-bottom: 0.5rem;
+  }
+  
+  .quotas-grid {
+    display: grid;
+    gap: 1rem;
+  }
+  
+  .quota-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .quota-label {
+    font-weight: 500;
+    color: #666;
+  }
+  
+  .quota-value {
+    font-size: 1.25rem;
+    font-weight: bold;
+  }
+  
+  .quota-bar {
+    height: 6px;
+    background-color: #e4eaf5;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  
+  .quota-progress {
+    height: 100%;
+    background-color: #4b6cb7;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+  
+  .quota-suit .quota-progress {
+    background-color: #e74c3c;
+  }
+  
+  .quota-rank .quota-progress {
+    background-color: #3498db;
+  }
+  
+  .quota-element .quota-progress {
+    background-color: #2ecc71;
+  }
+  
+  .quota-meaning .quota-progress {
+    background-color: #f39c12;
+  }
+  
+  .game-stats {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e4eaf5;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .stat-label {
+    font-weight: 500;
+    color: #666;
+  }
+  
+  .stat-value {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #4b6cb7;
+  }
+  
+  /* Game Info Panel */
+  .game-info-panel {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .game-info-panel h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    color: #4b6cb7;
+    border-bottom: 1px solid #e4eaf5;
+    padding-bottom: 0.5rem;
+  }
+  
+  .game-info-panel h3 {
+    font-size: 1rem;
+    margin-top: 1.25rem;
+    margin-bottom: 0.75rem;
+    color: #4b6cb7;
+  }
+  
+  .challenge-description {
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+  
+  .highlight {
+    color: #27ae60;
+    font-weight: bold;
+  }
+  
+  .danger {
+    color: #c0392b;
+    font-weight: bold;
+  }
+  
+  .connection-rules ul,
+  .game-tips ul,
+  .trap-mechanics ul,
+  .tarot-elements ul {
+    padding-left: 1.5rem;
+    margin-top: 0.5rem;
+  }
+  
+  .connection-rules li,
+  .game-tips li,
+  .trap-mechanics li,
+  .tarot-elements li {
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+  
+  .rule-type, .trap-type, .element-type {
+    display: inline-block;
+    padding: 0.125rem 0.375rem;
+    border-radius: 3px;
+    font-weight: 500;
+    margin-right: 0.25rem;
+  }
+  
+  .rule-type.suit {
+    background-color: rgba(231, 76, 60, 0.2);
+    color: #c0392b;
+  }
+  
+  .rule-type.rank {
+    background-color: rgba(52, 152, 219, 0.2);
+    color: #2980b9;
+  }
+  
+  .rule-type.element {
+    background-color: rgba(46, 204, 113, 0.2);
+    color: #27ae60;
+  }
+  
+  .rule-type.meaning {
+    background-color: rgba(243, 156, 18, 0.2);
+    color: #d35400;
+  }
+  
+  .trap-type.tower {
+    background-color: rgba(192, 57, 43, 0.2);
+    color: #c0392b;
+  }
+  
+  .trap-type.death {
+    background-color: rgba(142, 68, 173, 0.2);
+    color: #8e44ad;
+  }
+  
+  .element-type.water {
+    background-color: rgba(52, 152, 219, 0.2);
+    color: #2980b9;
+  }
+  
+  .element-type.fire {
+    background-color: rgba(231, 76, 60, 0.2);
+    color: #c0392b;
+  }
+  
+  .element-type.air {
+    background-color: rgba(241, 196, 15, 0.2);
+    color: #d35400;
+  }
+  
+  .element-type.earth {
+    background-color: rgba(46, 204, 113, 0.2);
+    color: #27ae60;
+  }
+  
+  .liberation-rules {
+    background-color: rgba(52, 152, 219, 0.1);
+    padding: 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+  }
+  
+  .liberation-rules p {
+    margin: 0.5rem 0;
+  }
+  
+  /* Game Board */
+  .connections-board {
+    grid-area: board;
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    overflow-y: auto;
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+    height: 100%;
+    width: 100%;
+  }
+  
+  /* Update grid layout to be more responsive */
+  .connections-grid {
+    display: grid;
+    grid-template-rows: repeat(7, auto);
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 100%; /* Changed from 800px to ensure it stays within container */
+    align-content: start;
+  }
+  
+  .connections-row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr)); /* Use minmax to prevent overflow */
+    gap: 0.5rem; /* Reduced gap size */
+    width: 100%;
+  }
+  
+  /* Make cards more compact */
+  .card-space {
+    aspect-ratio: 2/3;
+    position: relative;
+    background-color: rgba(75, 108, 183, 0.1);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0.25rem; /* Reduced padding */
+    text-align: center;
+    min-height: 100px; /* Reduced minimum height */
+    font-size: 0.8rem; /* Smaller font size */
+    word-break: break-word; /* Allow text to break to prevent overflow */
+  }
+  
+  /* Adjust font sizes for different screen sizes */
+  @media (max-width: 1200px) {
+    .card-space {
+      min-height: 90px;
+      font-size: 0.75rem;
+    }
+    
+    .card-name {
+      font-size: 0.75rem;
+    }
+    
+    .card-attributes {
+      font-size: 0.65rem;
+    }
+  }
+  
+  @media (max-width: 992px) {
+    .connections-row {
+      gap: 0.4rem;
+    }
+    
+    .card-space {
+      min-height: 80px;
+      padding: 0.2rem;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .connections-row {
+      grid-template-columns: repeat(4, 1fr); /* Show only 4 cards per row on smaller screens */
+    }
+    
+    .connections-grid {
+      gap: 0.5rem;
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .connections-row {
+      grid-template-columns: repeat(3, 1fr); /* Show only 3 cards per row on mobile */
+    }
+  }
+  
+  /* Main container - add horizontal overflow prevention */
+  .connections-container {
+    max-width: 1200px;
+    padding: 1rem;
+    margin: 0 auto;
+    font-family: 'Montserrat', sans-serif;
+    color: #333;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4eaf5 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+  }
+  
+  /* Game content - ensure proper sizing */
+  .game-content {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) minmax(0, 3fr); /* Using minmax to prevent overflow */
+    grid-template-areas: 
+      "panels board"
+      "history board";
+    gap: 1rem; /* Reduced gap */
+    height: calc(100vh - 200px);
+    width: 100%;
+  }
+  
+  /* Card labels should be more compact */
+  .card-details-hover {
+    font-size: 0.75rem;
+    width: 100%;
+    padding-top: 0.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  /* Element and suit badges */
+  .card-attributes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2rem;
+    font-size: 0.65rem;
+  }
+  
+  .card-suit, .card-element {
+    padding: 0.05rem 0.15rem;
+    border-radius: 3px;
+    background-color: rgba(75, 108, 183, 0.1);
+  }
+  
+  .card-suit {
+    color: #e74c3c;
+  }
+  
+  .card-element {
+    color: #2ecc71;
+  }
+  
+  /* Status Indicators */
+  .card-status {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    font-size: 0.7rem;
+    padding: 0.25rem;
+    text-align: center;
+    color: white;
+    font-weight: 500;
+  }
+  
+  .held-indicator {
+    background-color: rgba(192, 57, 43, 0.8);
+  }
+  
+  .immune-indicator {
+    background-color: rgba(46, 204, 113, 0.8);
+  }
+  
+  /* Special Card Types */
+  .major-card {
+    background-color: rgba(142, 68, 173, 0.1);
+  }
+  
+  .goal-card {
+    background-color: rgba(46, 204, 113, 0.1);
+  }
+  
+  .trap-card {
+    background-color: rgba(231, 76, 60, 0.1);
+  }
+  
+  .held-card {
+    opacity: 0.7;
+  }
+  
+  .held-by-tower {
+    background-color: rgba(192, 57, 43, 0.2);
+  }
+  
+  .held-by-death {
+    background-color: rgba(142, 68, 173, 0.2);
+  }
+  
+  .immune-card {
+    border: 2px solid #2ecc71;
+  }
+  
+  /* Connection History */
+  .connection-history {
+    grid-area: history;
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  
+  .connection-history h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    color: #4b6cb7;
+    border-bottom: 1px solid #e4eaf5;
+    padding-bottom: 0.5rem;
+  }
+  
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .no-connections {
+    color: #666;
+    font-style: italic;
+    text-align: center;
+    padding: 1rem 0;
+  }
+  
+  .connection-item {
+    padding: 0.75rem;
+    border-radius: 6px;
+    border-left: 4px solid #4b6cb7;
+  }
+  
+  .connection-suit {
+    border-left-color: #e74c3c;
+    background-color: rgba(231, 76, 60, 0.1);
+  }
+  
+  .connection-rank {
+    border-left-color: #3498db;
+    background-color: rgba(52, 152, 219, 0.1);
+  }
+  
+  .connection-element {
+    border-left-color: #2ecc71;
+    background-color: rgba(46, 204, 113, 0.1);
+  }
+  
+  .connection-meaning {
+    border-left-color: #f39c12;
+    background-color: rgba(243, 156, 18, 0.1);
+  }
+  
+  .connection-goal {
+    border-left-color: #27ae60;
+    background-color: rgba(39, 174, 96, 0.1);
+  }
+  
+  .connection-trap {
+    border-left-color: #c0392b;
+    background-color: rgba(192, 57, 43, 0.1);
+  }
+  
+  .connection-error {
+    border-left-color: #7f8c8d;
+    background-color: rgba(127, 140, 141, 0.1);
+  }
+  
+  .connection-message {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  
+  .connection-cards {
+    font-size: 0.875rem;
+    color: #666;
+  }
+  
+  /* Modal */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+  }
+  
+  .modal-content {
+    background-color: white;
+    border-radius: 10px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+  }
+  
+  .success-modal {
+    border-top: 6px solid #27ae60;
+  }
+  
+  .failure-modal {
+    border-top: 6px solid #c0392b;
+  }
+  
+  .modal-content h2 {
+    margin-top: 0;
+    color: #333;
+    font-size: 1.75rem;
+  }
+  
+  .result-message {
+    margin: 1.5rem 0;
+    font-size: 1.2rem;
+    color: #333;
+  }
+  
+  .stats-container {
+    display: grid;
+    gap: 1rem;
+    background-color: #f7f9fc;
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1.5rem 0;
+  }
+  
+  .share-container {
+    margin: 1.5rem 0;
+  }
+  
+  .share-container h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #333;
+  }
+  
+  .share-text-preview {
+    background-color: #f7f9fc;
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+    text-align: left;
+    font-family: monospace;
+    white-space: pre-wrap;
+  }
+  
+  .copy-btn, .restart-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .copy-btn {
+    background-color: #4b6cb7;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  
+  .copy-btn:hover {
+    background-color: #3a5a9f;
+  }
+  
+  .copy-btn.copied {
+    background-color: #27ae60;
+  }
+  
+  .restart-btn {
+    background-color: #8e44ad;
+    color: white;
+    font-size: 1.1rem;
+  }
+  
+  .restart-btn:hover {
+    background-color: #7d3c98;
+  }
+  
+  /* Pause Overlay */
+  .pause-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+  }
+  
+  .pause-modal {
+    background-color: white;
+    border-radius: 10px;
+    padding: 2rem;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+  }
+  
+  .pause-modal h2 {
+    margin-top: 0;
+    color: #333;
+    font-size: 1.75rem;
+  }
+  
+  .resume-btn {
+    background-color: #4b6cb7;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+  }
+  
+  .resume-btn:hover {
+    background-color: #3a5a9f;
+  }
+  
+  /* Media Queries */
+  @media (max-width: 1024px) {
+    .game-content {
+      grid-template-columns: 300px 1fr;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .connections-container {
+      padding: 0.5rem;
+    }
+    
+    .game-content {
+      grid-template-columns: 1fr;
+      grid-template-areas: 
+        "panels"
+        "board"
+        "history";
+      gap: 1rem;
+    }
+    
+    .connections-row {
+      gap: 0.5rem;
+    }
+    
+    .card-space {
+      min-height: 100px;
+    }
+    
+    .connections-header {
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    
+    .connections-controls {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }

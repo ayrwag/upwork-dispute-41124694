@@ -43,6 +43,8 @@ interface NatalChartData {
     jupiter: PlanetaryPosition;
     saturn: PlanetaryPosition;
   };
+  // New optional interpretation field (HTML markup)
+  interpretation?: string;
 }
 
 interface ChartRequestData {
@@ -321,6 +323,8 @@ const NatalChartPage: React.FC = () => {
   const token = useAuthConfig();
   const [chartData, setChartData] = useState<NatalChartData | null>(null);
   const [isLoadingChart, setIsLoadingChart] = useState(true);
+  const [isPolling, setIsPolling] = useState(false);
+  const [pollFailed, setPollFailed] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const user = useUserStore((state) => state.user);
   const router = useRouter();
@@ -358,6 +362,39 @@ const NatalChartPage: React.FC = () => {
 
     fetchNatalChart();
   }, [token, user]);
+
+  // Poll for interpretation if chartData exists but lacks it.
+  useEffect(() => {
+    if (chartData && !chartData.interpretation && token) {
+      setIsPolling(true);
+      setPollFailed(false);
+      let attempts = 0;
+      const headers = createAuthHeaders(token);
+      const interval = setInterval(async () => {
+        attempts++;
+        try {
+          const response = await axios.get(
+            `${process.env.NEXT_PUBLIC_API_BASE_URL}/natalcharts/`,
+            headers
+          );
+          if (response.data.interpretation) {
+            setChartData(response.data);
+            clearInterval(interval);
+            setIsPolling(false);
+          } else if (attempts >= 150) { // After 1 minute of polling
+            clearInterval(interval);
+            setIsPolling(false);
+            setPollFailed(true);
+          }
+        } catch (error) {
+          console.error('Polling error:', error);
+          clearInterval(interval);
+          setIsPolling(false);
+        }
+      }, 400);
+      return () => clearInterval(interval);
+    }
+  }, [chartData, token]);
 
   const handleChartRequest = async (data: ChartRequestData) => {
     if (!token || !user) return;
@@ -416,7 +453,7 @@ const NatalChartPage: React.FC = () => {
           )}
           {!isLoadingChart && chartData && (
             <div className={styles.chartContainer}>
-              <NatalChart data={chartData} />
+              <NatalChart data={chartData} isPolling={isPolling} pollFailed={pollFailed} />
             </div>
           )}
         </main>
