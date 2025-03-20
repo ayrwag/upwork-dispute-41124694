@@ -1,19 +1,7 @@
-// app/components/BirthDataDisplay.tsx
+// app/components/natalcomponents/BirthDataDisplay.tsx
 import React from 'react';
-import styles from '../natalchart/Page.module.css';
-
-interface BirthLocationData {
-  userlocationid: number;
-  userid: number;
-  locationtype: string;
-  displayname: string;
-  latitude: number;
-  longitude: number;
-  locationtext: string | null;
-  timezone: string;
-  createdAt: string;
-  updatedAt: string;
-}
+import styles from '../../natalchart/Page.module.css';
+import { BirthLocationData } from '@/app/hooks/useBirthData';
 
 interface BirthDataDisplayProps {
   birthData: BirthLocationData | null;

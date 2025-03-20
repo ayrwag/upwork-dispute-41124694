@@ -2,10 +2,10 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import axios from 'axios';
 import debounce from 'lodash/debounce';
-import styles from '../natalchart/Page.module.css';
+import styles from '../../natalchart/Page.module.css';
 
 interface Location {
-  displayname: string;
+  display_name: string;
   lat: string;
   lon: string;
 }
@@ -119,14 +119,14 @@ const LocationSearch: React.FC<LocationSearchProps> = ({
 
   const handleLocationSelect = (location: Location) => {
     const locationData = {
-      displayName: location.displayname,
+      displayName: location.display_name,
       latitude: parseFloat(location.lat),
       longitude: parseFloat(location.lon),
-      locationText: location.displayname
+      locationText: location.display_name
     };
     
     onLocationSelect(locationData);
-    setSelectedLocation(location.displayname);
+    setSelectedLocation(location.display_name);
     setLocationResults([]);
     setLocationSearch('');
     setKeyboardNav({ highlightedIndex: -1 });
@@ -186,7 +186,7 @@ const LocationSearch: React.FC<LocationSearchProps> = ({
               role="option"
               aria-selected={index === keyboardNav.highlightedIndex}
             >
-              {location.displayname}
+              {location.display_name}
               {index === keyboardNav.highlightedIndex && (
                 <span className={styles.selectHint}>Press Enter to select</span>
               )}

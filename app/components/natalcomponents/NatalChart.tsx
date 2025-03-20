@@ -1,4 +1,4 @@
-// app/components/NatalChart.tsx
+// app/components/natalcomponents/NatalChart.tsx
 const PLANET_SPACING = 30;
 import React, { useState } from 'react';
 import styles from './NatalChart.module.css';
