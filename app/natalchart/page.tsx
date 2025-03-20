@@ -1,6 +1,6 @@
 // app/natalchart/page.tsx
 'use client';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useAuthConfig } from '../hooks/useAuthConfig';
 import { useUserStore } from '../store/userStore';
 import axios from 'axios';
@@ -16,6 +16,7 @@ import CustomButton from '../components/CustomButton';
 import { useRouter } from 'next/navigation';
 import NatalChart from '../components/NatalChart';
 import { useDeviceType } from '../hooks/useDeviceType';
+import ChartExplanationSection from '../components/ChartExplanationSection';
 import debounce from 'lodash/debounce';
 
 interface Location {
@@ -43,8 +44,20 @@ interface NatalChartData {
     jupiter: PlanetaryPosition;
     saturn: PlanetaryPosition;
   };
-  // New optional interpretation field (HTML markup)
   interpretation?: string;
+}
+
+interface BirthLocationData {
+  userlocationid: number;
+  userid: number;
+  locationtype: string;
+  displayname: string;
+  latitude: number;
+  longitude: number;
+  locationtext: string | null;
+  timezone: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 interface ChartRequestData {
@@ -57,16 +70,16 @@ interface ChartRequestData {
   timezone: string;
   latitude: number;
   longitude: number;
+  locationtext: string;
 }
 
 interface KeyboardNavigationState {
-    highlightedIndex: number;
+  highlightedIndex: number;
 }
 
 const ChartRequestForm: React.FC<{
   onSubmit: (data: ChartRequestData) => Promise<void>;
 }> = ({ onSubmit }) => {
-  // Form data state
   const [formData, setFormData] = useState<ChartRequestData>({
     year: new Date().getFullYear(),
     month: new Date().getMonth() + 1,
@@ -76,7 +89,8 @@ const ChartRequestForm: React.FC<{
     second: 0,
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     latitude: 0,
-    longitude: 0
+    longitude: 0,
+    locationtext: ''
   });
 
   // Location search state
@@ -88,6 +102,14 @@ const ChartRequestForm: React.FC<{
     highlightedIndex: -1
   });
 
+  // Date and time input states
+  const [dateInput, setDateInput] = useState(() => {
+    const today = new Date();
+    return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  });
+  const [timeInput, setTimeInput] = useState('12:00');
+
+  // Keyboard navigation handler
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (locationResults.length === 0) return;
   
@@ -118,15 +140,8 @@ const ChartRequestForm: React.FC<{
     }
   };
   
-  // Date and time input states
-  const [dateInput, setDateInput] = useState(() => {
-    const today = new Date();
-    return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-  });
-  const [timeInput, setTimeInput] = useState('12:00');
-
   // Location search function
-  const searchLocations = React.useCallback(async (query: string) => {
+  const searchLocations = useCallback(async (query: string) => {
     if (!query.trim() || query.length < 3) {
       setLocationResults([]);
       return;
@@ -153,18 +168,18 @@ const ChartRequestForm: React.FC<{
     }
   }, []);
 
-  const debouncedSearch = React.useMemo(
+  const debouncedSearch = useMemo(
     () => debounce(searchLocations, 300),
     [searchLocations]
   );
 
-  React.useEffect(() => {
+  useEffect(() => {
     return () => {
       debouncedSearch.cancel();
     };
   }, [debouncedSearch]);
 
-  // Handlers
+  // Input handlers
   const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newDate = e.target.value;
     setDateInput(newDate);
@@ -209,7 +224,8 @@ const ChartRequestForm: React.FC<{
     setFormData(prev => ({
       ...prev,
       latitude: parseFloat(location.lat),
-      longitude: parseFloat(location.lon)
+      longitude: parseFloat(location.lon),
+      locationtext: location.display_name
     }));
     setSelectedLocation(location.display_name);
     setLocationResults([]);
@@ -227,8 +243,9 @@ const ChartRequestForm: React.FC<{
       <h2>Generate Your Natal Chart</h2>
       
       <div className={styles.formGroup}>
-        <label>Birth Date</label>
+        <label htmlFor="birth-date">Birth Date</label>
         <input
+          id="birth-date"
           type="date"
           value={dateInput}
           onChange={handleDateChange}
@@ -238,8 +255,9 @@ const ChartRequestForm: React.FC<{
       </div>
 
       <div className={styles.formGroup}>
-        <label>Birth Time</label>
+        <label htmlFor="birth-time">Birth Time</label>
         <input
+          id="birth-time"
           type="time"
           value={timeInput}
           onChange={handleTimeChange}
@@ -248,9 +266,10 @@ const ChartRequestForm: React.FC<{
       </div>
 
       <div className={styles.formGroup}>
-        <label>Birth Location</label>
+        <label htmlFor="birth-location">Birth Location</label>
         <div className={styles.locationInputWrapper}>
         <input
+            id="birth-location"
             type="text"
             value={locationSearch}
             onChange={handleLocationSearchChange}
@@ -287,16 +306,21 @@ const ChartRequestForm: React.FC<{
         
         {locationResults.length > 0 && (
         <div 
+          id="location-results"
             className={styles.locationResults}
             onMouseDown={(e) => e.preventDefault()}
+          role="listbox"
         >
             {locationResults.map((location, index) => (
             <div
                 key={index}
+              id={`location-option-${index}`}
                 className={`${styles.locationResult} ${
                 index === keyboardNav.highlightedIndex ? styles.highlighted : ''
                 }`}
                 onClick={() => handleLocationSelect(location)}
+              role="option"
+              aria-selected={index === keyboardNav.highlightedIndex}
             >
                 {location.display_name}
                 {index === keyboardNav.highlightedIndex && (
@@ -330,6 +354,12 @@ const NatalChartPage: React.FC = () => {
   const router = useRouter();
   const deviceType = useDeviceType();
 
+  // Birth data state
+  const [showBirthData, setShowBirthData] = useState<boolean>(false);
+  const [birthData, setBirthData] = useState<BirthLocationData | null>(null);
+  const [isLoadingBirthData, setIsLoadingBirthData] = useState<boolean>(false);
+
+  // Fetch natal chart data
   useEffect(() => {
     if (!user) {
       setIsLoadingChart(false);
@@ -353,7 +383,7 @@ const NatalChartPage: React.FC = () => {
         if (error.response?.status !== 404) {
           setError('There was an error fetching your natal chart. Please try again later.');
         } else {
-            console.log('Did not find your chart.');
+          console.log('Did not find your chart.');
         }
       } finally {
         setIsLoadingChart(false);
@@ -363,7 +393,7 @@ const NatalChartPage: React.FC = () => {
     fetchNatalChart();
   }, [token, user]);
 
-  // Poll for interpretation if chartData exists but lacks it.
+  // Poll for interpretation data
   useEffect(() => {
     if (chartData && !chartData.interpretation && token) {
       setIsPolling(true);
@@ -396,6 +426,29 @@ const NatalChartPage: React.FC = () => {
     }
   }, [chartData, token]);
 
+  // Fetch birth data when toggled
+  useEffect(() => {
+    const fetchBirthData = async () => {
+      if (!token || !user) return;
+      
+      setIsLoadingBirthData(true);
+      try {
+        const config = createAuthHeaders(token);
+        const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/userlocations?locationtype=birth`;
+        const response = await axios.get<BirthLocationData>(url, config);
+        setBirthData(response.data);
+      } catch (err) {
+        console.error('Error fetching birth data:', err);
+      } finally {
+        setIsLoadingBirthData(false);
+      }
+    };
+
+    if (showBirthData && !birthData) {
+      fetchBirthData();
+    }
+  }, [showBirthData, birthData, token, user]);
+
   const handleChartRequest = async (data: ChartRequestData) => {
     if (!token || !user) return;
 
@@ -421,6 +474,10 @@ const NatalChartPage: React.FC = () => {
     }
   };
 
+  const toggleBirthData = () => {
+    setShowBirthData(prev => !prev);
+  };
+
   return (
     <PubLayout>
       <BreadcrumbComponent location="Natal Chart" />
@@ -440,24 +497,46 @@ const NatalChartPage: React.FC = () => {
         <div className={styles.content}>
           <h1>Your Natal Chart</h1>
         </div>
+        
         <main className={styles.newmain}>
-          {isLoadingChart && <div>Loading...</div>}
+          {isLoadingChart && <div className={styles.loadingIndicator}>Loading your chart...</div>}
+          
           {!isLoadingChart && !user && (
             <div className={styles.visitorMessage}>
               <h2>Sign up to generate your natal chart!</h2>
               <p>Create an account to access your personalized astrological natal chart.</p>
             </div>
           )}
+          
           {!isLoadingChart && user && !chartData && !error && (
             <ChartRequestForm onSubmit={handleChartRequest} />
           )}
+          
           {!isLoadingChart && chartData && (
-            <div className={styles.chartContainer}>
-              <NatalChart data={chartData} isPolling={isPolling} pollFailed={pollFailed} />
-            </div>
+            <>
+              <div className={styles.chartContainer}>
+                <NatalChart 
+                  data={chartData} 
+                  isPolling={isPolling} 
+                  pollFailed={pollFailed}
+                />
+              </div>
+              
+              <ChartExplanationSection
+                user={user}
+                showBirthData={showBirthData}
+                toggleBirthData={toggleBirthData}
+                birthData={birthData}
+                isLoading={isLoadingBirthData}
+                isPolling={isPolling}
+                pollFailed={pollFailed}
+                chartData={chartData}
+              />
+            </>
           )}
         </main>
       </div>
+      
       {error && (
         <div className={styles.error}>
           <p>{error}</p>

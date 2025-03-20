@@ -30,6 +30,9 @@ interface NatalChartProps {
     data: NatalChartData;
     isPolling?: boolean;
     pollFailed?: boolean;
+    showBirthData?: boolean;
+    toggleBirthData?: () => void;
+    user?: any;
 }
 
 type HighlightType = keyof PlanetaryData | 'ascendant';
@@ -42,7 +45,14 @@ const formatDegrees = (longitude: number): string => {
     return `${degrees}°${minutes.toString().padStart(2, '0')}'`;
 };
 
-const NatalChart: React.FC<NatalChartProps> = ({ data, isPolling = false, pollFailed = false }) => {
+const NatalChart: React.FC<NatalChartProps> = ({ 
+    data, 
+    isPolling = false, 
+    pollFailed = false,
+    showBirthData,
+    toggleBirthData,
+    user
+}) => {
     const [highlightedPlanet, setHighlightedPlanet] = useState<HighlightType | null>(null);
     const [highlightedAspect, setHighlightedAspect] = useState<string | null>(null);
 
@@ -366,103 +376,8 @@ const NatalChart: React.FC<NatalChartProps> = ({ data, isPolling = false, pollFa
                     </div>
                 </div>
             </div>
-            <div className={styles.detailedExplanation}>
-                <h2 className={styles.explanationTitle}>Your Natal Chart Explained</h2>
-                {data.interpretation ? (
-                    <div
-                      dangerouslySetInnerHTML={{
-                        __html: sanitizeInterpretation(data.interpretation)
-                      }}
-                    />
-                ) : isPolling ? (
-                    <div className={styles.spinner}></div>
-                ) : pollFailed ? (
-                    <div>
-                      The interpretation is not available now. Please return to this page again later.
-                    </div>
-                ) : null}
-                
-                <div className={styles.readingSection}>
-                    <h3>How to Read Your Chart</h3>
-                    <p>
-                        The combination of your Sun, Moon, and Ascending signs provides the foundation of your personality. 
-                        The planets and their aspects add layers of complexity, revealing your strengths, challenges, and areas of focus.
-                    </p>
-                    <p>
-                        Use this chart as a tool for self-reflection and understanding your unique journey in life.
-                    </p>
-                    <p style={{ fontStyle: 'italic' }}>
-                        (If you just generated your chart, the interpretation may take a moment to appear.)
-                    </p>
-                </div>
-                <div className={styles.signSection}>
-                    Your <strong>Sun Sign</strong> (<span className={styles.signName}>{data.sunsign}</span>) represents 
-                    your core self, individuality, and essence. It is the center of your personality and indicates 
-                    your purpose in life.
-                </div>
-                <div className={styles.signSection}>
-                    Your <strong>Moon Sign</strong> (<span className={styles.signName}>{data.moonsign}</span>) governs 
-                    your emotional world, instincts, and how you react internally. It reflects your inner emotional 
-                    needs and subconscious habits.
-                </div>
-                <div className={styles.signSection}>
-                    Your <strong>Ascending Sign</strong> (<span className={styles.signName}>{data.ascendantsign}</span>) describes 
-                    how you present yourself to others, your outward behavior, and the first impressions you make on 
-                    the world.
-                </div>
-                <div className={styles.planetaryPlacements}>
-                   <h3>Planetary Placements</h3>
-                   <ul className={styles.planetList}>
-                   {Object.entries(data.planets)
-                       .filter(([planet]) => planet !== 'sun' && planet !== 'moon')
-                       .map(([planet, position]) => {
-                           const descriptions: Record<Exclude<keyof PlanetaryData, 'sun' | 'moon'>, string> = {
-                               mars: "shows how you assert yourself, your energy levels, and how you pursue your desires",
-                               venus: "influences your approach to love, beauty, pleasure, and material values",
-                               saturn: "indicates areas where you face challenges, learn discipline, and develop maturity",
-                               jupiter: "shows where you find expansion, good fortune, and philosophical growth",
-                               mercury: "reveals your communication style, learning approach, and thought patterns"
-                           };
-                           const planetKey = planet as keyof typeof descriptions;
-                           return (
-                               <li key={planet}>
-                                   <strong>{planet.charAt(0).toUpperCase() + planet.slice(1)}</strong>:{' '}
-                                   <span className={styles.coordinates}>
-                                       Located at latitude {position.latitude.toFixed(2)}° 
-                                       and longitude {position.longitude.toFixed(2)}°.
-                                   </span>{' '}
-                                   This placement {descriptions[planetKey]}.
-                               </li>
-                           );
-                       })}
-                   </ul>
-                   <div className={styles.aspectsSection}>
-                       <h3>Key Aspects</h3>
-                       <p>
-                           The aspects between planets reveal how they interact and influence your life. For example:
-                       </p>
-                       <ul className={styles.aspectsList}>
-                           <li>
-                               <strong>Conjunction</strong>: Planets close together in the chart, merging their energies.
-                           </li>
-                           <li>
-                               <strong>Sextile (60°)</strong>: Harmonious opportunities and natural talent.
-                           </li>
-                           <li>
-                               <strong>Square (90°)</strong>: Dynamic tension that encourages growth through challenges.
-                           </li>
-                           <li>
-                               <strong>Trine (120°)</strong>: Smooth flow of energy and innate abilities.
-                           </li>
-                           <li>
-                               <strong>Opposition (180°)</strong>: A polarizing influence that requires balance.
-                           </li>
-                       </ul>
-                   </div>
-               </div>
-           </div>
-       </div>
-   );
+        </div>
+    );
 };
  
 export default NatalChart;

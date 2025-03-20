@@ -10,12 +10,33 @@
     margin-bottom: 2rem;
     text-align: center;
   }
-  
+
+  .newmain {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .statusbar {
+    padding: 1rem;
+    background: #f8f9fa;
+  }
+
+  .visitorMessage {
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .loginSignup {
+    margin: 2rem 0;
+    text-align: center;
+  }
+
   .chartContainer {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 2rem;
+    margin-top: 1rem;
   }
   
   .chartInfo {
@@ -27,15 +48,15 @@
   
   .chartForm {
     max-width: 500px;
-    margin: 0 auto;
+    margin: 0 auto 3rem auto;
     padding: 2rem;
     background: white;
     border-radius: 0.5rem;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    margin-bottom: 3rem;
   }
   
   .formGroup {
+    position: relative;
     margin-bottom: 1.5rem;
   }
   
@@ -71,21 +92,6 @@
     color: #dc3545;
     text-align: center;
     margin: 1rem 0;
-  }
-  
-  .visitorMessage {
-    text-align: center;
-    padding: 2rem;
-  }
-  
-  .loginSignup {
-    margin: 2rem 0;
-    text-align: center;
-  }
-  
-  .statusbar {
-    padding: 1rem;
-    background: #f8f9fa;
   }
 
   .locationInputWrapper {
@@ -164,11 +170,6 @@
     color: #666;
     margin-top: 0.25rem;
   }
-  
-  .formGroup {
-    position: relative;
-    margin-bottom: 1.5rem;
-  }
 
   .searchHint {
     font-size: 0.875rem;
@@ -183,9 +184,135 @@
     margin-left: 1rem;
   }
 
+  /* Chart explanation and birth data styles */
+  .chartExplanationSection {
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    margin-top: 3rem;
+    width: 100%;
+  }
+
+  .explanationHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+  }
+
+  .explanationHeader h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #333;
+  }
+
+  .explanationContent {
+    margin-top: 1.5rem;
+  }
+
+  .explanationContent h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    color: #333;
+  }
+
+  /* Birth data specific styles */
+  .birthDataSection {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 2rem auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+.birthDataToggle {
+  padding: 0.5rem 1rem;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.birthDataToggle:hover {
+  background: #357abd;
+}
+
+.birthDataContainer {
+  background: #f8f9fa;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid #4a90e2;
+  animation: fadeIn 0.3s ease-in-out;
+  width: 100%;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.birthDataTitle {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  color: #333;
+}
+
+.birthDataGrid {
+  display: grid;
+  gap: 1rem;
+}
+
+.birthDataItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.birthDataLabel {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: #666;
+  margin-bottom: 0.25rem;
+}
+
+.birthDataValue {
+  font-size: 1rem;
+  color: #333;
+  word-break: break-word;
+}
+
+.loadingIndicator {
+  text-align: center;
+  padding: 1rem;
+  color: #666;
+}
+
+.noBirthData {
+  text-align: center;
+  padding: 1rem;
+  color: #666;
+  font-style: italic;
+}
+
+@media (min-width: 640px) {
+  .birthDataGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 640px) {
-    .content h1 {
-        margin-top: 3rem;
-        margin-bottom: 0;
-    }
+  .content h1 {
+    margin-top: 3rem;
+    margin-bottom: 0;
+  }
 }
