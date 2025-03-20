@@ -145,7 +145,7 @@
     border-radius: 3px;
     pointer-events: none;
     z-index: 10;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1); /* Subtle shadow for better visibility */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
   }
 
   .selectedLocation {
@@ -186,7 +186,6 @@
     margin-left: 1rem;
   }
 
-  /* Chart explanation and birth data styles */
   .chartExplanationSection {
     background: white;
     border-radius: 0.5rem;
@@ -213,6 +212,24 @@
 
   .explanationContent {
     margin-top: 1.5rem;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  .explanationContent h1 {
+    font-size: 1.5rem;
+    margin-top: 1.75rem;
+    margin-bottom: 1rem;
+    color: #333;
+    font-weight: 600;
+  }
+
+  .explanationContent h2 {
+    font-size: 1.35rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    color: #333;
+    font-weight: 600;
   }
 
   .explanationContent h3 {
@@ -220,9 +237,49 @@
     margin-bottom: 1rem;
     font-size: 1.25rem;
     color: #333;
+    font-weight: 600;
   }
 
-  /* Birth data specific styles */
+  .explanationContent p {
+    margin-bottom: 1rem;
+  }
+
+  .explanationContent ul,
+  .explanationContent ol {
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+  }
+
+  .explanationContent li {
+    margin-bottom: 0.5rem;
+  }
+
+  .explanationContent ul li {
+    list-style-type: disc;
+  }
+
+  .explanationContent ol li {
+    list-style-type: decimal;
+  }
+
+  .explanationContent ul ul,
+  .explanationContent ol ol,
+  .explanationContent ul ol,
+  .explanationContent ol ul {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .explanationContent strong,
+  .explanationContent b {
+    font-weight: 600;
+  }
+
+  .explanationContent em,
+  .explanationContent i {
+    font-style: italic;
+  }
+
   .birthDataSection {
     width: 100%;
     max-width: 500px;
@@ -232,31 +289,31 @@
     align-items: center;
   }
 
-.birthDataToggle {
-  padding: 0.5rem 1rem;
-  background: #4a90e2;
-  color: white;
-  border: none;
-  border-radius: 0.25rem;
-  cursor: pointer;
-  font-weight: 500;
-  transition: background-color 0.2s;
-}
+  .birthDataToggle {
+    padding: 0.5rem 1rem;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+  }
 
-.birthDataToggle:hover {
-  background: #357abd;
-}
+  .birthDataToggle:hover {
+    background: #357abd;
+  }
 
-.birthDataContainer {
-  background: #f8f9fa;
-  border-radius: 0.5rem;
-  padding: 1.5rem;
-  margin-top: 1rem;
-  margin-bottom: 1.5rem;
-  border-left: 4px solid #4a90e2;
-  animation: fadeIn 0.3s ease-in-out;
-  width: 100%;
-}
+  .birthDataContainer {
+    background: #f8f9fa;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid #4a90e2;
+    animation: fadeIn 0.3s ease-in-out;
+    width: 100%;
+  }
 
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(-10px); }
@@ -312,13 +369,6 @@
   }
 }
 
-@media (max-width: 640px) {
-  .content h1 {
-    margin-top: 3rem;
-    margin-bottom: 0;
-  }
-}
-
 .spinner {
   border: 4px solid #f3f3f3;
   border-top: 4px solid #3498db;
@@ -332,4 +382,22 @@
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 640px) {
+  .content h1 {
+    margin-top: 3rem;
+    margin-bottom: 0;
+  }
+  .explanationContent h1 {
+    font-size: 1.4rem;
+  }
+  
+  .explanationContent h2 {
+    font-size: 1.3rem;
+  }
+  
+  .explanationContent h3 {
+    font-size: 1.2rem;
+  }
 }

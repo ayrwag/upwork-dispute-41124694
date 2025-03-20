@@ -35,22 +35,18 @@ const BirthDataDisplay: React.FC<BirthDataDisplayProps> = ({
       <h3 className={styles.birthDataTitle}>Your Birth Information</h3>
       <div className={styles.birthDataGrid}>
         <div className={styles.birthDataItem}>
-          <span className={styles.birthDataLabel}>Location:</span>
-          <span className={styles.birthDataValue}>{birthData.displayname}</span>
-        </div>
-        <div className={styles.birthDataItem}>
-          <span className={styles.birthDataLabel}>Details:</span>
+          <span className={styles.birthDataLabel}>City Name:</span>
           <span className={styles.birthDataValue}>{birthData.locationtext || 'N/A'}</span>
         </div>
         <div className={styles.birthDataItem}>
-          <span className={styles.birthDataLabel}>Coordinates:</span>
+          <span className={styles.birthDataLabel}>Lat/Long:</span>
           <span className={styles.birthDataValue}>
             {typeof birthData.latitude === 'number' ? birthData.latitude.toFixed(4) : birthData.latitude},&nbsp;
             {typeof birthData.longitude === 'number' ? birthData.longitude.toFixed(4) : birthData.longitude}
           </span>
         </div>
         <div className={styles.birthDataItem}>
-          <span className={styles.birthDataLabel}>Timezone:</span>
+          <span className={styles.birthDataLabel}>Time zone:</span>
           <span className={styles.birthDataValue}>{birthData.timezone}</span>
         </div>
       </div>
