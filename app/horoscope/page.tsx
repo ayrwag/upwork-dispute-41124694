@@ -34,18 +34,21 @@ const HoroscopePage: React.FC = () => {
     const [isLoadingHoroscope, setIsLoadingHoroscope] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [currentSign, setCurrentSign] = useState<string | null>(null);
+    const [hasNatalChart, setHasNatalChart] = useState<boolean | null>(null);
     const user = useUserStore((state) => state.user);
     const router = useRouter();
     const deviceType = useDeviceType();
 
     useEffect(() => {
-        if (!user) {
-            setIsLoadingSunSign(false);
-            setIsLoadingHoroscope(false);
-            return;
-        }
+        let isMounted = true;
     
         const fetchUserData = async () => {
+            if (!user) {
+                setIsLoadingSunSign(false);
+                setIsLoadingHoroscope(false);
+                return;
+            }
+    
             if (!token || token === 'invalid token') {
                 setIsLoadingSunSign(false);
                 setIsLoadingHoroscope(false);
@@ -60,25 +63,55 @@ const HoroscopePage: React.FC = () => {
                     headers
                 );
                 const userSunSign = settingsResponse.data.user.sunsign;
-                setHasBirthdate(settingsResponse.data.user.hasbirthdate);
-                setSunSign(userSunSign);
-                setCurrentSign(userSunSign);
+                if (isMounted) {
+                    setHasBirthdate(settingsResponse.data.user.hasbirthdate);
+                    setSunSign(userSunSign);
+                    setCurrentSign(userSunSign);
+                }
 
                 // Fetch horoscope data
                 const horoscopeResponse = await axios.get(
                     `${process.env.NEXT_PUBLIC_API_BASE_URL}/horoscopes/user/current`,
                     headers
                 );
-                setHoroscopeData(horoscopeResponse.data);
+    
+                if (isMounted) {
+                    setHoroscopeData(horoscopeResponse.data);
+                }
             } catch (error) {
-                setError('There was an error fetching your horoscope data. Please try again later.');
+                if (isMounted) {
+                    setError('There was an error fetching your horoscope data. Please try again later.');
+                }
             } finally {
-                setIsLoadingSunSign(false);
-                setIsLoadingHoroscope(false);
+                if (isMounted) {
+                    setIsLoadingSunSign(false);
+                    setIsLoadingHoroscope(false);
+                }
+            }
+    
+            if (!isMounted || !user) return;
+    
+            try {
+                await axios.get(
+                    `${process.env.NEXT_PUBLIC_API_BASE_URL}/natalCharts/`,
+                    headers
+                );
+                if (isMounted) setHasNatalChart(true);
+            } catch (err: any) {
+                if (!isMounted) return;
+    
+                if (err?.response?.status === 404) {
+                    setHasNatalChart(false);
+                } else {
+                    setError('There was an error checking your natal chart.');
+                }
             }
         };
 
         fetchUserData();
+        return () => {
+            isMounted = false;
+        };
     }, [token, user]);    
 
     const fetchHoroscopeData = async () => {
@@ -141,6 +174,15 @@ const HoroscopePage: React.FC = () => {
                         
                         {!isLoadingSunSign && user && !sunSign && (
                             <SaveBirthdate onBirthdateSaved={handleBirthdateSubmit} />
+                        )}
+
+                        {user && hasNatalChart === false && (
+                            <div className={styles.natalChartPrompt}>
+                                <p>You don&apos;t have a natal chart yet.<br/>Your chart helps tailor horoscopes to your unique cosmic blueprint.</p>
+                                <CustomButton overrideStyles={{width:'200px'}} onClick={() => router.push('/natalchart/setup')}>
+                                    Create My Natal Chart
+                                </CustomButton>
+                            </div>
                         )}
                         
                         {!isLoadingSunSign && 

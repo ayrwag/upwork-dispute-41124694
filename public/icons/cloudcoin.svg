@@ -1,66 +1,84 @@
-<svg width="37" height="37" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <!-- Enhanced coin gradient -->
-    <radialGradient id="coinGradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
-      <stop offset="0%" stop-color="#FFD700"/>
-      <stop offset="50%" stop-color="#DAA520"/>
-      <stop offset="100%" stop-color="#B8860B"/>
-    </radialGradient>
-    <!-- Enhanced cloud gradient -->
-    <radialGradient id="cloudGradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+    <!-- Enhanced silver-blue gradient for better contrast -->
+    <linearGradient id="coinGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0F5FF"/>
+      <stop offset="50%" stop-color="#B0C4DE"/>
+      <stop offset="100%" stop-color="#7A93B9"/>
+    </linearGradient>
+    
+    <!-- Brighter cloud gradient for better visibility -->
+    <linearGradient id="cloudGradient" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="50%" stop-color="#FFF59D"/>
-      <stop offset="100%" stop-color="#FFD700"/>
-    </radialGradient>
-    <!-- Drop shadow for the coin -->
+      <stop offset="70%" stop-color="#F0F5FF"/>
+      <stop offset="100%" stop-color="#D9E2F3"/>
+    </linearGradient>
+    
+    <!-- Stronger drop shadow for better definition -->
     <filter id="coinShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="1.5"/>
-      <feOffset dx="1" dy="1" result="offsetblur"/>
-      <feMerge>
-        <feMergeNode/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <!-- Inner glow for the coin -->
-    <filter id="coinGlow">
-      <feGaussianBlur stdDeviation="1" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <!-- Drop shadow for the cloud -->
-    <filter id="cloudShadow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur in="SourceAlpha" stdDeviation="1"/>
-      <feOffset dx="1" dy="1" result="offsetblur"/>
+      <feOffset dx="0.7" dy="0.7" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.7"/>
+      </feComponentTransfer>
       <feMerge>
         <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Enhanced glow for the cloud -->
+    <filter id="cloudGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="0.7" result="blur"/>
+      <feComponentTransfer in="blur" result="brighter">
+        <feFuncR type="linear" slope="1.4"/>
+        <feFuncG type="linear" slope="1.4"/>
+        <feFuncB type="linear" slope="1.4"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="brighter"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
   </defs>
-
-  <!-- Coin with shadow and glow -->
-  <circle cx="18.5" cy="18.5" r="16" 
+  
+  <!-- Set entire background to transparent -->
+  <rect width="40" height="40" fill="none"/>
+  
+  <!-- Main coin body with enhanced contrast -->
+  <circle cx="20" cy="20" r="18" 
           fill="url(#coinGradient)" 
-          stroke="#B8860B" 
-          stroke-width="0.8" 
-          stroke-opacity="0.8"
+          stroke="#7A93B9" 
+          stroke-width="0.8"
           filter="url(#coinShadow)"/>
-
-  <!-- Inner circle with glow -->
-  <circle cx="18.5" cy="18.5" r="14" 
+  
+  <!-- Decorative inner ring with enhanced visibility -->
+  <circle cx="20" cy="20" r="15" 
           fill="none" 
-          stroke="#FFD700" 
+          stroke="#FFFFFF" 
           stroke-width="0.6" 
-          stroke-opacity="0.8"
-          filter="url(#coinGlow)"/>
-
-  <!-- Cloud with enhanced gradient and shadow -->
-  <path d="M10,20 C10,17 12,15 15,15 C15,13 17,12 19,13 C21,12 24,13 24,15 C27,15 28,17 28,20 C28,23 26,25 22,25 L14,25 C11,25 10,23 10,20Z"
+          stroke-opacity="0.9"/>
+  
+  <!-- Stylized cloud with slightly simplified shape for better small-scale rendering -->
+  <path d="M9,20 C9,16.5 11.5,14 15,14 C15,11.5 17.5,10 20,11 C22.5,10 26,11 26,14 C29.5,14 31,16.5 31,20 C31,23.5 28.5,26 24,26 L14,26 C10.5,26 9,23.5 9,20Z"
         fill="url(#cloudGradient)"
-        stroke="#DAA520"
-        stroke-width="0.8"
-        stroke-opacity="0.9"
-        filter="url(#cloudShadow)"/>
+        stroke="#9EB3D2"
+        stroke-width="0.7"
+        stroke-opacity="1"
+        filter="url(#cloudGlow)"/>
+  
+  <!-- Thicker flowing line for better visibility at small sizes -->
+  <path d="M16,18 C18,16 22,16 24,18" 
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="1"
+        stroke-opacity="0.85"
+        stroke-linecap="round"/>
+  
+  <!-- Enlarged plus-shaped sparkle for better visibility -->
+  <path d="M23.5,25 L26.5,25 M25,23.5 L25,26.5" 
+        stroke="#FFFFFF" 
+        stroke-width="1.2" 
+        stroke-linecap="round"
+        opacity="0.9"/>
 </svg>
