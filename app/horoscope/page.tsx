@@ -179,7 +179,7 @@ const HoroscopePage: React.FC = () => {
                         {user && hasNatalChart === false && (
                             <div className={styles.natalChartPrompt}>
                                 <p>You don&apos;t have a natal chart yet.<br/>Your chart helps tailor horoscopes to your unique cosmic blueprint.</p>
-                                <CustomButton overrideStyles={{width:'200px'}} onClick={() => router.push('/natalchart/setup')}>
+                                <CustomButton overrideStyles={{width:'200px'}} onClick={() => router.push('/natalchart')}>
                                     Create My Natal Chart
                                 </CustomButton>
                             </div>
