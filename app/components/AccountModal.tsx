@@ -21,7 +21,7 @@ interface ErrorDetail {
     msg: string;
     param: string;
 }
-  
+
 const AccountModal: React.FC<AccountModalProps> = (
     { startingFace }
 ) => {
@@ -47,12 +47,12 @@ const AccountModal: React.FC<AccountModalProps> = (
 
     useEffect(() => {
         setError(undefined);
-    }, [email, password, verifyPassword,firstName, birthdate, acceptTerms]);
-  
+    }, [email, password, verifyPassword, firstName, birthdate, acceptTerms]);
+
     useEffect(() => {
         setIsClient(true);
-      }, []);
-    
+    }, []);
+
     const handleSignup = async () => {
         const defaultError = 'An error occurred. Please try again later.';
         if (password !== verifyPassword) {
@@ -91,7 +91,7 @@ const AccountModal: React.FC<AccountModalProps> = (
 
         try {
             const response = await axios.post(
-                `${process.env.NEXT_PUBLIC_API_BASE_URL}/users`, 
+                `${process.env.NEXT_PUBLIC_API_BASE_URL}/users`,
                 {
                     email,
                     password,
@@ -103,13 +103,13 @@ const AccountModal: React.FC<AccountModalProps> = (
             );
             try {
                 const loginResponse = await axios.post(
-                  `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/login`,
-                  {
-                    email,
-                    password,
-                  }
+                    `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/login`,
+                    {
+                        email,
+                        password,
+                    }
                 );
-          
+
                 login(loginResponse.data);
                 fetchCoins();
                 router.push('/validate');
@@ -119,15 +119,15 @@ const AccountModal: React.FC<AccountModalProps> = (
             }
         } catch (error: unknown) {
             if (error instanceof AxiosError) {
-            const axiosError = error as AxiosError<{ errors: ErrorDetail[] }>;
-            if (axiosError.response && Array.isArray(axiosError.response.data.errors)) {
-                const message = axiosError.response.data.errors.map((e: ErrorDetail) => `${e.msg}`).join(', ');
-                setError(message || defaultError);
+                const axiosError = error as AxiosError<{ errors: ErrorDetail[] }>;
+                if (axiosError.response && Array.isArray(axiosError.response.data.errors)) {
+                    const message = axiosError.response.data.errors.map((e: ErrorDetail) => `${e.msg}`).join(', ');
+                    setError(message || defaultError);
+                } else {
+                    setError(axiosError.message || defaultError);
+                }
             } else {
-                setError(axiosError.message || defaultError);
-            }
-            } else {
-            setError('An unexpected error occurred.');
+                setError('An unexpected error occurred.');
             }
         }
     };
@@ -136,58 +136,66 @@ const AccountModal: React.FC<AccountModalProps> = (
         return null;
     }
 
-return (
-    <div className={styles.modalWrapper}>
-        <Dialog.Content className={`${styles.glassmorphism} ${face === 'signup' ? styles.wideglass : ''}`}>
-            <Image src={Logo} alt="Atmos logo" className={styles.modalLogo} />
-            <div className={styles.atmosnamearea}>
-                <Dialog.Title className="flex flex-col">
-                    <div className={styles.title}>
-                        Atmospheric {<br />} Arcana
-                        <span className={styles.tm}>TM</span>
-                    </div>
-                </Dialog.Title>
-            </div>
-            {face === 'login' && (
-                <>
-                    <LoginForm setFace={setFace} />
-                    <GoToSignupTextBox setFace={setFace} />
-                </>
-            )}
-            {face === 'signup' && (
-                <>
-                    <SignupForm
-                        email={email}
-                        setEmail={setEmail}
-                        password={password}
-                        setPassword={setPassword}
-                        verifyPassword={verifyPassword}
-                        setVerifyPassword={setVerifyPassword}
-                        firstName={firstName}
-                        setFirstName={handleFirstNameChange}
-                        birthdate={birthdate}
-                        setBirthdate={setBirthdate}
-                        isOver18={isOver18}
-                        setIsOver18={setIsOver18}
-                        referralCode={referralCode}
-                        setReferralCode={setReferralCode}
-                        acceptTerms={acceptTerms}
-                        setAcceptTerms={setAcceptTerms}
-                        onSignup={handleSignup}
-                        error={error}
-                        setFace={setFace}
-                    />
-                    <GoToLoginTextBox setFace={setFace} />
-                </>
-            )}
-            {face === 'forgotpassword' && (
-                <>
-                    <ForgotPasswordForm setFace={setFace} />
-                    <GoToSignupTextBox setFace={setFace} />
-                </>
-            )}
-        </Dialog.Content>
-    </div>
-)};
+    return (
+        <div className={styles.modalWrapper}>
+            <Dialog.Content className={`${styles.glassmorphism} ${face === 'signup' ? styles.wideglass : ''}`}>
+                <Image src={Logo} alt="Atmos logo" className={styles.modalLogo} />
+                <div className={styles.atmosnamearea}>
+                    <Dialog.Title className="flex flex-col">
+                        <div className={styles.title}>
+                            Atmospheric {<br />} Arcana
+                            <span className={styles.tm}>TM</span>
+                        </div>
+                    </Dialog.Title>
+                </div>
+                {face === 'login' && (
+                    <>
+                        <LoginForm setFace={setFace} />
+                        <GoToSignupTextBox setFace={setFace} />
+                    </>
+                )}
+                {face === 'signup' && (
+                    <>
+                        <SignupForm
+                            email={email}
+                            setEmail={setEmail}
+                            password={password}
+                            setPassword={setPassword}
+                            verifyPassword={verifyPassword}
+                            setVerifyPassword={setVerifyPassword}
+                            firstName={firstName}
+                            setFirstName={handleFirstNameChange}
+                            birthdate={birthdate}
+                            setBirthdate={setBirthdate}
+                            isOver18={isOver18}
+                            setIsOver18={setIsOver18}
+                            referralCode={referralCode}
+                            setReferralCode={setReferralCode}
+                            acceptTerms={acceptTerms}
+                            setAcceptTerms={setAcceptTerms}
+                            onSignup={handleSignup}
+                            error={error}
+                            setFace={setFace}
+                        />
+                        <GoToLoginTextBox setFace={setFace} />
+                    </>
+                )}
+                {face === 'forgotpassword' && (
+                    <>
+                        <ForgotPasswordForm setFace={setFace} />
+                        <GoToSignupTextBox setFace={setFace} />
+                    </>
+                )}
+                {face === 'sessionexpired' && (
+                    <>
+                        <p>Your session has expired. Please log in again to continue.</p>
+                        <LoginForm setFace={setFace} />
+                        <GoToSignupTextBox setFace={setFace} />
+                    </>
+                )}
+            </Dialog.Content>
+        </div>
+    )
+};
 
 export default AccountModal;
