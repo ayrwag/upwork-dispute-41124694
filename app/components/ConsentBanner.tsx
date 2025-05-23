@@ -64,34 +64,36 @@ const ConsentBanner: React.FC = () => {
   }
 
   return (
-    <div className={`${styles.consentBanner} ${deviceType === 'mobile' ? styles.mobile : styles.desktop}`}>
-      {showVersionMessage && (
-        <p className={styles.versionMessage}>
-          The consent text has changed since you last accepted.
-        </p>
-      )}
-      <p>
-        We use local storage (it&apos;s like cookies) to improve your experience on our site. 
-        By clicking &quot;Accept&quot;, you consent to our use of local storage. 
-        If you have a login, you can change your choices any time in your settings.
-      </p>
-      <div className={styles.consentButtons}>
-        <button onClick={handleAccept} className={styles.acceptButton}>Accept</button>
-        <button onClick={handleReject} className={styles.rejectButton}>Reject</button>
-        <button onClick={handleManage} className={styles.settingsButton}>Settings</button>
+      <div className = {`${styles.consentContainer}`}>
+          <div className={`${styles.consentBanner} ${deviceType === 'mobile' ? styles.mobile : styles.desktop}`}>
+              {showVersionMessage && (
+                  <p className={styles.versionMessage}>
+                      The consent text has changed since you last accepted.
+                  </p>
+              )}
+              <p>
+                  We use local storage (it&apos;s like cookies) to improve your experience on our site. 
+                  By clicking &quot;Accept&quot;, you consent to our use of local storage. 
+                  If you have a login, you can change your choices any time in your settings.
+              </p>
+              <div className={styles.consentButtons}>
+                  <button onClick={handleAccept} className={styles.acceptButton}>Accept</button>
+                  <button onClick={handleReject} className={styles.rejectButton}>Reject</button>
+                  <button onClick={handleManage} className={styles.settingsButton}>Settings</button>
+              </div>
+              <a href="/privacypolicy" className={styles.learnMore}>Privacy Policy</a>
+              <Dialog.Root open={openModal} onOpenChange={setOpenModal}>
+                  <Dialog.Overlay className={styles.overlay} />
+                      <Dialog.Content className={styles.glassmorphism}>
+                          <ConsentSettingsModal
+                              open={openModal}
+                              onClose={() => setOpenModal(false)}
+                              initialSettings={initialSettings}
+                          />
+                      </Dialog.Content>
+                  </Dialog.Root>
+          </div>
       </div>
-      <a href="/privacypolicy" className={styles.learnMore}>Privacy Policy</a>
-      <Dialog.Root open={openModal} onOpenChange={setOpenModal}>
-        <Dialog.Overlay className={styles.overlay} />
-        <Dialog.Content className={styles.glassmorphism}>
-          <ConsentSettingsModal
-            open={openModal}
-            onClose={() => setOpenModal(false)}
-            initialSettings={initialSettings}
-          />
-        </Dialog.Content>
-      </Dialog.Root>
-    </div>
   );
 };
 
