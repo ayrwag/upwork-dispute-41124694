@@ -19,5 +19,8 @@
         "titleBar.inactiveForeground": "#15202b99"
     },
     "peacock.color": "#61dafb",
-    "css.customData": [".vscode/tailwind.json"]
+    "css.customData": [
+      ".vscode/tailwind.json"
+    ],
+    "editor.tabSize": 4
 }

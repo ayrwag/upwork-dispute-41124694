@@ -1,19 +1,11 @@
 /* ConsentBanner.module.css */
-.consentContainer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    width: 100vw;
-}
 
 .consentBanner {
-    /* position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    margin: auto; */
+    position: absolute;
+    top: 50%;
+    right: 50%;
+    transform: translate(50%, -50%);
+    margin: 0 auto;
     max-width: 442px;
     width: 90%;
     background: rgba(255, 255, 255, 0.95);
