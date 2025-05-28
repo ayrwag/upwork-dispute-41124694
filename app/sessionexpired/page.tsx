@@ -8,7 +8,7 @@ import styles from '../components/AALayout.module.css';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 import Image from 'next/image';
 import LogoComponent from '../components/statusbar/LogoComponent';
-import sunsetImage from '/public/sunset.png';
+import chariotCardImage from 'public/decks/riderwaite/chariot.jpg';
 import { useUserStore } from '../store/userStore';
 import AccountModal from '../components/AccountModal';
 import CustomButton from '../components/CustomButton';
@@ -28,10 +28,10 @@ const SessionExpiredPage = () => {
         return (
             <div className={`max-w-3xl mx-auto mt-10 p-6 bg-base bg-opacity-35 shadow-md rounded-lg border border-emphasis flex ${styles['form-container']}`}>
                 <div className={`w-1/2 ${styles['image-container']}`}>
-                    <Image src={sunsetImage} alt="Logged out" className="h-full object-cover rounded-l-lg" width={281} style={{ height: 'auto' }} priority />
+                    <Image src={chariotCardImage} alt="Logged out" className="h-full object-cover rounded-l-lg" width={281} style={{ height: 'auto' }} priority />
                 </div>
                 <div className={`w-1/2 pl-6 text-black ${styles['form-content']}`}>
-                    <p>It&apos;s time to get back in the driver&apos;s seat. The Chariot symbolizes overcoming obstacles through willpower and determination, so please log back in to keep your momentum going.</p>
+                    <p>It&apos;s time to get back in the driver&apos;s seat. The Chariot symbolizes overcoming obstacles through willpower and determination&mdash;now you can use your determination and willpower to keep your momentum going. Please log back in to continue.</p>
                     <Dialog.Root>
                         <Dialog.Trigger>
                             <Button
@@ -68,7 +68,7 @@ const SessionExpiredPage = () => {
             <BreadcrumbComponent location="Logout" />
             <div className={styles.contentContainer}>
                 <div className={styles.content}>
-                    <h1>Your session has expired</h1>
+                    <h1>Your session has expired!</h1>
                     <SessionExpired />
                 </div>
             </div>
