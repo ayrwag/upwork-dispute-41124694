@@ -65,7 +65,7 @@ const SessionExpiredPage = () => {
             <div className={styles.loginSignup}>
                 <LoginOrSignup />
             </div>
-            <BreadcrumbComponent location="Logout" />
+            <BreadcrumbComponent location="Session Expired" />
             <div className={styles.contentContainer}>
                 <div className={styles.content}>
                     <h1>Your session has expired!</h1>
