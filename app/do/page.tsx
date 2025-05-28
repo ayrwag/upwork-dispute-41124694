@@ -53,7 +53,11 @@ const DOPage: React.FC = () => {
                 setIsLoading(false);
             } catch (error) {
                 console.error('Error fetching layout data:', error);
-                router.push('/error');
+                if (axios.isAxiosError(error) && error.status === 401) {
+                    router.push('/sessionexpired');
+                } else {
+                    router.push('/error');
+                }
             }
         };
 
@@ -70,7 +74,11 @@ const DOPage: React.FC = () => {
                 }
             } catch (error) {
                 console.error('Error fetching reading data:', error);
-                router.push('/error');
+                if (axios.isAxiosError(error) && error.status === 401) {
+                    router.push('/sessionexpired');
+                } else {
+                    router.push('/error');
+                }
             }
         };
 
@@ -80,7 +88,7 @@ const DOPage: React.FC = () => {
 
     const handleDailyOutlookFormSubmit = (newReading: Reading) => {
         setReading(newReading);
-        router.push(`/do/${ deviceType==='mobile' ? 'm/' : '' }reading`);
+        router.push(`/do/${deviceType === 'mobile' ? 'm/' : ''}reading`);
     };
 
     return (
@@ -105,21 +113,21 @@ const DOPage: React.FC = () => {
                 <main className={styles.newmain}>
                     {isLoading && <div>Loading...</div>}
                     {!isLoading && isLoggedIn && deviceType !== 'mobile' && (
-                        <DailyOutlookForm 
-                            onFormSubmit={handleDailyOutlookFormSubmit} 
-                            layout={layoutRef.current} 
+                        <DailyOutlookForm
+                            onFormSubmit={handleDailyOutlookFormSubmit}
+                            layout={layoutRef.current}
                             reading={reading as Reading}
                         />
                     )}
                     {!isLoading && isLoggedIn && deviceType === 'mobile' && (
-                        <DailyOutlookFormMobile 
-                            onFormSubmit={handleDailyOutlookFormSubmit} 
-                            layout={layoutRef.current} 
+                        <DailyOutlookFormMobile
+                            onFormSubmit={handleDailyOutlookFormSubmit}
+                            layout={layoutRef.current}
                             reading={reading as Reading}
                         />
                     )}
                     {!isLoading && !isLoggedIn && (
-                        <VisitorDailyOutlook 
+                        <VisitorDailyOutlook
                             cardId={(reading as VisitorReading)?.cardId}
                             imageUrl={(reading as VisitorReading)?.imageUrl}
                             title={(reading as VisitorReading)?.title}

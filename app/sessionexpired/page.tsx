@@ -1,0 +1,66 @@
+// app/sunset/page.tsx
+'use client';
+import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import PubLayout from '../components/PubLayout';
+import styles from '../components/AALayout.module.css';
+import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
+import Image from 'next/image';
+import LogoComponent from '../components/statusbar/LogoComponent';
+import sunsetImage from '/public/sunset.png';
+import { useUserStore } from '../store/userStore';
+import CustomButton from '../components/CustomButton';
+import LoginOrSignup from '../components/LoginOrSignup';
+
+const SessionExpiredPage = () => {
+  const router = useRouter();
+  const [domLoaded, setDomLoaded] = useState(false);
+  const logout = useUserStore((state) => state.logout);
+
+  useEffect(() => {
+    logout();
+    setDomLoaded(true);
+  }, [logout]);
+
+  const SessionExpired = () => {
+    return (
+      <div className={`max-w-3xl mx-auto mt-10 p-6 bg-base bg-opacity-35 shadow-md rounded-lg border border-emphasis flex ${styles['form-container']}`}>
+        <div className={`w-1/2 ${styles['image-container']}`}>
+          <Image src={sunsetImage} alt="Logged out" className="h-full object-cover rounded-l-lg" width={281} style={{ height: 'auto' }} priority />
+        </div>
+        <div className={`w-1/2 pl-6 text-black ${styles['form-content']}`}>
+          <p>Your session has expired!</p>
+          <p>We hope to see you again soon. Feel free to return whenever you&apos;re ready for another tarot reading.</p>
+          <p>Meanwhile, enjoy the calm and serenity that follows every sunset. Peace and clarity await you.</p>
+          <CustomButton type='action' onClick={() => router.push('/')}>
+            Go Home
+          </CustomButton>
+        </div>
+      </div>
+    );
+  }
+
+  if (!domLoaded) {
+    return null;
+  }
+
+  return (
+    <PubLayout>
+      <div className={styles.statusbar}>
+        <LogoComponent />
+      </div>
+      <div className={styles.loginSignup}>
+        <LoginOrSignup />
+      </div>
+      <BreadcrumbComponent location="Logout" />
+      <div className={styles.contentContainer}>
+        <div className={styles.content}>
+          <h1>Your session has expired</h1>
+          <SessionExpired />
+        </div>
+      </div>
+    </PubLayout>
+  );
+};
+
+export default SessionExpiredPage;
