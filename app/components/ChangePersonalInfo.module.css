@@ -40,6 +40,16 @@
   transition: box-shadow 0.2s ease-in-out;
 }
 
+div.inputWrapper .inputDark {
+  color: #f9f9f9 !important;
+  width: 100%;
+  padding: 0.3rem;
+  border: 1px solid var(--white);
+  border-radius: 0.5rem;
+  outline: none;
+  transition: box-shadow 0.2s ease-in-out;
+}
+
 .input:focus {
   border: 2px solid var(--bright-border);
   box-shadow: 0 0 0 2px var(--accent-color-blue);

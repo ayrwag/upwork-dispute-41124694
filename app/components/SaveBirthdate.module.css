@@ -55,6 +55,14 @@
     font-size: 1rem;
 }
 
+.inputWrapper .inputDark {
+  color: #f9f9f9 !important;
+  padding: 0.3rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
 .errorMessage {
     color: var(--accent-color-red) !important;
     font-size: 0.9rem;
