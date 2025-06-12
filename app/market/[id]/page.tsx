@@ -1,6 +1,7 @@
 // app/market/[id]/page.tsx
 'use client';
 import React, { useEffect, useState } from 'react';
+import { useParams } from 'next/navigation';
 import axios from 'axios';
 import { Reading, Layout } from '../../types';
 import ReadingCanvas from '../../components/readingcomponents/ReadingCanvas';
@@ -15,12 +16,9 @@ import { useSessionManagement } from '../../hooks/useSessionManagement';
 import withAuth from '../../hooks/withAuth';
 import { useRouter } from 'next/navigation';
 
-interface PageProps {
-  params: { id: string };
-}
-
-const MarketDisplay: React.FC<PageProps> = ({ params }) => {
-  const { id } = params;
+const MarketDisplay: React.FC = () => {
+  const params = useParams();
+  const id = params.id as string;
   const [reading, setReading] = useState<Reading | null>(null);
   const [layout, setLayout] = useState<Layout | null>(null);
   const [error, setError] = useState<string | undefined>(undefined);

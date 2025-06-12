@@ -1,6 +1,7 @@
-// app/reading/[id]/page.tsx
+// app/share/[id]/page.tsx
 'use client';
 import React, { useState, useEffect } from 'react';
+import { useParams } from 'next/navigation';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import Head from 'next/head';
@@ -19,7 +20,9 @@ import getSampleReading from '@/app/components/sampleReadingObject';
 import { sampleLayout } from '@/app/components/sampleLayout';
 import CustomButton from '@/app/components/CustomButton';
 
-const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) => {
+const SharedReadingDisplayPage: React.FC = () => {
+    const params = useParams();
+    const id = params.id as string;
     const [reading, setReading] = useState<Reading | null>(null);
     const [layout, setLayout] = useState<Layout | null>(null);
     const [isLoading, setIsLoading] = useState(true);
@@ -35,7 +38,7 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
     useEffect(() => {
         const fetchReadingAndLayout = async () => {
             try {
-                let url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/shared/${params.id}`;
+                let url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/shared/${id}`;
                 const readingResponse = await axios.get(url);
                 if (readingResponse) {
                     const data = readingResponse.data;
@@ -91,7 +94,7 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
         };
 
         fetchReadingAndLayout();
-    }, [params.id]);
+    }, [id]);
 
     return (
         <PubLayout>
@@ -102,7 +105,7 @@ const SharedReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params
                 {!isLoading && firstCardImage && (
                     <>
                         <meta property="og:image" content={firstCardImage} />
-                        <meta property="og:url" content={`${window.location.origin}/share/${params.id}`} />
+                        <meta property="og:url" content={`${window.location.origin}/share/${id}`} />
                     </>
                 )}
             </Head>

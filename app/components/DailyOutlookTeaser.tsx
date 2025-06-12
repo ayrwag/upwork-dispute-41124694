@@ -67,7 +67,7 @@ const DailyOutlookTeaser: React.FC = () => {
         setIsLoaded(true);
 
       } catch (error) {
-        console.error('Error fetching teaser data:', error);
+        return;
       }
     };
 
