@@ -1,6 +1,7 @@
 // app/reading/[id]/page.tsx
 'use client';
 import React, {useState, useEffect } from 'react';
+import { useParams } from 'next/navigation';
 import withAuth from '../../hooks/withAuth';
 import { useRouter } from 'next/navigation';
 import axios, { AxiosRequestConfig } from 'axios';
@@ -25,7 +26,9 @@ const getDisplayKeywords = (keywords: string | undefined) => {
   return halfKeywords || '';
 };
 
-const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) => {
+const ReadingDisplayPage: React.FC = () => {
+    const params = useParams();
+    const id = params.id as string;
     const [reading, setReading] = useState<Reading | null>(null);
     const [layout, setLayout] = useState<Layout | null>(null);
     const [sharedReading, setSharedReading] = useState<SharedReading | null>(null);
@@ -49,7 +52,7 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
         if (!token || token === 'invalid token') return;
         const fetchReadingAndLayout = async (headers: AxiosRequestConfig) => {
             try {
-                let url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${params.id}`;
+                let url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/readings/${id}`;
                 const readingResponse = await axios.get(url, headers);
                 if (readingResponse) {
                     setReading(readingResponse.data);
@@ -67,7 +70,7 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
                 router.push('/error');
             }
             try {  
-                const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/shared/reading/${params.id}`;
+                const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/shared/reading/${id}`;
                 const sharedReadingResponse = await axios.get(url, headers);
                 setSharedReading(sharedReadingResponse.data);
             } catch (error) {
@@ -79,7 +82,7 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
         setIsLoading(false);
         const headers = createAuthHeaders(token);
         fetchReadingAndLayout(headers);
-    }, [token, params.id, router]);
+    }, [token, id, router]);
 
     const updateSharedReading = async (isShared: boolean) => {
       try {
@@ -108,7 +111,7 @@ const ReadingDisplayPage: React.FC<{ params: { id: string } }> = ({ params }) =>
         const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/shared/`;
         const response = await axios.post(url, 
           {
-            "readingid": parseInt(params.id), 
+            "readingid": parseInt(id), 
             "cardcount": cardCount,
             "isinterpretationshown": true,
             "isusernameshown": true,
