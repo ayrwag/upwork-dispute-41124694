@@ -15,7 +15,7 @@ import { useAuthConfig } from '@/app/hooks/useAuthConfig';
 import { createAuthHeaders } from '@/lib/utils';
 import SunSign from '../components/SunSign';
 import SaveBirthdate from '../components/SaveBirthdate';
-import ChangePersonalInfo from '../components/ChangePersonalInfo';
+import ChangeName from '../components/ChangeName';
 import Link from 'next/link';
 import CustomButton from '../components/CustomButton';
 import { useRouter } from 'next/navigation';
@@ -124,8 +124,8 @@ const SettingsPage: React.FC = () => {
             </div>
             <div>
               <h3 className={settingsStyles.heading}>Your Name and Email</h3>
-              <p className={settingsStyles.description}>Change your name and email here.</p>
-              {<ChangePersonalInfo error={error} setError={setError} success={success} setSuccess={setSuccess}/>}
+              <p className={settingsStyles.description}>Change your name here.</p>
+              <ChangeName error={error} setError={setError} success={success} setSuccess={setSuccess}/>
             </div>
             <h3 className={settingsStyles.heading}>Privacy and Data Preferences</h3>
             <p className={settingsStyles.description}>
