@@ -1,6 +1,7 @@
-// app/market/[id]/page.tsx
+// app/do/[id]/page.tsx
 'use client';
 import React, { useEffect, useState } from 'react';
+import { useParams } from 'next/navigation';
 import axios from 'axios';
 import { Reading, Layout } from '../../types';
 import ReadingCanvas from '../../components/readingcomponents/ReadingCanvas';
@@ -15,12 +16,9 @@ import { useSessionManagement } from '../../hooks/useSessionManagement';
 import withAuth from '../../hooks/withAuth';
 import { useRouter } from 'next/navigation';
 
-interface PageProps {
-  params: { id: string };
-}
-
-const MarketDisplay: React.FC<PageProps> = ({ params }) => {
-  const { id } = params;
+const DODisplay: React.FC = () => {
+  const params = useParams();
+  const id = params.id as string;
   const [reading, setReading] = useState<Reading | null>(null);
   const [layout, setLayout] = useState<Layout | null>(null);
   const [error, setError] = useState<string | undefined>(undefined);
@@ -190,7 +188,8 @@ const MarketDisplay: React.FC<PageProps> = ({ params }) => {
       <BreadcrumbComponent location="Reading Display" />
       <div className={styles.contentContainer}>
         <div className={styles.marketContent}>
-          <h1>Reading Display</h1>
+          <h1>{layout?.name || 'Reading Display'}</h1>
+          <p className={styles.description}>{layout?.introduction}</p>
           <main className={styles.mainContent}>
             {error ? (
               <p style={{ color: 'red' }}>{error}</p>
@@ -217,4 +216,4 @@ const MarketDisplay: React.FC<PageProps> = ({ params }) => {
   );
 };
 
-export default withAuth(MarketDisplay);
+export default withAuth(DODisplay);

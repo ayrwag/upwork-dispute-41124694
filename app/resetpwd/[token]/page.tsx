@@ -1,6 +1,7 @@
 // app/resetpwd/[token]/page.tsx
 'use client';
 import React, { useState, ChangeEvent, FormEvent, useEffect } from 'react';
+import { useParams } from 'next/navigation';
 import axios from 'axios';
 import styles from '../../components/AALayout.module.css';
 import { BreadcrumbComponent } from '../../components/BreadcrumbComponent';
@@ -12,11 +13,9 @@ import CustomButton from '../../components/CustomButton';
 import ForgotPasswordButton from '@/app/components/ForgotPwdButton';
 import { useRouter } from 'next/navigation';
 
-interface PageProps {
-    token: string;
-}
-
-const ResetPassword: React.FC<{ params: { token: string } }> = ({ params }) => {
+const ResetPassword: React.FC = () => {
+  const params = useParams();
+  const token = params.token as string;
   const [password, setPassword] = useState<string>('');
   const [confirmPassword, setConfirmPassword] = useState<string>('');
   const [errorMessage, setErrorMessage] = useState<string>('');
@@ -32,7 +31,7 @@ const ResetPassword: React.FC<{ params: { token: string } }> = ({ params }) => {
     }
 
     try {
-      await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/resetpwd/${params.token}`, { password });
+      await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/resetpwd/${token}`, { password });
       setInfoMessage("Let's log in with your new password.");
     } catch (error) {
       console.error('Password reset failed:', error);

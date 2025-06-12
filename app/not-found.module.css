@@ -29,11 +29,13 @@
 }
 
 .title {
+    color: var(--white) !important;
     font-size: 3rem;
     margin-bottom: 20px;
 }
 
 .description {
+    color: var(--white) !important;
     font-size: 1.2rem;
     margin-bottom: 30px;
 }

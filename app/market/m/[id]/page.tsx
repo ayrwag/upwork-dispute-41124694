@@ -1,6 +1,7 @@
-// app/mobile/reading/[id]/page.tsx
+// app/market/m/[id]/page.tsx
 'use client';
 import React, { useEffect, useState, useCallback } from 'react';
+import { useParams } from 'next/navigation';
 import axios from 'axios';
 import styles from '@/app/components/AALayout.module.css';
 import { useAuthConfig } from '@/app/hooks/useAuthConfig';
@@ -22,14 +23,11 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 
-interface PageProps {
-  params: { id: string };
-}
-
 // Main Mobile Page Component
-const MobileReadingDisplay: React.FC<PageProps> = ({ params }) => {
+const MobileReadingDisplay: React.FC = () => {
+  const params = useParams();
+  const readingId = params.id as string;
   const [isInterpretationPanelOpen, setIsInterpretationPanelOpen] = useState(false);
-  const { id: readingId } = params;
   const [reading, setReading] = useState<Reading | null>(null);
   const [layout, setLayout] = useState<Layout | null>(null);
   const [currentStageIndex, setCurrentStageIndex] = useState<number>(0);
