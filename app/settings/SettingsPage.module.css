@@ -109,3 +109,7 @@
 .retryButton:hover, .retryButton:focus {
     background-color: #023b7a;
 }
+
+.heading {
+  margin-top: 3rem;
+}

@@ -15,6 +15,7 @@ import { useAuthConfig } from '@/app/hooks/useAuthConfig';
 import { createAuthHeaders } from '@/lib/utils';
 import SunSign from '../components/SunSign';
 import SaveBirthdate from '../components/SaveBirthdate';
+import ChangePersonalInfo from '../components/ChangePersonalInfo';
 import Link from 'next/link';
 import CustomButton from '../components/CustomButton';
 import { useRouter } from 'next/navigation';
@@ -31,6 +32,7 @@ const SettingsPage: React.FC = () => {
   const [hasBirthdate, setHasBirthdate] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
   const [savingStatus, setSavingStatus] = useState<SavingStatus>({
     performance: 'idle',
     marketing: 'idle'
@@ -107,12 +109,12 @@ const SettingsPage: React.FC = () => {
             <div>
               <h3>Your Sun Sign</h3>
               <p className={settingsStyles.description}>
-                Choose your sun sign for horoscopes, or enter your birthdate 
+                Choose your sun sign for horoscopes, or enter your birthdate
                 for more personalized content. These are optional, but may enhance
                 your experience on the site.
               </p>
               {!hasBirthdate ? (
-                <SaveBirthdate onBirthdateSaved={handleBirthdateSubmit} initialSunSign={sunSign}/>
+                <SaveBirthdate onBirthdateSaved={handleBirthdateSubmit} initialSunSign={sunSign} />
               ) : (
                 <p className={settingsStyles.description}>✔️ You have entered your birthdate.</p>
               )}
@@ -120,20 +122,25 @@ const SettingsPage: React.FC = () => {
                 <SunSign sunSign={sunSign} />
               )}
             </div>
-            <h3>Privacy and Data Preferences</h3>
+            <div>
+              <h3 className={settingsStyles.heading}>Your Name and Email</h3>
+              <p className={settingsStyles.description}>Change your name and email here.</p>
+              {<ChangePersonalInfo error={error} setError={setError} success={success} setSuccess={setSuccess}/>}
+            </div>
+            <h3 className={settingsStyles.heading}>Privacy and Data Preferences</h3>
             <p className={settingsStyles.description}>
-              Manage your preferences here. You can customize how we use your 
-              data to enhance your experience on our site. We use web storage 
-              technologies, including local storage and cookies, to store your 
-              settings and improve the site&apos;s functionality. Local storage 
-              allows us to store data in your browser, which can persist even 
+              Manage your preferences here. You can customize how we use your
+              data to enhance your experience on our site. We use web storage
+              technologies, including local storage and cookies, to store your
+              settings and improve the site&apos;s functionality. Local storage
+              allows us to store data in your browser, which can persist even
               after you close your browser window.
             </p>
             <p className={settingsStyles.description}>
-              Your choices here will be respected and applied to how we handle 
-              your data. We&apos;re committed to transparency and giving you 
-              control over your information. For more details on how we use and 
-              protect your data, please refer to our 
+              Your choices here will be respected and applied to how we handle
+              your data. We&apos;re committed to transparency and giving you
+              control over your information. For more details on how we use and
+              protect your data, please refer to our
               full <Link href="/privacypolicy">Privacy Policy</Link>.
             </p>
             {isLoading ? (

@@ -4,7 +4,7 @@ import styles from './styles/login.module.css';
 import React, { useState, Dispatch, SetStateAction } from 'react';
 import Image from 'next/image';
 import axios from 'axios';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useUserStore } from '../store/userStore';
 import Link from 'next/link';
 import ArrowLogin from '../../public/icons/arrow-login.svg';
@@ -25,6 +25,7 @@ const LoginForm = (props: IProps) => {
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const pathname = usePathname();
   
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -43,7 +44,11 @@ const LoginForm = (props: IProps) => {
       setTimeout(() => {
         login(response.data);
         fetchCoins();
-        router.push('/');
+        if (pathname === '/sessionexpired') {
+            router.back();
+        } else {
+            router.push('/');
+        }
       }, 1300);
     } catch (error) {
       console.error('Login failed:', error);
