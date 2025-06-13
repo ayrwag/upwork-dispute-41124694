@@ -20,5 +20,5 @@
     },
     "peacock.color": "#61dafb",
     "css.customData": [".vscode/tailwind.json"],
-    "editor.tabSize": 4
+    "editor.tabSize": 2
 }

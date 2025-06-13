@@ -1,0 +1,87 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.description {
+  font-weight: bold;
+  font-size: 0.9rem !important;
+  margin-bottom: -0.3rem !important;
+  font-family: NotoSans, sans-serif !important;
+  color: var(--primary-dark);
+}
+
+.inputWrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.label {
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  font-family: NotoSans, sans-serif !important;
+}
+
+.input {
+  width: 100%;
+  padding: 0.3rem;
+  border: 1px solid var(--white);
+  border-radius: 0.5rem;
+  outline: none;
+  transition: box-shadow 0.2s ease-in-out;
+}
+
+div.inputWrapper .inputDark {
+  color: #f9f9f9 !important;
+  width: 100%;
+  padding: 0.3rem;
+  border: 1px solid var(--white);
+  border-radius: 0.5rem;
+  outline: none;
+  transition: box-shadow 0.2s ease-in-out;
+}
+
+.input:focus {
+  border: 2px solid var(--bright-border);
+  box-shadow: 0 0 0 2px var(--accent-color-blue);
+}
+
+.button {
+  width: 100%;
+  padding: 0.625rem 1.25rem;
+  background-color: var(--white);
+  color: var(--primary-color);
+  font-weight: bold;
+  border-radius: 0.5rem;
+  box-shadow: 0.125rem 0.125rem 0.3125rem rgba(0, 0, 0, 0.1);
+  font-family: NotoSans-Regular;
+  font-size: 1rem;
+}
+
+.button:hover {
+  background-color: skyblue;
+}
+
+.error {
+  color: var(--accent-color-red) !important;
+  font-family: NotoSans, sans-serif !important;
+  font-size: 0.9rem;
+  text-align: center;
+  margin: 0;
+}
+
+.success {
+  color: var(--accent-color-green) !important;
+  font-family: NotoSans, sans-serif !important;
+  font-size: 0.9rem;
+  text-align: center;
+}

@@ -6,6 +6,7 @@ import CustomButton from './CustomButton';
 import SunSign from './SunSign';
 import { useAuthConfig } from '@/app/hooks/useAuthConfig';
 import { createAuthHeaders } from '@/lib/utils';
+import { useTheme } from "next-themes";
 import axios from 'axios';
 
 interface SaveBirthdateProps {
@@ -41,6 +42,7 @@ const SaveBirthdate: React.FC<SaveBirthdateProps> = ({
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState<string | null>(null);
     const token = useAuthConfig();
+    const { theme, setTheme } = useTheme();
 
     const validateYear = (birthdate: string) => {
         const currentDate = new Date();
@@ -184,13 +186,24 @@ const SaveBirthdate: React.FC<SaveBirthdateProps> = ({
                 </div>
                 <div className={styles.inputWrapper}>
                     <label htmlFor="year">Year (optional):</label>
+                    {theme === "dark" ? (
                     <input
+                        className={styles.inputDark}
                         type="text"
                         id="year"
                         placeholder="YYYY"
                         value={year}
                         onChange={(e) => setYear(e.target.value)}
                     />
+                    ) : (
+                      <input
+                        type="text"
+                        id="year"
+                        placeholder="YYYY"
+                        value={year}
+                        onChange={(e) => setYear(e.target.value)}
+                      />
+                    )}
                 </div>
             </div>
             <div className={`${styles.inputWrapper} ${styles.selectWrapper}`}>
