@@ -16,6 +16,7 @@ import { createAuthHeaders } from '@/lib/utils';
 import SunSign from '../components/SunSign';
 import SaveBirthdate from '../components/SaveBirthdate';
 import ChangeName from '../components/ChangeName';
+import ChangeEmail from '../components/ChangeEmail';
 import Link from 'next/link';
 import CustomButton from '../components/CustomButton';
 import { useRouter } from 'next/navigation';
@@ -30,6 +31,7 @@ const SettingsPage: React.FC = () => {
   const { consent, setConsent } = useConsentStore();
   const [sunSign, setSunSign] = useState<string | null>(null);
   const [hasBirthdate, setHasBirthdate] = useState<boolean>(false);
+  const [validEmailChangeTkn, setValidEmailChangeTkn] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -52,6 +54,7 @@ const SettingsPage: React.FC = () => {
         setConsent(response.data.userconsent);
         setSunSign(response.data.user.sunsign);
         setHasBirthdate(response.data.user.hasbirthdate);
+        setValidEmailChangeTkn(response.data.user.validchangeemailtoken);
       } catch {
         setError('Failed to load settings. Please try again later.');
       } finally {
@@ -126,6 +129,7 @@ const SettingsPage: React.FC = () => {
               <h3 className={settingsStyles.heading}>Your Name and Email</h3>
               <p className={settingsStyles.description}>Change your name here.</p>
               <ChangeName error={error} setError={setError} success={success} setSuccess={setSuccess}/>
+              <ChangeEmail error={error} setError={setError} success={success} setSuccess={setSuccess} validChangeEmailToken={validEmailChangeTkn}/>
             </div>
             <h3 className={settingsStyles.heading}>Privacy and Data Preferences</h3>
             <p className={settingsStyles.description}>
