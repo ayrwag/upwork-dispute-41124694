@@ -14,19 +14,19 @@ const CurrentMembership: React.FC = () => {
     }
 
     switch (currentMembership.MembershipType.name) {
-        case 'Zephyr':
+        case 'Zephyr Member':
             image = '/mem/zephyr.png';
             break;
-        case 'Celestial':
+        case 'Celestial Member':
             image = '/mem/celestial.png';
             break;
-        case 'Ethereal':
+        case 'Ethereal Member':
             image = '/mem/ethereal.png';
             break;
-        case 'Astral':
+        case 'Astral Member':
             image = '/mem/astral.png';
             break;
-        case 'Infinite Skies':
+        case 'Infinite Skies Member':
             image = '/mem/infiniteskies.png';
             break;
         case 'One Month Membership':
