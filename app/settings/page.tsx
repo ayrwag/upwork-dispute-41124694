@@ -54,7 +54,7 @@ const SettingsPage: React.FC = () => {
         setConsent(response.data.userconsent);
         setSunSign(response.data.user.sunsign);
         setHasBirthdate(response.data.user.hasbirthdate);
-        setValidEmailChangeTkn(response.data.user.validchangeemailtoken);
+        setValidEmailChangeTkn(response.data.user.hasvalidchangeemailtoken);
       } catch {
         setError('Failed to load settings. Please try again later.');
       } finally {
