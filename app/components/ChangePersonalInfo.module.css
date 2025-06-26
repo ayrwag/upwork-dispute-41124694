@@ -85,3 +85,14 @@ div.inputWrapper .inputDark {
   font-size: 0.9rem;
   text-align: center;
 }
+
+.clickable {
+  cursor: pointer;
+  font-family: NotoSans, sans-serif !important;
+  color: var(--focus-7) !important;
+}
+.clickable:hover {
+  cursor: pointer;
+  font-family: NotoSans, sans-serif !important;
+  color: var(--focus-9) !important;
+}
