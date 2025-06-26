@@ -24,7 +24,6 @@ const ChangeEmail: React.FC<ChangeEmailProps> = ({
   const [changeEmailTkn, setChangeEmailTkn] = useState<boolean>(validChangeEmailToken);
   const [email, setEmail] = useState<string>('');
   const token = useAuthConfig();
-  console.log({ changeEmailTkn });
 
   const handleClick = async () => {
     try {
@@ -34,7 +33,6 @@ const ChangeEmail: React.FC<ChangeEmailProps> = ({
         { email },
         headers
       );
-      console.log(response);
       setSuccess('Sent!');
       setChangeEmailTkn(true);
 
@@ -58,9 +56,13 @@ const ChangeEmail: React.FC<ChangeEmailProps> = ({
         <>
           <p className={styles.description}>For security reasons, you&apos;ll need to verify your identity before changing your email address.</p>
           <p className={styles.description}>Click the link below to start the verification process. Then, check your inbox for a confirmation email and follow the instructions provided to complete the change.</p>
-          <p className={styles.clickable} onClick={handleClick}>
+          <button
+            className={styles.button}
+            type="button"
+            onClick={handleClick}
+          >
             Click here to begin this process.
-          </p>
+          </button>
           {error && <p className={styles.error}>{error}</p>}
           {success && <p className={styles.success}>{success}</p>}
         </>

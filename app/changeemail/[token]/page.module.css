@@ -1,0 +1,15 @@
+  
+  .errortext {
+    color: maroon;
+  }
+  
+  .infotext {
+    color: var(--accent-color-green);
+  }
+  
+  .loginButtonContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1.5rem;
+  }
