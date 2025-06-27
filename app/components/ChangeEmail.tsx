@@ -7,22 +7,16 @@ import { createAuthHeaders } from '@/lib/utils';
 import styles from './ChangePersonalInfo.module.css';
 
 interface ChangeEmailProps {
-  success: string | null | undefined;
-  setSuccess: (value: string | null) => void;
-  error: string | null | undefined;
-  setError: (value: string) => void;
   validChangeEmailToken: boolean;
 }
 
 const ChangeEmail: React.FC<ChangeEmailProps> = ({
-  success,
-  setSuccess,
-  error,
-  setError,
   validChangeEmailToken
 }) => {
   const [changeEmailTkn, setChangeEmailTkn] = useState<boolean>(validChangeEmailToken);
   const [email, setEmail] = useState<string>('');
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [emailSuccess, setEmailSuccess] = useState<string | null>(null);
   const token = useAuthConfig();
 
   const handleClick = async () => {
@@ -33,15 +27,15 @@ const ChangeEmail: React.FC<ChangeEmailProps> = ({
         { email },
         headers
       );
-      setSuccess('Sent!');
+      setEmailSuccess('Sent!');
       setChangeEmailTkn(true);
 
       setTimeout(() => {
-        setSuccess(null);
+        setEmailSuccess(null);
       }, 1800);
     } catch (error) {
       console.error(error);
-      setError('The request to send a change-email verification could not be completed. Please try again later or contact support if the issue persists.');
+      setEmailError('The request to send a change-email verification could not be completed. Please try again later or contact support if the issue persists.');
     }
   };
 
@@ -63,8 +57,8 @@ const ChangeEmail: React.FC<ChangeEmailProps> = ({
           >
             Click here to begin this process.
           </button>
-          {error && <p className={styles.error}>{error}</p>}
-          {success && <p className={styles.success}>{success}</p>}
+          {emailError && <p className={styles.error}>{emailError}</p>}
+          {emailSuccess && <p className={styles.success}>{emailSuccess}</p>}
         </>
       ) : (
         <>

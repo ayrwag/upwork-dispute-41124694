@@ -7,20 +7,10 @@ import { createAuthHeaders } from '@/lib/utils';
 import { useTheme } from "next-themes";
 import styles from './ChangePersonalInfo.module.css';
 
-interface ChangeNameFormProps {
-  success: string | null | undefined;
-  setSuccess: (value: string | null) => void;
-  error: string | null | undefined;
-  setError: (value: string) => void;
-}
-
-const ChangeNameForm: React.FC<ChangeNameFormProps> = ({
-  success,
-  setSuccess,
-  error,
-  setError
-}) => {
+const ChangeNameForm: React.FC = () => {
   const [firstname, setFirstname] = useState<string>('');
+  const [nameError, setNameError] = useState<string | null>(null);
+  const [nameSuccess, setNameSuccess] = useState<string | null>(null);
   const { theme, setTheme } = useTheme();
   const token = useAuthConfig();
 
@@ -33,15 +23,15 @@ const ChangeNameForm: React.FC<ChangeNameFormProps> = ({
         { firstname },
         headers
       );
-      setSuccess('Saved!');
+      setNameSuccess('Saved!');
 
       setTimeout(() => {
-        setSuccess(null);
+        setNameSuccess(null);
         setFirstname('');
       }, 1800);
     } catch (error) {
       console.error(error);
-      setError('Failed to update personal information. Please try again later.');
+      setNameError('Failed to update personal information. Please try again later.');
     }
   };
 
@@ -52,8 +42,8 @@ const ChangeNameForm: React.FC<ChangeNameFormProps> = ({
   return (
     <div className={styles.form}>
       <p className={styles.description}>Enter a new first name:</p>
-      {error && <p className={styles.error}>{error}</p>}
-      {success && <p className={styles.success}>{success}</p>}
+      {nameError && <p className={styles.error}>{nameError}</p>}
+      {nameSuccess && <p className={styles.success}>{nameSuccess}</p>}
       <form onSubmit={handleFormSubmit}>
         {theme === "dark" ? (
           <div className={styles.inputWrapper}>

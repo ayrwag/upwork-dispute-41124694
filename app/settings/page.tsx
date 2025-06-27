@@ -128,8 +128,8 @@ const SettingsPage: React.FC = () => {
             <div>
               <h3 className={settingsStyles.heading}>Your Name and Email</h3>
               <p className={settingsStyles.description}>Change your name here.</p>
-              <ChangeName error={error} setError={setError} success={success} setSuccess={setSuccess}/>
-              <ChangeEmail error={error} setError={setError} success={success} setSuccess={setSuccess} validChangeEmailToken={validEmailChangeTkn}/>
+              <ChangeName />
+              <ChangeEmail validChangeEmailToken={validEmailChangeTkn} />
             </div>
             <h3 className={settingsStyles.heading}>Privacy and Data Preferences</h3>
             <p className={settingsStyles.description}>
