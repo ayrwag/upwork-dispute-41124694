@@ -44,7 +44,7 @@ const ChangeEmail: React.FC = () => {
     try {
       const headers = createAuthHeaders(token);
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/requestemailchange`,
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/changeemail/${token}`,
         { email },
         headers
       );
