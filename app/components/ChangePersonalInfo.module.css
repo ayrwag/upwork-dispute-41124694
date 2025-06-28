@@ -12,7 +12,7 @@
 .description {
   font-weight: bold;
   font-size: 0.9rem !important;
-  margin-bottom: -0.3rem !important;
+  margin-bottom: 0.5rem !important;
   font-family: NotoSans, sans-serif !important;
   color: var(--primary-dark);
 }
