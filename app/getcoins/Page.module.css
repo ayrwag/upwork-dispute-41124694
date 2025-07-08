@@ -124,6 +124,37 @@
     margin-bottom: 1rem;
 }
 
+.errorContainer {
+    width: 80%;
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    background: rgba(255, 230, 230, 0.8);
+    border-radius: var(--radius);
+    border: 1px solid maroon;
+    box-shadow: 0 4px 6px rgba(128, 0, 0, 0.08);
+    text-align: center;
+    backdrop-filter: blur(6px);
+    position: relative;
+}
+
+.errorContainer h2 {
+    font-family: 'NotoSans', sans-serif;
+    color: maroon;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.errorContainer p {
+    font-family: 'NotoSans', sans-serif;
+    color: maroon;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
 @media screen and (max-width: 768px) {
     .content {
         padding-left: 0px;

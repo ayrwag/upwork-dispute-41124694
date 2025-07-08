@@ -18,7 +18,7 @@ interface PayPalButtonProps {
 const CoinPayPalButtons: FC<PayPalButtonProps> = ({ amount, packageId, handlePaymentSuccess, handleCancelPurchase }) => {
   const token = useAuthConfig();
   const router = useRouter();
-  const clientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID + ''; // 'AU-hzNCfGvlWeK0o3uekaxlZqVrIocZ6OQhvdLt8jKLCVDAncKYKPNMRj1q6s-Cl5sNbz5RDPd-gz_T_';
+  const clientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID + '';
 
   const createPayPalOrder = async (amount: string, token: string) => {
     try {
