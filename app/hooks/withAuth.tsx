@@ -24,7 +24,7 @@ const withAuth = <P extends object>(WrappedComponent: ComponentType<P>): React.F
             serverLogout(token);
           }
           logout();
-          window.location.href = '/sunset';
+          window.location.href = '/sessionexpired';
         }
       }
     }, [isMounted, isTokenExpired, logout, serverLogout, user?.token]);
