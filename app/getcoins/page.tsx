@@ -25,6 +25,8 @@ const GetCoinsPage: React.FC = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [isPurchased, setIsPurchased] = useState(false);
     const [offers, setOffers] = useState<Offer[]>([]);
+    const [isError, setIsError] = useState(false);
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const user = useUserStore((state) => state.user);
     const token = useAuthConfig();
     const router = useRouter();
@@ -41,8 +43,9 @@ const GetCoinsPage: React.FC = () => {
                     setCoinPackages(packages.data);
                 }
             } catch (error) {
+                setIsError(true);
+                setErrorMessage("Failed to load coin packages. Please try again later.");
                 console.error("Error fetching coin packages:", error);
-                router.push('/error');
             }
         };
 
@@ -58,6 +61,8 @@ const GetCoinsPage: React.FC = () => {
                     }
                 }
             } catch (error) {
+                setIsError(true);
+                setErrorMessage("Failed to load offers. Please try again later.");
                 console.error("Error fetching offers:", error);
             }
         }
@@ -75,12 +80,16 @@ const GetCoinsPage: React.FC = () => {
         setPurchasedProduct(selectedProduct);
         setSelectedProduct(null);
         setIsPurchased(true);
+        setIsError(false);
+        setErrorMessage(null);
     };
 
     const handleProductSelect = (product: CoinPackage, discount?: Discount) => {
         checkTokenAndLogout();
         setSelectedProduct( product );
         setSelectedDiscount( discount || null );
+        setIsPurchased(false);
+        setIsError(false);
     };
 
     const handleClosePaymentForm = () => {
@@ -92,6 +101,10 @@ const GetCoinsPage: React.FC = () => {
         checkTokenAndLogout();
         setSelectedProduct(null);
         setSelectedDiscount(null);
+        setIsPurchased(false);
+        setPurchasedProduct(null);
+        setIsError(true);
+        setErrorMessage("Payment was cancelled or failed. Please try again.");
     };
 
     if (isLoading) {
@@ -106,6 +119,12 @@ const GetCoinsPage: React.FC = () => {
                     <h1>Purchase Cloud Coins</h1>
                 </div>
                 <main className={styles.newmain}>
+                    {isError && (
+                        <div className={styles.errorContainer}>
+                            <h2>Error</h2>
+                            <p>{errorMessage}</p>
+                        </div>
+                    )}
                     {isPurchased && purchasedProduct? (
                         <div className={styles.purchaseSuccess}>
                             <h2 className={styles.purchaseTitle}>Purchase successful!</h2>

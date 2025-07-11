@@ -90,6 +90,7 @@ const PersonalizedHoroscope: React.FC<PersonalizedHoroscopeProps> = ({
         
     } catch (err: any) {
         console.error('PersonalizedHoroscope: Error', err);
+        setIsRequestModalOpen(false);
         setError(err.response?.data?.message || 'Failed to request personalized horoscope');
     } finally {
         setIsSubmitting(false);
