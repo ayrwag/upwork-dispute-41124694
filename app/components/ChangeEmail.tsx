@@ -40,8 +40,14 @@ const ChangeEmail: React.FC<ChangeEmailProps> = ({
   };
 
   useEffect(() => {
-    const storedEmail = JSON.parse(sessionStorage.getItem('user-storage')!).state.user.email;
-    setEmail(storedEmail);
+    const userStorage = sessionStorage.getItem('user-storage');
+    if (userStorage) {
+      const parsed = JSON.parse(userStorage);
+      const email = parsed?.state?.user?.email;
+      if (email) {
+        setEmail(email);
+      }
+    }
   }, []);
 
   return (

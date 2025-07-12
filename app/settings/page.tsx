@@ -1,6 +1,7 @@
 // app/settings/page.tsx
 'use client';
 import React, { useEffect, useState } from 'react';
+import withAuth from '../hooks/withAuth';
 import { useUserStore } from '../store/userStore';
 import { useConsentStore } from '../store/consentStore';
 import { useSessionManagement } from '../hooks/useSessionManagement';
@@ -235,4 +236,4 @@ const SettingsPage: React.FC = () => {
   );
 };
 
-export default SettingsPage;
+export default withAuth(SettingsPage);
