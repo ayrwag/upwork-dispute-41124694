@@ -1,20 +1,21 @@
 <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <!-- Enhanced silver-blue gradient for better contrast -->
-    <linearGradient id="coinGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F0F5FF"/>
-      <stop offset="50%" stop-color="#B0C4DE"/>
-      <stop offset="100%" stop-color="#7A93B9"/>
+    <!-- Rich gold gradient for coin -->
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD700"/>
+      <stop offset="30%" stop-color="#FFA500"/>
+      <stop offset="70%" stop-color="#FF8C00"/>
+      <stop offset="100%" stop-color="#B8860B"/>
     </linearGradient>
     
-    <!-- Brighter cloud gradient for better visibility -->
+    <!-- Bright gold cloud gradient -->
     <linearGradient id="cloudGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="70%" stop-color="#F0F5FF"/>
-      <stop offset="100%" stop-color="#D9E2F3"/>
+      <stop offset="0%" stop-color="#FFFACD"/>
+      <stop offset="50%" stop-color="#FFD700"/>
+      <stop offset="100%" stop-color="#FFA500"/>
     </linearGradient>
     
-    <!-- Stronger drop shadow for better definition -->
+    <!-- Enhanced drop shadow -->
     <filter id="coinShadow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur in="SourceAlpha" stdDeviation="1"/>
       <feOffset dx="0.7" dy="0.7" result="offsetblur"/>
@@ -27,13 +28,13 @@
       </feMerge>
     </filter>
     
-    <!-- Enhanced glow for the cloud -->
+    <!-- Golden glow for the cloud -->
     <filter id="cloudGlow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="0.7" result="blur"/>
       <feComponentTransfer in="blur" result="brighter">
         <feFuncR type="linear" slope="1.4"/>
-        <feFuncG type="linear" slope="1.4"/>
-        <feFuncB type="linear" slope="1.4"/>
+        <feFuncG type="linear" slope="1.3"/>
+        <feFuncB type="linear" slope="0.8"/>
       </feComponentTransfer>
       <feMerge>
         <feMergeNode in="brighter"/>
@@ -42,42 +43,65 @@
     </filter>
   </defs>
   
-  <!-- Set entire background to transparent -->
+  <!-- Transparent background -->
   <rect width="40" height="40" fill="none"/>
   
-  <!-- Main coin body with enhanced contrast -->
+  <!-- Main gold coin body -->
   <circle cx="20" cy="20" r="18" 
-          fill="url(#coinGradient)" 
-          stroke="#7A93B9" 
+          fill="url(#goldGradient)" 
+          stroke="#B8860B" 
           stroke-width="0.8"
           filter="url(#coinShadow)"/>
   
-  <!-- Decorative inner ring with enhanced visibility -->
+  <!-- Coin edge ridges -->
+  <circle cx="20" cy="20" r="17.2" 
+          fill="none" 
+          stroke="#8B6914" 
+          stroke-width="0.3" 
+          stroke-opacity="0.8"/>
+  <circle cx="20" cy="20" r="16.7" 
+          fill="none" 
+          stroke="#FFD700" 
+          stroke-width="0.2" 
+          stroke-opacity="0.9"/>
+  <circle cx="20" cy="20" r="16.2" 
+          fill="none" 
+          stroke="#8B6914" 
+          stroke-width="0.3" 
+          stroke-opacity="0.8"/>
+  
+  <!-- Shiny inner ring -->
   <circle cx="20" cy="20" r="15" 
           fill="none" 
-          stroke="#FFFFFF" 
+          stroke="#FFD700" 
           stroke-width="0.6" 
           stroke-opacity="0.9"/>
   
-  <!-- Stylized cloud with slightly simplified shape for better small-scale rendering -->
+  <!-- Additional shine highlight -->
+  <circle cx="20" cy="20" r="12" 
+          fill="none" 
+          stroke="#FFFACD" 
+          stroke-width="0.4" 
+          stroke-opacity="0.6"/>
+  
+  <!-- Golden cloud -->
   <path d="M9,20 C9,16.5 11.5,14 15,14 C15,11.5 17.5,10 20,11 C22.5,10 26,11 26,14 C29.5,14 31,16.5 31,20 C31,23.5 28.5,26 24,26 L14,26 C10.5,26 9,23.5 9,20Z"
         fill="url(#cloudGradient)"
-        stroke="#9EB3D2"
+        stroke="#FF8C00"
         stroke-width="0.7"
-        stroke-opacity="1"
         filter="url(#cloudGlow)"/>
   
-  <!-- Thicker flowing line for better visibility at small sizes -->
+  <!-- Flowing shine line on cloud -->
   <path d="M16,18 C18,16 22,16 24,18" 
         fill="none"
-        stroke="#FFFFFF"
+        stroke="#FFFACD"
         stroke-width="1"
-        stroke-opacity="0.85"
+        stroke-opacity="0.9"
         stroke-linecap="round"/>
   
-  <!-- Enlarged plus-shaped sparkle for better visibility -->
+  <!-- Golden sparkle -->
   <path d="M23.5,25 L26.5,25 M25,23.5 L25,26.5" 
-        stroke="#FFFFFF" 
+        stroke="#FFFACD" 
         stroke-width="1.2" 
         stroke-linecap="round"
         opacity="0.9"/>
