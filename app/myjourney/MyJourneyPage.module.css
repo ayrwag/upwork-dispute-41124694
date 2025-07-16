@@ -2,9 +2,11 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    align-items: center;
-    padding: 3rem;
-    gap: 2rem;
+    align-items: stretch;
+    padding: 4rem 1.5rem 3rem 1.5rem;
+    gap: 1.25rem;
+    max-width: 900px;
+    margin: 2.5rem auto 0 auto;
   }
   
   .title {
