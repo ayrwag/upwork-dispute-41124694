@@ -128,8 +128,14 @@ const LoginForm = (props: IProps) => {
         </div>
         <Flex gap="3" mt="4" justify="end">
           <Button className={`${styles.loginBtn} text-primary w-full`} disabled={isSubmitting}>
-            Login
-            <Image src={ArrowLogin} alt="login" style={{ width: "auto", height: "50%" }} />
+            {isSubmitting ? (
+              <span className={styles.spinner} aria-label="Logging in..." />
+            ) : (
+              <>
+                Login
+                <Image src={ArrowLogin} alt="login" style={{ width: "auto", height: "50%" }} />
+              </>
+            )}
           </Button>
         </Flex>
       </form>

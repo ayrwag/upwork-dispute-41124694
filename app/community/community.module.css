@@ -134,6 +134,20 @@
     margin-top: 1rem;
 }
 
+.sunburstBlurbWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 2rem 0;
+}
+
+.sunburstBlurbWrapper h2,
+.sunburstBlurbWrapper p {
+    text-align: center;
+}
+
 @media (min-width: 768px) {
     .content h1 {
         font-size: 3.7rem;
@@ -182,5 +196,10 @@
 
     .sunImage {
         margin: 0 auto;
+    }
+
+    .sunburstBlurbWrapper {
+        gap: 2.5rem;
+        padding: 3rem 0;
     }
 }

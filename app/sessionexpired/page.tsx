@@ -26,7 +26,7 @@ const SessionExpiredPage = () => {
 
     const SessionExpired = () => {
         return (
-            <div className={`max-w-3xl mx-auto mt-10 p-6 bg-base bg-opacity-35 shadow-md rounded-lg border border-emphasis flex ${styles['form-container']}`}>
+            <div className={`max-w-3xl mx-auto my-10 p-6 bg-base bg-opacity-35 shadow-md rounded-lg border border-emphasis flex ${styles['form-container']}`}>
                 <div className={`w-1/2 ${styles['image-container']}`}>
                     <Image src={chariotCardImage} alt="Logged out" className="h-full object-cover rounded-l-lg" width={281} style={{ height: 'auto' }} priority />
                 </div>

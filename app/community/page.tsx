@@ -69,19 +69,21 @@ const CommunityPage: React.FC = () => {
                     </div>
                     <div className={cardstyles.flexContent}>
                         <div className={`${cardstyles.flexBlock} ${cardstyles.columnLeft}`}>
-                            <Image src="/landing/semisun.png" alt="" width={320} height={140} className={cardstyles.sunImage} />
-                            <h2>Welcome to our Collective Daily Draw!</h2>
-                            <p>
-                                Each day, we unveil a new Tarot card, providing a collective interpretation to guide and inspire you. Whether you are a first-time visitor or a returning
-                                enthusiast, this page invites you to reflect on the card&apos;s message as it relates to both the personal and the universal. Explore, connect with others,
-                                and find new perspectives or reaffirm your path. Curious? Sign in or join us to delve deeper into the mysteries of Tarot.
-                            </p>
-                            {!user && (
-                                <div className={cardstyles.createAccountButtonContainer}>
-                                    <CreateAccountButton />
-                                </div>
-                            )}
-                            <Image src="/landing/semisun.png" alt="" width={320} height={140} className={`${cardstyles.sunImage} ${cardstyles.rotated}`} />
+                            <div className={cardstyles.sunburstBlurbWrapper}>
+                                <Image src="/landing/semisun.png" alt="" width={320} height={140} className={cardstyles.sunImage} />
+                                <h2>Welcome to our Collective Daily Draw!</h2>
+                                <p>
+                                    Each day, we unveil a new Tarot card, providing a collective interpretation to guide and inspire you. Whether you are a first-time visitor or a returning
+                                    enthusiast, this page invites you to reflect on the card&apos;s message as it relates to both the personal and the universal. Explore, connect with others,
+                                    and find new perspectives or reaffirm your path. Curious? Sign in or join us to delve deeper into the mysteries of Tarot.
+                                </p>
+                                {!user && (
+                                    <div className={cardstyles.createAccountButtonContainer}>
+                                        <CreateAccountButton />
+                                    </div>
+                                )}
+                                <Image src="/landing/semisun.png" alt="" width={320} height={140} className={`${cardstyles.sunImage} ${cardstyles.rotated}`} />
+                            </div>
                         </div>
 
                         <div className={`${cardstyles.flexBlock} ${cardstyles.columnCenter}`}>

@@ -61,7 +61,7 @@ const ChangeEmail: React.FC<ChangeEmailProps> = ({
             type="button"
             onClick={handleClick}
           >
-            Click here to begin this process.
+            Change Email
           </button>
           {emailError && <p className={styles.error}>{emailError}</p>}
           {emailSuccess && <p className={styles.success}>{emailSuccess}</p>}
