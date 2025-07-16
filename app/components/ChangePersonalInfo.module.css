@@ -18,10 +18,15 @@
 }
 
 .inputWrapper {
+  color: var(--white);
   display: flex;
   flex-direction: column;
   width: 100%;
   margin-bottom: 1.5rem;
+  padding: 0.3rem;
+  border: 1px solid var(--white);
+  border-radius: 0.5rem;
+  outline: none;
 }
 
 .label {
@@ -32,16 +37,6 @@
 }
 
 .input {
-  width: 100%;
-  padding: 0.3rem;
-  border: 1px solid var(--white);
-  border-radius: 0.5rem;
-  outline: none;
-  transition: box-shadow 0.2s ease-in-out;
-}
-
-div.inputWrapper .inputDark {
-  color: #f9f9f9 !important;
   width: 100%;
   padding: 0.3rem;
   border: 1px solid var(--white);
