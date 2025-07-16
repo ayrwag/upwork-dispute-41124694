@@ -798,6 +798,11 @@
     width: 100%;
     margin-bottom: 0.5rem;
   }
+
+  .centerMe {
+    flex-direction: column;
+    gap: 0.5em;
+  }
 }
 
 @media (max-width: 640px) {

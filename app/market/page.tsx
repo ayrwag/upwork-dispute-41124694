@@ -16,6 +16,7 @@ import TopStatusBar from '../components/TopStatusBar';
 import LogoComponent from '../components/statusbar/LogoComponent';
 import LoginOrSignup from '../components/LoginOrSignup';
 import { useDeviceType } from '../hooks/useDeviceType';
+import LoginButton from '../components/LoginButton';
 
 const MarketPage: React.FC = () => {
   const [error, setError] = useState<string | undefined>(undefined);
@@ -68,6 +69,7 @@ const MarketPage: React.FC = () => {
               <>
                   <MarketSample />
                   <div className={styles.centerMe}>
+                    <LoginButton/>
                     <CreateAccountButton ref={createAccountButtonRef} />
                   </div>
               </>
