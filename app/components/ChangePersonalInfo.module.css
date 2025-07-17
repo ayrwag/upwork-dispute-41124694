@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   max-width: 400px;
-  margin: 0 auto;
+  margin: 1rem auto;
   padding: 1rem;
   border: 1px solid #ccc;
   border-radius: 8px;
@@ -15,6 +15,27 @@
   margin-bottom: 0.5rem !important;
   font-family: NotoSans, sans-serif !important;
   color: var(--primary-dark);
+}
+
+.currentEmailSection {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background-color: #f0f0f0;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+.currentEmailDisplay {
+  font-size: 1rem;
+  color: #333;
+  background-color: white;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin: 0.5rem 0;
+  font-family: monospace;
+  word-break: break-all;
+  font-weight: normal;
 }
 
 .inputWrapper {
