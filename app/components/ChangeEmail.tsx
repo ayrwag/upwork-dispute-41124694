@@ -65,13 +65,15 @@ const ChangeEmail: React.FC<ChangeEmailProps> = ({
       {!(validChangeEmailToken || changeEmailTkn) ? (
         <>
           <p className={styles.description}>Click the link below to start the verification process. Then, check your inbox for a confirmation email and follow the instructions provided to complete the change.</p>
-          <button
-            className={styles.button}
-            type="button"
-            onClick={handleClick}
-          >
-            Change Email
-          </button>
+          <div className={styles.buttonWrapper}>
+            <button
+              className={styles.button}
+              type="button"
+              onClick={handleClick}
+            >
+              Change Email
+            </button>
+          </div>
           {emailError && <p className={styles.error}>{emailError}</p>}
           {emailSuccess && <p className={styles.success}>{emailSuccess}</p>}
         </>

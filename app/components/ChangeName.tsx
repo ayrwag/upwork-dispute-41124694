@@ -51,7 +51,7 @@ const ChangeNameForm: React.FC = () => {
             placeholder="First name"
           />
         </div>
-        <div>
+        <div className={styles.buttonWrapper}>
           <button
             className={styles.button}
             type="submit"
