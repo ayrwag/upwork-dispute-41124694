@@ -1,5 +1,5 @@
 // app/components/readingcomponents/LayoutSelectionComponent.tsx
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { Layout } from '../../types';
 import Image from 'next/image';
 import styles from './layoutselectioncomponent.module.css';
@@ -21,12 +21,27 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, onSt
   const { user, coins } = useUserStore(state => ({ user: state.user, coins: state.coins }));
   const cost = Number(user?.roleId || 0) === 2 ? layout.membercost : layout.usercost;
   const deviceType = useDeviceType();
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [tooltipPos, setTooltipPos] = useState<{ left: number; top: number; width: number } | null>(null);
+  const [showTooltip, setShowTooltip] = useState(false);
+
+  const handleInfoHover = () => {
+    if (cardRef.current) {
+      const rect = cardRef.current.getBoundingClientRect();
+      setTooltipPos({ left: rect.left, top: rect.top, width: rect.width });
+      setShowTooltip(true);
+    }
+  };
+  const handleInfoLeave = () => {
+    setShowTooltip(false);
+  };
 
   return (
     <div 
       className={styles.layout}
       tabIndex={0} 
       role="button"
+      ref={cardRef}
     >
       <div className={styles.imageContainer}>
         <Image
@@ -50,8 +65,20 @@ const LayoutSelectionComponent: React.FC<LayoutSelectionProps> = ({ layout, onSt
           />
         </div>
         {layout.introduction && (
-          <div className={styles.infoIcon}>
-            <Tooltip text={layout.tooltip}>
+          <div
+            className={styles.infoIcon}
+            onMouseEnter={handleInfoHover}
+            onMouseLeave={handleInfoLeave}
+            onFocus={handleInfoHover}
+            onBlur={handleInfoLeave}
+            tabIndex={0}
+          >
+            <Tooltip
+              text={layout.tooltip}
+              visible={showTooltip}
+              position={tooltipPos}
+              onClose={handleInfoLeave}
+            >
               <FiInfo size="1.7em" />
             </Tooltip>
           </div>
