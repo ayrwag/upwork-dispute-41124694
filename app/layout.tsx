@@ -3,14 +3,9 @@ import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import '@radix-ui/themes/styles.css';
-import { Theme } from '@radix-ui/themes';
-import { NextThemeProvider } from './components/ThemeProvider';
-import { ScreenSizeProvider } from './hooks/ScreenSizeProvider';
-import { AuthProvider } from './hooks/useAuthContext';
 
 const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-inter',
   display: 'swap',
 });
 

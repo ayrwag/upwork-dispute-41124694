@@ -18,6 +18,7 @@ import SunSign from '../components/SunSign';
 import SaveBirthdate from '../components/SaveBirthdate';
 import ChangeName from '../components/ChangeName';
 import ChangeEmail from '../components/ChangeEmail';
+import UserProfileSection from '../components/UserProfileSection';
 import Link from 'next/link';
 import CustomButton from '../components/CustomButton';
 import { useRouter } from 'next/navigation';
@@ -129,12 +130,7 @@ const SettingsPage: React.FC = () => {
                 <SunSign sunSign={sunSign} />
               )}
             </div>
-            <div>
-              <h3 className={settingsStyles.heading}>Your Name and Email</h3>
-              <p className={settingsStyles.description}>Change your name here.</p>
-              <ChangeName />
-              <ChangeEmail validChangeEmailToken={validEmailChangeTkn} />
-            </div>
+            <UserProfileSection validEmailChangeToken={validEmailChangeTkn} />
             <div>
               <h3 className={settingsStyles.heading}>Your Membership</h3>
               <p className={settingsStyles.description}>
@@ -157,7 +153,7 @@ const SettingsPage: React.FC = () => {
                 </div>
               ) : (
                 <div className={settingsStyles.membershipInfo}>
-                  <p className={settingsStyles.description}>You don't have an active membership.</p>
+                  <p className={settingsStyles.description}>You don&apos;t have an active membership.</p>
                   <div className={settingsStyles.membershipActions}>
                     <Link href="/membership" className={settingsStyles.membershipLink}>
                       View Membership Options
