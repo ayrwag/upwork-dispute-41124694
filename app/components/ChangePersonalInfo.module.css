@@ -46,7 +46,8 @@
   flex-direction: column;
   width: 100%;
   margin-bottom: 1.5rem;
-  padding: 0.3rem;
+  padding: 1rem;
+  background-color: #f0f0f0;
   border: 1px solid var(--white);
   border-radius: 0.5rem;
   outline: none;
