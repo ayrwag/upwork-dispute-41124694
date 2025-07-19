@@ -22,7 +22,7 @@ const config: Config = {
     },
     extend: {
       backgroundImage: {
-        'gradient-default': 'linear-gradient(to right, #c08f31, #f6e3ac)',
+        'gradient-default': 'linear-gradient(135deg, #A77327 0%, #B07F31 3%, #E9CE74 25%, #F0DA95 35%, #F5E3AF 43%, #F8E7B9 48%, #F6E3AC 54%, #F1DA8A 63%, #EFD67B 67%, #E5C970 73%, #CDA753 85%, #A77327 100%)',
         'gradient-secondary': 'linear-gradient(to right, #ff7327, pink)'
       },      
       colors: {

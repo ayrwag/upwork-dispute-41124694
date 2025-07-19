@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuthConfig } from '@/app/hooks/useAuthConfig';
 import { createAuthHeaders } from '@/lib/utils';
+import { useUserStore } from '../store/userStore';
 import styles from './ChangePersonalInfo.module.css';
 
 interface ChangeEmailProps {
@@ -13,6 +14,7 @@ interface ChangeEmailProps {
 const ChangeEmail: React.FC<ChangeEmailProps> = ({
   validChangeEmailToken
 }) => {
+  const user = useUserStore((state) => state.user);
   const [changeEmailTkn, setChangeEmailTkn] = useState<boolean>(validChangeEmailToken);
   const [email, setEmail] = useState<string>('');
   const [emailError, setEmailError] = useState<string | null>(null);
@@ -52,17 +54,26 @@ const ChangeEmail: React.FC<ChangeEmailProps> = ({
 
   return (
     <div className={styles.form}>
+      <div className={styles.currentEmailSection}>
+        <label className={styles.label}>Current Email Address</label>
+        <div className={styles.currentEmailDisplay}>
+          {user?.email || 'Loading...'}
+        </div>
+        <p className={styles.description}>For security reasons, you&apos;ll need to verify your identity before changing your email address.</p>
+    </div>
+      
       {!(validChangeEmailToken || changeEmailTkn) ? (
         <>
-          <p className={styles.description}>For security reasons, you&apos;ll need to verify your identity before changing your email address.</p>
           <p className={styles.description}>Click the link below to start the verification process. Then, check your inbox for a confirmation email and follow the instructions provided to complete the change.</p>
-          <button
-            className={styles.button}
-            type="button"
-            onClick={handleClick}
-          >
-            Change Email
-          </button>
+          <div className={styles.buttonWrapper}>
+            <button
+              className={styles.button}
+              type="button"
+              onClick={handleClick}
+            >
+              Change Email
+            </button>
+          </div>
           {emailError && <p className={styles.error}>{emailError}</p>}
           {emailSuccess && <p className={styles.success}>{emailSuccess}</p>}
         </>

@@ -18,6 +18,7 @@ import SunSign from '../components/SunSign';
 import SaveBirthdate from '../components/SaveBirthdate';
 import ChangeName from '../components/ChangeName';
 import ChangeEmail from '../components/ChangeEmail';
+import UserProfileSection from '../components/UserProfileSection';
 import Link from 'next/link';
 import CustomButton from '../components/CustomButton';
 import { useRouter } from 'next/navigation';
@@ -29,6 +30,8 @@ type SavingStatus = {
 
 const SettingsPage: React.FC = () => {
   const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+  const currentMembership = useUserStore((state) => state.currentMembership);
+  const fetchMembership = useUserStore((state) => state.fetchMembership);
   const { consent, setConsent } = useConsentStore();
   const [sunSign, setSunSign] = useState<string | null>(null);
   const [hasBirthdate, setHasBirthdate] = useState<boolean>(false);
@@ -66,8 +69,9 @@ const SettingsPage: React.FC = () => {
     if (token && token !== 'invalid token') {
       const headers = createAuthHeaders(token);
       fetchSettings(headers);
+      fetchMembership(); // Fetch membership data
     }
-  }, [setConsent, token]);
+  }, [setConsent, token, fetchMembership]);
 
   const handleToggleChange = async (
     type: 'performance' | 'marketing',
@@ -126,11 +130,37 @@ const SettingsPage: React.FC = () => {
                 <SunSign sunSign={sunSign} />
               )}
             </div>
+            <UserProfileSection validEmailChangeToken={validEmailChangeTkn} />
             <div>
-              <h3 className={settingsStyles.heading}>Your Name and Email</h3>
-              <p className={settingsStyles.description}>Change your name here.</p>
-              <ChangeName />
-              <ChangeEmail validChangeEmailToken={validEmailChangeTkn} />
+              <h3 className={settingsStyles.heading}>Your Membership</h3>
+              <p className={settingsStyles.description}>
+                View and manage your current membership status and subscription details.
+              </p>
+              {currentMembership ? (
+                <div className={settingsStyles.membershipInfo}>
+                  <div className={settingsStyles.membershipDetails}>
+                    <p><strong>Current Plan:</strong> {currentMembership.MembershipType.name}</p>
+                    <p><strong>Status:</strong> {currentMembership.status}</p>
+                    <p><strong>Started:</strong> {new Date(currentMembership.startdateutc).toLocaleDateString('en-US')}</p>
+                    <p><strong>Ends:</strong> {new Date(currentMembership.enddateutc).toLocaleDateString('en-US')}</p>
+                    <p><strong>Price Paid:</strong> ${currentMembership.pricepaid}</p>
+                  </div>
+                  <div className={settingsStyles.membershipActions}>
+                    <Link href="/membership" className={settingsStyles.membershipLink}>
+                      Manage Membership
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                <div className={settingsStyles.membershipInfo}>
+                  <p className={settingsStyles.description}>You don&apos;t have an active membership.</p>
+                  <div className={settingsStyles.membershipActions}>
+                    <Link href="/membership" className={settingsStyles.membershipLink}>
+                      View Membership Options
+                    </Link>
+                  </div>
+                </div>
+              )}
             </div>
             <h3 className={settingsStyles.heading}>Privacy and Data Preferences</h3>
             <p className={settingsStyles.description}>
