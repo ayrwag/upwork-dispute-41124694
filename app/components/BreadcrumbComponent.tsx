@@ -52,7 +52,7 @@ export const BreadcrumbComponent: React.FC<BreadcrumbComponentProps> = ({ locati
                         )}
                     </>
                 )}
-                {(location === 'Analytics' || location === 'Get Coins' || location === 'Transaction History') && (
+                {(location === 'Analytics' || location === 'Analytics-New' || location === 'Get Coins' || location === 'Transaction History') && (
                     <>
                         <BreadcrumbItem>
                             <BreadcrumbLink asChild>
