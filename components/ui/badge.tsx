@@ -14,7 +14,7 @@ const badgeVariants = cva(
           "border-[rgba(255,255,255,0.55)] bg-secondary text-secondary-foreground",
         destructive:
           "border-[rgba(255,255,255,0.55)] bg-destructive text-destructive-foreground",
-        outline: "  text-foreground",
+        outline: "text-foreground",
       },
     },
     defaultVariants: {

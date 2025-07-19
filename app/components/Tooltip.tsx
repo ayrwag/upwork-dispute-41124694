@@ -38,7 +38,7 @@ const Tooltip: React.FC<TooltipProps> = ({ text, children, visible, position, on
         style={{
           position: 'absolute',
           left: position.left + position.width / 2,
-          top: position.top - 8, // 8px above the icon, adjust as needed
+          top: position.top - 30,
           transform: 'translateX(-50%)',
           zIndex: 9999,
         }}

@@ -13,6 +13,9 @@ const MarketSample: React.FC = () => {
       <p className={styles.description}>
         Create an account or log in now to explore the spreads, tailor readings to your needs, and gain valuable insights into your life.
       </p>
+      <p className={styles.description}>
+        <strong>See more spreads when you log in!</strong>
+      </p>
     </>
   );
 };
