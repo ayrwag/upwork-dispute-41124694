@@ -16,8 +16,7 @@ import { useAuthConfig } from '@/app/hooks/useAuthConfig';
 import { createAuthHeaders } from '@/lib/utils';
 import SunSign from '../components/SunSign';
 import SaveBirthdate from '../components/SaveBirthdate';
-import ChangeName from '../components/ChangeName';
-import ChangeEmail from '../components/ChangeEmail';
+import SetLocationForm from '../components/SetLocation';
 import UserProfileSection from '../components/UserProfileSection';
 import Link from 'next/link';
 import CustomButton from '../components/CustomButton';
@@ -35,6 +34,8 @@ const SettingsPage: React.FC = () => {
   const { consent, setConsent } = useConsentStore();
   const [sunSign, setSunSign] = useState<string | null>(null);
   const [hasBirthdate, setHasBirthdate] = useState<boolean>(false);
+  const [hasLocation, setHasLocation] = useState<boolean>(false);
+  const [locationData, setLocationData] = useState<any>(null);
   const [validEmailChangeTkn, setValidEmailChangeTkn] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -55,10 +56,23 @@ const SettingsPage: React.FC = () => {
           `${process.env.NEXT_PUBLIC_API_BASE_URL}/users/settings/`,
           headers
         );
+        const locationResponse = await axios.get(
+          `${process.env.NEXT_PUBLIC_API_BASE_URL}/userLocations/?locationtype=current`,
+          headers
+        );
         setConsent(response.data.userconsent);
         setSunSign(response.data.user.sunsign);
         setHasBirthdate(response.data.user.hasbirthdate);
         setValidEmailChangeTkn(response.data.user.hasvalidchangeemailtoken);
+        
+        // Store the full location data and update hasLocation based on whether we have location data
+        if (locationResponse.data.length > 0) {
+          setLocationData(locationResponse.data[0]);
+          setHasLocation(true);
+        } else {
+          setLocationData(null);
+          setHasLocation(false);
+        }
       } catch {
         setError('Failed to load settings. Please try again later.');
       } finally {
@@ -105,6 +119,11 @@ const SettingsPage: React.FC = () => {
   const handleBirthdateSubmit = async (sunsign: string, hasbirthdate: boolean) => {
     setHasBirthdate(hasbirthdate);
     setSunSign(sunsign);
+  };
+
+  const handleLocationSaved = (newLocationData: any) => {
+    setLocationData(newLocationData);
+    setHasLocation(true);
   };
 
   return (
@@ -161,6 +180,22 @@ const SettingsPage: React.FC = () => {
                   </div>
                 </div>
               )}
+            </div>
+            <div>
+              <h3 className={settingsStyles.heading}>Your Location</h3>
+              {hasLocation && locationData && (
+                <p className={settingsStyles.description}>
+                  ✔️ You have entered your current location as <strong>{locationData.displayname}</strong>.
+                  <br />
+                </p>
+              )}
+              {!hasLocation && (
+                <p className={settingsStyles.description}>
+                  You haven&apos;t set your current location yet.
+                </p>
+              )}
+              <p className={settingsStyles.description}>Your current location may be used for horoscopes, weather alerts, and additional services.</p>
+              <SetLocationForm onLocationSaved={handleLocationSaved} />
             </div>
             <h3 className={settingsStyles.heading}>Privacy and Data Preferences</h3>
             <p className={settingsStyles.description}>
