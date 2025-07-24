@@ -90,6 +90,23 @@ const PersonalizedHoroscope: React.FC<PersonalizedHoroscopeProps> = ({
     checkLocation();
   }, [token, isMember]);
 
+  // Handle escape key to close modal
+  useEffect(() => {
+    const handleEscapeKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && isRequestModalOpen) {
+        handleModalClose();
+      }
+    };
+
+    if (isRequestModalOpen) {
+      document.addEventListener('keydown', handleEscapeKey);
+    }
+
+    return () => {
+      document.removeEventListener('keydown', handleEscapeKey);
+    };
+  }, [isRequestModalOpen]);
+
   const handleLocationSaved = (newLocationData: any) => {
     setLocationData(newLocationData);
     setHasLocation(true);
