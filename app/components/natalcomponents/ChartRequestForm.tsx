@@ -1,7 +1,7 @@
 // app/components/natalcomponents/ChartRequestForm.tsx
 import React, { useState } from 'react';
 import styles from '../../natalchart/Page.module.css';
-import LocationSearch from './LocationSearch';
+import SetLocationForm from '../SetLocation';
 import { ChartRequestData } from '../../hooks/useNatalChart';
 
 interface ChartRequestFormProps {
@@ -66,19 +66,14 @@ const ChartRequestForm: React.FC<ChartRequestFormProps> = ({
     }
   };
 
-  const handleLocationSelect = (location: { 
-    displayName: string; 
-    latitude: number; 
-    longitude: number; 
-    locationText: string 
-  }) => {
+  const handleLocationSaved = (locationData: any) => {
     setFormData(prev => ({
       ...prev,
-      latitude: location.latitude,
-      longitude: location.longitude,
-      locationtext: location.locationText
+      latitude: locationData.latitude,
+      longitude: locationData.longitude,
+      locationtext: locationData.locationtext
     }));
-    setSelectedLocation(location.displayName);
+    setSelectedLocation(locationData.displayname);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -113,11 +108,15 @@ const ChartRequestForm: React.FC<ChartRequestFormProps> = ({
         />
       </div>
 
-      <label htmlFor="birth-location">Birth Location</label>
-      <LocationSearch 
-        onLocationSelect={handleLocationSelect}
-        placeholder="Enter city name..."
-      />
+      <div className={styles.formGroup}>
+        <label htmlFor="birth-location">Birth Location</label>
+        <SetLocationForm 
+          onLocationSaved={handleLocationSaved}
+          locationType="birth"
+          useCompactStyling={true}
+          showSaveButton={false}
+        />
+      </div>
 
       <button 
         type="submit" 

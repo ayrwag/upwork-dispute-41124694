@@ -60,14 +60,29 @@ const SettingsPage: React.FC = () => {
           `${process.env.NEXT_PUBLIC_API_BASE_URL}/userLocations/?locationtype=current`,
           headers
         );
+        
+        // Handle both single object and array responses
+        let hasLocationData = false;
+        let locationDataToStore = null;
+        
+        if (locationResponse.data) {
+          if (Array.isArray(locationResponse.data)) {
+            hasLocationData = locationResponse.data.length > 0;
+            locationDataToStore = hasLocationData ? locationResponse.data[0] : null;
+          } else if (typeof locationResponse.data === 'object' && locationResponse.data.userlocationid) {
+            hasLocationData = true;
+            locationDataToStore = locationResponse.data;
+          }
+        }
+        
         setConsent(response.data.userconsent);
         setSunSign(response.data.user.sunsign);
         setHasBirthdate(response.data.user.hasbirthdate);
         setValidEmailChangeTkn(response.data.user.hasvalidchangeemailtoken);
         
         // Store the full location data and update hasLocation based on whether we have location data
-        if (locationResponse.data.length > 0) {
-          setLocationData(locationResponse.data[0]);
+        if (hasLocationData && locationDataToStore) {
+          setLocationData(locationDataToStore);
           setHasLocation(true);
         } else {
           setLocationData(null);
@@ -195,7 +210,12 @@ const SettingsPage: React.FC = () => {
                 </p>
               )}
               <p className={settingsStyles.description}>Your current location may be used for horoscopes, weather alerts, and additional services.</p>
-              <SetLocationForm onLocationSaved={handleLocationSaved} />
+              <SetLocationForm 
+                onLocationSaved={handleLocationSaved} 
+                locationType="current"
+                useCompactStyling={true}
+                showSaveButton={true}
+              />
             </div>
             <h3 className={settingsStyles.heading}>Privacy and Data Preferences</h3>
             <p className={settingsStyles.description}>
