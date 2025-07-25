@@ -36,7 +36,6 @@ export const sampleLayout: Layout = {
             sequence: 1,
             tarotid: 1,
             uiid: 1,
-            animationduration: 500,
             isdeleted: false,
             Animation: {
               animationid: 1,
@@ -71,7 +70,6 @@ export const sampleLayout: Layout = {
             sequence: 1,
             tarotid: 101,
             uiid: 2,
-            animationduration: 500,
             isdeleted: false,
             Animation: {
                 animationid: 1,
@@ -106,7 +104,6 @@ export const sampleLayout: Layout = {
             sequence: 1,
             tarotid: 80,
             uiid: 3,
-            animationduration: 500,
             isdeleted: false,
             Animation: {
                 animationid: 1,
@@ -141,7 +138,6 @@ export const sampleLayout: Layout = {
             sequence: 1,
             tarotid: 134,
             uiid: 4,
-            animationduration: 500,
             isdeleted: false,
             Animation: {
                 animationid: 1,
@@ -176,7 +172,6 @@ export const sampleLayout: Layout = {
             sequence: 1,
             tarotid: 124,
             uiid: 5,
-            animationduration: 500,
             isdeleted: false,
             Animation: {
                 animationid: 1,

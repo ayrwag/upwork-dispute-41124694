@@ -19,30 +19,24 @@ export type Layout = {
 export type Placeholder = {
     placeholderid: number;
     layoutid: number;
-    style: JSON;
     imagetype: 'imageurl' | 'cardid' | 'deckback' | 'anchor';
     imageurl?: string;
     cardid?: number;
     tooltip?: string;
     labeltext?: string;
     labelstyle: JSON;
-    width: number;
-    height: number;
     Animation: AnimationData;
   };
 
 export type StagePlaceholder = {
     stageplaceholderid: number;
     stageid: number;
-    style: JSON;
     imagetype: 'imageurl' | 'cardid' | 'deckback' | 'anchor';
     imageurl?: string;
     cardid?: number;
     tooltip?: string;
     labeltext?: string;
     labelstyle: JSON;
-    width: number;
-    height: number;
     Animation: AnimationData;
   };
 
@@ -78,11 +72,8 @@ export type StageCard = {
     stagecardid: number;
     stageid: number;
     sequence: number;
-    stylestart?: JSON;
-    styleend?: JSON;
     tarotid?: number;
     uiid?: number;
-    animationduration: number;
     isdeleted: boolean;
     Tarot?: Tarot;
     Animation?: AnimationData;
