@@ -2,7 +2,7 @@
 import React from 'react';
 import styles from './styles/TopStatusBar.module.css';
 import Image from 'next/image';
-import CoinImg from '../../public/icons/figmacloudcoin.svg';
+import CoinImg from '../../public/icons/cloudcoin.svg';
 import Link from 'next/link';
 import { useDeviceType } from '../hooks/useDeviceType';
 

@@ -44,13 +44,11 @@ const HoroscopePage: React.FC = () => {
     
         const fetchUserData = async () => {
             if (!user) {
-                setIsLoadingSunSign(false);
                 setIsLoadingHoroscope(false);
                 return;
             }
     
             if (!token || token === 'invalid token') {
-                setIsLoadingSunSign(false);
                 setIsLoadingHoroscope(false);
                 return;
             }
@@ -168,11 +166,11 @@ const HoroscopePage: React.FC = () => {
                             <div>Loading...</div>
                         )}
                         
-                        {!isLoadingSunSign && !user && (
+                        {!isLoadingSunSign && !isLoadingHoroscope && !user && (
                             <VisitorHoroscope />
                         )}
                         
-                        {!isLoadingSunSign && user && !sunSign && (
+                        {!isLoadingSunSign && !isLoadingHoroscope && user && !sunSign && (
                             <SaveBirthdate onBirthdateSaved={handleBirthdateSubmit} />
                         )}
 
