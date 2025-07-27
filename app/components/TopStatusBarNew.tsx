@@ -14,7 +14,8 @@ const TopStatusBarNew: React.FC = () => {
 
   return (
     <div
-      className={styles.statusbar + " max-w-4xl bg-[#375A99]"}
+      className={styles.statusbar + " min-h-24 max-w-4xl"}
+      style={{ background: "linear-gradient(15deg, #2E5592 0%, #1A4CA6 100%)" }}
       id="headerarea"
     >
       <LogoComponent />
