@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from '../styles/TopStatusBar.module.css';
+import styles from '../styles/TopStatusBarNew.module.css';
 import { useRouter } from 'next/navigation';
 import { useUserStore } from '../../store/userStore';
 import { useTheme } from "next-themes";

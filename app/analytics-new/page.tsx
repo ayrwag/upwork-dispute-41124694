@@ -5,13 +5,13 @@ import withAuth from '../hooks/withAuth';
 import { useRouter } from 'next/navigation';
 import ReadingChartsComponent from '../components/ReadingChartsComponent';
 import CardChartsComponent from '../components/CardChartsComponent';
-import AALayout from '../components/AALayout';
-import styles from '../components/AALayout.module.css'
+import styles from '../components/AALayoutNew.module.css'
 import { useUserStore } from '../store/userStore';
 import { useSessionManagement } from '../hooks/useSessionManagement';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
 import Spinner from '../components/Spinner';
 import CustomButton from '../components/CustomButton';
+import AALayoutNew from '../components/AALayoutNew';
 
 const AnalyticsPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -32,7 +32,7 @@ const AnalyticsPage: React.FC = () => {
   }, []);
 
   return (
-    <AALayout>
+    <AALayoutNew>
     <BreadcrumbComponent location="Analytics-New" />
     <div className={styles.contentContainer}>
       <div className={styles.content}>
@@ -52,7 +52,7 @@ const AnalyticsPage: React.FC = () => {
         Close
       </CustomButton>
     </div>
-    </AALayout>
+    </AALayoutNew>
   );
 };
 
