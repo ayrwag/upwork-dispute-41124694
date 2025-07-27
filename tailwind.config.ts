@@ -3,36 +3,38 @@ import type { Config } from "tailwindcss";
 const config: Config = {
   darkMode: ["class"],
   content: [
-    './pages/**/*.{ts,tsx}',
-    './components/**/*.{ts,tsx}',
-    './app/**/*.{ts,tsx}',
-    './src/**/*.{ts,tsx}',
-],
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./app/**/*.{ts,tsx}",
+    "./src/**/*.{ts,tsx}",
+  ],
   theme: {
     container: {
       center: true,
-      padding: '1rem',
+      padding: "1rem",
       screens: {
-        '2xl': '1780px',  // default is 1280px;
-        'xl': '1400px',   // default is 1124px;
-        'lg': '1100px',    // default is 1024px;
-        'md': '800px',    // default is 768px;
-        'sm': '640px',    // default is 640px;
+        "2xl": "1780px", // default is 1280px;
+        xl: "1400px", // default is 1124px;
+        lg: "1100px", // default is 1024px;
+        md: "800px", // default is 768px;
+        sm: "640px", // default is 640px;
       },
     },
     extend: {
       fontFamily: {
-        'playfair': ['Playfair_Display', 'serif'],
-        'playfair-medium': ['Playfair_Display_Medium', 'serif'],
+        playfair: ["Playfair_Display", "serif"],
+        "playfair-medium": ["Playfair_Display_Medium", "serif"],
       },
       backgroundImage: {
-        'gradient-default': 'linear-gradient(135deg, #A77327 0%, #B07F31 3%, #E9CE74 25%, #F0DA95 35%, #F5E3AF 43%, #F8E7B9 48%, #F6E3AC 54%, #F1DA8A 63%, #EFD67B 67%, #E5C970 73%, #CDA753 85%, #A77327 100%)',
-        'gradient-secondary': 'linear-gradient(to right, #ff7327, pink)',
-        'blue-gradient': 'linear-gradient(61deg, rgba(123, 184, 255, 0.8) 0%, rgba(10, 82, 220, 0.8) 100%)'
+        "gradient-default":
+          "linear-gradient(135deg, #A77327 0%, #B07F31 3%, #E9CE74 25%, #F0DA95 35%, #F5E3AF 43%, #F8E7B9 48%, #F6E3AC 54%, #F1DA8A 63%, #EFD67B 67%, #E5C970 73%, #CDA753 85%, #A77327 100%)",
+        "gradient-secondary": "linear-gradient(to right, #ff7327, pink)",
+        "blue-gradient":
+          "linear-gradient(61deg, rgba(123, 184, 255, 100%) 0%, rgba(10, 82, 220, 100%) 100%)",
       },
       boxShadow: {
-        'deep-blue': '0 4px 24px rgba(80, 120, 200, 0.10)',
-        'analytics': '0 2px 12px rgba(80, 120, 200, 0.06)'
+        "deep-blue": "0 4px 24px rgba(80, 120, 200, 0.10)",
+        analytics: "0 2px 12px rgba(80, 120, 200, 0.06)",
       },
       colors: {
         border: "hsl(var(--border))",
@@ -88,11 +90,14 @@ const config: Config = {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
       },
+      overscrollBehavior: {
+        none: "none",
+        contain: "contain",
+        auto: "auto",
+      },
     },
   },
-  plugins: [
-    require("tailwindcss-animate"),
-  ],
+  plugins: [require("tailwindcss-animate")],
 };
 
 export default config;
