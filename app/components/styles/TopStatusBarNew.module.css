@@ -47,7 +47,7 @@
 
 .logoText {
   margin-left: 10px;
-  font-family: 'MakBold', sans-serif;
+  font-family: "MakBold", sans-serif;
   color: var(--true-white);
   font-size: 1.5rem;
   font-weight: bold;
@@ -61,14 +61,13 @@
   margin-left: auto;
 }
 
-
 .userMenu {
   display: flex;
   align-items: center;
 }
 
 .membershipinfo {
-  font-family: 'NotoSans-Regular', sans-serif;
+  font-family: "NotoSans-Regular", sans-serif;
   font-size: medium;
   color: var(--true-white) !important;
   margin-right: 20px;
@@ -139,29 +138,25 @@
 }
 
 .coinimage {
-    width: 1.5vw;
-    height: 1.5vw;
-    margin-right: 0.5vw;
+  width: 1.5vw;
+  height: 1.5vw;
+  margin-right: 0.5vw;
 }
 
 .mobileCoinImage {
-    width: 30px;
-    height: 30px;
-    margin-right: 1vw;
+  width: 30px;
+  height: 30px;
+  margin-right: 1vw;
 }
 
 .cointext {
-    color: var(--true-white) !important;
-    font-weight: 400;
-    font-size: 0.7vw;
-    margin-right: 3.5vw;
+  color: var(--true-white) !important;
+  margin-right: 3.5vw;
 }
 
 .mobileCoinText {
-    color: var(--true-white) !important;
-    font-weight: 400;
-    font-size: 0.85rem;
-    margin-right: 1vw;
+  color: var(--true-white) !important;
+  margin-right: 1vw;
 }
 
 .tm {
