@@ -1,19 +1,31 @@
-import React from 'react';
-import LogoComponent from './statusbar/LogoComponentNew';
-import UserMenu from './statusbar/UserMenuComponent';
-import styles from './styles/TopStatusBarNew.module.css';
-import CloudCoinBalance from './CloudCoinBalance';
-import { useUserStore } from '../store/userStore';
+import React from "react";
+import LogoComponent from "./statusbar/LogoComponentNew";
+import UserMenuNew from "./statusbar/UserMenuComponentNew";
+import styles from "./styles/TopStatusBarNew.module.css";
+import CoinBalanceNew from "./CoinBalanceNew";
+import { useUserStore } from "../store/userStore";
+import { useDeviceType } from "@/app/hooks/useDeviceType";
 
 const TopStatusBarNew: React.FC = () => {
-  const coins = useUserStore(state => state.coins);
+  const coins = useUserStore((state) => state.coins);
+  const user = useUserStore((state) => state.user);
+  const firstName = user?.firstName || 0;
+  const deviceType = useDeviceType();
 
   return (
-    <div className={styles.statusbar + " max-w-4xl bg-[#375A99]"} id='headerarea'>
+    <div
+      className={styles.statusbar + " max-w-4xl bg-[#375A99]"}
+      id="headerarea"
+    >
       <LogoComponent />
       <div className={styles.rightItems}>
-        <CloudCoinBalance coins={coins} />
-        <UserMenu />
+        <div className="mr-5 flex flex-col items-end">
+          {deviceType != "mobile" && (
+            <span className={styles.membershipinfo}>Hello, {firstName}!</span>
+          )}
+          <CoinBalanceNew coins={coins} />
+        </div>
+        <UserMenuNew />
       </div>
     </div>
   );
