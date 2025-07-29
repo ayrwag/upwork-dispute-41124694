@@ -53,6 +53,20 @@ const AccountModal: React.FC<AccountModalProps> = (
         setIsClient(true);
     }, []);
 
+    // Clear form state when switching to signup face
+    useEffect(() => {
+        if (face === 'signup') {
+            setPassword('');
+            setVerifyPassword('');
+            setFirstName('');
+            setBirthdate('');
+            setIsOver18(false);
+            setReferralCode('');
+            setAcceptTerms(false);
+            setError(undefined);
+        }
+    }, [face]);
+
     const handleSignup = async () => {
         const defaultError = 'An error occurred. Please try again later.';
         if (password !== verifyPassword) {
@@ -112,6 +126,16 @@ const AccountModal: React.FC<AccountModalProps> = (
 
                 login(loginResponse.data);
                 fetchCoins();
+                
+                // Clear form state after successful signup
+                setVerifyPassword('');
+                setFirstName('');
+                setBirthdate('');
+                setIsOver18(false);
+                setReferralCode('');
+                setAcceptTerms(false);
+                setError(undefined);
+                
                 router.push('/validate');
             } catch (error) {
                 console.error('Login failed:', error);

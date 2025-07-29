@@ -215,6 +215,7 @@ const SignupForm: React.FC<SignupFormProps> = ({
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
               required
+              autoComplete="given-name"
             />
           </div>
           <div className={styles['input-group']}>
@@ -226,6 +227,7 @@ const SignupForm: React.FC<SignupFormProps> = ({
               name="birthdate"
               value={birthdate}
               onChange={(e) => setBirthdate(e.target.value)}
+              autoComplete="off"
             />
           </div>
           <div className={styles['input-group']}>
@@ -255,6 +257,7 @@ const SignupForm: React.FC<SignupFormProps> = ({
               value={referralCode}
               onChange={(e) => handleReferralCodeChange(e.target.value)}
               onBlur={handleReferralCodeBlur}
+              autoComplete="off"
             />
             {referralCodeStatus && (
               <p className={referralCodeStatus === 'valid' ? styles.success : styles.error}>
