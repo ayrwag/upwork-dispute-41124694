@@ -51,3 +51,4 @@ clean.bat
 dev.env
 .env.prod
 .env.production
+public/layouts/logo-login copy.svg
