@@ -13,7 +13,7 @@ const AALayoutNew: React.FC<AALayoutProps> = ({ children }) => {
     <div className="relative min-h-screen overflow-y-auto overflow-x-hidden bg-blue-gradient">
       <BackgroundClouds />
       <TopStatusBarNew />
-      <div className="relative mx-auto my-0 flex min-h-screen max-w-4xl flex-col items-stretch">
+      <div className="relative mx-auto my-0 flex min-h-screen max-w-5xl flex-col items-stretch">
         <div className="h-24" />
         <main className="flex flex-col gap-8 bg-[#BFD8F9] px-8 py-8">
           {children}
