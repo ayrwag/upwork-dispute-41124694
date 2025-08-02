@@ -15,7 +15,7 @@ const AALayoutNew: React.FC<AALayoutProps> = ({ children }) => {
       <TopStatusBarNew />
       <div className="relative mx-auto my-0 flex min-h-screen max-w-5xl flex-col items-stretch">
         <div className="h-24" />
-        <main className="flex flex-col gap-8 bg-[#BFD8F9] px-8 py-8">
+        <main className="flex min-h-screen flex-col gap-8 bg-[#BFD8F9] px-8 py-8">
           {children}
         </main>
       </div>
