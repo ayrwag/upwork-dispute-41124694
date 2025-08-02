@@ -10,7 +10,7 @@ const LogoComponent = ({ linkDisabled = false }) => {
 
   const logoImage = (
     <div
-      className={`${deviceType === "mobile" ? styles.mobileLogoLink : styles.logoLink} flex items-center`}
+      className={`flex items-center ${deviceType === "mobile" ? "" : "ml-2"}`}
     >
       <Image
         src={Logo}
@@ -32,8 +32,8 @@ const LogoComponent = ({ linkDisabled = false }) => {
     <div
       className={
         deviceType === "mobile"
-          ? styles.mobileLogoContainer
-          : styles.logoContainer
+          ? "absolute left-1"
+          : "absolute left-1 flex items-center"
       }
     >
       {linkDisabled ? (
