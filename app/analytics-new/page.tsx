@@ -5,7 +5,6 @@ import withAuth from "../hooks/withAuth";
 import { useRouter } from "next/navigation";
 import ReadingChartsComponentNew from "../components/ReadingChartsComponentNew";
 import CardChartsComponentNew from "../components/CardChartsComponentNew";
-import CloudCoinAnalyticsComponentNew from "../components/CloudCoinAnalyticsComponentNew";
 import styles from "../components/AALayoutNew.module.css";
 import pageStyles from "./page.module.css";
 import { useUserStore } from "../store/userStore";
@@ -150,15 +149,6 @@ const AnalyticsPage: React.FC = () => {
               </div>
             )}
           </div>
-
-          {hasData && (
-            <div className="rounded-[18px] bg-[#f4faff] p-6 shadow-analytics">
-              <h2 className="mb-4 text-xl font-semibold text-gray-800">
-                Cloud Coin Analytics
-              </h2>
-              <CloudCoinAnalyticsComponentNew />
-            </div>
-          )}
 
           {/* Blur overlay - only show when no data */}
           {!hasData && <div className={pageStyles.blurOverlay}></div>}

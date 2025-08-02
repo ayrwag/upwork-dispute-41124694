@@ -144,10 +144,6 @@ const CloudCoinAnalyticsComponent: React.FC = () => {
     <>
       {data.length > 0 ? (
         <div className="space-y-6">
-          <h2 className="mb-6 text-center text-2xl font-bold">
-            Cloud Coin Analytics
-          </h2>
-
           {summaries.length > 0 && (
             <div className="space-y-6">
               {isMobile ? (
