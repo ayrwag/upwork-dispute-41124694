@@ -16,7 +16,7 @@
   padding-left: 1vw;
   color: var(--success-color);
 }
-  
+
 .errortext p {
   color: var(--fail-color) !important;
 }
@@ -48,7 +48,7 @@
 }
 
 .content h1 {
-  font-family: 'Caudex', sans-serif;
+  font-family: "Caudex", sans-serif;
   color: var(--primary-dark);
   text-shadow: inherit;
   font-size: 3.7rem;
@@ -58,7 +58,7 @@
 }
 
 .content h2 {
-  font-family: 'Caudex', sans-serif;
+  font-family: "Caudex", sans-serif;
   color: var(--primary-dark);
   text-shadow: inherit;
   font-size: 3rem;
@@ -67,7 +67,7 @@
 }
 
 .content h3 {
-  font-family: 'Caudex', sans-serif;
+  font-family: "Caudex", sans-serif;
   color: var(--primary-dark);
   text-shadow: inherit;
   font-size: 2.3rem;
@@ -76,7 +76,7 @@
 }
 
 .content p {
-  font-family: 'Caudex', sans-serif;
+  font-family: "Caudex", sans-serif;
   color: var(--primary-dark);
   text-shadow: inherit;
   font-size: 1.2rem;
@@ -91,7 +91,7 @@
 }
 
 .content li {
-  font-family: 'Caudex', sans-serif;
+  font-family: "Caudex", sans-serif;
   color: inherit;
   text-shadow: inherit;
   font-size: 1.1rem;
@@ -116,7 +116,7 @@
 }
 
 .prose {
-  font-family: 'NotoSans', sans-serif;
+  font-family: "NotoSans", sans-serif;
   font-size: 1.2rem !important;
   font-weight: regular;
   margin-top: 2vh;
@@ -129,7 +129,7 @@
 
 .breadcrumb {
   position: relative;
-  margin-top: 8.3rem;
+  margin-top: 2rem;
   margin-left: 1.25rem;
   z-index: 25;
 }
@@ -137,13 +137,13 @@
 .breadcrumb a {
   color: var(--primary-color);
   text-decoration: none;
-  font-family: 'Caudex', 'NotoSans-Regular', sans-serif;
+  font-family: "Caudex", "NotoSans-Regular", sans-serif;
   font-weight: bold;
   font-size: 1.7rem;
 }
 
 .breadcrumbLastItem {
-  font-family: 'Caudex', 'NotoSans-Regular', sans-serif;
+  font-family: "Caudex", "NotoSans-Regular", sans-serif;
   font-weight: normal;
   font-size: 1.5rem;
 }
@@ -197,7 +197,7 @@
 }
 
 .membershipinfo {
-  font-family: 'NotoSans-Regular', sans-serif;
+  font-family: "NotoSans-Regular", sans-serif;
 }
 
 .statusbar span,
@@ -240,7 +240,7 @@
 
 .logoText {
   margin-left: 0.625rem;
-  font-family: 'MakBold', sans-serif;
+  font-family: "MakBold", sans-serif;
   color: var(--white);
   font-size: 1.5rem;
   font-weight: bold;
@@ -353,7 +353,7 @@
 }
 
 .marketContent h1 {
-  font-family: 'Caudex', sans-serif;
+  font-family: "Caudex", sans-serif;
   color: inherit;
   text-shadow: inherit;
   font-size: 3.7rem;
@@ -390,7 +390,7 @@
   line-height: 1.8;
   text-align: justify;
   margin-bottom: 1rem;
-  font-family: 'NotoSans', sans-serif;
+  font-family: "NotoSans", sans-serif;
   max-width: 600px;
   margin-left: auto;
   margin-right: auto;
@@ -402,7 +402,7 @@
   height: 60px;
   color: var(--white);
   --c: radial-gradient(farthest-side, currentColor 96%, #0000);
-  background: 
+  background:
     var(--c) 100% 100% / 30% 60%,
     var(--c) 70% 0 / 50% 100%,
     var(--c) 0 100% / 36% 68%,
@@ -565,7 +565,7 @@
 }
 
 .infoBoxText {
-  font-family: 'NotoSans', sans-serif;
+  font-family: "NotoSans", sans-serif;
   font-size: 1.3rem;
   color: var(--primary-dark);
   font-weight: 500;
@@ -595,7 +595,7 @@
 }
 
 .favoriteArticles h2 {
-  font-family: 'Caudex', sans-serif;
+  font-family: "Caudex", sans-serif;
   color: var(--primary-color);
   font-size: 1.8rem;
   text-align: center;
@@ -666,7 +666,7 @@
 }
 
 .analyticsHeader {
-  font-family: 'Caudex', serif;
+  font-family: "Caudex", serif;
   font-size: 2.2rem;
   font-weight: bold;
   color: #222b3a;
@@ -754,7 +754,8 @@
     margin-top: 0.5rem;
   }
 
-  .customTable th, .customTable td {
+  .customTable th,
+  .customTable td {
     font-size: 0.9rem;
     padding: 0.4rem;
   }
@@ -809,7 +810,7 @@
     flex-direction: column;
     gap: 0.5rem;
   }
-  
+
   .input {
     width: 100%;
     margin-bottom: 0.5rem;
