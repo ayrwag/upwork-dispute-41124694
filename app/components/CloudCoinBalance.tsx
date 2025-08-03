@@ -14,7 +14,7 @@ const CloudCoinBalance: React.FC<CloudCoinBalanceProps> = ({ coins }) => {
     const deviceType = useDeviceType();
 
     return (
-        <div className='flex items-center'>
+        <div className='flex items-center mr-2'>
             <Link href='/transactions' className='flex items-center'>
                 <Image
                     src={CoinImg}
