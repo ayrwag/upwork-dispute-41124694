@@ -41,7 +41,7 @@
 .logoText {
   margin-left: 10px;
   font-family: "MakBold", sans-serif;
-  color: var(--true-white);
+  color: var(--white);
   font-size: 1.5rem;
   font-weight: bold;
   line-height: 1;
@@ -61,7 +61,7 @@
 .membershipinfo {
   font-family: "NotoSans-Regular", sans-serif;
   font-size: medium;
-  color: var(--true-white) !important;
+  color: var(--white) !important;
 }
 
 .menubar {
@@ -152,17 +152,17 @@
 }
 
 .cointext {
-  color: var(--true-white) !important;
+  color: var(--white) !important;
 }
 
 .mobileCoinText {
-  color: var(--true-white) !important;
+  color: var(--white) !important;
   margin-right: 1vw;
 }
 
 .tm {
   font-size: xx-small;
   position: absolute;
-  color: var(--true-white) !important;
+  color: var(--white) !important;
   right: -0.7vw;
 }
