@@ -56,6 +56,7 @@
     --black: #000000;                /* Neutral */
     --dark-gray: #222;               /* Neutral */
     --white: #e4dfdf;                /* Neutral */
+    --true-white: #fff;              /* Neutral */
     --bright-border: #b6d4f3;        /* Border */
     --bright-header: #e2f4ff;        /* Bright header */
     --line-hover: #a772db;           /* Hover color for lines */
@@ -183,6 +184,10 @@
 
   .text-muted {
     color: var(--light-gray);
+  }
+
+  .text-light {
+    color: var(--white);
   }
 
   .text-emphasis {
