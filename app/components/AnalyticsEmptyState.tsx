@@ -162,7 +162,7 @@ const AnalyticsEmptyState: React.FC<AnalyticsEmptyStateProps> = ({
 
       <div className="mb-4">
         <p className="mb-3 text-xs italic text-gray-500">
-          Example data you'll see:
+          Example data you&apos;ll see:
         </p>
         {renderExampleList()}
       </div>
