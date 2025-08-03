@@ -28,8 +28,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className="overflow-x-hidden overscroll-none"
+    >
+      <body className={`${inter.className} overflow-x-hidden overscroll-none`}>
         <NextThemeProvider>
           <Theme panelBackground="translucent">
             {children}

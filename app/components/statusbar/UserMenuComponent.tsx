@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from '../styles/TopStatusBar.module.css';
+import styles from '../styles/TopStatusBarNew.module.css';
 import { useRouter } from 'next/navigation';
 import { useUserStore } from '../../store/userStore';
 import { useTheme } from "next-themes";
@@ -21,12 +21,11 @@ import {
   import useServerLogout from '../../hooks/useServerLogout';
 import { useDeviceType } from '@/app/hooks/useDeviceType';
   
-const UserMenu = () => {
+const UserMenuNew = () => {
     const { theme, setTheme } = useTheme();
     const router = useRouter();
     const logout = useUserStore((state) => state.logout);
     const user = useUserStore((state) => state.user);
-    const firstName = user?.firstName || 0;
     const serverLogout = useServerLogout();
     const deviceType = useDeviceType();
 
@@ -41,9 +40,6 @@ const UserMenu = () => {
 
     return (
         <div className={styles.userMenu}>
-            {deviceType != 'mobile' && (
-                <span className={styles.membershipinfo}>Hello, {firstName}!</span>
-            )}
             <Menubar className={styles.menubar}>
                 <MenubarMenu>
                     <MenubarTrigger className={styles.menubarTrigger}>
@@ -82,4 +78,4 @@ const UserMenu = () => {
     );
 };
 
-export default UserMenu;
+export default UserMenuNew;

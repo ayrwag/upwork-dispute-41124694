@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import styles from './styles/TopStatusBar.module.css';
+import styles from './styles/TopStatusBarNew.module.css';
 import Image from 'next/image';
 import CoinImg from '../../public/icons/cloudcoin.svg';
 import Link from 'next/link';
@@ -22,7 +22,9 @@ const CloudCoinBalance: React.FC<CloudCoinBalanceProps> = ({ coins }) => {
                     className={deviceType === 'mobile' ? styles.mobileCoinImage : styles.coinimage}
                     title='Your Cloud Coin Balance'
                 />
-                <span className={deviceType === 'mobile' ? styles.mobileCoinText : styles.cointext}>
+                <span
+                    className={`text-sm font-bold ${deviceType === 'mobile' ? styles.mobileCoinText : styles.cointext}`}
+                >
                     {coins}
                 </span>
             </Link>

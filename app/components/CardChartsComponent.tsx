@@ -8,6 +8,7 @@ import { useAuthConfig } from '../hooks/useAuthConfig';
 import { createAuthHeaders } from '../../lib/utils';
 import { useRouter } from 'next/navigation';
 import { useDeviceType } from '../hooks/useDeviceType';
+import AnalyticsEmptyState from './AnalyticsEmptyState';
 
 interface CardStat {
   deckId: string;
@@ -97,7 +98,13 @@ const Charts: React.FC = () => {
   }
 
   if (data.length === 0) {
-    return <div>Reading analytics will be available starting after your first reading.</div>;
+    return (
+      <AnalyticsEmptyState
+        type="cards"
+        title="Card Analytics"
+        description="Reading analytics will be available starting after your first reading."
+      />
+    );
   }
 
   if (isMobile) {

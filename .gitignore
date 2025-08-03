@@ -20,6 +20,11 @@
 # misc
 .DS_Store
 *.pem
+public/layouts/logo-login copy.svg
+
+# Prettier local config
+.prettierrc
+.prettierignore
 
 # debug
 npm-debug.log*

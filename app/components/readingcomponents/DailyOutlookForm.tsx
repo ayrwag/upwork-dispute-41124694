@@ -1,4 +1,4 @@
-// app/components/DailyOutlookFormNew.tsx
+// app/components/DailyOutlookForm.tsx
 'use client';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
@@ -161,4 +161,4 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit, layout, rea
     );
 };
 
-export default FormComponent;
+export default FormComponent; 

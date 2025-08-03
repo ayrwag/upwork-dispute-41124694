@@ -17,6 +17,7 @@ import { MembershipType } from '../types';
 import RedeemDiscountModal from '../components/purchasecomponents/RedeemDiscountModal';
 import CustomButton from '../components/CustomButton';
 import { useRouter } from 'next/navigation';
+import CloudCoinAnalyticsComponent from '../components/CloudCoinAnalyticsComponent';
 
 const MembershipPage = () => {
   const [membershipTypes, setMembershipTypes] = useState<MembershipType[]>([]);
@@ -92,6 +93,21 @@ const MembershipPage = () => {
             {user && !currentMembership?.nextmembershipid && (
               <MembershipHistory />
             )}
+
+            {/* Cloud Coin Analytics Section */}
+            {user && (
+              <div className={styles.analyticsSection}>
+                <h2 className={styles.analyticsTitle}>Cloud Coin Analytics</h2>
+                <p className={styles.analyticsDescription}>
+                  Monitor your coin spending patterns, track balance trends, and
+                  optimize your tarot journey investments.
+                </p>
+                <div className={styles.analyticsContainer}>
+                  <CloudCoinAnalyticsComponent />
+                </div>
+              </div>
+            )}
+
             <CustomButton 
               onClick={() => router.back()}
               buttonText = "Close"
