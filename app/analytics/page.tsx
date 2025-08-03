@@ -125,27 +125,14 @@ useSessionManagement(checkTokenAndLogout);
             </div>
           </div>
 
-          <div
-            className={`${pageStyles.blurContent} ${!hasData ? pageStyles.blurred : ""} relative rounded-[18px] bg-[#f4faff] p-6 shadow-analytics`}
-          >
-            <h2 className="mb-4 text-xl font-semibold text-gray-800">
-              Reading Patterns
-            </h2>
-            <ReadingChartsComponent />
-{!hasData && (
-              <div className="absolute inset-0 z-20 flex items-center justify-center rounded-[18px] bg-white bg-opacity-95">
-                <div className="text-center">
-                  <div className="mb-2 text-4xl">📊</div>
-                  <div className="mb-1 text-lg font-semibold text-gray-700">
-                    No Reading Data
-                  </div>
-                  <div className="text-sm text-gray-500">
-                    Complete your first reading to see patterns here
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
+          {hasData && (
+            <div className="relative rounded-[18px] bg-[#f4faff] p-6 shadow-analytics">
+              <h2 className="mb-4 text-xl font-semibold text-gray-800">
+                Reading Patterns
+              </h2>
+              <ReadingChartsComponent />
+            </div>
+          )}
 
           {/* Blur overlay - only show when no data */}
           {!hasData && <div className={pageStyles.blurOverlay}></div>}
@@ -153,7 +140,7 @@ useSessionManagement(checkTokenAndLogout);
           {/* Upgrade prompt - only show when no data */}
           {!hasData && (
             <div className={pageStyles.upgradePrompt}>
-              <div className="my-2 text-4xl">📊</div>
+              <div className="my-2 text-4xl">🔮</div>
               <h3>Unlock Full Analytics</h3>
               <p>
                 Complete your first reading to see detailed insights about your
