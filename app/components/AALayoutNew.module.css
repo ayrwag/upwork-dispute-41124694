@@ -723,8 +723,6 @@
     padding-right: 15px;
     margin-left: 0;
     margin-right: 0;
-    margin-top: 1rem;
-    margin-bottom: 4rem;
   }
 
   .article {
@@ -825,7 +823,6 @@
 @media (max-width: 640px) {
   .contentContainer {
     height: auto;
-    margin-top: 3rem;
   }
 
   .marketContent {
