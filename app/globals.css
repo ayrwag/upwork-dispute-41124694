@@ -78,70 +78,65 @@
 
   .dark {
     color: rgb(var(--foreground)) !important; /* added this setting for text */
-    
-    --background: 0 0% 100%; /* Original dark mode value: 0 0% 3.9% */
-    --foreground: 0 0% 3.9%; /* Original dark mode value: 0 0% 98% */
 
-    --card: 0 0% 100%; /* Original dark mode value: 0 0% 3.9% */
-    --card-foreground: 0 0% 3.9%; /* Original dark mode value: 0 0% 98% */
+    --background: 0 0% 3.9%; /* Dark background */
+    --foreground: 0 0% 98%; /* Light text */
 
-    --popover: 0 0% 100%; /* Original dark mode value: 0 0% 3.9% */
-    --popover-foreground: 0 0% 3.9%; /* Original dark mode value: 0 0% 98% */
+    --card: 0 0% 3.9%; /* Dark card background */
+    --card-foreground: 0 0% 98%; /* Light card text */
 
-    --primary: 209, 93%, 23%; /* Original dark mode value: 0 0% 98% */
-    --primary-foreground: 0 0% 98%; /* Original dark mode value: 0 0% 9% */
+    --popover: 0 0% 3.9%; /* Dark popover background */
+    --popover-foreground: 0 0% 98%; /* Light popover text */
 
-    --secondary: 0 0% 96.1%; /* Original dark mode value: 0 0% 14.9% */
-    --secondary-foreground: 0 0% 9%; /* Original dark mode value: 0 0% 98% */
+    --primary: 209, 93%, 23%; /* Keep primary color */
+    --primary-foreground: 0 0% 98%; /* Light text on primary */
 
-    --muted: 0 0% 96.1%; /* Original dark mode value: 0 0% 14.9% */
-    --muted-foreground: 0 0% 45.1%; /* Original dark mode value: 0 0% 63.9% */
+    --secondary: 0 0% 14.9%; /* Dark secondary */
+    --secondary-foreground: 0 0% 98%; /* Light text on secondary */
 
-    --accent: 0 0% 96.1%; /* Original dark mode value: 0 0% 14.9% */
-    --accent-foreground: 0 0% 9%; /* Original dark mode value: 0 0% 98% */
+    --muted: 0 0% 14.9%; /* Dark muted */
+    --muted-foreground: 0 0% 63.9%; /* Muted light text */
 
-    --destructive: 0 84.2% 60.2%; /* Original dark mode value: 0 62.8% 30.6% */
-    --destructive-foreground: 0 0% 98%; /* Original dark mode value: 0 0% 98% */
+    --accent: 0 0% 14.9%; /* Dark accent */
+    --accent-foreground: 0 0% 98%; /* Light text on accent */
 
-    --border: 0 0% 89.8%; /* Original dark mode value: 0 0% 14.9% */
-    --input: 0 0% 89.8%; /* Original dark mode value: 0 0% 14.9% */
-    --ring: 0 0% 3.9%; /* Original dark mode value: 0 0% 83.1% */
+    --destructive: 0 62.8% 30.6%; /* Dark destructive */
+    --destructive-foreground: 0 0% 98%; /* Light text on destructive */
+
+    --border: 0 0% 14.9%; /* Dark border */
+    --input: 0 0% 14.9%; /* Dark input */
+    --ring: 0 0% 83.1%; /* Light ring */
 
     --radius: 0.5rem;
 
-    --primary-color: #043c71;        /* Primary - Original dark: #9ecbff */
-    --primary-dark: rgb(25, 49, 71); /* Darker shade of primary - Original dark: #aac7e6 */
-    --secondary-color: #101111;      /* Secondary - Original dark: #f2f3f5 */
-    --accent-color-red: #800000;     /* Accent - Original dark: #ff6b6b */
-    --accent-color-blue: #0363d3;    /* Accent - Original dark: #7fbfff */
-    --accent-color-green: #008000;   /* Accent - Original dark: #00ff7f */
-    --light-gray: #4a5568;           /* Accent/Neutral - Original dark: #a0aec0 */
-    --black: #000000;                /* Neutral - Original dark: #ffffff */
-    --dark-gray: #222;               /* Neutral - Original dark: #444 */
-    --white: #e4dfdf;                /* Neutral - Original dark: #1a1a1a */
-    --bright-border: #b6d4f3;        /* Border - Original dark: #4e89ff */
-    --bright-header: #e2f4ff;        /* Bright header */
-    --line-hover: #a772db;           /* Hover color for lines - Original dark: #b793f9 */
-    --light-line-hover: #e0f0ff;     /* Hover color for lines - Original dark: #8aa2ff */
-    --alternating-even: #abcbfc;     /* Even row color in a table - Original dark: #3c4b6e */
-    --alternating-odd: #bcd5fa;      /* Odd row color in a table - Original dark: #4a5b7d */
-    --light-gradient-start: #e0eaff; /* Light gradient start - Original dark: #2b3647 */
-    --light-gradient-end: #a3c1ff;   /* Light gradient end - Original dark: #3a4b5c */
-    --mid-gradient-start: #d6d9e0;   /* Mid gradient start - Original dark: #2d2f38 */
-    --mid-gradient-end: #e5e8f0;     /* Mid gradient end - Original dark: #3c3e48 */
-    --menu-blue: #3f79e5;            /* Menu blue - Original dark: #507ad6 */
-    --link-hover: #110ddb;           /* Link hover - Original dark: #5d8eff */
-    
-    /* Original background-color: #101111 */
-    /* Original text-color: #e4dfdf */
-    /* Original card-background: #1a1b1e */
-    /* Original card-text-color: #f5f5f5 */
+    --primary-color: #9ecbff; /* Light primary for dark mode */
+    --primary-dark: #aac7e6; /* Light primary dark for dark mode */
+    --secondary-color: #f2f3f5; /* Light secondary for dark mode */
+    --accent-color-red: #ff6b6b; /* Light red for dark mode */
+    --accent-color-blue: #7fbfff; /* Light blue for dark mode */
+    --accent-color-green: #00ff7f; /* Light green for dark mode */
+    --light-gray: #a0aec0; /* Light gray for dark mode */
+    --black: #ffffff; /* White text for dark mode */
+    --dark-gray: #444; /* Light gray for dark mode */
+    --white: #1a1a1a; /* Dark background for dark mode */
+    --bright-border: #4e89ff; /* Light border for dark mode */
+    --bright-header: #2b3647; /* Dark header for dark mode */
+    --line-hover: #b793f9; /* Light hover for dark mode */
+    --light-line-hover: #8aa2ff; /* Light line hover for dark mode */
+    --alternating-even: #3c4b6e; /* Dark even rows for dark mode */
+    --alternating-odd: #4a5b7d; /* Dark odd rows for dark mode */
+    --light-gradient-start: #2b3647; /* Dark gradient start for dark mode */
+    --light-gradient-end: #3a4b5c; /* Dark gradient end for dark mode */
+    --mid-gradient-start: #2d2f38; /* Dark mid gradient start for dark mode */
+    --mid-gradient-end: #3c3e48; /* Dark mid gradient end for dark mode */
+    --menu-blue: #507ad6; /* Light menu blue for dark mode */
+    --link-hover: #5d8eff; /* Light link hover for dark mode */
 
-    --success-color: darkgreen;
-    --fail-color: maroon;
+    --success-color: #00ff7f;
+    --fail-color: #ff6b6b;
 
-    --special-button-background: #a3c1ff;    /* Original dark: #193147 */
-    --special-button-text: #000000;          /* Original dark: #ffffff */
+    --special-button-background: #193147; /* Dark button background for dark mode */
+    --special-button-text: #ffffff; /* Light button text for dark mode */
   }
 }
 
@@ -153,26 +148,21 @@
     @apply bg-background;
     color: var(--primary-dark);
   }
-  /* Core text elements */
-  h1, h2, h3, h4, h5, h6,
-  p, span, label, li,
-  td, th,
-  input, textarea {
-    color: var(--primary-dark) !important;
-  }
-  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6,
-  .dark p, .dark span, .dark label, .dark li,
-  .dark td, .dark th,
-  .dark input, .dark textarea {
-    color: var(--primary-dark) !important;
+  /* Remove the aggressive !important styling and use semantic classes instead */
+  .text-primary {
+    color: var(--primary-dark);
   }
 
-  /* Exception for inputs */
-  input::placeholder, textarea::placeholder {
-    color: var(--light-gray) !important;
+  .text-muted {
+    color: var(--light-gray);
   }
-  .dark input::placeholder, .dark textarea::placeholder {
-    color: var(--light-gray) !important;
+
+  .text-light {
+    color: var(--white);
+  }
+
+  .text-dark {
+    color: var(--primary-dark);
   }
 }
 
@@ -204,6 +194,15 @@
 
   .text-info {
     color: var(--accent-color-blue);
+  }
+
+  /* Auto-adapting text colors for light/dark mode */
+  .text-auto {
+    color: var(--primary-dark);
+  }
+
+  .dark .text-auto {
+    color: var(--black); /* This is now white in dark mode */
   }
 
   /* Background colors */
