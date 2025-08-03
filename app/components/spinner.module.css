@@ -11,7 +11,6 @@
   }
   
   .title {
-    color: var(--white);
     text-shadow: 0 0 3px gray;
     font-family: NotoSans-Regular;
     font-weight: 400;
