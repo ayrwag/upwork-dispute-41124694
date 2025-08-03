@@ -12,6 +12,7 @@ import { useRouter } from "next/navigation";
 import { CoinTransactionSummary } from "../types";
 import { useDeviceType } from "../hooks/useDeviceType";
 import CoinsSpentBoxChart from "./CoinsSpentBoxChart";
+import AnalyticsEmptyState from "./AnalyticsEmptyState";
 
 const CloudCoinAnalyticsComponent: React.FC = () => {
   const [data, setData] = useState<CoinTransactionSummary[]>([]);
@@ -143,10 +144,6 @@ const CloudCoinAnalyticsComponent: React.FC = () => {
     <>
       {data.length > 0 ? (
         <div className="space-y-6">
-          <h2 className="mb-6 text-center text-2xl font-bold">
-            Cloud Coin Analytics
-          </h2>
-
           {summaries.length > 0 && (
             <div className="space-y-6">
               {isMobile ? (
@@ -197,13 +194,11 @@ const CloudCoinAnalyticsComponent: React.FC = () => {
           </div>
         </div>
       ) : (
-        <div className="text-center">
-          <h2 className="mb-4 text-2xl font-bold">Cloud Coin Analytics</h2>
-          <p>
-            No Cloud Coin transactions found. Start making readings to see your
-            spending patterns and balance trends.
-          </p>
-        </div>
+        <AnalyticsEmptyState
+          type="coins"
+          title="Cloud Coin Analytics"
+          description="Monitor your coin spending patterns, track balance trends, and optimize your tarot journey investments."
+        />
       )}
     </>
   );

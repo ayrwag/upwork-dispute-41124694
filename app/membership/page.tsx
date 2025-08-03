@@ -17,7 +17,7 @@ import { MembershipType } from "../types";
 import RedeemDiscountModal from "../components/purchasecomponents/RedeemDiscountModal";
 import CustomButton from "../components/CustomButton";
 import { useRouter } from "next/navigation";
-import CloudCoinAnalyticsComponentNew from "../components/CloudCoinAnalyticsComponentNew";
+import CloudCoinAnalyticsComponent from "../components/CloudCoinAnalyticsComponent";
 
 const MembershipPage = () => {
   const [membershipTypes, setMembershipTypes] = useState<MembershipType[]>([]);
@@ -108,7 +108,7 @@ const MembershipPage = () => {
                   optimize your tarot journey investments.
                 </p>
                 <div className={styles.analyticsContainer}>
-                  <CloudCoinAnalyticsComponentNew />
+                  <CloudCoinAnalyticsComponent />
                 </div>
               </div>
             )}

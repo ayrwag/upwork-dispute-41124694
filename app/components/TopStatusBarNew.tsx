@@ -1,8 +1,8 @@
 import React from "react";
-import LogoComponent from "./statusbar/LogoComponentNew";
-import UserMenuNew from "./statusbar/UserMenuComponentNew";
+import LogoComponent from "./statusbar/LogoComponent";
+import UserMenuNew from "./statusbar/UserMenuComponent";
 import styles from "./styles/TopStatusBarNew.module.css";
-import CoinBalanceNew from "./CoinBalanceNew";
+import CoinBalanceNew from "./CoinBalance";
 import { useUserStore } from "../store/userStore";
 import { useDeviceType } from "@/app/hooks/useDeviceType";
 
