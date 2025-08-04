@@ -26,6 +26,7 @@ public/layouts/logo-login copy.svg
 .prettierrc
 .prettierignore
 format.sh
+node_modules/prettier-plugin-tailwindcss/
 
 # VS Code local settings (keep tailwind.json and sitemap-generator.json)
 .vscode/settings.json
