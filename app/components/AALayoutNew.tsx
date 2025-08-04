@@ -10,12 +10,12 @@ interface AALayoutProps {
 
 const AALayoutNew: React.FC<AALayoutProps> = ({ children }) => {
   return (
-    <div className="relative min-h-screen overflow-y-auto overflow-x-hidden bg-blue-gradient">
+    <div className="relative min-h-screen overflow-y-auto overflow-x-hidden bg-[#BFD8F9]">
       <BackgroundClouds />
       <TopStatusBarNew />
-      <div className="relative mx-auto my-0 flex min-h-screen max-w-5xl flex-col items-stretch">
+      <div className="relative mx-auto my-0 flex min-h-screen max-w-7xl flex-col items-stretch">
         <div className="h-24" />
-        <main className="flex min-h-screen flex-col gap-8 bg-[#BFD8F9] px-8 py-8">
+        <main className="flex min-h-screen flex-col gap-8 px-8 py-8">
           {children}
         </main>
       </div>
