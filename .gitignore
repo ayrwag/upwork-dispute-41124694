@@ -25,6 +25,10 @@ public/layouts/logo-login copy.svg
 # Prettier local config
 .prettierrc
 .prettierignore
+format.sh
+
+# VS Code local settings (keep tailwind.json and sitemap-generator.json)
+.vscode/settings.json
 
 # debug
 npm-debug.log*
