@@ -1,6 +1,6 @@
 'use client';
 import React from "react";
-import styles from './AALayoutNew.module.css'
+import styles from './AALayout.module.css'
 import Link from 'next/link';
 import {
     Breadcrumb,
