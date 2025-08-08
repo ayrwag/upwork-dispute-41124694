@@ -1,5 +1,5 @@
 // HoroscopeDisplay.tsx
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import * as Tabs from '@radix-ui/react-tabs';
 import styles from './HoroscopeDisplay.module.css';
 import { useUserStore } from '@/app/store/userStore';
@@ -110,17 +110,42 @@ const HoroscopeDisplay: React.FC<HoroscopeDisplayProps> = ({
   onHoroscopeRequest
 }) => {
   const [selectedTimeframe, setSelectedTimeframe] = useState<TimeframeType>('daily');
+  const [userPrefersPersonalized, setUserPrefersPersonalized] = useState<boolean | null>(null);
+  const [viewedOtherSign, setViewedOtherSign] = useState<boolean>(false);
   const token = useAuthConfig();
   const isMember = useUserStore(state => state.user?.roleName === 'Member');
 
-  const hasPersonalizedContent = Boolean(
-    isLoggedIn && horoscopeData?.member?.[selectedTimeframe]
+  useEffect(() => {
+    const isUserSign = currentSign?.toLowerCase() === userSign?.toLowerCase();
+    if (!isUserSign) {
+      setViewedOtherSign(true);
+      return;
+    }
+    if (viewedOtherSign && isUserSign) {
+      setUserPrefersPersonalized(false);
+      setViewedOtherSign(false);
+    }
+  }, [currentSign, userSign, viewedOtherSign]);
+
+  const hasPersonalizedContent = useMemo(
+    () => Boolean(isLoggedIn && horoscopeData?.member?.[selectedTimeframe]),
+    [isLoggedIn, horoscopeData, selectedTimeframe]
   );
-  const [isPersonalized, setIsPersonalized] = useState(hasPersonalizedContent);
+
+  const isPersonalized = useMemo(() => {
+    if (userPrefersPersonalized === null) return hasPersonalizedContent;
+    return userPrefersPersonalized;
+  }, [userPrefersPersonalized, hasPersonalizedContent]);
+
+  useEffect(() => {
+    if (!Boolean(isLoggedIn && horoscopeData?.member?.[selectedTimeframe])) {
+      setUserPrefersPersonalized(false);
+    }
+  }, [selectedTimeframe, horoscopeData, isLoggedIn]);
 
   const formatTimeframeDate = (dateString: string, timeframe: TimeframeType): string => {
     const date = new Date(dateString + 'T12:00:00');
-    
+
     switch (timeframe) {
       case 'annual':
         return `${date.getFullYear()}`;
@@ -211,7 +236,13 @@ const HoroscopeDisplay: React.FC<HoroscopeDisplayProps> = ({
         <div className={styles.horoscopeContent}>
           <Tabs.Root 
             value={selectedTimeframe} 
-            onValueChange={(value) => setSelectedTimeframe(value as TimeframeType)}
+            onValueChange={(value) => {
+              const tf = value as TimeframeType;
+              setSelectedTimeframe(tf);
+              if (!Boolean(isLoggedIn && horoscopeData?.member?.[tf])) {
+                setUserPrefersPersonalized(false);
+              }
+            }}
           >
             <Tabs.List className={styles.timeframeTabs}>
               {timeframes.map((timeframe) => (
@@ -247,7 +278,7 @@ const HoroscopeDisplay: React.FC<HoroscopeDisplayProps> = ({
                 userSign={userSign}
                 timeframe={selectedTimeframe}
                 isPersonalized={isPersonalized}
-                setIsPersonalized={setIsPersonalized}
+                setIsPersonalized={setUserPrefersPersonalized}
                 hasPersonalizedContent={hasPersonalizedContent}
                 generalContent={generalContent}
                 personalizedContent={personalizedContent}

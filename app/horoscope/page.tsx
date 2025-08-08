@@ -184,7 +184,6 @@ const HoroscopePage: React.FC = () => {
                         )}
                         
                         {!isLoadingSunSign && 
-                         !isLoadingHoroscope && 
                          user && 
                          sunSign && 
                          currentSign && 
