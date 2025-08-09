@@ -14,6 +14,7 @@ import { useRouter } from 'next/navigation';
 import withAuth from '../hooks/withAuth';
 import { useDeviceType } from '../hooks/useDeviceType';
 import Image from 'next/image';
+import { useSessionManagement } from '../hooks/useSessionManagement';
 
 interface BackendError {
     message?: string;
@@ -22,6 +23,8 @@ interface BackendError {
 const ValidatePage: React.FC = () => {
     const [code, setCode] = useState('');
     const user = useUserStore((state) => state.user);
+    const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+    useSessionManagement(checkTokenAndLogout);
     const [error, setError] = useState<string | undefined>(undefined);
     const router = useRouter();
     const token = useAuthConfig();

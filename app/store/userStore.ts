@@ -51,8 +51,9 @@ interface StoreState {
     login: (userData: LoginData) => void;
     updatePreferences: (preferences: Preferences) => void;
     logout: () => void;
+    expireSession: () => void;
     isTokenExpired: () => boolean;
-    checkTokenAndLogout: () => void;
+    checkTokenAndLogout: () => void; // TODO: rename to ensureSessionValidity for clarity (legacy name kept for now)
     fetchCoins: () => Promise<void>;
     fetchMembership: () => Promise<void>;
     saveConsent: (consent: { functional: boolean, performance: boolean, marketing: boolean, version: number }) => Promise<void>;
@@ -133,13 +134,31 @@ export const useUserStore = create<StoreState>()(
       
       logout: () => {
         set({ user: null, coins: 0, preferences: initialPreferences, memberships: [] });
-        localStorage.setItem('logout-event', Date.now().toString());
+        // Broadcast manual logout event across tabs
+        try {
+          localStorage.setItem('auth-event', JSON.stringify({ type: 'logout', ts: Date.now() }));
+        } catch {}
+        if (typeof window !== 'undefined' && window.location.pathname !== '/sunset') {
+          window.location.assign('/sunset');
+        }
+      },
+
+      expireSession: () => {
+        set({ user: null, coins: 0, preferences: initialPreferences, memberships: [] });
+        // Broadcast session expired event across tabs
+        try {
+          localStorage.setItem('auth-event', JSON.stringify({ type: 'expired', ts: Date.now() }));
+        } catch {}
+        if (typeof window !== 'undefined' && window.location.pathname !== '/sessionexpired') {
+          window.location.assign('/sessionexpired');
+        }
       },
 
       isTokenExpired: () => {
         const { user } = get();
-        if (!user || !user.token) { return true; }
-
+        // Treat absence of a user as already logged out (not an expired session)
+        if (!user) { return false; }
+        if (!user.token) { return true; }
         try {
           const decoded: { exp: number } = jwtDecode<{ exp: number }>(user.token);
           return decoded.exp * 1000 < Date.now();
@@ -150,7 +169,7 @@ export const useUserStore = create<StoreState>()(
 
       checkTokenAndLogout: () => {
         if (get().isTokenExpired()) {
-          get().logout();
+          get().expireSession();
         }
       },
 
@@ -239,7 +258,7 @@ export const useUserStore = create<StoreState>()(
     }), 
     {
       name: "user-storage",
-      storage: createJSONStorage(() => sessionStorage),
+      storage: createJSONStorage(() => localStorage),
     }
   )
 );

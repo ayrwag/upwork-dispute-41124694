@@ -12,6 +12,7 @@ const withAuth = <P extends object>(WrappedComponent: ComponentType<P>): React.F
   const ComponentWithAuth: React.FC<P> = (props) => {
     const isTokenExpired = useUserStore((state) => state.isTokenExpired);
     const logout = useUserStore((state) => state.logout);
+    const expireSession = useUserStore((state) => state.expireSession);
     const [isMounted, setIsMounted] = useState(false);
     const [authState, setAuthState] = useState<'checking' | 'valid' | 'invalid' | 'redirecting'>('checking');
     const user = useUserStore((state) => state.user);
@@ -30,14 +31,14 @@ const withAuth = <P extends object>(WrappedComponent: ComponentType<P>): React.F
           if (token) {
             serverLogout(token);
           }
-          logout();
+          expireSession();
           setAuthState('redirecting');
-          router.push('/sessionexpired');
+          return;
         } else {
           setAuthState('valid');
         }
       }
-    }, [isMounted, isTokenExpired, logout, serverLogout, user?.token, router]);
+    }, [isMounted, isTokenExpired, logout, expireSession, serverLogout, user?.token, router]);
 
     // Show auth status loading states
     if (!isMounted || authState === 'checking' || authState === 'invalid' || authState === 'redirecting') {
