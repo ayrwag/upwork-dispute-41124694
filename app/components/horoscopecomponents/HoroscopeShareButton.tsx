@@ -74,7 +74,7 @@ const HoroscopeShareButton: React.FC<Props> = ({
 
   return (
     <div style={{ display: 'inline-block' }}>
-      <CustomButton type="primary" onClick={() => setOpen(true)}>Share</CustomButton>
+      <CustomButton type="action" onClick={() => setOpen(true)}>Share</CustomButton>
       {open && (
         <div
           onClick={() => setOpen(false)}
@@ -111,7 +111,7 @@ const HoroscopeShareButton: React.FC<Props> = ({
                 <span>Include my display name</span>
               </label>
               <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
-                <CustomButton type="primary" onClick={onCreateShare} disabled={isSubmitting}>
+                <CustomButton type="action" onClick={onCreateShare} disabled={isSubmitting}>
                   {isSubmitting ? 'Creating…' : 'Create link'}
                 </CustomButton>
                 <CustomButton type="close" onClick={() => setOpen(false)}>Close</CustomButton>

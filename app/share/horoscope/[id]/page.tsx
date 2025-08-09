@@ -107,7 +107,7 @@ const SharedHoroscopePage: React.FC = () => {
               </p>
               <article dangerouslySetInnerHTML={{ __html: data.content }} />
               <div style={{ marginTop: 24 }}>
-                <CustomButton type="primary" onClick={() => router.push('/signup')}>
+                <CustomButton type="action" onClick={() => router.push('/signup')}>
                   Get your personalized horoscope
                 </CustomButton>
               </div>

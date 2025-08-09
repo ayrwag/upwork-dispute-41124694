@@ -17,6 +17,7 @@ interface CustomButtonProps {
   type?: 'action' | 'submit' | 'step' | 'close';
   overrideStyles?: React.CSSProperties;
   loadingMessage?: string;
+  disabled?: boolean;
 }
 
 const CustomButton: React.FC<CustomButtonProps> = ({
@@ -31,6 +32,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
   type = 'action',
   overrideStyles,
   loadingMessage = 'Loading...',
+  disabled = false,
 }) => {
   const [isLoading, setIsLoading] = useState(false);
 
@@ -68,7 +70,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
       onClick={handleClick} 
       type={type === 'submit' ? 'submit' : 'button'} 
       style={overrideStyles}
-      disabled={isLoading}>
+      disabled={isLoading || disabled}>
       {iconSrc && !isLoading && (
         <Image
           src={iconSrc}
