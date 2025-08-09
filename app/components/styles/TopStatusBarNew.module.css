@@ -153,6 +153,7 @@
 
 .cointext {
   color: var(--true-white) !important;
+  font-size: small;
 }
 
 .mobileCoinText {

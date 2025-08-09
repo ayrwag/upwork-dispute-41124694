@@ -30,7 +30,7 @@ const CoinBalanceNew: React.FC<CoinBalanceNewProps> = ({
         title='Your Cloud Coin Balance'
       />
       <span
-        className={` font-bold ${deviceType === 'mobile' ? styles.mobileCoinText : styles.cointext}`}
+        className={`font-bold ${deviceType === 'mobile' ? styles.mobileCoinText : styles.cointext}`}
       >
         {coins}
       </span>
