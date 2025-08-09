@@ -212,7 +212,7 @@
 .status-bar-title {
   font-family: MakBold;
   line-height: 1.2;
-  font-size: 15px;
+  font-size: medium;
   color: var(--primary-color);
   text-align: left;
 }

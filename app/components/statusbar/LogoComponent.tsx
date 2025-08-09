@@ -2,40 +2,31 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import Logo from '../../../public/layouts/logo-login.svg';
-import styles from '../styles/TopStatusBarNew.module.css';
 import { useDeviceType } from '@/app/hooks/useDeviceType';
 
 const LogoComponent = ({ linkDisabled = false }) => {
     const deviceType = useDeviceType();
 
     const logoImage = (
-        <div
-            className={`flex items-center ${deviceType === 'mobile' ? '' : 'ml-2'}`}
-        >
+        <div className={deviceType === 'mobile' ? 'ml-8' : 'flex items-center no-underline'}>
             <Image
                 src={Logo}
                 alt="Atmospheric Arcana™ Logo"
                 width={135}
-                style={{ height: 'auto' }}
+                style={{height: 'auto'}}
                 priority
             />
             {deviceType != 'mobile' && (
-                <div className={styles.logoText}>
+                <div className="font-['MakBold'] text-white text-xl font-bold leading-none ">
                     Atmospheric Arcana
-                    <span className={styles.tm}>TM</span>
+                    <span className="text-[10px] absolute text-white ml-2">TM</span>
                 </div>
             )}
         </div>
     );
 
     return (
-        <div
-            className={
-                deviceType === 'mobile'
-                    ? 'absolute left-1'
-                    : 'absolute left-1 flex items-center'
-            }
-        >
+        <div className={deviceType === 'mobile' ? 'absolute left-px top-px -translate-x-[35%]' : 'absolute left-5 flex items-center'}>
             {linkDisabled ? (
                 logoImage
             ) : (

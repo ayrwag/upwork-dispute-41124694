@@ -1,19 +1,19 @@
 // app/analytics/page.tsx
-'use client';
-import React, { useState, useEffect } from 'react';
-import withAuth from '../hooks/withAuth';
-import { useRouter } from 'next/navigation';
-import ReadingChartsComponent from '../components/ReadingChartsComponent';
-import CardChartsComponent from '../components/CardChartsComponent';
-import styles from '../components/AALayoutNew.module.css';
-import pageStyles from './page.module.css';
-import { useUserStore } from '../store/userStore';
-import { useSessionManagement } from '../hooks/useSessionManagement';
-import { useAuthConfig } from '../hooks/useAuthConfig';
-import Spinner from '../components/Spinner';
-import CustomButton from '../components/CustomButton';
-import AALayoutNew from '../components/AALayoutNew';
-import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
+"use client";
+import React, { useState, useEffect } from "react";
+import withAuth from "../hooks/withAuth";
+import { useRouter } from "next/navigation";
+import ReadingChartsComponent from "../components/ReadingChartsComponent";
+import CardChartsComponent from "../components/CardChartsComponent";
+import styles from "../components/AALayoutNew.module.css";
+import pageStyles from "./page.module.css";
+import { useUserStore } from "../store/userStore";
+import { useSessionManagement } from "../hooks/useSessionManagement";
+import { useAuthConfig } from "../hooks/useAuthConfig";
+import Spinner from "../components/Spinner";
+import CustomButton from "../components/CustomButton";
+import AALayoutNew from "../components/AALayoutNew";
+import { BreadcrumbComponent } from "../components/BreadcrumbComponentNew";
 
 const AnalyticsPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -23,9 +23,11 @@ const AnalyticsPage: React.FC = () => {
   const token = useAuthConfig();
   const firstName = user?.firstName || undefined;
 
-  const checkTokenAndLogout = useUserStore((state) => state.checkTokenAndLogout);
+  const checkTokenAndLogout = useUserStore(
+    (state) => state.checkTokenAndLogout,
+  );
 
-useSessionManagement(checkTokenAndLogout);
+  useSessionManagement(checkTokenAndLogout);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -36,7 +38,7 @@ useSessionManagement(checkTokenAndLogout);
 
   // Check if user has any analytics data
   useEffect(() => {
-    if (!user || isLoading || !token || token === 'invalid token') return;
+    if (!user || isLoading || !token || token === "invalid token") return;
 
     const checkForData = async () => {
       try {
@@ -46,7 +48,7 @@ useSessionManagement(checkTokenAndLogout);
           {
             headers: {
               Authorization: `Bearer ${token}`,
-              'Content-Type': 'application/json',
+              "Content-Type": "application/json",
             },
           },
         );
@@ -65,7 +67,7 @@ useSessionManagement(checkTokenAndLogout);
           {
             headers: {
               Authorization: `Bearer ${token}`,
-              'Content-Type': 'application/json',
+              "Content-Type": "application/json",
             },
           },
         );
@@ -80,7 +82,7 @@ useSessionManagement(checkTokenAndLogout);
 
         setHasData(false);
       } catch (error) {
-        console.error('Error checking for analytics data:', error);
+        console.error("Error checking for analytics data:", error);
         setHasData(false);
       }
     };
@@ -89,7 +91,7 @@ useSessionManagement(checkTokenAndLogout);
   }, [user, isLoading, token]);
 
   return (
-<AALayoutNew>
+    <AALayoutNew>
       <BreadcrumbComponent location="Analytics" />
       <div className={styles.contentContainer}>
         <CustomButton type="close" onClick={() => router.push("/myjourney")}>
@@ -111,7 +113,7 @@ useSessionManagement(checkTokenAndLogout);
       {isLoading ? (
         <div className="flex min-h-96 w-full items-center justify-center rounded-[18px] bg-[#f4faff] shadow-analytics">
           <Spinner />
- </div>
+        </div>
       ) : (
         <div className={`${pageStyles.analyticsContainer} space-y-8`}>
           <div className="rounded-[18px] bg-[#f4faff] p-6 shadow-analytics">
