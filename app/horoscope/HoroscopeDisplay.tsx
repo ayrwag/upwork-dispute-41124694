@@ -5,6 +5,7 @@ import styles from './HoroscopeDisplay.module.css';
 import { useUserStore } from '@/app/store/userStore';
 import { useAuthConfig } from '@/app/hooks/useAuthConfig';
 import PersonalizedHoroscope from '../components/horoscopecomponents/PersonalizedHoroscopeComponent';
+import HoroscopeShareButton from '@/app/components/horoscopecomponents/HoroscopeShareButton';
 
 type TimeframeType = 'daily' | 'weekly' | 'monthly' | 'seasonal' | 'annual';
 
@@ -239,6 +240,16 @@ const HoroscopeDisplay: React.FC<HoroscopeDisplayProps> = ({
                   <span className={styles.readingDate}>
                     Horoscope for {formatTimeframeDate(date, selectedTimeframe)}
                   </span>
+                </div>
+                <div style={{ marginLeft: 'auto' }}>
+                  <HoroscopeShareButton
+                    sign={currentZodiacSign.sign}
+                    timeframe={selectedTimeframe}
+                    horoscopedate={date}
+                    generalContent={generalContent}
+                    personalizedContent={personalizedContent}
+                    isMember={Boolean(isMember)}
+                  />
                 </div>
               </div>
                 
