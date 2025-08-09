@@ -21,6 +21,10 @@
 .DS_Store
 *.pem
 
+# Prettier local config
+.prettierrc
+.prettierignore
+
 # debug
 npm-debug.log*
 yarn-debug.log*
@@ -51,3 +55,4 @@ clean.bat
 dev.env
 .env.prod
 .env.production
+.cursor/*

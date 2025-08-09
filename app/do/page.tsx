@@ -3,7 +3,7 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import DailyOutlookForm from '../components/readingcomponents/DailyOutlookFormNew';
+import DailyOutlookForm from '../components/readingcomponents/DailyOutlookForm';
 import DailyOutlookFormMobile from '../components/readingcomponents/DailyOutlookFormMobile';
 import { Layout, Reading } from '../types';
 import axios, { AxiosRequestConfig } from 'axios';

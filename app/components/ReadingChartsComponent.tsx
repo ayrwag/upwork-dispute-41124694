@@ -13,6 +13,7 @@ import { useRouter } from 'next/navigation';
 import { CoinTransactionSummary } from '../types';
 import { useDeviceType } from '../hooks/useDeviceType';
 import CoinsSpentBoxChart from './CoinsSpentBoxChart';
+import AnalyticsEmptyState from './AnalyticsEmptyState';
 
 const Charts: React.FC = () => {
   const [data, setData] = useState<CoinTransactionSummary[]>([]);
@@ -214,7 +215,11 @@ const Charts: React.FC = () => {
           </div>
         </>
       ) : (
-        <div>Look forward to seeing readings by day of week, spread types, and cloud coin trends for your account.</div>
+        <AnalyticsEmptyState
+          type="readings"
+          title="Reading Analytics"
+          description="Track your reading patterns, favorite spreads, and daily tarot habits with detailed visualizations."
+        />
       )}
     </>
   );

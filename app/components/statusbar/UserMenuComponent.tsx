@@ -26,7 +26,7 @@ const UserMenu = () => {
     const router = useRouter();
     const logout = useUserStore((state) => state.logout);
     const user = useUserStore((state) => state.user);
-    const firstName = user?.firstName || 0;
+    const firstName = user?.firstName || '';
     const serverLogout = useServerLogout();
     const deviceType = useDeviceType();
 
@@ -41,7 +41,7 @@ const UserMenu = () => {
 
     return (
         <div className={styles.userMenu}>
-            {deviceType != 'mobile' && (
+            {deviceType != 'mobile' && firstName != '' && (
                 <span className={styles.membershipinfo}>Hello, {firstName}!</span>
             )}
             <Menubar className={styles.menubar}>
@@ -53,7 +53,7 @@ const UserMenu = () => {
                             <Image src={MenuCloudImg} alt="Login to Atmos" className={styles.menuCloudImg} />
                         )}
                     </MenubarTrigger>
-                    <MenubarContent>
+                    <MenubarContent align="end">
                         <MenubarItem onClick={() => router.push('/myjourney')}>My Tarot Journey</MenubarItem>
                         <MenubarItem onClick={() => router.push('/membership')}>Membership</MenubarItem>
                         <MenubarItem onClick={() => router.push('/getcoins')}>Purchase Cloud Coins</MenubarItem>
