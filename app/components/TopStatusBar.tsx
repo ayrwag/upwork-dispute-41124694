@@ -16,7 +16,7 @@ const TopStatusBar: React.FC = () => {
     <div className={styles.statusbar} id='headerarea'>
       <LogoComponent />
       <div className={styles.rightItems}>
-        <div className="mr-5 flex flex-col items-end">
+        <div className="mr-5 flex gap-5 items-end">
           {deviceType != "mobile" && (
             <span className={styles.membershipinfo}>Hello, {firstName}!</span>
           )}
