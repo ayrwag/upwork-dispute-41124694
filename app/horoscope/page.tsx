@@ -211,10 +211,6 @@ const HoroscopePage: React.FC = () => {
             {user && (
                 <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
             )}
-            
-            <CustomButton type='close' onClick={() => router.back()}>
-                Close
-            </CustomButton>
         </PubLayout>
     );
 }

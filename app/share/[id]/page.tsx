@@ -144,9 +144,6 @@ const SharedReadingDisplayPage: React.FC = () => {
                     referralCode={referralCode}
                 />
             )}
-            <CustomButton type='close' onClick={() => user ? router.back() : router.push('/')}>
-                Close
-            </CustomButton>
         </PubLayout>
     );
 };

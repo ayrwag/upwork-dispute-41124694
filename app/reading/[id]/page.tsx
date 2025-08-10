@@ -204,9 +204,6 @@ const ReadingDisplayPage: React.FC = () => {
                   </main>
               )}
           </div>
-          <CustomButton type='close' onClick={() => router.back()}>
-              Close
-          </CustomButton>
       </AALayout>
   );
 };

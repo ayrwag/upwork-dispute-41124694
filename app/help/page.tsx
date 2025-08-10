@@ -143,7 +143,6 @@ const HelpPage: React.FC = () => {
         </div>
       </div>
       <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
-      <CustomButton type='close' onClick={() => router.push('/')}>Close</CustomButton>
     </PubLayout>
   );
 };

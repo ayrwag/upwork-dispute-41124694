@@ -89,9 +89,6 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit, layout, rea
           <HistoryButton />
         </div>
       </DailyOutlookDescription>
-      <CustomButton type='close' onClick={() => router.push('/')}>
-        Close
-      </CustomButton>
     </div>
   );
 };

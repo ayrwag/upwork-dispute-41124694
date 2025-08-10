@@ -94,9 +94,6 @@ const AnalyticsPage: React.FC = () => {
     <AALayoutNew>
       <BreadcrumbComponent location="Analytics" />
       <div className={styles.contentContainer}>
-        <CustomButton type="close" onClick={() => router.push("/myjourney")}>
-          Close
-        </CustomButton>
       </div>
 
       <div>

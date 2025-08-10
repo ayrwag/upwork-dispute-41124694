@@ -330,9 +330,6 @@ const MobileReadingDisplay: React.FC = () => {
             interpretationMode={getInterpretationMode()}
           />
         </div>
-        <CustomButton type='close' onClick={() => router.back()}>
-          Close
-        </CustomButton>
       </AALayout>
     </>
   );

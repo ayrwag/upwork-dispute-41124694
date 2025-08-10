@@ -156,7 +156,6 @@ const ChangeEmail: React.FC = () => {
           </Section>
         </div>
       </div>
-      <CustomButton type='close' onClick={() => { window.location.href = '/'; }}>Close</CustomButton>
     </PubLayout>
   );
 };

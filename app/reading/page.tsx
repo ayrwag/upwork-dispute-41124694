@@ -89,9 +89,6 @@ const HistoryPage: React.FC = () => {
             )
           )}
         </main>
-        <CustomButton type='close' onClick={() => router.back()}>
-          Close
-        </CustomButton>
       </div>
     </AALayout>
   );

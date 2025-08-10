@@ -131,9 +131,6 @@ const SharePage: React.FC = () => {
                             </div>
                         </>
                     )}
-                    <CustomButton type='close' onClick={() => router.back()}>
-                        Close
-                    </CustomButton>
                 </main>
             )}
         </PubLayout>

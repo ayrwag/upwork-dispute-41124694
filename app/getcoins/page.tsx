@@ -148,9 +148,6 @@ const GetCoinsPage: React.FC = () => {
                         </div>
                     )}            
                 </main>
-                <CustomButton type='close' onClick={() => router.back()}>
-                    Close
-                </CustomButton>
             </div>
         </AALayout>
     );

@@ -314,9 +314,6 @@ const SettingsPage: React.FC = () => {
           <SavingNotification status={isSaving ? 'saving' : 'saved'} />
         )}
       </div>
-      <CustomButton type='close' onClick={() => router.back()}>
-        Close
-      </CustomButton>
     </AALayout>
   );
 };

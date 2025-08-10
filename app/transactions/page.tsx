@@ -132,9 +132,6 @@ const TransactionHistoryPage: React.FC = () => {
           )}
         </div>
       </main>
-      <CustomButton type='close' onClick={() => router.back()}>
-        Close
-      </CustomButton>
       {isModalOpen && selectedTransaction && (
         <TransactionModal
           transaction={selectedTransaction}

@@ -153,11 +153,8 @@ const FormComponent: React.FC<FormComponentProps> = ({ onFormSubmit, layout, rea
                         </div>
                     </form>
                 </div>
-            </div>
-            <CustomButton type='close' onClick={() => router.push('/')}>
-                Close
-            </CustomButton>
-        </div>
+                    </div>
+      </div>
     );
 };
 

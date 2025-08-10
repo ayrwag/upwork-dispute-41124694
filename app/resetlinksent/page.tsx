@@ -64,10 +64,9 @@ const ResetLinkSent: React.FC = () => {
                             If you continue to experience issues, please reach out to our support team at support@atmostarot.com.
                         </p>
                     </Section>
-                </div>
-            </div>
-            <CustomButton type='close' onClick={() => router.push('/')}>Close</CustomButton>
-        </PubLayout>
+                        </div>
+      </div>
+    </PubLayout>
     );
 }
 

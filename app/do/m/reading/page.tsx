@@ -309,9 +309,6 @@ const MobileDailyOutlookDisplay: React.FC = () => {
           interpretationMode={interpretationMode}
         />
       </div>
-      <CustomButton type='close' onClick={() => router.back()}>
-        Close
-      </CustomButton>
     </AALayout>
   );
 };

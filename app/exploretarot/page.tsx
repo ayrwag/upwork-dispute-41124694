@@ -140,7 +140,6 @@ const ExploreTarotPage: React.FC = () => {
             <div>
                 <ValidateCtaToast showOnLoad={user?.isEmailVerified === false} />
             </div>
-            <CustomButton type='close' onClick={() => router.push('/')}>Close</CustomButton>
         </PubLayout>
     );
 }

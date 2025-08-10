@@ -70,12 +70,9 @@ const FunPage = () => {
                 <div className={styles.content}>
                     <p>And that&apos;s just the beginning! We have plenty more planned to keep things exciting. Whether you&apos;re a seasoned practitioner or just starting your journey, these features are designed to enhance your personal growth and provide entertainment along the way.</p>
                     <p><strong>Check back here for more updates soon!</strong> We&apos;re working hard to make sure these features are as engaging and insightful as possible.</p>
-                </div>
-            </div>
-            <CustomButton type='close' onClick={() => router.back()}>
-                Close
-            </CustomButton>
-        </PubLayout>
+                        </div>
+      </div>
+    </PubLayout>
     );
 };
 

@@ -41,11 +41,8 @@ const VisitorDailyOutlook: React.FC<VisitorReading> = ({ cardId, imageUrl, title
             </div>
             <div className="flex justify-center mb-4">
                 <CreateAccountButton />
-            </div>
-            <CustomButton type='close' onClick={() => router.push('/')}>
-                Close
-            </CustomButton>
-        </div>
+                    </div>
+      </div>
     );
 }
 

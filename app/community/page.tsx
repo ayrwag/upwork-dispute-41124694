@@ -116,11 +116,6 @@ const CommunityPage: React.FC = () => {
                     </div>
                 </div>
                 {user?.isEmailVerified === false && <ValidateCtaToast showOnLoad={true} />}
-                <div className={cardstyles.closeButtonContainer}>
-                    <CustomButton type='close' onClick={() => router.push('/')}>
-                        Close
-                    </CustomButton>
-                </div>
             </div>
         </PubLayout>
     );

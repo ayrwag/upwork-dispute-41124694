@@ -160,7 +160,6 @@ const ReadingTourPage: React.FC = () => {
           </div>
         </div>
       </div>
-      <CustomButton type='close' onClick={() => router.back()}>Close</CustomButton>
     </PubLayout>
   );
 };
