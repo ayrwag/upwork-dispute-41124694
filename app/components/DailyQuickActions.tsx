@@ -50,37 +50,31 @@ const DailyQuickActions: React.FC = () => {
   ];
 
   return (
-    <div className="bg-white/0 backdrop-blur-sm p-4  border-white/20 shadow-lg">
-      <h3 className="text-md font-semibold text-gray-800 mb-4 flex items-center gap-2">
-        <Sparkles className="w-5 h-5 text-blue-600" />
+    <div className="bg-white/30 backdrop-blur-sm  border-white/20 shadow-lg pt-4 pb-8">
+      <h3 className="text-sm font-semibold text-[var(--primary-color)] mb-4 flex items-center justify-center gap-2 -translate-x-2">
+        <Sparkles className="w-5 h-5 text-[var(--primary-color)]" />
         Quick Actions
       </h3>
       
-      <div className="space-y-3">
+      <div className="">
         {quickActions.map((action) => (
           <button
             key={action.id}
             onClick={action.onClick}
-            className={`w-full ${action.bgColor} ${action.borderColor} border p-3 rounded-lg text-left transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]`}
+            className={`w-full ${action.bgColor} ${action.borderColor} border p-3 text-left transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]`}
           >
             <div className="flex items-center gap-3">
-              <div className="text-2xl">{action.emoji}</div>
+              <div className="text-lg">{action.emoji}</div>
               <div className="flex-1">
-                <div className="font-medium text-gray-800">{action.title}</div>
-                <div className="text-sm text-gray-600">{action.description}</div>
+                <div className="font-medium text-black text-center">{action.title}</div>
+                <div className="text-sm text-black text-center">{action.description}</div>
               </div>
-              <div className="text-gray-500">
+              <div className="text-black">
                 {action.icon}
               </div>
             </div>
           </button>
         ))}
-      </div>
-      
-      <div className="mt-4 pt-3 border-t border-white/20">
-        <p className="text-xs text-gray-500 text-center">
-          Quick access to your daily tarot journey
-        </p>
       </div>
     </div>
   );
