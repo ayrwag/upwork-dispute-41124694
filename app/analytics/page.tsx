@@ -96,17 +96,6 @@ const AnalyticsPage: React.FC = () => {
       <div className={styles.contentContainer}>
       </div>
 
-      <div>
-        <h1 className="mb-2 ml-5 font-playfair text-3xl font-bold text-gray-800">
-          Analytics
-        </h1>
-        <p className="ml-5 text-gray-600">
-          {!hasData
-            ? "Reading analytics will be available starting after your first reading."
-            : "Discover insights about your tarot journey and reading patterns"}
-        </p>
-      </div>
-
       {isLoading ? (
         <div className="flex min-h-96 w-full items-center justify-center rounded-[18px] bg-[#f4faff] shadow-analytics">
           <Spinner />
@@ -114,13 +103,23 @@ const AnalyticsPage: React.FC = () => {
       ) : (
         <div className={`${pageStyles.analyticsContainer} space-y-8`}>
           <div className="rounded-[18px] bg-[#f4faff] p-6 shadow-analytics">
+            <div className="mb-8">
+                <h1 className="mb-2 font-playfair text-3xl font-bold text-gray-800">
+                  Analytics
+                </h1>
+                <p className=" text-gray-600">
+                  {!hasData
+                    ? "Reading analytics will be available starting after your first reading."
+                    : "Discover insights about your tarot journey and reading patterns"}
+                </p>
+            </div>
             <h2 className="mb-4 text-xl font-semibold text-gray-800">
               Card Insights
             </h2>
             <div
               className={`${pageStyles.blurContent} ${!hasData ? pageStyles.blurred : ""}`}
             >
-              <CardChartsComponent />
+              {/* <CardChartsComponent /> */}
             </div>
           </div>
 
@@ -129,7 +128,7 @@ const AnalyticsPage: React.FC = () => {
               <h2 className="mb-4 text-xl font-semibold text-gray-800">
                 Reading Patterns
               </h2>
-              <ReadingChartsComponent />
+              {/* <ReadingChartsComponent /> */}
             </div>
           )}
 

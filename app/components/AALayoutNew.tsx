@@ -76,7 +76,7 @@ const AALayoutNew: React.FC<AALayoutProps> = ({ children }) => {
 
         {/* Main Content - back to original structure */}
         <div className="relative w-full my-0 flex min-h-screen flex-col items-stretch ">
-            <main className="flex min-h-screen flex-col gap-8 bg-[#BFD8F9]/50 px-16 py-8 rounded-br-lg border-r border-blue-200/50">
+            <main className="flex min-h-screen flex-col gap-8 bg-[#BFD8F9]/50 px-16 py-8 rounded-br-lg border-r rounded-bl-lg border-blue-200/50">
               {children}
             </main>
           </div>
