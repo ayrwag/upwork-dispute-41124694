@@ -12,6 +12,7 @@ const AALayoutNew: React.FC<AALayoutProps> = ({ children }) => {
   return (
     <div className="relative min-h-screen overflow-y-auto overflow-x-hidden bg-blue-gradient w-full">
       <TopStatusBarNew />
+      <div className="w-full h-[6.2rem] bg-gradient-to-b from-white/15 to-white/20"></div>
       <BackgroundClouds />
       {/* Side Menu - at same level as TopStatusBar and Footer */}
       <div className="fixed z-20 w-[15%] flex flex-col left-0 top-[6.2rem] pt-6 px-6">
@@ -82,7 +83,12 @@ const AALayoutNew: React.FC<AALayoutProps> = ({ children }) => {
         </div>
         <div className="w-[15%] right-0"/>
       </div>
-      <FooterNew />
+             <div className="relative">
+        <div className="bg-gradient-to-b from-black/0 to-[rgb(25,69,151,0.4)] h-40 bottom-0 absolute w-full"/>
+        <div className="relative z-10">
+          <FooterNew />
+        </div>
+        </div>
 
       
     </div>
