@@ -6,12 +6,11 @@ import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import Head from 'next/head';
 import { Reading, Layout, SharedReading } from '@/app/types';
-import styles from '../../components/styles/Share.module.css';
 import { useUserStore } from '../../store/userStore';
 import { useDeviceType } from '../../hooks/useDeviceType';
 import { BreadcrumbComponent } from '@/app/components/BreadcrumbComponent';
-import PubLayout from '../../components/PubLayout';
-import TopStatusBar from '@/app/components/TopStatusBar';
+import AALayoutNew from '../../components/AALayoutNew';
+import TopStatusBarNew from '@/app/components/TopStatusBarNew';
 import LogoComponent from '@/app/components/statusbar/LogoComponent';
 import LoginOrSignup from '@/app/components/LoginOrSignup';
 import SharedReadingDesktop from '@/app/components/SharedReadingDesktop';
@@ -97,7 +96,7 @@ const SharedReadingDisplayPage: React.FC = () => {
     }, [id]);
 
     return (
-        <PubLayout>
+        <AALayoutNew>
             <Head>
                 <title>Check out my reading on Atmospheric Arcana!™</title>
                 <meta property="og:title" content="Check out my reading on Atmospheric Arcana!™" />
@@ -113,38 +112,38 @@ const SharedReadingDisplayPage: React.FC = () => {
             <BreadcrumbComponent location="Shared!" />
             
             {user ? (
-                <TopStatusBar />
+                <TopStatusBarNew />
             ) : (
                 <>
-                    <div className={styles.statusBar}>
+                    <div className="flex items-center justify-between p-4 bg-white/10 backdrop-blur-sm">
                         <LogoComponent />
-                    </div>
-                    <div className={styles.loginSignupContainer}>
                         <LoginOrSignup />
                     </div>
                 </>
             )}
 
-            {deviceType === 'mobile' ? (
-                <SharedReadingMobile
-                    reading={reading}
-                    layout={layout}
-                    sharedReading={sharedReading}
-                    isLoading={isLoading}
-                    isGeneric={isGeneric}
-                    referralCode={referralCode}
-                />
-            ) : (
-                <SharedReadingDesktop
-                    reading={reading}
-                    layout={layout}
-                    sharedReading={sharedReading}
-                    isLoading={isLoading}
-                    isGeneric={isGeneric}
-                    referralCode={referralCode}
-                />
-            )}
-        </PubLayout>
+            <div className="w-full">
+                {deviceType === 'mobile' ? (
+                    <SharedReadingMobile
+                        reading={reading}
+                        layout={layout}
+                        sharedReading={sharedReading}
+                        isLoading={isLoading}
+                        isGeneric={isGeneric}
+                        referralCode={referralCode}
+                    />
+                ) : (
+                    <SharedReadingDesktop
+                        reading={reading}
+                        layout={layout}
+                        sharedReading={sharedReading}
+                        isLoading={isLoading}
+                        isGeneric={isGeneric}
+                        referralCode={referralCode}
+                    />
+                )}
+            </div>
+        </AALayoutNew>
     );
 };
 

@@ -17,7 +17,7 @@ const AALayoutNew: React.FC<AALayoutProps> = ({ children }) => {
       <BackgroundClouds />
       {/* Side Menu - at same level as TopStatusBar and Footer */}
       <div className="fixed z-20 w-[15%] flex flex-col left-0 top-[6.2rem] pt-6 px-6">
-              <h3 className="text-lg font-semibold text-[var(--primary-color)] mb-4">Navigation</h3>
+              <h3 className="text-lg font-semibold text-[var(--primary-color)] mb-4">Site Navigation</h3>
               <nav className="space-y-3">
                 <a
                   href="/"

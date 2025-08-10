@@ -3,15 +3,12 @@
 import React, { useState, useEffect } from "react";
 import withAuth from "../hooks/withAuth";
 import { useRouter } from "next/navigation";
-import ReadingChartsComponent from "../components/ReadingChartsComponent";
-import CardChartsComponent from "../components/CardChartsComponent";
 import styles from "../components/AALayoutNew.module.css";
 import pageStyles from "./page.module.css";
 import { useUserStore } from "../store/userStore";
 import { useSessionManagement } from "../hooks/useSessionManagement";
 import { useAuthConfig } from "../hooks/useAuthConfig";
 import Spinner from "../components/Spinner";
-import CustomButton from "../components/CustomButton";
 import AALayoutNew from "../components/AALayoutNew";
 import { BreadcrumbComponent } from "../components/BreadcrumbComponentNew";
 

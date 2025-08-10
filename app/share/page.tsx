@@ -1,17 +1,13 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import axios, { AxiosRequestConfig } from 'axios';
 import { useAuthConfig } from '../hooks/useAuthConfig';
-import { createAuthHeaders } from '../../lib/utils';
 import { Reading, Layout, ReadingStage } from '../types';
 import Image from 'next/image';
-import styles from '../components/AALayout.module.css'
 import { useUserStore } from '../store/userStore';
 import { BreadcrumbComponent } from '../components/BreadcrumbComponent';
-import CustomButton from '@/app/components/CustomButton';
-import PubLayout from '../components/PubLayout';
-import TopStatusBar from '../components/TopStatusBar';
+import AALayoutNew from '../components/AALayoutNew';
+import TopStatusBarNew from '../components/TopStatusBarNew';
 import LogoComponent from '../components/statusbar/LogoComponent';
 import LoginOrSignup from '../components/LoginOrSignup';
 
@@ -38,16 +34,14 @@ const SharePage: React.FC = () => {
     }, [isLoading, user, router]);
 
     return (
-        <PubLayout>
+        <AALayoutNew>
             <BreadcrumbComponent location="Share Reading" />
             {user ? (
-                <TopStatusBar />
+                <TopStatusBarNew />
             ) : (
                 <>
-                    <div className={styles.statusbar}>
+                    <div className="flex items-center justify-between p-4 bg-white/10 backdrop-blur-sm">
                         <LogoComponent />
-                    </div>
-                    <div className={styles.loginSignup}>
                         <LoginOrSignup />
                     </div>
                 </>
@@ -55,55 +49,58 @@ const SharePage: React.FC = () => {
             {isLoading && (
                 <div>Loading...</div>
             )}
-            <div className={styles.contentContainer}>
-                <div className={styles.content}>
-                    <h1>Share Your Reading</h1>
+            <div className="w-full">
+                <div className="text-center">
+                    <h1 className="text-3xl font-bold text-gray-800 mb-6">Share Your Reading</h1>
                 </div>
             </div>
             {reading && layout && (
-                <main className={styles.newmain}>
-                    <section className="text-lg leading-loose">
+                <main className="w-full">
+                    <section className="text-lg leading-loose mb-6">
                         <h2 className="text-2xl font-bold">{layout.name}</h2>
                         <p>{layout.description}</p>
                         <p>Reading date/time: {new Date(reading.timestamputc).toLocaleString()}</p>
                     </section>
                     <section className="mb-4">
-                        <label>
+                        <label className="flex items-center space-x-2">
                             <input 
                                 type="checkbox" 
                                 checked={isShared} 
                                 onChange={() => setIsShared(!isShared)} 
+                                className="w-4 h-4 text-blue-600"
                             />
-                            Share this reading
+                            <span>Share this reading</span>
                         </label>
                     </section>
                     {isShared && (
                         <>
                             <section className="mb-4">
-                                <label>
+                                <label className="flex items-center space-x-2">
                                     <input 
                                         type="checkbox" 
                                         checked={includeInterpretation} 
                                         onChange={() => setIncludeInterpretation(!includeInterpretation)} 
+                                        className="w-4 h-4 text-blue-600"
                                     />
-                                    Include interpretation
+                                    <span>Include interpretation</span>
                                 </label>
                             </section>
                             <section className="mb-4">
-                                <label>
+                                <label className="flex items-center space-x-2">
                                     <input 
                                         type="checkbox" 
                                         checked={shareAllCards} 
                                         onChange={() => setShareAllCards(!shareAllCards)} 
+                                        className="w-4 h-4 text-blue-600"
                                     />
-                                    Share all cards
+                                    <span>Share all cards</span>
                                 </label>
                             </section>
-                            <section className="flex flex-wrap justify-center items-center">
+                            <section className="flex flex-wrap justify-center items-center gap-4 mb-6">
                                 {reading.readingstages.flatMap(stage => 
                                     stage.cardDetails.map((card, index) => (
                                         (!shareAllCards && index > 0) ? null : (
-                                            <div key={card.cardId} className="p-2">
+                                            <div key={card.cardId} className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
                                                 <Image 
                                                     src={`/decks/${reading.folder}/${card.cardImageLink}`} 
                                                     alt={card.cardName} 
@@ -111,29 +108,32 @@ const SharePage: React.FC = () => {
                                                     width={reading.cardwidth / 3}
                                                     height={reading.cardheight / 3}
                                                 />
-                                                <p className="text-center mt-1">{card.cardName}</p>
+                                                <p className="text-center mt-1 text-sm">{card.cardName}</p>
                                             </div>
                                         )
                                     ))
                                 )}
                             </section>
                             {includeInterpretation && reading.readingstages.map(stage => stage.interpretation.interpretation && (
-                                <div key={stage.readingstageid} className="mt-4 p-4 bg-info rounded">
+                                <div key={stage.readingstageid} className="mt-4 p-4 bg-white/20 backdrop-blur-sm rounded-lg mb-4">
                                     <h2 className="text-xl font-semibold">Interpretation for Stage {stage.position}</h2>
                                     <p>{stage.interpretation.interpretation}</p>
                                     {stage.interpretation.keywords && (
-                                        <p className="mt-2"><strong>Keywords:</strong>getDisplayKeywords(stage.interpretation.keywords)</p>
+                                        <p className="mt-2"><strong>Keywords:</strong> {stage.interpretation.keywords}</p>
                                     )}
                                 </div>
                             ))}
-                            <div className="mt-4">
-                                <p>Share Link: <a href={`/share/${reading.readingid}`}>{window.location.origin}/share/{reading.readingid}</a></p>
+                            <div className="mt-4 p-4 bg-white/20 backdrop-blur-sm rounded-lg">
+                                <p className="font-semibold">Share Link:</p>
+                                <a href={`/share/${reading.readingid}`} className="text-blue-600 hover:text-blue-800 break-all">
+                                    {typeof window !== 'undefined' ? `${window.location.origin}/share/${reading.readingid}` : ''}
+                                </a>
                             </div>
                         </>
                     )}
                 </main>
             )}
-        </PubLayout>
+        </AALayoutNew>
     );
 };
 

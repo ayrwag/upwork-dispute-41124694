@@ -3,13 +3,12 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Head from 'next/head';
 import axios from 'axios';
-import PubLayout from '@/app/components/PubLayout';
+import AALayoutNew from '@/app/components/AALayoutNew';
 import { BreadcrumbComponent } from '@/app/components/BreadcrumbComponent';
-import TopStatusBar from '@/app/components/TopStatusBar';
+import TopStatusBarNew from '@/app/components/TopStatusBarNew';
 import LogoComponent from '@/app/components/statusbar/LogoComponent';
 import LoginOrSignup from '@/app/components/LoginOrSignup';
 import CustomButton from '@/app/components/CustomButton';
-import styles from '@/app/components/styles/Share.module.css';
 import { useUserStore } from '@/app/store/userStore';
 
 interface SharedHoroscope {
@@ -60,7 +59,7 @@ const SharedHoroscopePage: React.FC = () => {
   const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}/share/horoscope/${id}` : '';
 
   return (
-    <PubLayout>
+    <AALayoutNew>
       <Head>
         <title>{title}</title>
         <meta property="og:title" content={title} />
@@ -71,33 +70,31 @@ const SharedHoroscopePage: React.FC = () => {
 
       <BreadcrumbComponent location="Shared Horoscope" />
       {user ? (
-        <TopStatusBar />
+        <TopStatusBarNew />
       ) : (
         <>
-          <div className={styles.statusBar}>
+          <div className="flex items-center justify-between p-4 bg-white/10 backdrop-blur-sm">
             <LogoComponent />
-          </div>
-          <div className={styles.loginSignupContainer}>
             <LoginOrSignup />
           </div>
         </>
       )}
 
-      <div className={styles.contentContainer}>
-        <div className={styles.content}>
-          {isLoading && <div>Loading...</div>}
+      <div className="w-full">
+        <div className="text-center">
+          {isLoading && <div className="text-lg">Loading...</div>}
           {!isLoading && !data && (
             <div>
-              <h1>Shared Horoscope</h1>
-              <p>Unable to load this shared horoscope.</p>
+              <h1 className="text-3xl font-bold text-gray-800 mb-6">Shared Horoscope</h1>
+              <p className="text-lg text-gray-600">Unable to load this shared horoscope.</p>
             </div>
           )}
           {!isLoading && data && (
-            <div>
-              <h1>
+            <div className="max-w-4xl mx-auto">
+              <h1 className="text-4xl font-bold text-gray-800 mb-4">
                 {data.sign} • {data.timeframe.charAt(0).toUpperCase() + data.timeframe.slice(1)}
               </h1>
-              <p>
+              <p className="text-lg text-gray-600 mb-8">
                 Horoscope for{' '}
                 {new Date(data.horoscopedate + 'T12:00:00').toLocaleDateString('en-US', {
                   month: 'long',
@@ -105,18 +102,20 @@ const SharedHoroscopePage: React.FC = () => {
                   year: 'numeric',
                 })}
               </p>
-              <article dangerouslySetInnerHTML={{ __html: data.content }} />
-              <div style={{ marginTop: 24 }}>
+              <article 
+                className="prose prose-lg max-w-none bg-white/20 backdrop-blur-sm rounded-lg p-8 mb-8"
+                dangerouslySetInnerHTML={{ __html: data.content }} 
+              />
+              <div className="text-center">
                 <CustomButton type="action" onClick={() => router.push('/signup')}>
                   Get your personalized horoscope
                 </CustomButton>
               </div>
             </div>
           )}
-
         </div>
       </div>
-    </PubLayout>
+    </AALayoutNew>
   );
 };
 
