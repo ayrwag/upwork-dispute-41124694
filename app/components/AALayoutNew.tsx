@@ -62,8 +62,8 @@ const AALayoutNew: React.FC<AALayoutProps> = ({ children }) => {
                 </a>
               </nav>
       </div>
-      <aside className="absolute z-10 top-[6.2rem] left-0 w-[15.1%] h-[calc(100%-6.2rem-10rem)] flex flex-col">
-        <div className="rounded-lg bg-white/10 backdrop-blur-sm shadow-lg  pt-6 px-6 h-full border-r border-blue-200/50">
+      <aside className="absolute z-10 top-[6.2rem] left-0 w-[15%] h-[calc(100%-6.2rem-10rem)] flex flex-col">
+        <div className=" bg-white/10 backdrop-blur-sm shadow-lg  pt-6 px-6 h-full border-r border-blue-200/50">
         </div>
       </aside>
       <div className="w-full flex justify-between">
@@ -75,7 +75,7 @@ const AALayoutNew: React.FC<AALayoutProps> = ({ children }) => {
 
         {/* Main Content - back to original structure */}
         <div className="relative w-full my-0 flex min-h-screen flex-col items-stretch ">
-            <main className="flex min-h-screen flex-col gap-8 bg-[#BFD8F9]/10 px-16 py-8 rounded-tr-lg rounded-br-lg border-r border-blue-200/50">
+            <main className="flex min-h-screen flex-col gap-8 bg-[#BFD8F9]/50 px-16 py-8 rounded-tr-lg rounded-br-lg border-r border-blue-200/50">
               {children}
             </main>
           </div>
