@@ -14,8 +14,8 @@ const TopStatusBarNew: React.FC = () => {
 
   return (
     <div
-      className={styles.statusbar + " min-h-24 bg-opacity-90 backdrop-blur-sm"}
-      style={{ background: "linear-gradient(105deg, rgb(57, 98, 191) 0%, rgb(25, 69, 151) 100%)" }}
+      className={styles.statusbar + " min-h-24 backdrop-blur-sm"}
+      style={{ background: "linear-gradient(105deg, rgb(57, 98, 191, 0.7) 0%, rgb(25, 69, 151, 0.7) 100%)" }}
       id="headerarea"
     >
       <LogoComponent />
