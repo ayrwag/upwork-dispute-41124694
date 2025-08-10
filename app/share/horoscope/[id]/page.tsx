@@ -113,11 +113,7 @@ const SharedHoroscopePage: React.FC = () => {
               </div>
             </div>
           )}
-          <div style={{ marginTop: 24 }}>
-            <CustomButton type="close" onClick={() => (user ? router.back() : router.push('/'))}>
-              Close
-            </CustomButton>
-          </div>
+
         </div>
       </div>
     </PubLayout>
