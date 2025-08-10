@@ -3,6 +3,7 @@ import React, { ReactNode } from "react";
 import TopStatusBarNew from "./TopStatusBarNew";
 import FooterNew from "./FooterNew";
 import BackgroundClouds from "./BackgroundClouds";
+import DailyQuickActions from "./DailyQuickActions";
 
 interface AALayoutProps {
   children: ReactNode;
@@ -75,12 +76,18 @@ const AALayoutNew: React.FC<AALayoutProps> = ({ children }) => {
 
         {/* Main Content - back to original structure */}
         <div className="relative w-full my-0 flex min-h-screen flex-col items-stretch ">
-            <main className="flex min-h-screen flex-col gap-8 bg-[#BFD8F9]/50 px-16 py-8 rounded-tr-lg rounded-br-lg border-r border-blue-200/50">
+            <main className="flex min-h-screen flex-col gap-8 bg-[#BFD8F9]/50 px-16 py-8 rounded-br-lg border-r border-blue-200/50">
               {children}
             </main>
           </div>
         </div>
-        <div className="w-[15%] right-0"/>
+        
+        {/* Right Sidebar */}
+        <div className="w-[15%] right-0">
+          <div className="relative z-20 w-full flex flex-col right-0">
+            <DailyQuickActions />
+          </div>
+        </div>
       </div>
              <div className="relative">
         <div className="bg-gradient-to-b from-black/0 to-[rgb(25,69,151,0.4)] h-40 bottom-0 absolute w-full"/>
