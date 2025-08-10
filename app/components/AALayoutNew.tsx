@@ -21,43 +21,43 @@ const AALayoutNew: React.FC<AALayoutProps> = ({ children }) => {
                   href="/"
                   className="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200"
                 >
-                  Home
+                  🏠 Home
                 </a>
                 <a
                   href="/reading"
                   className="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200"
                 >
-                  Tarot Readings
+                  🃏 Tarot Readings
                 </a>
                 <a
                   href="/horoscope"
                   className="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200"
                 >
-                  Horoscope
+                  🔮 Horoscope
                 </a>
                 <a
                   href="/natalchart"
                   className="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200"
                 >
-                  Natal Chart
+                  ♈️ Natal Chart
                 </a>
                 <a
                   href="/community"
                   className="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200"
                 >
-                  Community
+                  👥 Community
                 </a>
                 <a
                   href="/games"
                   className="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200"
                 >
-                  Games
+                  🎲 Games
                 </a>
                 <a
                   href="/help"
                   className="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-200"
                 >
-                  Help & FAQ
+                  🙋‍♀️ Help & FAQ
                 </a>
               </nav>
             </div>
