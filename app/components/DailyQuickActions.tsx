@@ -50,7 +50,7 @@ const DailyQuickActions: React.FC = () => {
   ];
 
   return (
-    <div className="bg-white/30 backdrop-blur-sm  border-white/20 shadow-lg pt-4 pb-8">
+    <div className="bg-white/30 backdrop-blur-sm shadow-lg pt-4 pb-8">
       <h3 className="text-sm font-semibold text-[var(--primary-color)] mb-4 flex items-center justify-center gap-2 -translate-x-2">
         <Sparkles className="w-5 h-5 text-[var(--primary-color)]" />
         Quick Actions
