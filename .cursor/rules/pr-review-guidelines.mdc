@@ -1,0 +1,14 @@
+---
+alwaysApply: false
+---
+Before I give you the next command.. Here is my supervisors PR review comments.
+
+Supervisor PR Notes: 
+Prettier is not in scope for this project. Please avoid all Prettier-related changes from your commits. Including:
+
+- Punctuation changes (' -> ")
+- Format and line breaks
+- Property/style reordering
+- Any Prettier configuration files
+
+This PR won't be approved until the Prettier formatting changes are removed!

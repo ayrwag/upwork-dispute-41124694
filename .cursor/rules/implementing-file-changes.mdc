@@ -1,0 +1,11 @@
+---
+alwaysApply: false
+---
+I will feed you file changes one at a time from a Github Pull Request...
+
+First you will check if the file already exists in our current branch.
+
+If not that means what I've provided is an untracked file. So you will create the new file. Then we will format it to remove unnecessary double quotes when present and replace with single quotes.
+
+Otherwise that means it modifies a currently existing file in our branch:
+Implement only functional changes into the current local branch file. Ignoring prettier formatting changes, single to double quotes, etc. And keeping everything else possible the same (everything other than truly new code)
